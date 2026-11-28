@@ -33,6 +33,8 @@ using std::fixed;
 using std::scientific;
 using std::setw;
 
+#include <algorithm>
+
 #include <vector>
 #include <Materials/MohrCoulomb.h>
 using std::vector;
@@ -1111,10 +1113,17 @@ namespace Output{
 
 	void updateTerminal(double itime)
 	{
-		std::cout <<"Time: "<< std::setw(8) << std::scientific << std::setprecision(4) << itime << " s, ";
-		std::cout << "Energy: " << std::setw(8) << std::scientific << std::setprecision(4) << Energy::getCurrentKineticEnergy() << " J - ";
-		std::cout << std::setw(1) << std::fixed << std::setprecision(0) <<"(" << int(100 * itime / ModelSetup::getTime()) << "%) \n";
-	} 
+		const double totalTime = ModelSetup::getTime();
+		const double ratio = (totalTime > 0.0)
+			? std::clamp(itime / totalTime, 0.0, 1.0)
+			: 0.0;
+		const int progressPct = static_cast<int>(100.0 * ratio);
+		const double kineticEnergy = Energy::getCurrentKineticEnergy();
+
+		std::cout << "[" << std::setw(3) << progressPct << "%]  "
+				<< "t = " << std::setw(11) << std::scientific << std::setprecision(4) << itime << " s | "
+				<< "E_k = " << std::setw(11) << std::scientific << std::setprecision(4) << kineticEnergy << " J\n";
+	}
 
 	void printModelInfo(vector<Body*>* bodies, double itime)
 	{
