@@ -8,6 +8,8 @@
 #include "Materials/Elastic.h"
 #include "Body/BodyCuboid.h"
 #include "Body/BodyGmsh.h"
+#include "Body/BodyParticle.h"
+#include "Body/BodyPolygon.h"
 #include "Shape/ShapeGimp.h"
 #include "Shape/ShapeLinear.h"
 #include "Loads.h"
@@ -22,6 +24,7 @@
 using json = nlohmann::json;
 
 #include <chrono>
+#include <filesystem>
 
 #include <iostream>
 using std::cout;
@@ -144,6 +147,17 @@ void MPM::setupMesh() {
 
 	// create the mesh
 	mesh.createGrid(ModelSetup::getTwoPhaseActive());
+
+	const Input::MeshRefinement refinement = Input::getMeshRefinement();
+	if (refinement.enabled) {
+		mesh.refineSurface(refinement.points, refinement.extrudeAxis, refinement.extrudeDisplacement,
+			refinement.level, refinement.same_level_layers, ModelSetup::getTwoPhaseActive());
+		std::cout << "Mesh refinement: " << mesh.getCells()->size() << " cells, "
+			<< mesh.getNumNodes() << " nodes (including ghosts)" << std::endl;
+		// The remaining mesh and solver setup still assumes a uniform grid.
+		return;
+	}
+
 
 	// compute the nodal volumes
 	mesh.computeNodeVolumes();
@@ -437,6 +451,47 @@ void MPM::createModel() {
 
 		// setup the background mesh
 		setupMesh();
+
+		if (mesh.isRefined()) {
+			setupMaterialList();
+			setupBodyList();
+			for (Body* body : bodies) {
+				if (!dynamic_cast<BodyPolygon*>(body) && !dynamic_cast<BodyParticle*>(body)) {
+					Warning::printMessage("Body type is not yet supported for particle creation on a refined mesh");
+					throw 0;
+				}
+			}
+			createBodies();
+			setupParticles();
+			setupResults();
+			if (Input::getLoadState())
+				Warning::printMessage("The refined mesh preview does not load a saved particle state");
+			size_t particleCount = 0;
+			for (Body* body : bodies) particleCount += body->getParticles()->size();
+			std::cout << "Refined mesh: " << particleCount << " body particles created" << std::endl;
+			// Isolate the preview from previous simulation results.
+			namespace fs = std::filesystem;
+			const fs::path originalDirectory = fs::current_path();
+			fs::path previewDirectory = originalDirectory / "refined-mesh-preview";
+			for (unsigned suffix = 1; !fs::create_directory(previewDirectory); ++suffix)
+				previewDirectory = originalDirectory / ("refined-mesh-preview-" + std::to_string(suffix));
+			try {
+				fs::current_path(previewDirectory);
+				Output::writeBodies(&bodies, 0.0);
+				Output::writeGrid(&mesh, Output::CELLS, 0.0);
+				if (!fs::exists("particles/particles_1.vtu") || !fs::exists("grid/eulerianGrid_1.vtu") ||
+					fs::file_size("particles/particles_1.vtu") == 0 || fs::file_size("grid/eulerianGrid_1.vtu") == 0)
+					throw std::runtime_error("Could not write the refined mesh preview");
+				fs::current_path(originalDirectory);
+			} catch (...) {
+				fs::current_path(originalDirectory);
+				Warning::printMessage("Could not write the refined mesh preview");
+				throw;
+			}
+			std::cout << "Initial state written to " << previewDirectory.string() << std::endl;
+			Warning::printMessage("Refined mesh solver integration is not implemented yet; simulation stopped");
+			throw 0;
+		}
 
 		// setup terrain contact
 		setupTerrainContact();

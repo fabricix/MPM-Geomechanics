@@ -42,6 +42,12 @@ public:
     /// \param[in] is_two_phase_simulation True if two phase simulation is required
     void createGrid( bool is_two_phase_simulation=false );
 
+    // Build a fixed refined grid around an extruded open polyline.
+    void refineSurface(const vector<Vector3d>& points, int extrudeAxis, double displacement,
+                       unsigned level, unsigned layers, bool is_two_phase_simulation = false);
+
+    inline bool isRefined() const { return refined; }
+
     /// \brief Set cells dimension in each direction
     /// \param[in] cell_dimension_x Cell dimension in x
     /// \param[in] cell_dimension_y Cell dimension in y
@@ -185,6 +191,7 @@ public:
 
 
 private:
+    bool refined = false;
     
     int nGhosts; //!< number of ghost cells
     

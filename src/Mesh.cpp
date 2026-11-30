@@ -8,6 +8,12 @@ using std::vector;
 using std::unordered_map;
 
 #include <cmath>
+#include <set>
+#include <array>
+#include <cstdint>
+#include <limits>
+#include <map>
+#include <memory>
 using std::floor;
 
 #include "Mesh/Mesh.h"
@@ -205,7 +211,167 @@ void Mesh::getContributionNodes(const Vector3d& position, vector<int>& contribut
 // public methods
 //
 
+void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displacement,
+                         unsigned level, unsigned layers, bool twoPhase) {
+    using Key = std::array<std::int64_t, 4>; // level and minimum coordinates on the finest lattice
+    using Pos = std::array<std::int64_t, 3>;
+    const Vector3i total = getTotalCells();
+    const size_t originalCount = static_cast<size_t>(total.x()) * total.y() * total.z();
+    if (points.size() < 2 || axis < 0 || axis > 2 || level == 0 || level > 30 ||
+        !std::isfinite(displacement) || displacement == 0 || gridCells.size() != originalCount ||
+        gridNodes.size() != static_cast<size_t>(nRows.x()) * nRows.y() * nRows.z()) {
+        Warning::printMessage("Invalid refinement surface or nonuniform initial grid"); throw 0;
+    }
+    const std::int64_t scale = std::int64_t(1) << level;
+    const size_t limit = 1000000;
+    std::map<Key, size_t> leaves;
+    for (int z=0; z<total.z(); ++z) for (int y=0; y<total.y(); ++y) for (int x=0; x<total.x(); ++x) {
+        const size_t index = x + static_cast<size_t>(total.x()) * (y + static_cast<size_t>(total.y()) * z);
+        leaves[{0, x*scale, y*scale, z*scale}] = index;
+    }
+    const auto split = [&](const Key& key) {
+        auto it = leaves.find(key);
+        if (it == leaves.end() || key[0] >= level || leaves.size() > limit - 7) {
+            Warning::printMessage("Refinement exceeds the cell limit or attempts an invalid subdivision"); throw 0;
+        }
+        leaves.erase(it);
+        const std::int64_t half = scale >> (key[0]+1);
+        for (int z=0; z<2; ++z) for (int y=0; y<2; ++y) for (int x=0; x<2; ++x)
+            leaves[{key[0]+1,key[1]+x*half,key[2]+y*half,key[3]+z*half}] = originalCount;
+    };
+    const auto locate = [&](const Pos& p) -> std::map<Key,size_t>::iterator {
+        for (int a=0; a<3; ++a) if (p[a] < 0 || p[a] >= static_cast<std::int64_t>(total[a])*scale) return leaves.end();
+        for (unsigned l=0; l<=level; ++l) {
+            const std::int64_t size = scale >> l;
+            auto it=leaves.find({l,(p[0]/size)*size,(p[1]/size)*size,(p[2]/size)*size});
+            if (it!=leaves.end()) return it;
+        }
+        return leaves.end();
+    };
+    // Closed segment/rectangle intersection; a surface on a grid boundary selects both sides.
+    const auto intersects = [&](const Vector3d& low, const Vector3d& high) {
+        const double start=points.front()[axis], end=start+displacement;
+        if (std::max(start,end)<low[axis] || std::min(start,end)>high[axis]) return false;
+        for (size_t i=1; i<points.size(); ++i) {
+            double t0=0.0,t1=1.0;
+            for (int a=0; a<3 && t0<=t1; ++a) if (a!=axis) {
+                const double p=points[i-1][a], d=points[i][a]-p;
+                if (d==0.0) { if (p<low[a] || p>high[a]) t0=2.0; }
+                else {
+                    double u=(low[a]-p)/d, v=(high[a]-p)/d;
+                    if (u>v) std::swap(u,v);
+                    t0=std::max(t0,u); t1=std::min(t1,v);
+                }
+            }
+            if (t0<=t1) return true;
+        }
+        return false;
+    };
+    std::vector<Key> pending;
+    for (int z=0; z<nCells.z(); ++z) for (int y=0; y<nCells.y(); ++y) for (int x=0; x<nCells.x(); ++x) {
+        Vector3d low=minLimit+Vector3d(x*cellDim.x(),y*cellDim.y(),z*cellDim.z());
+        if (intersects(low,low+cellDim)) pending.push_back({0,(x+nGhosts)*scale,(y+nGhosts)*scale,(z+nGhosts)*scale});
+    }
+    if (pending.empty()) { Warning::printMessage("Refinement surface does not intersect the physical mesh"); throw 0; }
+    std::set<Pos> region;
+    while (!pending.empty()) {
+        Key k=pending.back(); pending.pop_back();
+        if (k[0]==level) { region.insert({k[1],k[2],k[3]}); continue; }
+        split(k);
+        const std::int64_t half=scale >> (k[0]+1);
+        for (int z=0; z<2; ++z) for (int y=0; y<2; ++y) for (int x=0; x<2; ++x)
+            pending.push_back({k[0]+1,k[1]+x*half,k[2]+y*half,k[3]+z*half});
+    }
+    std::set<Pos> frontier=region;
+    for (unsigned layer=0; layer<layers && !frontier.empty(); ++layer) {
+        std::set<Pos> next;
+        for (const Pos& p:frontier) for (int dz=-1; dz<=1; ++dz) for (int dy=-1; dy<=1; ++dy) for (int dx=-1; dx<=1; ++dx) {
+            if (std::abs(dx)+std::abs(dy)+std::abs(dz)==0 || std::abs(dx)+std::abs(dy)+std::abs(dz)>2) continue;
+            Pos q={p[0]+dx,p[1]+dy,p[2]+dz}; bool inside=true;
+            for (int a=0; a<3; ++a) if (q[a]<nGhosts*scale || q[a]>=(nGhosts+nCells[a])*scale) inside=false;
+            if (inside && region.insert(q).second) next.insert(q);
+        }
+        for (const Pos& p:next) {
+            auto it=locate(p);
+            while (it!=leaves.end() && it->first[0]<level) { const Key k=it->first; split(k); it=locate(p); }
+            if (it==leaves.end()) { Warning::printMessage("Cannot locate refinement layer cell"); throw 0; }
+        }
+        frontier.swap(next);
+    }
+    // A fine cell detects every coarser face/edge neighbour, including ghost cells.
+    for (;;) {
+        std::set<Key> toSplit;
+        for (const auto& entry:leaves) {
+            const Key& k=entry.first; const std::int64_t size=scale >> k[0];
+            for (int dz=-1; dz<=1; ++dz) for (int dy=-1; dy<=1; ++dy) for (int dx=-1; dx<=1; ++dx) {
+                if (std::abs(dx)+std::abs(dy)+std::abs(dz)==0 || std::abs(dx)+std::abs(dy)+std::abs(dz)>2) continue;
+                const int d[3]={dx,dy,dz}; Pos p;
+                for (int a=0; a<3; ++a) p[a]=k[a+1]+(d[a]<0 ? -1 : (d[a]>0 ? size : (size-1)/2));
+                auto neighbour=locate(p);
+                if (neighbour!=leaves.end() && k[0]>neighbour->first[0]+1) toSplit.insert(neighbour->first);
+            }
+        }
+        if (toSplit.empty()) break;
+        for (const Key& k:toSplit) split(k);
+    }
+    std::map<Pos,Node*> nodeMap;
+    for (int z=0; z<nRows.z(); ++z) for (int y=0; y<nRows.y(); ++y) for (int x=0; x<nRows.x(); ++x) {
+        const size_t index=x+static_cast<size_t>(nRows.x())*(y+static_cast<size_t>(nRows.y())*z);
+        nodeMap[{x*scale,y*scale,z*scale}]=gridNodes.at(index);
+    }
+    std::vector<std::unique_ptr<Node>> newNodes;
+    std::vector<std::unique_ptr<Cell>> newCells;
+    vector<Cell*> finalCells;
+    finalCells.reserve(leaves.size());
+    for (const auto& entry:leaves) {
+        const Key& k=entry.first;
+        if (k[0]==0) { finalCells.push_back(gridCells.at(entry.second)); continue; }
+        std::vector<Node*> corners; const std::int64_t size=scale >> k[0];
+        for (int c=0; c<8; ++c) {
+            Pos p={k[1]+(c&1)*size,k[2]+((c>>1)&1)*size,k[3]+((c>>2)&1)*size};
+            auto found=nodeMap.find(p);
+            if (found==nodeMap.end()) {
+                if (gridNodes.size()+newNodes.size() >= static_cast<size_t>(std::numeric_limits<int>::max())) {
+                    Warning::printMessage("Refinement exceeds node ID limit"); throw 0;
+                }
+                std::unique_ptr<Node> node(twoPhase ? static_cast<Node*>(new NodeMixture()) : new Node());
+                node->setId(static_cast<int>(gridNodes.size()+newNodes.size())); Vector3d position;
+                for (int a=0; a<3; ++a) position[a]=minLimit[a]+(static_cast<double>(p[a])/scale-nGhosts)*cellDim[a];
+                node->setCoordinates(position); Node* pointer=node.get(); newNodes.push_back(std::move(node));
+                found=nodeMap.emplace(p,pointer).first;
+            }
+            corners.push_back(found->second);
+        }
+        std::unique_ptr<Cell> cell(new Cell()); cell->setNodes(corners); cell->computeVolume();
+        finalCells.push_back(cell.get()); newCells.push_back(std::move(cell));
+    }
+    gridNodes.reserve(gridNodes.size()+newNodes.size());
+    std::set<Cell*> kept(finalCells.begin(),finalCells.end());
+    // Local coordinates of the 12 edge midpoints followed by the 6 face centres.
+    const int offsets[18][3]={{1,0,0},{1,2,0},{1,0,2},{1,2,2},{0,1,0},{2,1,0},
+        {0,1,2},{2,1,2},{0,0,1},{2,0,1},{0,2,1},{2,2,1},{0,1,1},{2,1,1},
+        {1,0,1},{1,2,1},{1,1,0},{1,1,2}};
+    size_t index=0;
+    for (const auto& entry:leaves) {
+        const Key& k=entry.first; Cell* cell=finalCells[index++];
+        const std::int64_t size=scale >> k[0];
+        for (size_t n=0; n<18; ++n) {
+            if (size<2) { cell->setHangingNode(static_cast<Cell::HangingNodePosition>(n),nullptr); continue; }
+            Pos p={k[1]+offsets[n][0]*size/2,k[2]+offsets[n][1]*size/2,k[3]+offsets[n][2]*size/2};
+            auto found=nodeMap.find(p);
+            cell->setHangingNode(static_cast<Cell::HangingNodePosition>(n),found==nodeMap.end()?nullptr:found->second);
+        }
+    }
+    for (Cell* c:gridCells) if (kept.count(c)==0) delete c;
+    gridCells.swap(finalCells);
+    for (auto& node:newNodes) gridNodes.push_back(node.release());
+    for (auto& cell:newCells) cell.release();
+    refined = true;
+}
+
 void Mesh::createGrid(bool is_two_phase_simulation) {
+
+    refined = false;
 
     // set the rows in each direction
     nRows.x() = nCells.x()+2*nGhosts+1;
