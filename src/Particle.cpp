@@ -7,6 +7,8 @@ using std::to_string;
 
 #include "Particle/Particle.h"
 #include "Mesh/Mesh.h"
+#include "Shape/ShapeLinearMultiLevel.h"
+#include "Warning.h"
 
 int Particle::totalParticles=0;
 
@@ -58,6 +60,42 @@ void Particle::updateContributionNodes(Mesh* mesh)
 	if (!mesh->getIsInsideMesh(position)){
 
 		setActive(false);
+		return;
+	}
+
+	if (mesh->isRefined()) {
+		ShapeLinearMultiLevel* multilevel = dynamic_cast<ShapeLinearMultiLevel*>(shape);
+		if (!multilevel) {
+			Warning::printMessage("Refined mesh interpolation currently requires the multilevel linear shape");
+			throw 0;
+		}
+		Cell* cell = mesh->getContainingCell(position);
+		if (!cell) {
+			Warning::printMessage("Cannot locate particle in the refined mesh");
+			throw 0;
+		}
+		const auto nodes = cell->getContributionNodes();
+		const auto corners = cell->getNodes();
+		const Vector3d dimensions = corners.at(7)->getCoordinates() - corners.at(0)->getCoordinates();
+		const vector<Node*>& gridNodes = *mesh->getNodes();
+		vector<Contribution> updated;
+		updated.reserve(nodes.size());
+		for (const auto& entry : nodes) {
+			Node* node = entry.second;
+			const int id = node->getId();
+			if (id < 0 || static_cast<size_t>(id) >= gridNodes.size() || gridNodes[id] != node) {
+				Warning::printMessage("Invalid node index in refined mesh");
+				throw 0;
+			}
+			multilevel->setCellAndNode(*cell, entry.first);
+			multilevel->update(position, node->getCoordinates(), dimensions, size);
+			Contribution contribution;
+			contribution.setNodeId(id);
+			contribution.setWeight(multilevel->getWeight());
+			contribution.setGradients(multilevel->getGradient());
+			updated.push_back(contribution);
+		}
+		contributionNodes.swap(updated);
 		return;
 	}
 

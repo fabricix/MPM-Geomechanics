@@ -5,7 +5,10 @@
 #define CELL_H_
 
 #include <array>
+#include <algorithm>
 #include <cstddef>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 
 #include <Eigen/Eigenvalues>
@@ -60,6 +63,23 @@ class Cell {
     /// Return the hanging node at this local position, or nullptr if absent.
     inline Node* getHangingNode(HangingNodePosition position) const {
         return hangingNodes.at(static_cast<std::size_t>(position));
+    }
+
+    // Local indices 0..7 identify corners; 8..25 identify present hanging nodes.
+    inline std::vector<std::pair<std::size_t, Node*>> getContributionNodes() const {
+        if (nodes.size() != 8) throw std::logic_error("Cell must have eight corner nodes");
+        std::vector<std::pair<std::size_t, Node*>> result;
+        result.reserve(8 + hangingNodes.size());
+        auto append = [&result](std::size_t index, Node* node) {
+            if (!node || std::any_of(result.begin(), result.end(),
+                    [node](const std::pair<std::size_t, Node*>& entry) { return entry.second == node; }))
+                throw std::logic_error("Cell has a null or duplicate node");
+            result.emplace_back(index, node);
+        };
+        for (std::size_t i = 0; i < nodes.size(); ++i) append(i, nodes[i]);
+        for (std::size_t i = 0; i < hangingNodes.size(); ++i)
+            if (hangingNodes[i]) append(8 + i, hangingNodes[i]);
+        return result;
     }
 
     private:

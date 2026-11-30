@@ -5,6 +5,9 @@
 #define MESH_H_
 
 #include <vector>
+#include <array>
+#include <cstdint>
+#include <map>
 using std::vector;
 
 #include "../inc/Eigen/Core"
@@ -47,6 +50,9 @@ public:
                        unsigned level, unsigned layers, bool is_two_phase_simulation = false);
 
     inline bool isRefined() const { return refined; }
+
+    // Locate a point in the physical domain, or return nullptr when outside it.
+    Cell* getContainingCell(const Vector3d& position) const;
 
     /// \brief Set cells dimension in each direction
     /// \param[in] cell_dimension_x Cell dimension in x
@@ -192,6 +198,9 @@ public:
 
 private:
     bool refined = false;
+    using RefinementCellKey = std::array<std::int64_t, 4>;
+    unsigned refinementLevel = 0;
+    std::map<RefinementCellKey, Cell*> refinedCells;
     
     int nGhosts; //!< number of ghost cells
     

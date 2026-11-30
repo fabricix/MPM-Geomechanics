@@ -12,6 +12,7 @@
 #include "Body/BodyPolygon.h"
 #include "Shape/ShapeGimp.h"
 #include "Shape/ShapeLinear.h"
+#include "Shape/ShapeLinearMultiLevel.h"
 #include "Loads.h"
 #include "TerrainContact.h"
 #include "ContactManager.h"
@@ -301,7 +302,7 @@ void MPM::setupParticles() {
 			switch(ModelSetup::getInterpolationFunction())
 			{
 				case ModelSetup::LINEAR:
-					particles->at(j)->setShape(new ShapeLinear);
+					particles->at(j)->setShape(mesh.isRefined() ? static_cast<Shape*>(new ShapeLinearMultiLevel()) : static_cast<Shape*>(new ShapeLinear()));
 					break;
 
 				case ModelSetup::GIMP:

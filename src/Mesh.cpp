@@ -8,6 +8,7 @@ using std::vector;
 using std::unordered_map;
 
 #include <cmath>
+#include <algorithm>
 #include <set>
 #include <array>
 #include <cstdint>
@@ -168,6 +169,49 @@ vector<int> Mesh::getNodesInCell(const Vector3d& position) const {
     return v;
 }
 
+Cell* Mesh::getContainingCell(const Vector3d& position) const {
+    if (!position.allFinite() || !getIsInsideMesh(position) || gridCells.empty()) return nullptr;
+
+    const auto physicalIndex = [&](int axis, std::int64_t scale) {
+        const std::int64_t count = static_cast<std::int64_t>(nCells[axis]) * scale;
+        const double local = (position[axis] - minLimit[axis]) / cellDim[axis];
+        std::int64_t index = std::min(count - 1, static_cast<std::int64_t>(std::floor(local * scale)));
+        const auto coordinate = [&](std::int64_t i) {
+            return minLimit[axis] + (static_cast<double>(i) / scale) * cellDim[axis];
+        };
+        // Correct rounding when a coordinate lies exactly on a generated cell face.
+        while (index > 0 && position[axis] < coordinate(index)) --index;
+        while (index + 1 < count && position[axis] >= coordinate(index + 1)) ++index;
+        return index;
+    };
+
+    if (!refined) {
+        Vector3i index;
+        for (int axis = 0; axis < 3; ++axis) {
+            // The maximum physical boundary belongs to the last physical cell.
+            index[axis] = static_cast<int>(physicalIndex(axis, 1)) + nGhosts;
+        }
+        const Vector3i total = getTotalCells();
+        const size_t flat = static_cast<size_t>(index.x()) + static_cast<size_t>(total.x()) *
+            (static_cast<size_t>(index.y()) + static_cast<size_t>(total.y()) * index.z());
+        return flat < gridCells.size() ? gridCells[flat] : nullptr;
+    }
+
+    const std::int64_t scale = std::int64_t(1) << refinementLevel;
+    std::array<std::int64_t, 3> positionIndex;
+    for (int axis = 0; axis < 3; ++axis) {
+        positionIndex[axis] = physicalIndex(axis, scale) + static_cast<std::int64_t>(nGhosts) * scale;
+    }
+    for (unsigned level = 0; level <= refinementLevel; ++level) {
+        const std::int64_t width = scale >> level;
+        const RefinementCellKey key = {level, (positionIndex[0] / width) * width,
+            (positionIndex[1] / width) * width, (positionIndex[2] / width) * width};
+        const auto found = refinedCells.find(key);
+        if (found != refinedCells.end()) return found->second;
+    }
+    return nullptr;
+}
+
 void Mesh::getContributionNodes(const Vector3d& position, vector<int>& contributionIds) const {
 
     const int cellId = getParentCellIdConstribution(position);
@@ -213,7 +257,7 @@ void Mesh::getContributionNodes(const Vector3d& position, vector<int>& contribut
 
 void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displacement,
                          unsigned level, unsigned layers, bool twoPhase) {
-    using Key = std::array<std::int64_t, 4>; // level and minimum coordinates on the finest lattice
+    using Key = RefinementCellKey; // level and minimum coordinates on the finest lattice
     using Pos = std::array<std::int64_t, 3>;
     const Vector3i total = getTotalCells();
     const size_t originalCount = static_cast<size_t>(total.x()) * total.y() * total.z();
@@ -345,6 +389,9 @@ void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displa
         std::unique_ptr<Cell> cell(new Cell()); cell->setNodes(corners); cell->computeVolume();
         finalCells.push_back(cell.get()); newCells.push_back(std::move(cell));
     }
+    std::map<RefinementCellKey, Cell*> cellIndex;
+    size_t leafIndex = 0;
+    for (const auto& entry : leaves) cellIndex.emplace(entry.first, finalCells[leafIndex++]);
     gridNodes.reserve(gridNodes.size()+newNodes.size());
     std::set<Cell*> kept(finalCells.begin(),finalCells.end());
     // Local coordinates of the 12 edge midpoints followed by the 6 face centres.
@@ -366,12 +413,16 @@ void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displa
     gridCells.swap(finalCells);
     for (auto& node:newNodes) gridNodes.push_back(node.release());
     for (auto& cell:newCells) cell.release();
+    refinedCells.swap(cellIndex);
+    refinementLevel = level;
     refined = true;
 }
 
 void Mesh::createGrid(bool is_two_phase_simulation) {
 
     refined = false;
+    refinedCells.clear();
+    refinementLevel = 0;
 
     // set the rows in each direction
     nRows.x() = nCells.x()+2*nGhosts+1;
