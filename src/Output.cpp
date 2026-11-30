@@ -1280,7 +1280,7 @@ namespace Output{
 			writeSTLContact(tc, iTime);
 	}
 
-void printElapsedTime() {
+	void printElapsedTime() {
 		const std::chrono::duration<double> elapsed = std::chrono::system_clock::now() - ModelSetup::getInitialSimulationTime();
 		const double totalSeconds = elapsed.count();
 
@@ -1294,13 +1294,13 @@ void printElapsedTime() {
 			: 0.0;
 
 		std::cout << "\n[Summary]\n";
-		std::cout << std::right << std::setw(14) << "Status" << " : Completed\n";
-		std::cout << std::right << std::setw(14) << "Elapsed time" << " : "
+		std::cout << std::right << std::setw(10) << "Status" << " : Completed\n";
+		std::cout << std::right << std::setw(10) << "Total time" << " : "
 		          << std::setfill('0') << std::setw(2) << hours.count() << "h "
 		          << std::setw(2) << minutes.count() << "m "
 		          << std::fixed << std::setprecision(2) << std::setw(5) << seconds << "s\n"
 		          << std::setfill(' ');
-		std::cout << std::right << std::setw(14) << "Steps/s" << " : "
+		std::cout << std::right << std::setw(10) << "Steps/s" << " : "
 		          << std::fixed << std::setprecision(1) << stepsPerSec << "\n";
 
 		farewellScreen();
