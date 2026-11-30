@@ -15,6 +15,7 @@ using std::unordered_map;
 #include <limits>
 #include <map>
 #include <memory>
+#include <functional>
 using std::floor;
 
 #include "Mesh/Mesh.h"
@@ -416,12 +417,111 @@ void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displa
     refinedCells.swap(cellIndex);
     refinementLevel = level;
     refined = true;
+    buildHangingNodeConstraints();
+    configureBoundaries();
+}
+
+void Mesh::buildHangingNodeConstraints() {
+    using Terms = vector<std::pair<int, double>>;
+    struct Candidate { double volume; Terms terms; };
+    vector<vector<Candidate>> candidates(gridNodes.size());
+    for (Cell* cell : gridCells) {
+        const auto corners = cell->getNodes();
+        const Vector3d low = corners[0]->getCoordinates();
+        const Vector3d dim = corners[7]->getCoordinates() - low;
+        for (std::size_t i = 0; i < static_cast<std::size_t>(Cell::HangingNodePosition::Count); ++i) {
+            Node* node = cell->getHangingNode(static_cast<Cell::HangingNodePosition>(i));
+            if (!node) continue;
+            const Vector3d local = (node->getCoordinates()-low).cwiseQuotient(dim);
+            Terms terms;
+            for (int j=0;j<8;++j) {
+                double factor=1;
+                for(int a=0;a<3;++a) factor *= (j & (1<<a)) ? local[a] : 1-local[a];
+                if (factor > 1e-12) terms.emplace_back(corners[j]->getId(),factor);
+            }
+            if (node->getId()<0 || static_cast<size_t>(node->getId())>=candidates.size() || terms.empty())
+                throw std::logic_error("Invalid hanging node constraint");
+            candidates[node->getId()].push_back({cell->getVolume(),std::move(terms)});
+        }
+    }
+    independentNodes.assign(gridNodes.size(), {});
+    vector<int> state(gridNodes.size(),0);
+    std::function<const Terms&(int)> resolve = [&](int id) -> const Terms& {
+        if (id<0 || static_cast<size_t>(id)>=state.size() || state[id]==1)
+            throw std::logic_error("Cyclic or invalid hanging node constraint");
+        if (state[id]==2) return independentNodes[id];
+        state[id]=1;
+        if (candidates[id].empty()) independentNodes[id].emplace_back(id,1.0);
+        else {
+            auto& options=candidates[id];
+            std::sort(options.begin(),options.end(),[](const Candidate& a,const Candidate& b){return a.volume>b.volume;});
+            auto expand = [&](const Candidate& option) {
+                std::map<int,double> result;
+                for (const auto& term:option.terms)
+                    for (const auto& master:resolve(term.first)) result[master.first]+=term.second*master.second;
+                return result;
+            };
+            auto result=expand(options.front());
+            for (size_t i=1;i<options.size();++i) {
+                auto other=expand(options[i]);
+                for (const auto& term:other) result.try_emplace(term.first,0.0);
+                for (const auto& term:result)
+                    if (std::abs(term.second-other[term.first])>1e-10)
+                        throw std::logic_error("Incompatible hanging node constraints");
+            }
+            for (const auto& term:result) if (term.second>1e-14) independentNodes[id].push_back(term);
+        }
+        state[id]=2;
+        return independentNodes[id];
+    };
+    for (size_t i=0;i<state.size();++i) resolve(static_cast<int>(i));
+}
+
+const vector<std::pair<int,double>>& Mesh::getIndependentNodes(int nodeId) const {
+    if (!refined || nodeId<0 || static_cast<size_t>(nodeId)>=independentNodes.size())
+        throw std::out_of_range("Invalid refined mesh node");
+    return independentNodes[nodeId];
+}
+
+vector<Cell*> Mesh::getIntersectingCells(const Vector3d& low, const Vector3d& high) const {
+    if (!refined) throw std::logic_error("Intersection search requires a refined mesh");
+    const Vector3i total=getTotalCells();
+    const Vector3d origin=minLimit-cellDim*static_cast<double>(nGhosts);
+    int first[3],last[3];
+    for (int a=0;a<3;++a) {
+        const double end=origin[a]+total[a]*cellDim[a];
+        const double tol=std::max(1.0,std::max(std::abs(origin[a]),std::abs(end)))*1e-12;
+        if (!std::isfinite(low[a]) || !std::isfinite(high[a]) || low[a]>=high[a] || low[a]<origin[a]-tol || high[a]>end+tol)
+            throw std::out_of_range("Particle domain extends outside the refined grid including ghost cells");
+        first[a]=std::max(0,std::min(total[a]-1,static_cast<int>(std::floor((low[a]-origin[a])/cellDim[a]))));
+        last[a]=std::max(0,std::min(total[a]-1,static_cast<int>(std::floor((high[a]-origin[a])/cellDim[a]))));
+    }
+    const std::int64_t scale=std::int64_t(1)<<refinementLevel;
+    vector<Cell*> result;
+    std::function<void(const RefinementCellKey&)> visit = [&](const RefinementCellKey& key) {
+        const std::int64_t length=scale>>key[0];
+        for(int a=0;a<3;++a) {
+            const double a0=origin[a]+static_cast<double>(key[a+1])/scale*cellDim[a];
+            const double a1=origin[a]+static_cast<double>(key[a+1]+length)/scale*cellDim[a];
+            if (high[a]<=a0 || low[a]>=a1) return;
+        }
+        auto found=refinedCells.find(key);
+        if(found!=refinedCells.end()){result.push_back(found->second);return;}
+        if(static_cast<unsigned>(key[0])>=refinementLevel) throw std::logic_error("Missing refined mesh cell");
+        const std::int64_t half=length/2;
+        for(int z=0;z<2;++z)for(int y=0;y<2;++y)for(int x=0;x<2;++x)
+            visit({key[0]+1,key[1]+x*half,key[2]+y*half,key[3]+z*half});
+    };
+    for(int z=first[2];z<=last[2];++z)for(int y=first[1];y<=last[1];++y)for(int x=first[0];x<=last[0];++x)
+        visit({0,x*scale,y*scale,z*scale});
+    return result;
 }
 
 void Mesh::createGrid(bool is_two_phase_simulation) {
 
     refined = false;
     refinedCells.clear();
+    independentNodes.clear();
     refinementLevel = 0;
 
     // set the rows in each direction
@@ -513,6 +613,18 @@ void Mesh::createGrid(bool is_two_phase_simulation) {
 
 void Mesh::computeNodeVolumes() {
 
+    if (refined) {
+        vector<double> volumes(gridNodes.size(), 0.0);
+        for (Cell* cell : gridCells) {
+            const double sharedVolume = cell->getVolume() / 8.0;
+            for (Node* node : cell->getNodes())
+                for (const auto& master : getIndependentNodes(node->getId()))
+                    volumes.at(master.first) += sharedVolume * master.second;
+        }
+        for (size_t i = 0; i < gridNodes.size(); ++i) gridNodes[i]->setVolume(volumes[i]);
+        return;
+    }
+
     // map of node volumes
     std::unordered_map<Node*, double> nodeVolumes;
 
@@ -598,6 +710,7 @@ void Mesh::configureBoundaries(){
     // model's limits
     Vector3d minLimitsGhosts = minLimit;
     Vector3d maxLimitsGhosts = Vector3d(nCells.x()*cellDim.x(),nCells.y()*cellDim.y(),nCells.z()*cellDim.z());
+    if (refined) maxLimitsGhosts += minLimit;
 
     // node vectors
     vector<int> nodesPlaneX0, nodesPlaneY0, nodesPlaneZ0;

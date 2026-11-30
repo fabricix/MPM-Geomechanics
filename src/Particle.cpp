@@ -8,6 +8,8 @@ using std::to_string;
 #include "Particle/Particle.h"
 #include "Mesh/Mesh.h"
 #include "Shape/ShapeLinearMultiLevel.h"
+#include "Shape/ShapeGimpMultiLevel.h"
+#include <map>
 #include "Warning.h"
 
 int Particle::totalParticles=0;
@@ -64,6 +66,34 @@ void Particle::updateContributionNodes(Mesh* mesh)
 	}
 
 	if (mesh->isRefined()) {
+		if (auto* gimp = dynamic_cast<ShapeGimpMultiLevel*>(shape)) {
+			const auto cells=mesh->getIntersectingCells(position-size/2.0,position+size/2.0);
+			struct Values { double weight=0.0; Vector3d gradient=Vector3d::Zero(); };
+			std::map<int,Values> accumulated;
+			for (Cell* cell:cells) {
+				const auto corners=cell->getNodes();
+				for (size_t i=0;i<corners.size();++i) {
+					gimp->setCellAndNode(*cell,i);
+					gimp->update(position,corners[i]->getCoordinates(),Vector3d::Zero(),size);
+					for (const auto& master:mesh->getIndependentNodes(corners[i]->getId())) {
+						auto& value=accumulated[master.first];
+						value.weight+=master.second*gimp->getWeight();
+						value.gradient+=master.second*gimp->getGradient();
+					}
+				}
+			}
+			vector<Contribution> updated;
+			updated.reserve(accumulated.size());
+			for (const auto& entry:accumulated) {
+				Contribution contribution;
+				contribution.setNodeId(entry.first);
+				contribution.setWeight(entry.second.weight);
+				contribution.setGradients(entry.second.gradient);
+				updated.push_back(contribution);
+			}
+			contributionNodes.swap(updated);
+			return;
+		}
 		ShapeLinearMultiLevel* multilevel = dynamic_cast<ShapeLinearMultiLevel*>(shape);
 		if (!multilevel) {
 			Warning::printMessage("Refined mesh interpolation currently requires the multilevel linear shape");

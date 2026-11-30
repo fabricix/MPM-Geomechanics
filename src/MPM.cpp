@@ -11,6 +11,7 @@
 #include "Body/BodyParticle.h"
 #include "Body/BodyPolygon.h"
 #include "Shape/ShapeGimp.h"
+#include "Shape/ShapeGimpMultiLevel.h"
 #include "Shape/ShapeLinear.h"
 #include "Shape/ShapeLinearMultiLevel.h"
 #include "Loads.h"
@@ -155,8 +156,6 @@ void MPM::setupMesh() {
 			refinement.level, refinement.same_level_layers, ModelSetup::getTwoPhaseActive());
 		std::cout << "Mesh refinement: " << mesh.getCells()->size() << " cells, "
 			<< mesh.getNumNodes() << " nodes (including ghosts)" << std::endl;
-		// The remaining mesh and solver setup still assumes a uniform grid.
-		return;
 	}
 
 
@@ -306,7 +305,7 @@ void MPM::setupParticles() {
 					break;
 
 				case ModelSetup::GIMP:
-					particles->at(j)->setShape(new ShapeGimp);
+					particles->at(j)->setShape(mesh.isRefined() ? static_cast<Shape*>(new ShapeGimpMultiLevel()) : static_cast<Shape*>(new ShapeGimp));
 					break;
 
 				default:

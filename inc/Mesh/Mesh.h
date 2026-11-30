@@ -54,6 +54,10 @@ public:
     // Locate a point in the physical domain, or return nullptr when outside it.
     Cell* getContainingCell(const Vector3d& position) const;
 
+    // Fixed refined-grid GIMP support, including ghost cells.
+    vector<Cell*> getIntersectingCells(const Vector3d& low, const Vector3d& high) const;
+    const vector<std::pair<int, double>>& getIndependentNodes(int nodeId) const;
+
     /// \brief Set cells dimension in each direction
     /// \param[in] cell_dimension_x Cell dimension in x
     /// \param[in] cell_dimension_y Cell dimension in y
@@ -201,6 +205,8 @@ private:
     using RefinementCellKey = std::array<std::int64_t, 4>;
     unsigned refinementLevel = 0;
     std::map<RefinementCellKey, Cell*> refinedCells;
+    vector<vector<std::pair<int, double>>> independentNodes;
+    void buildHangingNodeConstraints();
     
     int nGhosts; //!< number of ghost cells
     

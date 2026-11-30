@@ -174,6 +174,7 @@
     <ClCompile Include="..\..\src\ParticleMixture.cpp" />
     <ClCompile Include="..\..\src\Seismic.cpp" />
     <ClCompile Include="..\..\src\ShapeGimp.cpp" />
+    <ClCompile Include="..\..\src\ShapeGimpMultiLevel.cpp" />
     <ClCompile Include="..\..\src\ShapeLinear.cpp" />
     <ClCompile Include="..\..\src\ShapeLinearMultiLevel.cpp" />
     <ClCompile Include="..\..\src\SolverExplicit.cpp" />
@@ -238,6 +239,7 @@
     <ClInclude Include="..\..\inc\Seismic.h" />
     <ClInclude Include="..\..\inc\Shape\Shape.h" />
     <ClInclude Include="..\..\inc\Shape\ShapeGimp.h" />
+    <ClInclude Include="..\..\inc\Shape\ShapeGimpMultiLevel.h" />
     <ClInclude Include="..\..\inc\Shape\ShapeLinear.h" />
     <ClInclude Include="..\..\inc\Shape\ShapeLinearMultiLevel.h" />
     <ClInclude Include="..\..\inc\Solver\Solver.h" />
