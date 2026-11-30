@@ -1156,8 +1156,10 @@ namespace Output{
 			std::cout << "  Coupling : Full explicit" << std::endl;
 		}
 
-		if (ModelSetup::getDampingType() == ModelSetup::DampingType::LOCAL){
-			std::cout << "   Damping : Local (" << ModelSetup::getDampingLocal() << ")" << std::endl;
+		if (ModelSetup::getDampingType() == ModelSetup::DampingType::LOCAL) {
+			std::cout << "   Damping : Local (alpha = "
+					<< std::defaultfloat << std::setprecision(4)
+					<< ModelSetup::getDampingLocal() << ")\n";
 		}
 		else if (ModelSetup::getDampingType() == ModelSetup::DampingType::KINETIC_DYNAMIC_RELAXATION){
 			std::cout << "   Damping : Kinetic" << std::endl;
@@ -1189,7 +1191,7 @@ namespace Output{
 		// init simulation process
 		std::cout << "\n";
 		std::cout << "[Simulation]\n";
-		std::cout << "  Process | Time (s)    | kinetic Energy (J)\n";
+		std::cout << " Progress | Time (s)    | Kinetic Energy (J)\n";
 	}
 
 	void initializeCSVFile(const std::string& filename) {
