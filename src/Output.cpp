@@ -1082,6 +1082,18 @@ namespace Output{
 		std::cout.flush();
 	}
 
+	namespace {
+		std::string formatWithCommas(size_t value) {
+			std::string num = std::to_string(value);
+			int insertPosition = static_cast<int>(num.length()) - 3;
+			while (insertPosition > 0) {
+				num.insert(insertPosition, ",");
+				insertPosition -= 3;
+			}
+			return num;
+		}
+	}
+	
 	void welcomeScreen() {
 
 		// common format
@@ -1103,6 +1115,7 @@ namespace Output{
 		cout<<"|"<<right<<setw(50)<<programDescription<<setw(5)<<right<<"|\n";
 		cout<<"|"+hSpaces+"|"<<"\n";
 		cout<<left<<" "<<setw(width)<<hLines<<"\n";
+		cout << "\n[Model info]\n";
 	}
 
 	void farewellScreen() {
@@ -1120,14 +1133,13 @@ namespace Output{
 		const int progressPct = static_cast<int>(100.0 * ratio);
 		const double kineticEnergy = Energy::getCurrentKineticEnergy();
 
-		std::cout << "[" << std::setw(3) << progressPct << "%]  "
-				<< "t = " << std::setw(11) << std::scientific << std::setprecision(4) << itime << " s | "
-				<< "E_k = " << std::setw(11) << std::scientific << std::setprecision(4) << kineticEnergy << " J\n";
+		std::cout << "  [" << std::right << std::setw(3) << progressPct << " %] | "
+				<< std::scientific << std::setprecision(4) << itime << "  | "
+				<< std::scientific << std::setprecision(4) << kineticEnergy << "\n";
 	}
 
 	void printModelInfo(vector<Body*>* bodies, double itime)
 	{
-		// unused for now
 		(void)bodies;
 		(void)itime;
 
@@ -1154,7 +1166,6 @@ namespace Output{
 			std::cout << "   Damping : Undamped" << std::endl; 
 		}
 
-		
 		if (ModelSetup::getSaveState()) {
 			std::cout << "Save state : Enabled" << std::endl;
 		}
@@ -1174,6 +1185,11 @@ namespace Output{
 				std::cout << "Real dist. : False" << std::endl;
 			}
 		}
+
+		// init simulation process
+		std::cout << "\n";
+		std::cout << "[Simulation]\n";
+		std::cout << "  Process | Time (s)    | kinetic Energy (J)\n";
 	}
 
 	void initializeCSVFile(const std::string& filename) {
@@ -1262,13 +1278,29 @@ namespace Output{
 			writeSTLContact(tc, iTime);
 	}
 
-	void printElapsedTime() {
-		// hours to minutes and seconds
-		std::chrono::duration<double> elapsed_seconds = std::chrono::system_clock::now() - ModelSetup::getInitialSimulationTime();
-		auto hours = std::chrono::duration_cast<std::chrono::hours>(elapsed_seconds);
-		auto minutes = std::chrono::duration_cast<std::chrono::minutes>(elapsed_seconds) - hours;
-		double seconds = elapsed_seconds.count() - (hours.count() * 3600 + minutes.count() * 60);
-		std::cout << "\nElapsed time: " << hours.count() << " h, " << minutes.count() << " m, " << std::fixed << std::setprecision(2) << seconds << " s" << std::endl;
+void printElapsedTime() {
+		const std::chrono::duration<double> elapsed = std::chrono::system_clock::now() - ModelSetup::getInitialSimulationTime();
+		const double totalSeconds = elapsed.count();
+
+		const auto hours = std::chrono::duration_cast<std::chrono::hours>(elapsed);
+		const auto minutes = std::chrono::duration_cast<std::chrono::minutes>(elapsed) - hours;
+		const double seconds = totalSeconds - (hours.count() * 3600 + minutes.count() * 60);
+
+		const unsigned int totalSteps = ModelSetup::getLoopCounter();
+		const double stepsPerSec = (totalSeconds > 0.0)
+			? (static_cast<double>(totalSteps) / totalSeconds)
+			: 0.0;
+
+		std::cout << "\n[Summary]\n";
+		std::cout << std::right << std::setw(14) << "Status" << " : Completed\n";
+		std::cout << std::right << std::setw(14) << "Elapsed time" << " : "
+		          << std::setfill('0') << std::setw(2) << hours.count() << "h "
+		          << std::setw(2) << minutes.count() << "m "
+		          << std::fixed << std::setprecision(2) << std::setw(5) << seconds << "s\n"
+		          << std::setfill(' ');
+		std::cout << std::right << std::setw(14) << "Steps/s" << " : "
+		          << std::fixed << std::setprecision(1) << stepsPerSec << "\n";
+
 		farewellScreen();
 	}
 }
