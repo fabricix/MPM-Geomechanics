@@ -1081,18 +1081,6 @@ namespace Output{
 		std::cout << "] " << int(progress * 100.0) << " %\r";
 		std::cout.flush();
 	}
-
-	namespace {
-		std::string formatWithCommas(size_t value) {
-			std::string num = std::to_string(value);
-			int insertPosition = static_cast<int>(num.length()) - 3;
-			while (insertPosition > 0) {
-				num.insert(insertPosition, ",");
-				insertPosition -= 3;
-			}
-			return num;
-		}
-	}
 	
 	void welcomeScreen() {
 
