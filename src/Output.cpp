@@ -36,6 +36,8 @@ using std::setw;
 #include <algorithm>
 
 #include <vector>
+#include <unordered_map>
+#include <unordered_set>
 #include <Materials/MohrCoulomb.h>
 using std::vector;
 
@@ -269,10 +271,12 @@ namespace Output{
 		
 		// particle position
 		partFile<<"<DataArray type=\"Float64\" NumberOfComponents=\"3\" Format=\"ascii\">\n";
+		partFile.precision(17);
 		for (int i = 0; i < nPoints; ++i) {
 			Vector3d pos=particles->at(i)->getPosition();
 			partFile<<scientific<<pos(0)<<" "<<pos(1)<<" "<<pos(2)<<"\n";
 		}
+		partFile.precision(4);
 		partFile<<"</DataArray>\n";
 
 		// end points
@@ -565,6 +569,9 @@ namespace Output{
 		}
 		
 		vector<Node*>* inodes = mesh->getNodes();
+		vector<Cell*>* icells = mesh->getCells();
+		std::unordered_map<Node*, size_t> nodeIndices;
+		for (size_t i = 0; i < inodes->size(); ++i) nodeIndices.emplace(inodes->at(i), i);
 
 		// define edian
 		if(Folders::edian==""){
@@ -586,8 +593,7 @@ namespace Output{
 
 		// mesh data
 		int nPoints=mesh->getNumNodes();
-		Vector3i nCellsVec = mesh->getTotalCells();
-		int nCells=nCellsVec(0)*nCellsVec(1)*nCellsVec(2);
+		const size_t nCells = gridType == CellType::POINTS ? inodes->size() : icells->size();
 
 		// write results
 		gridFile<<"<?xml version=\"1.0\"?>\n";
@@ -600,15 +606,30 @@ namespace Output{
 		// points
 		gridFile<<"<Points>\n";
 		gridFile<<"<DataArray type=\"Float64\" NumberOfComponents=\"3\" Format=\"ascii\">\n";
+		if (mesh->isRefined()) gridFile.precision(17);
 		for (int i = 0; i < nPoints; ++i) {
 			Vector3d pos=inodes->at(i)->getCoordinates();
 			gridFile<<scientific<<pos(0)<<" "<<pos(1)<<" "<<pos(2)<<"\n";
 		}
+		gridFile.precision(4);
 		gridFile<<"</DataArray>\n";
 		gridFile<<"</Points>\n";
 		
 		// point data
 		gridFile<<"<PointData>\n";
+
+		if (mesh->isRefined()) {
+			std::unordered_set<Node*> hanging;
+			for (Cell* cell : *icells) {
+				for (size_t i = 0; i < static_cast<size_t>(Cell::HangingNodePosition::Count); ++i) {
+					Node* node = cell->getHangingNode(static_cast<Cell::HangingNodePosition>(i));
+					if (node) hanging.insert(node);
+				}
+			}
+			gridFile << "<DataArray type=\"UInt8\" Name=\"HangingNode\" Format=\"ascii\">\n";
+			for (Node* node : *inodes) gridFile << (hanging.count(node) ? 1 : 0) << "\n";
+			gridFile << "</DataArray>\n";
+		}
 
 		if (isGridFieldRequired("id")) {
 			// local ID of nodes
@@ -820,31 +841,23 @@ namespace Output{
 		// connectivity
 		gridFile<<"<DataArray type=\"UInt64\" Name=\"connectivity\" Format=\"ascii\">\n";
 		
-		const int nCellsX = nCellsVec(0);
-		const int nCellsY = nCellsVec(1);
-		const int nCellsZ = nCellsVec(2);
-
-		for (int k = 0; k < nCellsZ; ++k){
-			for (int j = 0; j < nCellsY; ++j) {
-				for (int i = 0; i < nCellsX; ++i){
-					gridFile<<scientific
-					<<k*(nCellsY+1)*(nCellsX+1)+j    *(nCellsX+1)+i                              <<" "
-					<<k*(nCellsY+1)*(nCellsX+1)+j    *(nCellsX+1)+i+1                            <<" "
-					<<k*(nCellsX+1)*(nCellsY+1)+(j+1)*(nCellsX)  +i+2+j                          <<" "
-					<<k*(nCellsX+1)*(nCellsY+1)+(j+1)*(nCellsX)  +i+1+j                          <<" "
-					<<k*(nCellsY+1)*(nCellsX+1)+j    *(nCellsX+1)+i    +(nCellsX+1)*(nCellsY+1)  <<" "
-					<<k*(nCellsY+1)*(nCellsX+1)+j    *(nCellsX+1)+i    +(nCellsX+1)*(nCellsY+1)+1<<" "
-					<<k*(nCellsX+1)*(nCellsY+1)+(j+1)*(nCellsX)  +i+2+j+(nCellsX+1)*(nCellsY+1)  <<" "
-					<<k*(nCellsX+1)*(nCellsY+1)+(j+1)*(nCellsX)  +i+1+j+(nCellsX+1)*(nCellsY+1)  <<"\n";
-				}
+		if (gridType == CellType::POINTS) {
+			for (size_t i = 0; i < inodes->size(); ++i) gridFile << i << "\n";
+		} else {
+			// Cell corners are stored in binary order; VTK expects a perimeter order.
+			const int vtkOrder[8] = {0, 1, 3, 2, 4, 5, 7, 6};
+			for (Cell* cell : *icells) {
+				const vector<Node*> corners = cell->getNodes();
+				for (int i : vtkOrder) gridFile << nodeIndices.at(corners.at(i)) << " ";
+				gridFile << "\n";
 			}
 		}
 		gridFile<<"</DataArray>\n";
 		
 		// offsets
 		gridFile<<"<DataArray type=\"UInt64\" Name=\"offsets\" Format=\"ascii\">\n";
-		for (int i = 0; i < nCells; ++i) {
-			gridFile<<""<<8*(i+1)<< "\n";
+		for (size_t i = 0; i < nCells; ++i) {
+			gridFile << (gridType == CellType::POINTS ? i+1 : 8*(i+1)) << "\n";
 		}
 		gridFile<<"</DataArray>\n";
 		
@@ -852,7 +865,7 @@ namespace Output{
 		int cellsType=gridType==CellType::POINTS?1:(gridType==CellType::CELLS?12:1);
 
 		gridFile<<"<DataArray type=\"UInt8\" Name=\"types\" Format=\"ascii\">\n";
-		for (int i = 0; i < nCells; ++i) {
+		for (size_t i = 0; i < nCells; ++i) {
 			gridFile<<cellsType<<"\n";
 		}
 		gridFile<<"</DataArray>\n";
@@ -861,14 +874,12 @@ namespace Output{
 		gridFile<<"</Cells>\n";
 		
 		// Cell data (IDs)
-		vector<Cell*>* icells = mesh->getCells();
-
 		gridFile << "<CellData>\n";
-		gridFile << "<DataArray type=\"UInt64\" Name=\"CellId\" Format=\"ascii\">\n";
-		for (size_t i = 0; i  < icells->size(); ++i) {
-			gridFile << icells->at(i)->getId() << "\n";
+		if (gridType == CellType::CELLS) {
+			gridFile << "<DataArray type=\"UInt64\" Name=\"CellId\" Format=\"ascii\">\n";
+			for (Cell* cell : *icells) gridFile << cell->getId() << "\n";
+			gridFile << "</DataArray>\n";
 		}
-		gridFile << "</DataArray>\n"; 
 		gridFile << "</CellData>\n";
 
 		// end piece

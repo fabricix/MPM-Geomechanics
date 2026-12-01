@@ -5,6 +5,9 @@
 #define MESH_H_
 
 #include <vector>
+#include <array>
+#include <cstdint>
+#include <map>
 using std::vector;
 
 #include "../inc/Eigen/Core"
@@ -41,6 +44,19 @@ public:
     /// \brief Create a structured mesh grid
     /// \param[in] is_two_phase_simulation True if two phase simulation is required
     void createGrid( bool is_two_phase_simulation=false );
+
+    // Build a fixed refined grid around an extruded open polyline.
+    void refineSurface(const vector<Vector3d>& points, int extrudeAxis, double displacement,
+                       unsigned level, unsigned layers, bool is_two_phase_simulation = false);
+
+    inline bool isRefined() const { return refined; }
+
+    // Locate a point in the physical domain, or return nullptr when outside it.
+    Cell* getContainingCell(const Vector3d& position) const;
+
+    // Fixed refined-grid GIMP support, including ghost cells.
+    vector<Cell*> getIntersectingCells(const Vector3d& low, const Vector3d& high) const;
+    const vector<std::pair<int, double>>& getIndependentNodes(int nodeId) const;
 
     /// \brief Set cells dimension in each direction
     /// \param[in] cell_dimension_x Cell dimension in x
@@ -108,6 +124,9 @@ public:
     /// \return A vector containing the cell dimension
     /// in each direction
     inline const Vector3d& getCellDimension() const { return this->cellDim; }
+
+    /// Smallest cell edge, including the finest fixed refinement level.
+    double getMinimumCellDimension() const;
     
     /// \brief Return total cells in the mesh without ghosts
     /// \return A vector containing the number of cells
@@ -185,6 +204,12 @@ public:
 
 
 private:
+    bool refined = false;
+    using RefinementCellKey = std::array<std::int64_t, 4>;
+    unsigned refinementLevel = 0;
+    std::map<RefinementCellKey, Cell*> refinedCells;
+    vector<vector<std::pair<int, double>>> independentNodes;
+    void buildHangingNodeConstraints();
     
     int nGhosts; //!< number of ghost cells
     
