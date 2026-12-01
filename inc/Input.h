@@ -490,6 +490,7 @@ namespace Input {
 	
 	struct MeshRefinement {
 		bool enabled = false;
+		bool previewOnly = true;
 		unsigned level = 0;
 		unsigned same_level_layers = 0;
 		vector<Vector3d> points;

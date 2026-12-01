@@ -88,6 +88,10 @@ void Mesh::setNumGhosts(int ng) {
 // get methods
 //
 
+double Mesh::getMinimumCellDimension() const {
+    return std::ldexp(cellDim.minCoeff(), -static_cast<int>(refinementLevel));
+}
+
 Vector3i Mesh::getTotalCells() const { 
    
     return Vector3i(nCells.x()+nGhosts*2, nCells.y()+nGhosts*2, nCells.z()+nGhosts*2);

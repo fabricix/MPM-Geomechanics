@@ -5,7 +5,6 @@
 #include "Warning.h"
 #include "Solver/SolverExplicitUSL.h"
 #include "Warning.h"
-#include "Materials/Elastic.h"
 #include "Body/BodyCuboid.h"
 #include "Body/BodyGmsh.h"
 #include "Body/BodyParticle.h"
@@ -27,6 +26,9 @@ using json = nlohmann::json;
 
 #include <chrono>
 #include <filesystem>
+#include <sstream>
+#include <iomanip>
+#include <typeinfo>
 
 #include <iostream>
 using std::cout;
@@ -110,8 +112,9 @@ void MPM::setTimeStep() {
 		if (currentSoundSpeed>maxSoundSpeed) { maxSoundSpeed=currentSoundSpeed;	}
 	}
 
-	// mean cells dimensions
-	double cellsDimention = mesh.getCellDimension().mean();
+	// Mean cells dimensions for uniform-grid calculation, 
+	// and minimal cells dimensionsedge for multilevel-grid.
+	const double cellsDimention = mesh.isRefined() ? mesh.getMinimumCellDimension() : mesh.getCellDimension().mean();
 
 	// critical time step
 	if (maxSoundSpeed!=0.0)
@@ -120,7 +123,13 @@ void MPM::setTimeStep() {
 
 		if (ModelSetup::getTimeStep()!=0 && ModelSetup::getTimeStep()>criticalTimeStep){
 
-			Warning::printMessage("time step is greater than critical time step: "+to_string(criticalTimeStep));
+			if (mesh.isRefined()) {
+				std::ostringstream message;
+				message << "time step is greater than critical time step: " << std::scientific << std::setprecision(6) << criticalTimeStep;
+				Warning::printMessage(message.str());
+			} else {
+				Warning::printMessage("time step is greater than critical time step: "+to_string(criticalTimeStep));
+			}
 		}
 
 		else if (ModelSetup::getTimeStep()==0)
@@ -443,6 +452,37 @@ void MPM::createModel() {
 		// set number of phases in the simulations
 		setNumberPhasesInSimulation();
 
+		const Input::MeshRefinement refinement = Input::getMeshRefinement();
+		if (refinement.enabled && !refinement.previewOnly) {
+			const auto reject = [](const char* message) { Warning::printMessage(message); throw 0; };
+			const auto& input = Input::getJson();
+			const auto requested = [&input](const char* key) {
+				return input.contains(key) && !input.at(key).is_null() && !input.at(key).empty();
+			};
+			if (ModelSetup::getInterpolationFunction() != ModelSetup::GIMP)
+				reject("Refined mesh simulation currently supports GIMP interpolation only");
+			if (ModelSetup::getTwoPhaseActive())
+				reject("Refined mesh simulation currently supports one phase only");
+			if (input.contains("stress_scheme_update") && !input.at("stress_scheme_update").is_null() &&
+				(!input.at("stress_scheme_update").is_string() || input.at("stress_scheme_update") != "USL"))
+				reject("Refined mesh simulation currently supports the USL scheme only");
+			if (Input::getContactActive() || Input::getTerrainContactActive() || Input::getPenaltyContactActive())
+				reject("Contact is not yet supported in refined mesh simulations");
+			if (Input::getSeismicAnalysisInfo().isActive)
+				reject("Seismic analysis is not yet supported in refined mesh simulations");
+			if (Input::getHydroMechCouplingEnabled())
+				reject("Hydromechanical coupling is not yet supported in refined mesh simulations");
+			if (Input::getDampingType() != ModelSetup::UNDAMPED)
+				reject("Damping is not yet supported in refined mesh simulations");
+			if (Input::getLoadState() || Input::getSaveState())
+				reject("Loading or saving particle state is not yet supported in refined mesh simulations");
+			if (requested("nodal_point_load") || requested("load_distributed_box") || requested("prescribed_velocity"))
+				reject("Point loads, distributed box loads and prescribed velocity are not yet supported in refined mesh simulations");
+			if (requested("prescribed_pressure_box") || requested("initial_pressure_box") ||
+				requested("initial_pressure_material") || requested("pressure_force_box"))
+				reject("Pore pressure conditions are not yet supported in refined mesh simulations");
+		}
+
 		// configures the seismic analysis
 		setupSeismicAnalysis();
 
@@ -452,7 +492,7 @@ void MPM::createModel() {
 		// setup the background mesh
 		setupMesh();
 
-		if (mesh.isRefined()) {
+		if (mesh.isRefined() && refinement.previewOnly) {
 			setupMaterialList();
 			setupBodyList();
 			for (Body* body : bodies) {
@@ -489,8 +529,9 @@ void MPM::createModel() {
 				throw;
 			}
 			std::cout << "Initial state written to " << previewDirectory.string() << std::endl;
-			Warning::printMessage("Refined mesh solver integration is not implemented yet; simulation stopped");
-			throw 0;
+			std::cout << "Refined mesh preview completed; simulation not started" << std::endl;
+			Output::farewellScreen();
+			exit(EXIT_SUCCESS);
 		}
 
 		// setup terrain contact
@@ -504,6 +545,14 @@ void MPM::createModel() {
 
 		// setup the body list
 		setupBodyList();
+		if (mesh.isRefined()) {
+			for (Body* body : bodies) {
+				if (!dynamic_cast<BodyPolygon*>(body) && !dynamic_cast<BodyParticle*>(body)) {
+					Warning::printMessage("Body type is not yet supported for particle creation on a refined mesh");
+					throw 0;
+				}
+			}
+		}
 
 		// create the bodies
 		createBodies();
@@ -550,7 +599,19 @@ void MPM::solve(){
 	}
 	else{
 		ModelSetup::setInitialSimulationTime(std::chrono::system_clock::now());
-		solver->Solve();
+		if (mesh.isRefined()) {
+			try { solver->Solve(); }
+			catch (const std::exception& error) {
+				Warning::printMessage(std::string("Refined mesh simulation stopped: ") + error.what());
+				Output::farewellScreen();
+				exit(EXIT_FAILURE);
+			}
+			catch (...) {
+				Warning::printMessage("Refined mesh simulation stopped due to an unexpected error");
+				Output::farewellScreen();
+				exit(EXIT_FAILURE);
+			}
+		} else solver->Solve();
 	}
 }
 

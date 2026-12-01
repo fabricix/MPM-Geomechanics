@@ -89,6 +89,12 @@ Input::MeshRefinement Input::getMeshRefinement() {
 		}
 		result.level = r.at("level").get<unsigned>();
 		result.same_level_layers = r.at("same_level_layers").get<unsigned>();
+		if (r.contains("preview_only")) {
+			if (!r.at("preview_only").is_boolean()) {
+				Warning::printMessage("mesh.refinement.preview_only must be a boolean"); throw 0;
+			}
+			result.previewOnly = r.at("preview_only").get<bool>();
+		}
 		const auto& surface = r.at("surface");
 		const std::string axis = surface.at("extrude_direction").get<std::string>();
 		if (axis != "x" && axis != "y" && axis != "z") {

@@ -124,6 +124,9 @@ public:
     /// \return A vector containing the cell dimension
     /// in each direction
     inline const Vector3d& getCellDimension() const { return this->cellDim; }
+
+    /// Smallest cell edge, including the finest fixed refinement level.
+    double getMinimumCellDimension() const;
     
     /// \brief Return total cells in the mesh without ghosts
     /// \return A vector containing the number of cells
