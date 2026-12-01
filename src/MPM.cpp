@@ -463,9 +463,6 @@ void MPM::createModel() {
 				reject("Refined mesh simulation currently supports GIMP interpolation only");
 			if (ModelSetup::getTwoPhaseActive())
 				reject("Refined mesh simulation currently supports one phase only");
-			if (input.contains("stress_scheme_update") && !input.at("stress_scheme_update").is_null() &&
-				(!input.at("stress_scheme_update").is_string() || input.at("stress_scheme_update") != "USL"))
-				reject("Refined mesh simulation currently supports the USL scheme only");
 			if (Input::getSeismicAnalysisInfo().isActive)
 				reject("Seismic analysis is not yet supported in refined mesh simulations");
 			if (Input::getHydroMechCouplingEnabled())
