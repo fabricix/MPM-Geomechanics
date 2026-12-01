@@ -256,6 +256,8 @@ struct ContactNodeData
 	
 	double closestParticleDistanceMaster = 999.0; //!< closest master body particle distance to the contact node \f$X_I ^ M \cdot n_I ^ M\f$
 	double closestParticleDistanceSlave = 999.0;  //!< closest slave body particle distance to the contact node\f$X_I ^ S \cdot n_I ^ S\f$
+	double closestParticleSizeMaster = 0.0; //!< Size projected onto the contact normal
+	double closestParticleSizeSlave = 0.0; //!< Size projected onto the contact normal
 	
 	Vector3d momentumMaster = Vector3d::Zero(); //!< nodal momentum of master body: \f$p_{iI}^M\f$
 	Vector3d momentumSlave = Vector3d::Zero(); //!< nodal momentum of slave body: \f$p_{iI}^S\f$

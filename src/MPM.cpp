@@ -466,8 +466,6 @@ void MPM::createModel() {
 			if (input.contains("stress_scheme_update") && !input.at("stress_scheme_update").is_null() &&
 				(!input.at("stress_scheme_update").is_string() || input.at("stress_scheme_update") != "USL"))
 				reject("Refined mesh simulation currently supports the USL scheme only");
-			if (Input::getContactActive() || Input::getTerrainContactActive() || Input::getPenaltyContactActive())
-				reject("Contact is not yet supported in refined mesh simulations");
 			if (Input::getSeismicAnalysisInfo().isActive)
 				reject("Seismic analysis is not yet supported in refined mesh simulations");
 			if (Input::getHydroMechCouplingEnabled())
