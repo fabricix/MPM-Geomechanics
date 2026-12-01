@@ -66,10 +66,6 @@ public:
 		}
 	}
 
-	/// \brief Return the body friction Coefficient
-	/// \return Body friction Coefficient
-	//inline double getFrictionCoefficient() const { return this->friction; }
-	
 	/// \brief Configure the id of the body
 	/// \param[in] body_id Body identification 
 	inline void setId(int body_id) { this->id=body_id; }
@@ -81,10 +77,6 @@ public:
 	/// \brief Configure the particles in the body
 	/// \param[in] particle_list A vector containing pointers to the particle
 	inline void setParticles(const vector<Particle*>& particle_list) { this->particles=particle_list; }
-
-	/// \brief Configure the friction coefficient of the body
-	/// \param[in] body_mu Body friction coefficient 
-	//inline void setFrictionCoefficient(double _friction) { this->friction = _friction; }
 
 	/// \brief Add particles to the current particle list
 	/// \param[in] particle_list A vector containing pointers to particles

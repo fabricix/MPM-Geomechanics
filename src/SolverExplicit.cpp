@@ -41,6 +41,7 @@ void SolverExplicit::Solve()
 	{
 		// Increment loop counter
 		loopCounter = ModelSetup::incrementLoopCounter();
+        Loads::resetPrescribedVelocityReactions();
 
 		// Apply excavation for the current time step
 		Excavation::apply(iTime);
@@ -74,6 +75,7 @@ void SolverExplicit::Solve()
 
 		// Impose boundary conditions on nodal momentum
 		Update::boundaryConditionsMomentum(mesh);
+		Update::prescribedVelocityNodes(mesh);
 
 		// Impose momentum boundary condition in fluid phase
 		if (twoPhaseActive) { Update::boundaryConditionsMomentumFluid(mesh);
@@ -100,6 +102,7 @@ void SolverExplicit::Solve()
 
 		// Impose boundary conditions on total force
 		Update::boundaryConditionsForce(mesh);
+		Update::prescribedVelocityNodes(mesh, true);
 
 		if (twoPhaseActive) { Update::boundaryConditionsForceFluid(mesh); }
 
@@ -107,7 +110,10 @@ void SolverExplicit::Solve()
 		Integration::nodalMomentum(mesh, loopCounter == 1 ? dt / 2.0 : dt);
 
 		// Apply multi field velocity contact correction
-		if (contactActive) { contactManager->applyVelocityContactCorrection(mesh,bodies,dt); }
+		if (contactActive) {
+			contactManager->applyVelocityContactCorrection(mesh, bodies, loopCounter == 1 ? dt / 2.0 : dt);
+			Update::prescribedVelocityNodes(mesh);
+		}
 
 		// Update particle velocity
 		Update::particleVelocity(mesh, particles, loopCounter == 1 ? dt / 2.0 : dt);
@@ -129,27 +135,34 @@ void SolverExplicit::Solve()
 
 		// Project particle position if any penetrations
 		if (useSTLContact) terrainContact->projectParticles(mesh, particles);
+		
+		Update::prescribedVelocityParticles(iTime+dt);
 
 		// (MUSL) Momentum recalculation
 		if (useMUSL)
 		{
-			// Step 6.1: Recalculate nodal momentum
-			Update::resetNodalMomentum(mesh); //Rever para adicionar TwoPhase analysis
-			if (contactActive) {
-				contactManager->nodalMomentumContactUpdate(mesh, dt);
-			}
+			// Reset nodal momentum
+			Update::resetNodalMomentum(mesh);
+			if (twoPhaseActive) { Update::resetNodalMomentumFluid(mesh); }
 
-			Interpolation::nodalMomentum(mesh, particles); //Rever para adicionar TwoPhase analysis
+			// update contact momentum
+			if (contactActive) { contactManager->nodalMomentumContactUpdate(mesh, dt); }
 
-			// Step 6.2: Reapply BCs on nodal momentum
+			// Recalculate nodal momentum with nodal velocities
+			Interpolation::nodalMomentum(mesh, particles);
+			if(twoPhaseActive){Interpolation::nodalMomentumFluid(mesh, bodies);}
+
+			// Reapply BCs on nodal momentum
 			Update::boundaryConditionsMomentum(mesh);
 
+			Update::prescribedVelocityNodes(mesh);
+			
 			if (twoPhaseActive) {
 				// Impose force boundary conditions
-				Update::boundaryConditionsForceFluid(mesh);
+				Update::boundaryConditionsMomentumFluid(mesh);
 			}
 		}
-
+		
 		// Compute nodal velocity
 		Update::nodalVelocity(mesh);
 

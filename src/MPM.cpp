@@ -167,12 +167,16 @@ void MPM::setupContac()
 	// verity if contact active
 	bool contactActive = Input::getContactActive();
 	ModelSetup::setContactActive(contactActive);
+
+	double real_dist_coeff = Input::RealDistanceCorrectionCoefficient();
+	ModelSetup::setRealDistanceActive(real_dist_coeff != -1 ? true : false);
+
 	if (!contactActive) { return; }
 	else {	
 
 		vector<Contact*> contactList = Input::getContactList();
 		// set contact manager
-		contactManager = new ContactManager(contactList, Input::RealDistanceCorrectionCoefficient());
+		contactManager = new ContactManager(contactList,real_dist_coeff);
 	}
 }
 
@@ -327,6 +331,7 @@ void MPM::setupLoads() {
 
 	// set initial velocity
 	Loads::setInitialVelocity(bodies);
+	Loads::setPrescribedVelocity(bodies);
 }
 
 void MPM::setupSeismicAnalysis() {
@@ -379,6 +384,11 @@ void MPM::setNumberPhasesInSimulation() {
 
 	// configures the number of phases in the simulation
 	ModelSetup::setTwoPhaseActive(Input::getNumberPhases()>1?true:false);
+
+	if(ModelSetup::getTwoPhaseActive())
+	{
+		ModelSetup::setHydroMechanicalCouplingType(ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT);
+	}
 }
 
 void MPM::loadState()

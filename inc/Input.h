@@ -644,6 +644,11 @@ namespace Input {
 	/// \return pressure_force  Pore pressure force
 	vector<Loads::PressureBoundaryForceBox> getPressureBoundaryForceBox();
 
+	/// \brief Get the prescribed-velocity loads for the model bodies
+	/// \param[in] bodies Bodies used to resolve or configure the prescribed velocities
+	/// \return Prescribed velocity loads
+	void getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::PrescribedVelocity>& prescribed_velocity);
+
 	/// \brief Return the seismic data
 	/// \return seismic_data Seismic data
 	SeismicData readSeismicData(const std::string& filename, bool hasHeader);
@@ -679,16 +684,6 @@ namespace Input {
 
 	/// \brief Return the distance threshold for contact detection
 	double RealDistanceCorrectionCoefficient();
-
-	/// \brief Return the master id for contact analysis
-	int getMasterBodyId();
-
-	/// \brief Return the slave id for contact analysis
-	int getSlaveBodyId();
-
-	/// \brief Return the contact normal type flag for the simulation
-	/// \return contact_normal_type Flag for the simulation
-	string getContactNormalType();
 
 	/// \brief Return the hydro-mechanical coupling enabled
 	/// \return hydro_mech_coupling_enabled Hydro-mechanical coupling enabled

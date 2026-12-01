@@ -411,7 +411,7 @@ vector<Material*> Input::getMaterialList(){
 						if ((*it).contains("softening") && (*it)["softening"]=="exponential")
 						{
 							softening.softening_type = MohrCoulomb::Softening::SofteningType::EXPONENTIAL;
-							softening.exponential_shape_factor = get_number((*it),"softening.exponential.eta",0);
+							softening.exponential_shape_factor = get_number((*it),"softening.exponential.eta",0.0);
 							softening.friction_residual = get_number((*it),"softening.friction.residual",friction);
 							softening.cohesion_residual = get_number((*it),"softening.cohesion.residual",cohesion); 
 							softening.tensile_residual = get_number((*it),"softening.tensile.residual",tensile);
@@ -447,6 +447,16 @@ vector<Material*> Input::getMaterialList(){
 						material->setPorosity(porosity);
 						material->setBulkModulusFluid(bulk_fluid);
 						material->setHydraulicConductivity(hydraulic_conductivity);
+
+						// Reference gravity (default 9.81 set in Material constructor)
+						if (it->contains("reference_gravity") && (*it)["reference_gravity"].is_number()) {
+							double referenceGravity = (*it)["reference_gravity"];
+							if (referenceGravity > 0.0) {
+								material->setReferenceGravity(referenceGravity);
+							} else {
+								Warning::printMessage("Reference gravity must be positive. Using default (9.81).");
+							}
+						}
 					}
 
 					if (material!=NULL){
@@ -1045,16 +1055,24 @@ vector<Contact*> Input::getContactList() {
 	vector<Contact*> contacts;
 	try
 	{
-		if (!inputFile["contact"].is_null()) {
+		const json* pairsArray = nullptr;
 
-			// loop aver all contacts
-			json::iterator it;
-			for (it = inputFile["contact"].begin(); it != inputFile["contact"].end(); it++) {
+		if (inputFile.contains("material_contact") && inputFile["material_contact"].contains("pairs") && inputFile["material_contact"]["pairs"].is_array()) {
+			pairsArray = &inputFile["material_contact"]["pairs"];
+		}
+		else if (inputFile.contains("contact") && inputFile["contact"].is_array()) {
+			Warning::printMessage("Deprecated contact key 'contact'; use 'material_contact.pairs' instead");
+			pairsArray = &inputFile["contact"];
+		}
+
+		if (pairsArray != nullptr) {
+
+			for (auto it = pairsArray->begin(); it != pairsArray->end(); ++it) {
 
 				// contact id
 				int id = 0;
 				if ((*it)["id"].is_number()) {
-					id = ((*it)["id"]);
+					id = (*it)["id"];
 				}
 				else {
 					throw(0);
@@ -1063,7 +1081,7 @@ vector<Contact*> Input::getContactList() {
 				// contact friction
 				double friction = 0;
 				if ((*it)["friction"].is_number()) {
-					friction = ((*it)["friction"]);
+					friction = (*it)["friction"];
 				}
 				else {
 					throw(0);
@@ -1071,8 +1089,12 @@ vector<Contact*> Input::getContactList() {
 
 				// master id
 				int master_id = 0;
-				if ((*it)["master_id"].is_number()) {
-					master_id = ((*it)["master_id"]);
+				if ((*it)["master_body_id"].is_number()) {
+					master_id = (*it)["master_body_id"];
+				}
+				else if ((*it)["master_id"].is_number()) {
+					Warning::printMessage("Deprecated contact key 'master_id'; use 'master_body_id' instead");
+					master_id = (*it)["master_id"];
 				}
 				else {
 					throw(0);
@@ -1080,23 +1102,37 @@ vector<Contact*> Input::getContactList() {
 
 				// slave id
 				int slave_id = 0;
-				if ((*it)["slave_id"].is_number()) {
-					slave_id = ((*it)["slave_id"]);
+				if ((*it)["slave_body_id"].is_number()) {
+					slave_id = (*it)["slave_body_id"];
+				}
+				else if ((*it)["slave_id"].is_number()) {
+					Warning::printMessage("Deprecated contact key 'slave_id'; use 'slave_body_id' instead");
+					slave_id = (*it)["slave_id"];
 				}
 				else {
 					throw(0);
 				}
 
 				// real distance correction coefficient
-				string normal_type = "";
+				Contact::NormalType normal_type;
 				if ((*it)["normal_type"].is_string()) {
-					normal_type = ((*it)["normal_type"]);
+					string normal_type_str = ((*it)["normal_type"]);
+
+					if (normal_type_str != "collinear" && normal_type_str != "master" && normal_type_str != "slave") {
+						Warning::printMessage("Error: invalid normal type in contact definition");
+						Warning::printMessage("Error: Assuming normal type 'master'");
+
+						normal_type_str = "master";
+					}
+
+					normal_type = Contact::getNormalTypeString(normal_type_str);
 				}
 				else {
+					Warning::printMessage("Error: Bad normal type definition");
 					throw(0);
 				}
 
-				// create a new contact manager
+				// create a new contact object
 				Contact* iContact = new Contact(id, friction, master_id, slave_id, normal_type);
 				if (iContact == NULL) {
 					throw(0);
@@ -1107,7 +1143,6 @@ vector<Contact*> Input::getContactList() {
 		}
 
 		if (contacts.empty()) {
-
 			throw(0);
 		}
 
@@ -1874,48 +1909,20 @@ double Input::getDistanceThreshold(){
 	}
 }
 
-//bool Input::getContactActive()
-//{
-//	try
-//	{
-//		string key = "contact_active";
-//
-//		if (!inputFile[key].is_null() && inputFile[key].is_boolean())
-//		{
-//			return inputFile[key];
-//		}
-//		else
-//		{
-//			return false;
-//		}
-//	}
-//	catch (...)
-//	{
-//		Warning::printMessage("Error during reading the contact active keyword");
-//		throw;
-//	}
-//}
-
 bool Input::getContactActive() 
 {
 	try
 	{
-		if (inputFile["contact_manager"].is_null()) {
-
-			return false;
+		if (inputFile.contains("material_contact") && inputFile["material_contact"].is_object()) {
+			return get_boolean(inputFile["material_contact"], "active", false);
 		}
 
-		if (inputFile["contact_manager"]["active"].is_null()) {
-
-			return false;
+		if (inputFile.contains("contact_manager") && !inputFile["contact_manager"].is_null()) {
+			Warning::printMessage("Deprecated contact key 'contact_manager'; use 'material_contact' instead");
+			return get_boolean(inputFile["contact_manager"], "active", false);
 		}
 
-		if (inputFile["contact_manager"]["active"].is_boolean())
-		{
-			return inputFile["contact_manager"]["active"];
-		}
-
-		throw(0);
+		return false;
 	}
 	catch (...)
 	{
@@ -1980,109 +1987,30 @@ double Input::getFrictionCoefficientContact() {
 	}
 }
 
-string Input::getContactNormalType() {
-	try
-	{
-		if (inputFile["contact"].is_null()) {
-			return "";
-		}
-		// if contact normal type not defined -> default Master 
-		if (inputFile["contact"]["normal_type"].is_null()) {
-			return "";
-		}
-		if (inputFile["contact"]["normal_type"].is_string())
-		{
-			return inputFile["contact"]["normal_type"];
-		}
-		throw(0);
-	}
-	catch (...)
-	{
-		Warning::printMessage("Error during reading the contact normal type");
-		throw;
-	}
-}
-
 double Input::RealDistanceCorrectionCoefficient() {
 
 	try
 	{
-		if (inputFile["contact_manager"].is_null()) {
-
-			return -1;
+		if (inputFile.contains("material_contact") && inputFile["material_contact"].contains("real_distance_lambda")) {
+			if (inputFile["material_contact"]["real_distance_lambda"].is_number()) {
+				return inputFile["material_contact"]["real_distance_lambda"];
+			}
+			throw(0);
 		}
 
-		if (inputFile["contact_manager"]["real_distance_correction_coefficient"].is_null()) {
-
-			return -1;
+		if (inputFile.contains("contact_manager") && inputFile["contact_manager"].contains("real_distance_correction_coefficient")) {
+			Warning::printMessage("Deprecated contact key 'contact_manager'; move 'real_distance_lambda' into 'material_contact'");
+			if (inputFile["contact_manager"]["real_distance_correction_coefficient"].is_number()) {
+				return inputFile["contact_manager"]["real_distance_correction_coefficient"];
+			}
+			throw(0);
 		}
 
-		if (inputFile["contact_manager"]["real_distance_correction_coefficient"].is_number())
-		{
-			return inputFile["contact_manager"]["real_distance_correction_coefficient"];
-		}
-
-		throw(0);
+		return -1;
 	}
 	catch (...)
 	{
 		Warning::printMessage("Error during reading the real distance correction coefficient in contact");
-		throw;
-	}
-}
-
-int Input::getMasterBodyId() {
-
-	try
-	{
-		if (inputFile["contact"].is_null()) {
-
-			return -1;
-		}
-
-		if (inputFile["contact"]["master_id"].is_null()) {
-
-			return -1;
-		}
-
-		if (inputFile["contact"]["master_id"].is_number_integer())
-		{
-			return inputFile["contact"]["master_id"];
-		}
-
-		throw(0);
-	}
-	catch (...)
-	{
-		Warning::printMessage("Error during reading the master body ID in contact");
-		throw;
-	}
-}
-
-int Input::getSlaveBodyId() {
-
-	try
-	{
-		if (inputFile["contact"].is_null()) {
-
-			return -1;
-		}
-
-		if (inputFile["contact"]["slave_id"].is_null()) {
-
-			return -1;
-		}
-
-		if (inputFile["contact"]["slave_id"].is_number_integer())
-		{
-			return inputFile["contact"]["slave_id"];
-		}
-
-		throw(0);
-	}
-	catch (...)
-	{
-		Warning::printMessage("Error during reading the slave body ID in contact");
 		throw;
 	}
 }
@@ -2277,4 +2205,124 @@ std::string Input::getPorePressureFilename() {
 		inputFile["hydro_mechanical_coupling"]["pore_pressure_field"].is_string())
 		return inputFile["hydro_mechanical_coupling"]["pore_pressure_field"];
 	return "";
+}
+
+void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::PrescribedVelocity>& prescribedVelocities){
+
+	prescribedVelocities.clear();
+
+    const auto& input = Input::getJson();
+    if (!input.contains("prescribed_velocity")) return;
+    if (ModelSetup::getTwoPhaseActive()) {
+        Warning::printMessage("prescribed_velocity currently supports single-phase USL/MUSL only; conditions ignored");
+        return;
+    }
+    const auto& entries = input.at("prescribed_velocity");
+    if (!entries.is_array()) {
+        Warning::printMessage("prescribed_velocity must be an array; conditions ignored");
+        return;
+    }
+    for (size_t index = 0; index < entries.size(); ++index) {
+        try {
+            const auto& entry = entries[index];
+            PrescribedVelocity condition;
+            bool validVelocity = entry.is_object() && entry.contains("velocity") &&
+                                 entry["velocity"].is_array() && entry["velocity"].size() == 3;
+            bool any = false;
+            if (validVelocity) {
+                for (const auto& component : entry["velocity"]) {
+                    if (component.is_number()) any = true;
+                    if (!component.is_null() &&
+                        (!component.is_number() || !std::isfinite(component.get<double>()))) {
+                        validVelocity = false;
+                        break;
+                    }
+                }
+            }
+            if (!validVelocity || !any) {
+                Warning::printMessage("prescribed_velocity: 'velocity' must be an array [vx, vy, vz] with exactly three entries. "
+                                      "Each entry must be a finite number or null to leave that direction unconstrained; "
+                                      "At least one entry must be a number; for example, [0.01, null, 0.0].");
+                throw(0);
+            }
+            if (entry.contains("body_id") &&
+                (!entry["body_id"].is_number_integer() ||
+                 entry["body_id"].get<double>() < std::numeric_limits<int>::min() ||
+                 entry["body_id"].get<double>() > std::numeric_limits<int>::max())) {
+                Warning::printMessage("Invalid body_id (expected an integer)");
+                throw(0);
+            }
+            const auto& velocity = entry.at("velocity");
+            for (int axis = 0; axis < 3; ++axis) {
+                if (velocity[axis].is_null()) continue;
+                condition.constrained[axis] = true;
+                condition.velocity[axis] = velocity[axis].get<double>();
+            }
+            const bool box = entry.contains("point_p1") || entry.contains("point_p2");
+            if (!box && !entry.contains("body_id")) {
+                Warning::printMessage("prescribed_velocity: select particles using 'body_id', a box ('point_p1' and 'point_p2'), or both");
+                throw(0);
+            }
+            Vector3d p1 = Vector3d::Zero(), p2 = Vector3d::Zero();
+            if (box) {
+                bool validBox = entry.contains("point_p1") && entry.contains("point_p2") &&
+                                entry["point_p1"].is_array() && entry["point_p1"].size() == 3 &&
+                                entry["point_p2"].is_array() && entry["point_p2"].size() == 3;
+                if (validBox) {
+                    for (int axis = 0; axis < 3; ++axis) {
+                        if (!entry["point_p1"][axis].is_number() || !entry["point_p2"][axis].is_number()) {
+                            validBox = false;
+                            break;
+                        }
+                        p1[axis] = entry["point_p1"][axis].get<double>();
+                        p2[axis] = entry["point_p2"][axis].get<double>();
+                        if (!std::isfinite(p1[axis]) || !std::isfinite(p2[axis]) || p1[axis] > p2[axis]) {
+                            validBox = false;
+                            break;
+                        }
+                    }
+                }
+                if (!validBox) {
+                    Warning::printMessage("prescribed_velocity: a box requires 'point_p1' and 'point_p2', each with three finite numeric coordinates [x, y, z]. "
+                                          "Each coordinate of point_p1 must be less than or equal to the corresponding coordinate of point_p2.");
+                    throw(0);
+                }
+            }
+            for (auto* body : bodies) {
+                if (entry.contains("body_id") && body->getId() != entry["body_id"].get<int>()) continue;
+                for (auto* p : *body->getParticles()) {
+                    const auto& x = p->getInitialPosition();
+                    if (box && ((x.array() < p1.array()).any() || (x.array() > p2.array()).any())) continue;
+                    for (const auto& previous : prescribedVelocities) {
+                        if (std::find(previous.particles.begin(), previous.particles.end(), p) == previous.particles.end()) continue;
+                        for (int axis = 0; axis < 3; ++axis)
+                            if (previous.constrained[axis] && condition.constrained[axis] &&
+                                previous.velocity[axis] != condition.velocity[axis]) {
+                                Warning::printMessage("Conflicting prescribed velocities on a particle");
+                                throw(0);
+                            }
+                    }
+                    condition.particles.push_back(p);
+                }
+            }
+            if (condition.particles.empty()) {
+                Warning::printMessage("prescribed_velocity selects no particles");
+                throw(0);
+            }
+            // Validate the whole condition before changing any particle velocity.
+            prescribedVelocities.push_back(condition);
+            for (auto* p : condition.particles) {
+                auto value = p->getVelocity();
+                for (int axis = 0; axis < 3; ++axis)
+                    if (condition.constrained[axis]) value[axis] = condition.velocity[axis];
+                p->setVelocity(value);
+            }
+        }
+        catch (...)
+        {
+            Warning::printMessage("prescribed_velocity condition " + std::to_string(index + 1) +
+                                  ": invalid definition");
+            throw;
+        }
+    }
 }

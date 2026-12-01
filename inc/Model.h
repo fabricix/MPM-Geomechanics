@@ -64,7 +64,7 @@ namespace ModelSetup {
 
 	/// \enum HydroMechanicalCouplingType
 	/// \brief Defines the type of hydro-mechanical coupling
-	enum class HydroMechanicalCouplingType { NONE, ONE_WAY };
+	enum class HydroMechanicalCouplingType { NONE, ONE_WAY, FULL_EXPLICIT };
 
 	/// \brief Return true is the system is Windows
 	/// \return True if is Windows system
@@ -312,6 +312,14 @@ namespace ModelSetup {
 	/// \brief Increment the loop counter by one
 	/// \return The current loop counter value
 	int incrementLoopCounter();
+
+	/// @brief Set real distance coefficient active
+	/// @param  active
+	void setRealDistanceActive(bool active);
+
+	/// @brief Get real distance coefficient active
+	/// @return active
+	bool getRealDistanceActive();
 };
 
 #endif /* MODEL_H_ */
