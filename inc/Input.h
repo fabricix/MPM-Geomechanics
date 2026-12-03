@@ -646,7 +646,7 @@ namespace Input {
 
 	/// \brief Get the prescribed-velocity loads for the model bodies
 	/// \param[in] bodies Bodies used to resolve or configure the prescribed velocities
-	/// \return Prescribed velocity loads
+	/// \param[out] prescribed_velocity Prescribed-velocity loads
 	void getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::PrescribedVelocity>& prescribed_velocity);
 
 	/// \brief Return the seismic data
