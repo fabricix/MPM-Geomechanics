@@ -1177,14 +1177,13 @@ namespace Output{
 				std::cout << "Real dist. : False" << std::endl;
 			}
 		}
-
+		if (Excavation::hasScheduledExcavations()) {
+			std::cout << "Excavation : Enabled" << std::endl;
+		}
 		// init simulation process
 		std::cout << "\n";
 		std::cout << "[Simulation]\n";
 		std::cout << " Progress | Time (s)    | Kinetic Energy (J)\n";
-		if (Excavation::hasScheduledExcavations()) {
-			std::cout << "Excavation : Enabled" << std::endl;
-		}
 	}
 
 	void initializeCSVFile(const std::string& filename) {

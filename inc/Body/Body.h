@@ -43,13 +43,13 @@ public:
 	inline int getId() const { return this->id; }
 
 	/// \brief Whether this body has a scheduled excavation time.
-	inline bool hasExcavationTime() const { return this->excavationTime < std::numeric_limits<double>::infinity(); }
+	inline bool hasExcavationTime() const { return this->hasExcavation; }
 
 	/// \brief Excavation time in seconds, or infinity when not scheduled.
 	inline double getExcavationTime() const { return this->excavationTime; }
 
 	/// \brief Store a validated excavation time; does not deactivate particles.
-	inline void setExcavationTime(double time) { this->excavationTime = time; }
+	inline void setExcavationTime(double time) { this->excavationTime = time; this->hasExcavation = (time >= 0.0); }
 
 	/// \brief Return the initial velocity of the body
 	/// \return Initial body velocity
@@ -84,6 +84,7 @@ public:
 	
 protected:
 	
+	bool hasExcavation = false; //!< has excavation boolean flag
 	int id; //!< body identification
 	double excavationTime; //!< optional excavation time; infinity means not scheduled
 	Vector3d initial_velocity; //!< initial velocity of the body

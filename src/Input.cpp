@@ -493,16 +493,19 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 			json::iterator it;
 			for(it=inputFile["body"].begin(); it!=inputFile["body"].end();it++) 
 			{	
-				// Read once for every body type, including entries creating multiple bodies.
-				double excavationTime = numeric_limits<double>::infinity();
+				// Read excavation time
+				bool hasExcavation = false;
+				double excavationTime = 0.0;
 				if (it->contains("excavation_time")) {
 					const json& value = (*it)["excavation_time"];
-					if (!value.is_number() || !std::isfinite(value.get<double>()) || value.get<double>() < 0.0) {
-						Warning::printMessage("Body '" + it.key() + "': excavation_time must be a finite number greater than or equal to zero, in seconds");
+					if (!value.is_number() || value.get<double>() < 0.0) {
+						Warning::printMessage("Body '" + it.key() + "': excavation_time must be a number greater than or equal to zero, in seconds");
 						throw(0);
 					}
 					excavationTime = value.get<double>();
+					hasExcavation = true;
 				}
+
 				const size_t firstBodyIndex = bodies.size();
 
 				// sphere body
@@ -972,66 +975,66 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 				// gmsh body type
 				if ((*it)["type"]=="gmsh")
 				{
-
-				// active flag
-				bool active = true;
-				if ((*it).contains("active") && (*it)["active"].is_boolean()) {
-					active = (*it)["active"];
-				}
-				if(!active) continue;
-
-				// mesh file name
-				std::string mesh_file="";
-				if ((*it)["mesh_file"].is_string()) 
-				{
-					mesh_file = ((*it)["mesh_file"]);
-				}
-				else{
-					Warning::printMessage("Error: no mesh file in gmsh body");
-					throw(0);
-				}
-				// material to physical group
-				std::map<std::string,int> physical_to_material;
-				if ((*it)["physical_to_material"].is_object()) 
-				{
-					for (json::iterator itmat=(*it)["physical_to_material"].begin(); itmat!=(*it)["physical_to_material"].end(); itmat++)
-					{
-						// physical to material map
-						physical_to_material[itmat.key()]=(*it)["physical_to_material"][itmat.key()];
+					// active flag
+					bool active = true;
+					if ((*it).contains("active") && (*it)["active"].is_boolean()) {
+						active = (*it)["active"];
 					}
-				}
-				else{
-					Warning::printMessage("Error: no material in gmsh body");
-					throw(0);
-				}
+					if(!active) continue;
 
-				// particles in cell distribution
-				std::string particles_in_cell_distribution="barycentric";
+					// mesh file name
+					std::string mesh_file="";
+					if ((*it)["mesh_file"].is_string()) 
+					{
+						mesh_file = ((*it)["mesh_file"]);
+					}
+					else{
+						Warning::printMessage("Error: no mesh file in gmsh body");
+						throw(0);
+					}
+					// material to physical group
+					std::map<std::string,int> physical_to_material;
+					if ((*it)["physical_to_material"].is_object()) 
+					{
+						for (json::iterator itmat=(*it)["physical_to_material"].begin(); itmat!=(*it)["physical_to_material"].end(); itmat++)
+						{
+							// physical to material map
+							physical_to_material[itmat.key()]=(*it)["physical_to_material"][itmat.key()];
+						}
+					}
+					else{
+						Warning::printMessage("Error: no material in gmsh body");
+						throw(0);
+					}
 
-				if ((*it)["particle_distribution"].is_string()) 
-				{
-					particles_in_cell_distribution = ((*it)["particle_distribution"]);
+					// particles in cell distribution
+					std::string particles_in_cell_distribution="barycentric";
+
+					if ((*it)["particle_distribution"].is_string()) 
+					{
+						particles_in_cell_distribution = ((*it)["particle_distribution"]);
+						
+						if (particles_in_cell_distribution!="barycentric" && particles_in_cell_distribution!="gaussian")
+						{	
+							Warning::printMessage("Error: particle distribution in gmsh body");
+							Warning::printMessage("assuming barycentric distribution");
+							particles_in_cell_distribution="barycentric";
+						}
+					}
 					
-					if (particles_in_cell_distribution!="barycentric" && particles_in_cell_distribution!="gaussian")
-					{	
-						Warning::printMessage("Error: particle distribution in gmsh body");
-						Warning::printMessage("assuming barycentric distribution");
-						particles_in_cell_distribution="barycentric";
+					// create a new gmsh body
+					for (auto &kv : physical_to_material) 
+					{
+						if (kv.second <= 0) continue;
+						BodyGmsh* ibody = new BodyGmsh(mesh_file, physical_to_material, particles_in_cell_distribution);
+						ibody->setMaterialId(kv.second);
+						ibody->setId(static_cast<int> (bodies.size() + 1));
+						bodies.push_back(ibody);
 					}
 				}
 				
-				// create a new gmsh body
-				for (auto &kv : physical_to_material) 
-				{
-					if (kv.second <= 0) continue;
-					BodyGmsh* ibody = new BodyGmsh(mesh_file, physical_to_material, particles_in_cell_distribution);
-					ibody->setMaterialId(kv.second);
-					ibody->setId(static_cast<int> (bodies.size() + 1));
-					bodies.push_back(ibody);
-				}
-			}
 				for (size_t ibody = firstBodyIndex; ibody < bodies.size(); ++ibody) {
-					bodies[ibody]->setExcavationTime(excavationTime);
+ 				   bodies[ibody]->setExcavationTime(hasExcavation ? excavationTime : -1.0);
 				}
 			}
 		}
