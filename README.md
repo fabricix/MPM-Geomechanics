@@ -72,7 +72,7 @@ The documentation will be saved in the `/docs/` folder, with the main entry poin
 ### Simple mine slope failure
 In this example we show the use of an STL mesh for modelling the topography and material points for representing the failed mass.
 
-<img src="/examples/mine-slope/simple-mine-slope.gif" alt="Simple mine slope failure" width="400">
+<img src="/examples/mine-slope/simple-mine-slope.gif" alt="Simple mine slope failure" width="640">
 
 See the input file [mine-slope.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/examples/mine-slope/mine-slope.json) inside to the example folder.
 
@@ -80,7 +80,7 @@ See the input file [mine-slope.json](https://github.com/fabricix/MPM-Geomechanic
 
 In this example an soil slope failure is simulated using an elastoplastic material:
 
-<img src="/examples/slope-failure/slope-failure-test.gif" alt="Slope failure" width="400">
+<img src="/examples/slope-failure/slope-failure-test.gif" alt="Slope failure" width="640">
 
 For more details of this simulation see the input file [slope-failure.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/tests/slope-failure/slope-failure.json)
 
@@ -88,7 +88,7 @@ For more details of this simulation see the input file [slope-failure.json](http
 
 In this example a staged excavation sequence is simulated by deactivating excavated bodies at their scheduled excavation times:
 
-<img src="/tests/excavation/excavation-test.gif" alt="Excavation" width="400">
+<img src="/tests/excavation/excavation-test.gif" alt="Excavation" width="640">
 
 For more details of this simulation see the input file [excavation.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/tests/excavation/excavation.json)
 
@@ -98,7 +98,7 @@ For more details of this simulation see the input file [excavation.json](https:/
 
 Fracturing induced by exponential softening over the tensile strength. The yellow body is subjected to an initial velocity. The withe body is elastic.
 
-<img src="/examples/exponential-softening/exponential-softening-test.gif" alt="Exponential softening fracture test" width="400">
+<img src="/examples/exponential-softening/exponential-softening-test.gif" alt="Exponential softening fracture test" width="640">
 An elasto-plastic body impacts over an elastic body. The exponential softening used over the tensile strength, in order to reproduce the fracturing process in the body.
 
 See [exponential-softening.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/tests/exponential-softening/exponential-softening.json) input file for simulation details.
@@ -107,7 +107,7 @@ See [exponential-softening.json](https://github.com/fabricix/MPM-Geomechanics/bl
 
 In this example is tested the refinement mesh behavior. The fixed (left-bottom) and free boundary (right-up) conditions are tested too.
 
-<img src="/examples/exponential-softening/refined%20mesh%20test/exponential-softening-refined.gif" alt="Refined mesh exponential softening test" width="400">
+<img src="/examples/exponential-softening/refined%20mesh%20test/exponential-softening-refined.gif" alt="Refined mesh exponential softening test" width="640">
 
 See [exponential-softening-refined.json](/examples/exponential-softening/refined%20mesh%20test/exponential-softening-refined.json) input file for simulation details.
 
