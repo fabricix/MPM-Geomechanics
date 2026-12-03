@@ -239,6 +239,8 @@ Bodies</h2>
 <td class="markdownTableBodyNone">material_id  </td><td class="markdownTableBodyNone">used to setup a defined material to the body  </td><td class="markdownTableBodyNone">integer  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">initial_velocity  </td><td class="markdownTableBodyNone">used to setup the initial velocity to the body  </td><td class="markdownTableBodyNone">integer  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">excavation_time  </td><td class="markdownTableBodyNone">optional finite nonnegative excavation time in seconds; absent means no excavation is scheduled  </td><td class="markdownTableBodyNone">number  </td></tr>
 </table>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Particles</h3>
@@ -1414,10 +1416,10 @@ Save/Load States</h2>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">bodies</td><td>Bodies used to resolve or configure the prescribed velocities </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">prescribed_velocity</td><td>Prescribed-velocity loads </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Prescribed velocity loads </dd></dl>
 
 </div>
 </div>

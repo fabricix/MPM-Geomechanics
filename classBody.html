@@ -146,10 +146,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a63af6b93b69a1410b8ff7b9cbd1edba2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the material id.  <br /></td></tr>
 <tr class="memitem:abbc57798cc4a6292f9dfb4a9b7310a35" id="r_abbc57798cc4a6292f9dfb4a9b7310a35"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbc57798cc4a6292f9dfb4a9b7310a35">getId</a> () const</td></tr>
 <tr class="memdesc:abbc57798cc4a6292f9dfb4a9b7310a35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the body identification.  <br /></td></tr>
+<tr class="memitem:a559fd24feefd7326c49550e43207fa92" id="r_a559fd24feefd7326c49550e43207fa92"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a559fd24feefd7326c49550e43207fa92">hasExcavationTime</a> () const</td></tr>
+<tr class="memdesc:a559fd24feefd7326c49550e43207fa92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this body has a scheduled excavation time.  <br /></td></tr>
+<tr class="memitem:afbb34a688f78319ca569ba4c6260d823" id="r_afbb34a688f78319ca569ba4c6260d823"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbb34a688f78319ca569ba4c6260d823">getExcavationTime</a> () const</td></tr>
+<tr class="memdesc:afbb34a688f78319ca569ba4c6260d823"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceExcavation.html">Excavation</a> time in seconds, or infinity when not scheduled.  <br /></td></tr>
+<tr class="memitem:a12363f318846d38ea1dee23c3992fc4d" id="r_a12363f318846d38ea1dee23c3992fc4d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12363f318846d38ea1dee23c3992fc4d">setExcavationTime</a> (double time)</td></tr>
+<tr class="memdesc:a12363f318846d38ea1dee23c3992fc4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a validated excavation time; does not deactivate particles.  <br /></td></tr>
 <tr class="memitem:a28c7284edacc764783afdaf3b69489d5" id="r_a28c7284edacc764783afdaf3b69489d5"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28c7284edacc764783afdaf3b69489d5">getInitialVelocity</a> () const</td></tr>
 <tr class="memdesc:a28c7284edacc764783afdaf3b69489d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the initial velocity of the body.  <br /></td></tr>
 <tr class="memitem:a3bbb2bf9a87abb437d979a3999647ae5" id="r_a3bbb2bf9a87abb437d979a3999647ae5"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="classParticle.html">Particle</a> * &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3bbb2bf9a87abb437d979a3999647ae5">getParticles</a> ()</td></tr>
 <tr class="memdesc:a3bbb2bf9a87abb437d979a3999647ae5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the particles forming the body.  <br /></td></tr>
+<tr class="memitem:aef9a96b2ce5a08dca698233e46500507" id="r_aef9a96b2ce5a08dca698233e46500507"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef9a96b2ce5a08dca698233e46500507">deactivateParticles</a> ()</td></tr>
+<tr class="memdesc:aef9a96b2ce5a08dca698233e46500507"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deactivate all particles while preserving their IDs and stored references.  <br /></td></tr>
 <tr class="memitem:a610a132e5529972efa516e159acdb0bd" id="r_a610a132e5529972efa516e159acdb0bd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a610a132e5529972efa516e159acdb0bd">setId</a> (int body_id)</td></tr>
 <tr class="memdesc:a610a132e5529972efa516e159acdb0bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the id of the body.  <br /></td></tr>
 <tr class="memitem:aa063e3828f4cfad904a361bce338e6fd" id="r_aa063e3828f4cfad904a361bce338e6fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa063e3828f4cfad904a361bce338e6fd">setInitialVelocity</a> (Vector3d <a class="el" href="#a6de1624a7d45c11479318ae05d1eb998">initial_velocity</a>)</td></tr>
@@ -161,8 +169,12 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
+<tr class="memitem:a01dd3c29bb26c1ccbaa364e4e0f46cc4" id="r_a01dd3c29bb26c1ccbaa364e4e0f46cc4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01dd3c29bb26c1ccbaa364e4e0f46cc4">hasExcavation</a> = false</td></tr>
+<tr class="memdesc:a01dd3c29bb26c1ccbaa364e4e0f46cc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">has excavation boolean flag  <br /></td></tr>
 <tr class="memitem:a8dea09ffc5c222b5d7bd623963dc6b26" id="r_a8dea09ffc5c222b5d7bd623963dc6b26"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8dea09ffc5c222b5d7bd623963dc6b26">id</a></td></tr>
 <tr class="memdesc:a8dea09ffc5c222b5d7bd623963dc6b26"><td class="mdescLeft">&#160;</td><td class="mdescRight">body identification  <br /></td></tr>
+<tr class="memitem:a729a7bd43af0834a35ff258cd57c3bca" id="r_a729a7bd43af0834a35ff258cd57c3bca"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a729a7bd43af0834a35ff258cd57c3bca">excavationTime</a></td></tr>
+<tr class="memdesc:a729a7bd43af0834a35ff258cd57c3bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">optional excavation time; infinity means not scheduled  <br /></td></tr>
 <tr class="memitem:a6de1624a7d45c11479318ae05d1eb998" id="r_a6de1624a7d45c11479318ae05d1eb998"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6de1624a7d45c11479318ae05d1eb998">initial_velocity</a></td></tr>
 <tr class="memdesc:a6de1624a7d45c11479318ae05d1eb998"><td class="mdescLeft">&#160;</td><td class="mdescRight">initial velocity of the body  <br /></td></tr>
 <tr class="memitem:af8aaa282121a6e26fdd9826514cc1098" id="r_af8aaa282121a6e26fdd9826514cc1098"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="classParticle.html">Particle</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8aaa282121a6e26fdd9826514cc1098">particles</a></td></tr>
@@ -263,6 +275,60 @@ Protected Attributes</h2></td></tr>
 </dl>
 
 <p>Implemented in <a class="el" href="classBodyCuboid.html#a67c37738ebb9cb1bb98d79c62b7b2aec">BodyCuboid</a>, <a class="el" href="classBodyGmsh.html#aa0e4982dee69a16ab4a9a6f6a7c1389f">BodyGmsh</a>, <a class="el" href="classBodyParticle.html#a43162cdfd14c6fb97cc9a7d7f00469a9">BodyParticle</a>, <a class="el" href="classBodyPolygon.html#af5b151c957a9d5ac977b333659a7c9b2">BodyPolygon</a>, and <a class="el" href="classBodySphere.html#ae11521fe762994be934ea9be213558ed">BodySphere</a>.</p>
+
+</div>
+</div>
+<a id="aef9a96b2ce5a08dca698233e46500507" name="aef9a96b2ce5a08dca698233e46500507"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef9a96b2ce5a08dca698233e46500507">&#9670;&#160;</a></span>deactivateParticles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Body::deactivateParticles </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deactivate all particles while preserving their IDs and stored references. </p>
+
+</div>
+</div>
+<a id="afbb34a688f78319ca569ba4c6260d823" name="afbb34a688f78319ca569ba4c6260d823"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbb34a688f78319ca569ba4c6260d823">&#9670;&#160;</a></span>getExcavationTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Body::getExcavationTime </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="namespaceExcavation.html">Excavation</a> time in seconds, or infinity when not scheduled. </p>
 
 </div>
 </div>
@@ -380,6 +446,33 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a559fd24feefd7326c49550e43207fa92" name="a559fd24feefd7326c49550e43207fa92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a559fd24feefd7326c49550e43207fa92">&#9670;&#160;</a></span>hasExcavationTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Body::hasExcavationTime </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this body has a scheduled excavation time. </p>
+
+</div>
+</div>
 <a id="aae40538ae00bb501c58729ee35c762b1" name="aae40538ae00bb501c58729ee35c762b1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aae40538ae00bb501c58729ee35c762b1">&#9670;&#160;</a></span>insertParticles()</h2>
 
@@ -410,6 +503,33 @@ Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a12363f318846d38ea1dee23c3992fc4d" name="a12363f318846d38ea1dee23c3992fc4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12363f318846d38ea1dee23c3992fc4d">&#9670;&#160;</a></span>setExcavationTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Body::setExcavationTime </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>time</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Store a validated excavation time; does not deactivate particles. </p>
 
 </div>
 </div>
@@ -548,6 +668,54 @@ Protected Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a729a7bd43af0834a35ff258cd57c3bca" name="a729a7bd43af0834a35ff258cd57c3bca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a729a7bd43af0834a35ff258cd57c3bca">&#9670;&#160;</a></span>excavationTime</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Body::excavationTime</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>optional excavation time; infinity means not scheduled </p>
+
+</div>
+</div>
+<a id="a01dd3c29bb26c1ccbaa364e4e0f46cc4" name="a01dd3c29bb26c1ccbaa364e4e0f46cc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01dd3c29bb26c1ccbaa364e4e0f46cc4">&#9670;&#160;</a></span>hasExcavation</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Body::hasExcavation = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>has excavation boolean flag </p>
+
+</div>
+</div>
 <a id="a8dea09ffc5c222b5d7bd623963dc6b26" name="a8dea09ffc5c222b5d7bd623963dc6b26"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8dea09ffc5c222b5d7bd623963dc6b26">&#9670;&#160;</a></span>id</h2>
 

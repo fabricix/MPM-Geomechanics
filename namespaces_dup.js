@@ -11,6 +11,14 @@ var namespaces_dup =
       [ "setCurrentKineticEnergy", "namespaceEnergy.html#ab19b948b62a8229cab3e79372dbe4369", null ],
       [ "setLastKineticEnergy", "namespaceEnergy.html#af1b028e57e988b06cda0d0fe5ff77f37", null ]
     ] ],
+    [ "Excavation", "namespaceExcavation.html", [
+      [ "apply", "namespaceExcavation.html#ac6e4506e161a20fcf23acaad8a9f0a3f", null ],
+      [ "clear", "namespaceExcavation.html#a5587661d5afff7cdde555d08bb36b881", null ],
+      [ "configure", "namespaceExcavation.html#a8a2cf1ad53662c2fd48ab9b682b22ba8", null ],
+      [ "hasEvents", "namespaceExcavation.html#a26e1afb8e62ff8289f3f2db3170ed07f", null ],
+      [ "hasScheduledExcavations", "namespaceExcavation.html#a88a32790c5086c567715a62b7ac9a529", null ],
+      [ "pendingCount", "namespaceExcavation.html#af39c948855105235ed863b946d28a521", null ]
+    ] ],
     [ "Geometry", "namespaceGeometry.html", [
       [ "getBoundingBox", "namespaceGeometry.html#a39ea187dea01bb4261e59d14f5f52552", null ],
       [ "getInsideBox", "namespaceGeometry.html#a1c4b24da05cd6397cdf413095aaa8e09", null ],

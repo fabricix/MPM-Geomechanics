@@ -16,7 +16,7 @@ var searchData=
   ['addmomentum_13',['addMomentum',['../classNode.html#ae77b0da9a154817cefbc5abeb916b2b9',1,'Node']]],
   ['addmomentumfluid_14',['addMomentumFluid',['../classNode.html#a1c9442fd5fde01803a0a13aa965785b1',1,'Node::addMomentumFluid()'],['../classNodeMixture.html#a81ce62f4ebbd0cbe14280449b858c03f',1,'NodeMixture::addMomentumFluid()']]],
   ['addplasticstrain_15',['addPlasticStrain',['../classParticle.html#a49b197c3a37ad792289581d13f99bf1c',1,'Particle']]],
-  ['apply_16',['apply',['../classTerrainContact.html#a2e453e1e74221e486103e8df6aa66ef3',1,'TerrainContact']]],
+  ['apply_16',['apply',['../classTerrainContact.html#a2e453e1e74221e486103e8df6aa66ef3',1,'TerrainContact::apply()'],['../namespaceExcavation.html#ac6e4506e161a20fcf23acaad8a9f0a3f',1,'Excavation::apply()']]],
   ['applyseismicvelocitymarkedstlnodes_17',['applySeismicVelocityMarkedSTLNodes',['../namespaceSeismic.html#a4aed6a906097df08e741f79131f86f12',1,'Seismic']]],
   ['applyvelocitycontactcorrection_18',['applyVelocityContactCorrection',['../classContactManager.html#a5275ee89623c1b260cf57551d862d6aa',1,'ContactManager']]],
   ['are_20placed_20in_20the_20body_19',['How the material points are placed in the body',['../classBodyPolygon.html#autotoc_md46',1,'']]]
