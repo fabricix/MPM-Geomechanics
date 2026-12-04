@@ -461,19 +461,12 @@ void MPM::createModel() {
 			};
 			if (ModelSetup::getInterpolationFunction() != ModelSetup::GIMP)
 				reject("Refined mesh simulation currently supports GIMP interpolation only");
-			if (ModelSetup::getTwoPhaseActive())
-				reject("Refined mesh simulation currently supports one phase only");
 			if (Input::getSeismicAnalysisInfo().isActive)
 				reject("Seismic analysis is not yet supported in refined mesh simulations");
-			if (Input::getHydroMechCouplingEnabled())
-				reject("Hydromechanical coupling is not yet supported in refined mesh simulations");
 			if (Input::getDampingType() != ModelSetup::UNDAMPED)
 				reject("Damping is not yet supported in refined mesh simulations");
 			if (requested("nodal_point_load"))
 				reject("Point loads are not yet supported in refined mesh simulations");
-			if (requested("prescribed_pressure_box") || requested("initial_pressure_box") ||
-				requested("initial_pressure_material") || requested("pressure_force_box"))
-				reject("Pore pressure conditions are not yet supported in refined mesh simulations");
 		}
 
 		// configures the seismic analysis
