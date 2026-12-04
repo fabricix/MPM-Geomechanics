@@ -14,6 +14,7 @@
 #include "Energy.h"
 #include "DynamicRelaxation.h"
 #include "Seismic.h"
+#include "Excavation.h"
 #include "Loads.h"
 
 #include <iostream>
@@ -1156,6 +1157,7 @@ namespace Output{
 			std::cout << "   Damping : Undamped" << std::endl; 
 		}
 
+		
 		if (ModelSetup::getSaveState()) {
 			std::cout << "Save state : Enabled" << std::endl;
 		}
@@ -1175,7 +1177,9 @@ namespace Output{
 				std::cout << "Real dist. : False" << std::endl;
 			}
 		}
-
+		if (Excavation::hasScheduledExcavations()) {
+			std::cout << "Excavation : Enabled" << std::endl;
+		}
 		// init simulation process
 		std::cout << "\n";
 		std::cout << "[Simulation]\n";

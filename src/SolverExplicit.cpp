@@ -12,6 +12,7 @@
 #include "TerrainContact.h"
 #include "Seismic.h"
 #include "ContactManager.h"
+#include "Excavation.h"
 
 SolverExplicit::SolverExplicit() : Solver() {}
 
@@ -29,6 +30,9 @@ void SolverExplicit::Solve()
 	int loopCounter = 0;
 	ModelSetup::setLoopCounter(loopCounter);
 
+	// Apply excavation for initial conditions
+	Excavation::apply(0.0);
+
 	// Write initial particles and grid states
 	Output::writeInitialState(bodies, iTime, mesh, terrainContact);
 
@@ -38,6 +42,9 @@ void SolverExplicit::Solve()
 		// Increment loop counter
 		loopCounter = ModelSetup::incrementLoopCounter();
         Loads::resetPrescribedVelocityReactions();
+
+		// Apply excavation for the current time step
+		Excavation::apply(iTime);
 
 		// Update contribution nodes
 		Update::contributionNodes(mesh, particles);
