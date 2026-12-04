@@ -120,3 +120,17 @@ The way to contribution is to clone the repo and submit pull requests from your 
 This simulator is provided for academic and research purposes. It is distributed "as is", without any warranties of any kind, express or implied, including but not limited to warranties of merchantability or fitness for a particular purpose.
 
 The use of this simulator and the interpretation of its results are the **sole responsibility of the user**. The developers and the affiliated institution shall not be held liable for any direct or indirect damages, economic losses, or consequences resulting from the use of this software.
+
+## Citation
+
+If you use MPM-Geomechanics in your research or engineering projects, please cite it using the following BibTeX entry:
+
+```bibtex
+@software{Fernandez_MPM-Geomechanics_2026,
+  author       = {Fernández, Fabricio and Peres, Matheus and Molina Villablanca, Ignacio},
+  title        = {{MPM-Geomechanics}},
+  version      = {1.4.0},
+  year         = {2026},
+  month        = dec,
+  url          = {[https://github.com/fabricix/MPM-Geomechanics](https://github.com/fabricix/MPM-Geomechanics)}
+}

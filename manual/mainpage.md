@@ -18,3 +18,25 @@ An open-source implementation of the material point method designed to simulate 
 * @subpage theory
 * @subpage user_guide
 * @subpage verification
+
+## Authors and contributors {#authors}
+
+* **Fabricio Fernández** ([@fabricix](https://github.com/fabricix))
+* **Matheus Peres** ([@Matheuslp](https://github.com/Matheuslp))
+* **Ignacio Molina Villablanca** [@MolodyGs](https://github.com/MolodyGs)
+
+## Citation
+
+If you use MPM-Geomechanics in your research or engineering projects, please cite it using the following BibTeX entry:
+
+```bibtex
+@software{Fernandez_MPM-Geomechanics_2026,
+  author       = {Fernández, Fabricio and Peres, Matheus and Molina Villablanca, Ignacio},
+  title        = {{MPM-Geomechanics}},
+  note         = {Open-source 3D Material Point Method Simulator for Geomechanics},
+  version      = {1.4.0},
+  year         = {2026},
+  month        = dec,
+  url          = {https://github.com/fabricix/MPM-Geomechanics}
+}
+```
