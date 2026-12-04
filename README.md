@@ -73,8 +73,6 @@ For more details of this simulation see the input file [excavation.json](https:/
 
 ### Exponential softening model to simulate fracturing process in rock
 
-#### Example 1:
-
 Fracturing induced by exponential softening over the tensile strength. The yellow body is subjected to an initial velocity. The withe body is elastic.
 
 <img src="/examples/exponential-softening/exponential-softening-test.gif" alt="Exponential softening fracture test" width="640">
@@ -82,9 +80,7 @@ An elasto-plastic body impacts over an elastic body. The exponential softening u
 
 See [exponential-softening.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/tests/exponential-softening/exponential-softening.json) input file for simulation details.
 
-#### Example 2
-
-In this example is tested the refinement mesh behavior. The fixed (left-bottom) and free boundary (right-up) conditions are tested too.
+In the next example we tested the refinement mesh behavior. The fixed (left-bottom) and free boundary (right-up) conditions are tested too.
 
 <img src="/examples/exponential-softening/refined%20mesh%20test/exponential-softening-refined.gif" alt="Refined mesh exponential softening test" width="640">
 
