@@ -1,4 +1,4 @@
-# User guide {#userguide}
+# User guide {#user_guide}
 
 This guide covers the repository organization, software dependencies, compilation workflow, and simulation execution:
 
@@ -50,7 +50,7 @@ sudo apt install git gh python3 python3-pip cmake build-essential
 
 ## Documentation {#sec_code_documentation}
 
-The doccumentation is generated using Doxygen. To build the HTML documentation locally from the repository root:
+The documentation is generated using Doxygen. To build the HTML documentation locally from the repository root:
 
 ```bash
 doxygen Doxyfile
