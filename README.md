@@ -21,27 +21,6 @@ MPM-Geomechanics is a program that allows us to model the behavior of geo-materi
 
 The objective of this repository is to provide a platform for developing the MPM for the study of geomechanical problems involving large deformations and distortions.
 
-## Collaboration
-
-If you are interested to collaborate with this project, please contact to contact@mpmgeomechanics.com. There are several topics for developing in this project, here there are a few of them:
-
-- Advanced unsaturated constitutive model for clay and sand (CASM-X) [(Bui et al.,2008)](https://doi.org/10.1002/nag.688)
-- Contact method for large terrain models using STL meshes [(Zhang et al., 2023)](https://www.sciencedirect.com/science/article/abs/pii/S0266352X23001684) :white_check_mark:
-- Penalty method for avoiding any penetration in STL meshes :white_check_mark:
-- One direction hydro-mechanical coupling :white_check_mark:
-- Explicit fully hydro-mechanical coupling :white_check_mark: [(Liu et al., 2017)](https://doi.org/10.1016/j.powtec.2017.02.022
-)
-- Axisymmetric formulation [(Nairn & Guilkey, 2015)](https://www.cof.orst.edu/cof/wse/faculty/Nairn/papers/AxisymGIMP.pdf)
-- Implicit [(Nair & Roy, 2012)](https://doi.org/10.1080/15376494.2010.550082) and semi-implicit [(Kularathna et al., 2021)](https://doi.org/10.1002/nag.3207) time integration
-- Convected particle domain interpolation [(Sadeghirad et al., 2011)](https://onlinelibrary.wiley.com/doi/10.1002/nme.3110)
-- Thermo-mechanics formulation [(Zhan et al., 2024)](https://ui.adsabs.harvard.edu/link_gateway/2024CGeot.17006313Z/doi:10.1016/j.compgeo.2024.106313)
-- Update stress schemes USF :construction:, USL :white_check_mark: and MUSL :white_check_mark: [(Buzzi et al., 2008)](https://www.newcastle.edu.au/__data/assets/pdf_file/0015/22236/Caveats-on-the-implementation-of-the-generalized-material-point-method.pdf)
-- Damage constitutive models [(Homel & Herbold, 2016)](https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.5317)
-- Viscous constitutive models
-- Critical state constitutive models [(Sheng et al., 2000)](https://www.newcastle.edu.au/__data/assets/pdf_file/0015/22560/45_Aspects-of-finite-element-implementation-of-critical-state-models.pdf)
-- MPI implementation for process optimization [(Ku & Kim, 2023)](https://doi.org/10.1007/s40571-022-00480-y)
-- ...
-
 ## Program features
 
 The main features of the program in the actuality are:
@@ -94,8 +73,6 @@ For more details of this simulation see the input file [excavation.json](https:/
 
 ### Exponential softening model to simulate fracturing process in rock
 
-#### Example 1:
-
 Fracturing induced by exponential softening over the tensile strength. The yellow body is subjected to an initial velocity. The withe body is elastic.
 
 <img src="/examples/exponential-softening/exponential-softening-test.gif" alt="Exponential softening fracture test" width="640">
@@ -103,9 +80,7 @@ An elasto-plastic body impacts over an elastic body. The exponential softening u
 
 See [exponential-softening.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/tests/exponential-softening/exponential-softening.json) input file for simulation details.
 
-#### Example 2
-
-In this example is tested the refinement mesh behavior. The fixed (left-bottom) and free boundary (right-up) conditions are tested too.
+In the next example we tested the refinement mesh behavior. The fixed (left-bottom) and free boundary (right-up) conditions are tested too.
 
 <img src="/examples/exponential-softening/refined%20mesh%20test/exponential-softening-refined.gif" alt="Refined mesh exponential softening test" width="640">
 
@@ -114,6 +89,25 @@ See [exponential-softening-refined.json](/examples/exponential-softening/refined
 ## Contributing
 
 The way to contribution is to clone the repo and submit pull requests from your branches. If you are an external contributor, please fork the repository and submit a pull request from your fork.
+
+If you are interested to collaborate with this project, please contact to contact@mpmgeomechanics.com. There are relevant topics for developing, here there are a few of them:
+
+- Advanced unsaturated constitutive model for clay and sand (CASM-X) [(Bui et al.,2008)](https://doi.org/10.1002/nag.688)
+- Contact method for large terrain models using STL meshes [(Zhang et al., 2023)](https://www.sciencedirect.com/science/article/abs/pii/S0266352X23001684) :white_check_mark:
+- Penalty method for avoiding any penetration in STL meshes :white_check_mark:
+- One direction hydro-mechanical coupling :white_check_mark:
+- Explicit fully hydro-mechanical coupling :white_check_mark: [(Liu et al., 2017)](https://doi.org/10.1016/j.powtec.2017.02.022
+)
+- Axisymmetric formulation [(Nairn & Guilkey, 2015)](https://www.cof.orst.edu/cof/wse/faculty/Nairn/papers/AxisymGIMP.pdf)
+- Implicit [(Nair & Roy, 2012)](https://doi.org/10.1080/15376494.2010.550082) and semi-implicit [(Kularathna et al., 2021)](https://doi.org/10.1002/nag.3207) time integration
+- Convected particle domain interpolation [(Sadeghirad et al., 2011)](https://onlinelibrary.wiley.com/doi/10.1002/nme.3110)
+- Thermo-mechanics formulation [(Zhan et al., 2024)](https://ui.adsabs.harvard.edu/link_gateway/2024CGeot.17006313Z/doi:10.1016/j.compgeo.2024.106313)
+- Update stress schemes USF :construction:, USL :white_check_mark: and MUSL :white_check_mark: [(Buzzi et al., 2008)](https://www.newcastle.edu.au/__data/assets/pdf_file/0015/22236/Caveats-on-the-implementation-of-the-generalized-material-point-method.pdf)
+- Damage constitutive models [(Homel & Herbold, 2016)](https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.5317)
+- Viscous constitutive models
+- Critical state constitutive models [(Sheng et al., 2000)](https://www.newcastle.edu.au/__data/assets/pdf_file/0015/22560/45_Aspects-of-finite-element-implementation-of-critical-state-models.pdf)
+- MPI implementation for process optimization [(Ku & Kim, 2023)](https://doi.org/10.1007/s40571-022-00480-y)
+- ...
 
 ## Disclaimer of Liability
 
