@@ -1,13 +1,13 @@
-# Code Testing and Benchmarking {#verification}
+# Verification problems {#verification}
 
-This section documents the verification and benchmarking suite used to validate the numerical accuracy, stability, and physical consistency of **MPM-Geomechanics** against analytical solutions and reference problems.
+This section documents a serie of verification problems. The objective is to validate same specyfic features
 
 * @ref material_contact_test
 * @ref base_acceleration_test
 
 ---
 
-## Material Contact Verification {#material_contact_test}
+## Material contact {#material_contact_test}
 
 ### Block sliding on an inclined plane
 
@@ -29,7 +29,7 @@ The analytical solution for tangential displacement is:
 
 @image html results-contact-verification.png "Material contact verification" width=350px
 
-### Multi-Block Sliding
+### Multi block sliding
 
 **Setup**
   
@@ -39,7 +39,7 @@ Two blocks (\f$5 \times 10 \times 5\text{ m}\f$) slide simultaneously on the sam
 
 @image html results-multi-material-contact-verification.png "Multi contact verification" width=350px
 
-### Falling Blocks Impact for Real Distance Correction
+### Contact detection and distance correction
 
 **Setup**
  
@@ -51,7 +51,7 @@ Omitting the real-distance correction triggers premature contact when the gap eq
 
 @image html results-real-distance-correction-verification.png "Displacement comparison for interpenetration using real distance correction." width=350px
 
-## Base Acceleration Verification {#base_acceleration_test}
+## Base acceleration verification {#base_acceleration_test}
 
 ### Problem Description
 This verification test evaluates the implementation of dynamic seismic boundary conditions in **MPM-Geomechanics** by subjecting a 1D/3D elastic soil column to a prescribed base acceleration time history.
