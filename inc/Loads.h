@@ -50,6 +50,8 @@ namespace Loads {
         Vector3d pointP1; //!< left lower point of the box
         Vector3d pointP2; //!< right upper point of the box
         Vector3d load; //!< load to be distributed in particles inside the box
+        int surfaceAxis = -1; //!< Coordinate axis of the loaded surface, or -1 for the legacy distribution.
+        int surfaceSide = 0; //!< Outward direction along surfaceAxis (-1 or +1).
     };
 
     /// \struct NodalPointLoad
@@ -118,7 +120,7 @@ namespace Loads {
     /// \brief Configure distributed load in particles inside of a box
     /// \param[in] bodies A list containing Body pointers 
     /// \param[in] loads A list containing loads to be applied
-    void setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistributedBox> loads);
+    void setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistributedBox> loads, bool refinedMesh);
 
     /// \brief Configure prescribed pore pressure in particles inside of a box
     /// \param[in] bodies A list containing Body pointers 

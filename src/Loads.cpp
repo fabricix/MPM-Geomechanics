@@ -9,6 +9,7 @@
 #include <cmath>
 #include <algorithm>
 #include <stdexcept>
+#include <limits>
 
 namespace Loads 
 {
@@ -73,11 +74,79 @@ void Loads::setGravity(vector<Body*>& bodies) {
 	}
 }
 
-void Loads::setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistributedBox> loads) {
+void Loads::setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistributedBox> loads, bool refinedMesh) {
 
 	// for each load box
 	for (size_t iload = 0; iload < loads.size(); ++iload)
 	{
+		const auto& load = loads.at(iload);
+		if (refinedMesh && load.surfaceAxis < 0) {
+			Warning::printMessage("A distributed load on a refined mesh requires surface_normal (+x, -x, +y, -y, +z or -z)");
+			throw 0;
+		}
+		if (load.surfaceAxis >= 0) {
+			struct Patch { Particle* particle; double x0, x1, y0, y1, face; };
+			vector<Patch> selected;
+			const int axis = load.surfaceAxis;
+			const int x = (axis + 1) % 3, y = (axis + 2) % 3;
+			double outerFace = -std::numeric_limits<double>::infinity();
+			double scale = 1.0;
+			for (Body* body : bodies) for (Particle* particle : *body->getParticles()) {
+				const Vector3d& p = particle->getPosition();
+				if (!Geometry::getInsideBox(load.pointP1, load.pointP2, p)) continue;
+				const Vector3d& size = particle->getSize();
+				if (!size.allFinite() || (size.array() <= 0).any() || !p.allFinite()) {
+					Warning::printMessage("Invalid particle dimensions for a surface distributed load");
+					throw 0;
+				}
+				const double face = load.surfaceSide * p[axis] + size[axis] / 2.0;
+				selected.push_back({particle, p[x]-size[x]/2, p[x]+size[x]/2,
+					p[y]-size[y]/2, p[y]+size[y]/2, face});
+				outerFace = std::max(outerFace, face);
+				scale = std::max(scale, p.cwiseAbs().maxCoeff() + size.maxCoeff());
+			}
+			if (selected.empty()) {
+				Warning::printMessage("Surface distributed load selects no particles");
+				throw 0;
+			}
+			const double tolerance = 1e-10 * scale;
+			vector<Patch> surface;
+			for (const Patch& p : selected) if (outerFace - p.face <= tolerance) surface.push_back(p);
+			std::sort(surface.begin(), surface.end(), [](const Patch& a, const Patch& b) { return a.x0 < b.x0; });
+			double maxWidth = 0;
+			for (const Patch& p : surface) maxWidth = std::max(maxWidth, p.x1-p.x0);
+			// A projected area must belong to exactly one outer particle. This also
+			// rejects nonplanar surfaces that a single planar load cannot represent.
+			for (const Patch& p : selected) {
+				double covered = 0;
+				const auto first = std::lower_bound(surface.begin(), surface.end(), p.x0-maxWidth-tolerance,
+					[](const Patch& s, double x0) { return s.x0 < x0; });
+				for (auto it = first; it != surface.end(); ++it) {
+					const Patch& s = *it;
+					if (s.x0 >= p.x1 - tolerance) break;
+					if (s.x1 <= p.x0 + tolerance) continue;
+					const double dx = std::max(0.0, std::min(p.x1, s.x1) - std::max(p.x0, s.x0));
+					const double dy = std::max(0.0, std::min(p.y1, s.y1) - std::max(p.y0, s.y0));
+					covered += dx * dy;
+				}
+				const double area = (p.x1-p.x0)*(p.y1-p.y0);
+				if (std::abs(covered-area) > 1e-8*area + tolerance*tolerance) {
+					Warning::printMessage("Surface distributed load requires a planar, nonoverlapping outer particle layer covering the selected particles");
+					throw 0;
+				}
+			}
+			double totalArea = 0;
+			for (const Patch& p : surface) totalArea += (p.x1-p.x0)*(p.y1-p.y0);
+			if (!std::isfinite(totalArea) || totalArea <= 0) {
+				Warning::printMessage("Invalid surface area for distributed load");
+				throw 0;
+			}
+			for (const Patch& p : surface) {
+				const double area = (p.x1-p.x0)*(p.y1-p.y0);
+				p.particle->addExternalForce(load.load * (area / totalArea));
+			}
+			continue;
+		}
 		// get total particle in the box 
 		int totalParticles = 0;
 		for (size_t ibody = 0; ibody < bodies.size(); ++ibody){

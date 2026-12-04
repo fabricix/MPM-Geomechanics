@@ -335,7 +335,7 @@ void MPM::setupLoads() {
 	Loads::setGravity(bodies);
 
 	// set external forces in particles
-	Loads::setLoadDistributedBox(bodies, Input::getLoadDistributedBox());
+	Loads::setLoadDistributedBox(bodies, Input::getLoadDistributedBox(), mesh.isRefined());
 
 	// set nodal loads
 	Loads::configureNodalPointLoads(&mesh);
@@ -469,10 +469,8 @@ void MPM::createModel() {
 				reject("Hydromechanical coupling is not yet supported in refined mesh simulations");
 			if (Input::getDampingType() != ModelSetup::UNDAMPED)
 				reject("Damping is not yet supported in refined mesh simulations");
-			if (Input::getLoadState() || Input::getSaveState())
-				reject("Loading or saving particle state is not yet supported in refined mesh simulations");
-			if (requested("nodal_point_load") || requested("load_distributed_box") || requested("prescribed_velocity"))
-				reject("Point loads, distributed box loads and prescribed velocity are not yet supported in refined mesh simulations");
+			if (requested("nodal_point_load"))
+				reject("Point loads are not yet supported in refined mesh simulations");
 			if (requested("prescribed_pressure_box") || requested("initial_pressure_box") ||
 				requested("initial_pressure_material") || requested("pressure_force_box"))
 				reject("Pore pressure conditions are not yet supported in refined mesh simulations");

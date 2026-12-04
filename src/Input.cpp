@@ -1687,6 +1687,21 @@ vector<Loads::LoadDistributedBox> Input::getLoadDistributedBox() {
 			for(it = inputFile[key].begin(); it!=inputFile[key].end();it++) {
 
 				Loads::LoadDistributedBox iload;
+				if (it.value().contains("surface_normal")) {
+					const auto& normal = it.value().at("surface_normal");
+					if (!normal.is_string()) {
+						Warning::printMessage("load_distributed_box surface_normal must be +x, -x, +y, -y, +z or -z");
+						throw 0;
+					}
+					const string direction = normal.get<string>();
+					if (direction.size() != 2 || (direction[0] != '+' && direction[0] != '-') ||
+						(direction[1] != 'x' && direction[1] != 'y' && direction[1] != 'z')) {
+						Warning::printMessage("load_distributed_box surface_normal must be +x, -x, +y, -y, +z or -z");
+						throw 0;
+					}
+					iload.surfaceAxis = direction[1] - 'x';
+					iload.surfaceSide = direction[0] == '+' ? 1 : -1;
+				}
 
 				Vector3d p1(0,0,0), p2(0,0,0), load(0,0,0); 
 				
