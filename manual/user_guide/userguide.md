@@ -1,4 +1,4 @@
-# User Guide and Project Structure {#user_guide_overview}
+# User Guide and Project Structure {#userguide}
 
 This guide covers the repository organization, software dependencies, compilation workflow, and simulation execution parameters for **MPM-Geomechanics**.
 

@@ -1,18 +1,18 @@
-# Theory and Formulation {#theory_overview}
+# Theory and Formulation {#theory}
 
 This section describes the mathematical foundations, spatial discretization, and time-integration schemes implemented in **MPM-Geomechanics**.
 
-* @ref mpm_intro
-* @ref mpm_formulation
-* @ref mpm_integration
-* @ref standard_mpm_formulation
-* @ref gimp_formulation
-* @ref mpm_integration
-* @ref mpm_damping
+* @ref introduction
+* @ref formulation
+* @ref standard_linear
+* @ref generalized_gimp
+* @ref time_integration
+* @ref numerical_damping
+* @ref material_contact
   
 ---
   
-## Introduction to the Material Point Method (MPM) {#mpm_intro}
+## Introduction to the Material Point Method (MPM) {#introduction}
 
 The Material Point Method (MPM) is a particle-based, meshfree numerical method well-suited for geomechanics problems involving large deformations, history-dependent materials, and multi-body contact.
 
@@ -24,7 +24,7 @@ A computational MPM cycle consists in a) interpolate values from particles to no
 
 ---
 
-## MPM Formulation {#mpm_formulation}
+## MPM Formulation {#formulation}
 
 The MPM formulation is based on the weak form of motion equations and hybrid Lagrangian-Eulerian interpolation scheme for solving equations.
 
@@ -40,7 +40,7 @@ where \f$\sigma_{ij}\f$ is the Cauchy stress tensor, \f$\rho\f$ is the mass dens
 
 where \f$t_i\f$ represents external tractions acting on boundary \f$\Gamma\f$.
 
-## Standard Linear MPM Formulation (sMPM) {#standard_mpm_formulation}
+## Standard Linear MPM Formulation (sMPM) {#standard_linear}
 
 In the standard Material Point Method (sMPM), the continuum domain is discretized into a set of Lagrangian material points (particles) carrying mass \f$m_p\f$, volume \f$V_p\f$, velocity \f$\mathbf{v}_p\f$, and Cauchy stress \f$\boldsymbol{\sigma}_p\f$, while the equations of motion are solved on a background Eulerian grid.
 
@@ -96,7 +96,7 @@ v_{ip}^{n+1} = v_{ip}^n + \Delta t \sum_I a_{iI}^n N_I(\mathbf{x}_p^n), \quad \m
 
 ---
 
-## Generalized Interpolation Material Point Method -- GIMP {#gimp_formulation}
+## Generalized Interpolation Material Point Method -- GIMP {#generalized_gimp}
 
 In the GIMP formulation any spatial field \f$f(x_i)\f$ is approximated using the values stored at the particles \f$f_p\f$ and the particle characteristic function \f$\chi_p(x_i)\f$:
 
@@ -121,7 +121,7 @@ In the contiguous particle GIMP (**cpGIMP**) approach, \f$\chi_p\f$ is a step fu
 
 with relative coordinates \f$\xi = x_p - x_I\f$, \f$\eta = y_p - y_I\f$, and \f$\zeta = z_p - z_I\f$.
 
-## Time Integration {#mpm_integration}
+## Time Integration {#time_integration}
 
 This section describes explicit time integration for motion equation.
 
@@ -160,7 +160,7 @@ Within each time step \f$\Delta t\f$, the explicit algorithm executes the follow
 
 ---
 
-## Numerical Damping {#mpm_damping}
+## Numerical Damping {#numerical_damping}
 
 To dissipate non-physical numerical oscillations or achieve static equilibrium in dynamic simulations, **MPM-Geomechanics** incorporates numerical damping mechanisms (such as local non-viscous damping and kinetic damping) applied directly to the nodal equations of motion.
 
@@ -215,7 +215,7 @@ Within each time step \f$t^n\f$, the `DynamicRelaxation::setStaticSolution` rout
 
 ---
 
-## Slave-Master Velocity Contact Formulation {#mpm_material_contact}
+## Slave-Master Velocity Contact Formulation {#material_contact}
 
 In the Slave-Master contact approach implemented in **MPM-Geomechanics**, two separate nodal velocity fields are maintained at grid node \f$I\f$: one for the master body (\f$v_{iI}^{M}\f$) and one for the slave body (\f$v_{iI}^{S}\f$).
 

@@ -12,6 +12,6 @@ An open-source implementation of the Material Point Method (MPM) designed to sim
 * Coupled hydro-mechanical formulation
  
 ### Manual Structure
-* @subpage theory_overview
-* @subpage user_guide_overview
-* @subpage verification_overview
+* @subpage theory
+* @subpage userguide
+* @subpage verification
