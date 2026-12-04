@@ -14,6 +14,7 @@
 #include "Energy.h"
 #include "DynamicRelaxation.h"
 #include "Seismic.h"
+#include "Loads.h"
 
 #include <iostream>
 using std::cout;
@@ -31,6 +32,8 @@ using std::ofstream;
 using std::fixed;
 using std::scientific;
 using std::setw;
+
+#include <algorithm>
 
 #include <vector>
 #include <Materials/MohrCoulomb.h>
@@ -733,6 +736,21 @@ namespace Output{
 			gridFile << "</DataArray>\n";
 		}
 
+        if (isGridFieldRequired("prescribed_velocity_reaction")) {
+            const auto& conditions = Loads::getPrescribedVelocities();
+            for (size_t conditionIndex = 0; conditionIndex < conditions.size(); ++conditionIndex) {
+                gridFile << "<DataArray type=\"Float64\" NumberOfComponents=\"3\" Name=\"prescribed_velocity_reaction_"
+                         << conditionIndex + 1 << "\" Format=\"ascii\">\n";
+                const auto& reactions = conditions[conditionIndex].nodalReactionForces;
+                for (int i = 0; i < nPoints; ++i) {
+                    const auto reaction = reactions.find(inodes->at(i)->getId());
+                    const Vector3d force = reaction == reactions.end() ? Vector3d::Zero().eval() : reaction->second;
+                    gridFile << scientific << force[0] << ' ' << force[1] << ' ' << force[2] << '\n';
+                }
+                gridFile << "</DataArray>\n";
+            }
+        }
+
 		if (isGridFieldRequired("contact_force")) {
 
 			// nodal mass unit vector
@@ -1063,7 +1081,7 @@ namespace Output{
 		std::cout << "] " << int(progress * 100.0) << " %\r";
 		std::cout.flush();
 	}
-
+	
 	void welcomeScreen() {
 
 		// common format
@@ -1085,6 +1103,7 @@ namespace Output{
 		cout<<"|"<<right<<setw(50)<<programDescription<<setw(5)<<right<<"|\n";
 		cout<<"|"+hSpaces+"|"<<"\n";
 		cout<<left<<" "<<setw(width)<<hLines<<"\n";
+		cout << "\n[Model info]\n";
 	}
 
 	void farewellScreen() {
@@ -1095,14 +1114,20 @@ namespace Output{
 
 	void updateTerminal(double itime)
 	{
-		std::cout <<"Time: "<< std::setw(8) << std::scientific << std::setprecision(4) << itime << " s, ";
-		std::cout << "Energy: " << std::setw(8) << std::scientific << std::setprecision(4) << Energy::getCurrentKineticEnergy() << " J - ";
-		std::cout << std::setw(1) << std::fixed << std::setprecision(0) <<"(" << int(100 * itime / ModelSetup::getTime()) << "%) \n";
-	} 
+		const double totalTime = ModelSetup::getTime();
+		const double ratio = (totalTime > 0.0)
+			? std::clamp(itime / totalTime, 0.0, 1.0)
+			: 0.0;
+		const int progressPct = static_cast<int>(100.0 * ratio);
+		const double kineticEnergy = Energy::getCurrentKineticEnergy();
+
+		std::cout << "  [" << std::right << std::setw(3) << progressPct << " %] | "
+				<< std::scientific << std::setprecision(4) << itime << "  | "
+				<< std::scientific << std::setprecision(4) << kineticEnergy << "\n";
+	}
 
 	void printModelInfo(vector<Body*>* bodies, double itime)
 	{
-		// unused for now
 		(void)bodies;
 		(void)itime;
 
@@ -1119,8 +1144,10 @@ namespace Output{
 			std::cout << "  Coupling : Full explicit" << std::endl;
 		}
 
-		if (ModelSetup::getDampingType() == ModelSetup::DampingType::LOCAL){
-			std::cout << "   Damping : Local (" << ModelSetup::getDampingLocal() << ")" << std::endl;
+		if (ModelSetup::getDampingType() == ModelSetup::DampingType::LOCAL) {
+			std::cout << "   Damping : Local (alpha = "
+					<< std::defaultfloat << std::setprecision(4)
+					<< ModelSetup::getDampingLocal() << ")\n";
 		}
 		else if (ModelSetup::getDampingType() == ModelSetup::DampingType::KINETIC_DYNAMIC_RELAXATION){
 			std::cout << "   Damping : Kinetic" << std::endl;
@@ -1129,7 +1156,6 @@ namespace Output{
 			std::cout << "   Damping : Undamped" << std::endl; 
 		}
 
-		
 		if (ModelSetup::getSaveState()) {
 			std::cout << "Save state : Enabled" << std::endl;
 		}
@@ -1149,6 +1175,11 @@ namespace Output{
 				std::cout << "Real dist. : False" << std::endl;
 			}
 		}
+
+		// init simulation process
+		std::cout << "\n";
+		std::cout << "[Simulation]\n";
+		std::cout << " Progress | Time (s)    | Kinetic Energy (J)\n";
 	}
 
 	void initializeCSVFile(const std::string& filename) {
@@ -1238,12 +1269,28 @@ namespace Output{
 	}
 
 	void printElapsedTime() {
-		// hours to minutes and seconds
-		std::chrono::duration<double> elapsed_seconds = std::chrono::system_clock::now() - ModelSetup::getInitialSimulationTime();
-		auto hours = std::chrono::duration_cast<std::chrono::hours>(elapsed_seconds);
-		auto minutes = std::chrono::duration_cast<std::chrono::minutes>(elapsed_seconds) - hours;
-		double seconds = elapsed_seconds.count() - (hours.count() * 3600 + minutes.count() * 60);
-		std::cout << "\nElapsed time: " << hours.count() << " h, " << minutes.count() << " m, " << std::fixed << std::setprecision(2) << seconds << " s" << std::endl;
+		const std::chrono::duration<double> elapsed = std::chrono::system_clock::now() - ModelSetup::getInitialSimulationTime();
+		const double totalSeconds = elapsed.count();
+
+		const auto hours = std::chrono::duration_cast<std::chrono::hours>(elapsed);
+		const auto minutes = std::chrono::duration_cast<std::chrono::minutes>(elapsed) - hours;
+		const double seconds = totalSeconds - (hours.count() * 3600 + minutes.count() * 60);
+
+		const unsigned int totalSteps = ModelSetup::getLoopCounter();
+		const double stepsPerSec = (totalSeconds > 0.0)
+			? (static_cast<double>(totalSteps) / totalSeconds)
+			: 0.0;
+
+		std::cout << "\n[Summary]\n";
+		std::cout << std::right << std::setw(10) << "Status" << " : Completed\n";
+		std::cout << std::right << std::setw(10) << "Total time" << " : "
+		          << std::setfill('0') << std::setw(2) << hours.count() << "h "
+		          << std::setw(2) << minutes.count() << "m "
+		          << std::fixed << std::setprecision(2) << std::setw(5) << seconds << "s\n"
+		          << std::setfill(' ');
+		std::cout << std::right << std::setw(10) << "Steps/s" << " : "
+		          << std::fixed << std::setprecision(1) << stepsPerSec << "\n";
+
 		farewellScreen();
 	}
 }
