@@ -6,6 +6,7 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MPM-Geomechanics: inc Directory Reference</title>
+<link rel="icon" href="mpm-geomechanics-icon-light.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -24,15 +25,16 @@ window.MathJax = {
     processHtmlClass: 'tex2jax_process'
   },
   loader: {
-    load: ['[tex]/mathtools']
+    load: ['[tex]/ams','[tex]/mathtools','[tex]/boldsymbol']
   },
   tex: {
     macros: {},
-    packages: ['base','configmacros','mathtools']
+    packages: ['base','configmacros','ams','mathtools','boldsymbol']
   }
 };
 </script>
 <script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script type="text/javascript" src="darkmode_toggle.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -41,10 +43,11 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="mpm-geomechanics-icon-light.png"/></td>
   <td id="projectalign">
-   <div id="projectname">MPM-Geomechanics
+   <div id="projectname">MPM-Geomechanics<span id="projectnumber">&#160;v1.3</span>
    </div>
-   <div id="projectbrief">Material Point Method for simulating geo-materials under large deformation conditions</div>
+   <div id="projectbrief">Computational simulator for geomaterials under large deformation conditions using MPM</div>
   </td>
  </tr>
  </tbody>
@@ -117,32 +120,32 @@ Directory dependency graph for inc:</div>
 <area shape="poly" href="dir_000001_000000.html" alt="" coords="122,56,100,91,95,89,125,51"/>
 <area shape="rect" href="dir_000001_000000.html" title="7" alt="" coords="103,84,111,101"/>
 <area shape="rect" href="dir_508cbffc9888f29a0b75cd03909f2b66.html" title="Materials" alt="" coords="107,178,189,206"/>
-<area shape="poly" href="dir_000001_000002.html" alt="" coords="134,52,148,163,142,163,132,56"/>
-<area shape="rect" href="dir_000001_000002.html" title="3" alt="" coords="149,150,157,167"/>
+<area shape="poly" href="dir_000001_000003.html" alt="" coords="134,52,148,163,142,163,132,56"/>
+<area shape="rect" href="dir_000001_000003.html" title="3" alt="" coords="149,150,157,167"/>
 <area shape="rect" href="dir_545203c151dc83403fa84dd67015f62f.html" title="Mesh" alt="" coords="26,329,83,357"/>
-<area shape="poly" href="dir_000001_000003.html" alt="" coords="111,51,76,70,58,85,44,104,33,130,27,158,26,217,35,271,47,314,42,315,30,272,21,217,21,158,28,129,39,101,54,82,73,66,114,46"/>
-<area shape="rect" href="dir_000001_000003.html" title="11" alt="" coords="43,300,59,317"/>
+<area shape="poly" href="dir_000001_000004.html" alt="" coords="111,51,76,70,58,85,44,104,33,130,27,158,26,217,35,271,47,314,42,315,30,272,21,217,21,158,28,129,39,101,54,82,73,66,114,46"/>
+<area shape="rect" href="dir_000001_000004.html" title="11" alt="" coords="43,300,59,317"/>
 <area shape="rect" href="dir_94768b30a42d97981cb62acce7e6fa69.html" title="Particle" alt="" coords="113,254,183,281"/>
-<area shape="poly" href="dir_000001_000004.html" alt="" coords="138,51,174,129,191,152,204,177,207,192,204,207,192,227,177,245,173,241,188,224,199,205,202,192,199,179,186,155,170,131,136,57"/>
-<area shape="rect" href="dir_000001_000004.html" title="8" alt="" coords="180,239,188,256"/>
+<area shape="poly" href="dir_000001_000005.html" alt="" coords="138,51,174,129,191,152,204,177,207,192,204,207,192,227,177,245,173,241,188,224,199,205,202,192,199,179,186,155,170,131,136,57"/>
+<area shape="rect" href="dir_000001_000005.html" title="8" alt="" coords="180,239,188,256"/>
 <area shape="rect" href="dir_d51a0eb667c0c8e74878420a6ccc483d.html" title="Solver" alt="" coords="184,102,246,130"/>
-<area shape="poly" href="dir_000001_000006.html" alt="" coords="146,52,191,91,186,93,146,57"/>
-<area shape="rect" href="dir_000001_000006.html" title="2" alt="" coords="188,75,196,92"/>
-<area shape="poly" href="dir_000000_000002.html" alt="" coords="92,128,128,166,123,167,92,133"/>
-<area shape="rect" href="dir_000000_000002.html" title="1" alt="" coords="126,150,134,167"/>
-<area shape="poly" href="dir_000000_000003.html" alt="" coords="81,130,60,314,55,313,76,130"/>
-<area shape="rect" href="dir_000000_000003.html" title="1" alt="" coords="63,303,71,320"/>
-<area shape="poly" href="dir_000000_000004.html" alt="" coords="80,127,86,165,97,205,109,224,125,243,119,243,105,227,92,207,80,166,80,133"/>
-<area shape="rect" href="dir_000000_000004.html" title="1" alt="" coords="122,226,130,243"/>
-<area shape="poly" href="dir_000002_000004.html" alt="" coords="142,204,142,239,137,237,140,209"/>
-<area shape="rect" href="dir_000002_000004.html" title="2" alt="" coords="143,226,151,243"/>
-<area shape="poly" href="dir_000004_000002.html" alt="" coords="153,252,155,223,158,219,158,254"/>
-<area shape="rect" href="dir_000004_000002.html" title="1" alt="" coords="145,217,153,234"/>
-<area shape="poly" href="dir_000004_000003.html" alt="" coords="133,280,85,322,81,318,129,283"/>
-<area shape="rect" href="dir_000004_000003.html" title="1" alt="" coords="87,316,95,333"/>
+<area shape="poly" href="dir_000001_000007.html" alt="" coords="146,52,191,91,186,93,146,57"/>
+<area shape="rect" href="dir_000001_000007.html" title="2" alt="" coords="188,75,196,92"/>
+<area shape="poly" href="dir_000000_000003.html" alt="" coords="92,128,128,166,123,167,92,133"/>
+<area shape="rect" href="dir_000000_000003.html" title="1" alt="" coords="126,150,134,167"/>
+<area shape="poly" href="dir_000000_000004.html" alt="" coords="81,130,60,314,55,313,76,130"/>
+<area shape="rect" href="dir_000000_000004.html" title="1" alt="" coords="63,303,71,320"/>
+<area shape="poly" href="dir_000000_000005.html" alt="" coords="80,127,86,165,97,205,109,224,125,243,119,243,105,227,92,207,80,166,80,133"/>
+<area shape="rect" href="dir_000000_000005.html" title="1" alt="" coords="122,226,130,243"/>
+<area shape="poly" href="dir_000003_000005.html" alt="" coords="142,204,142,239,137,237,140,209"/>
+<area shape="rect" href="dir_000003_000005.html" title="2" alt="" coords="143,226,151,243"/>
+<area shape="poly" href="dir_000005_000003.html" alt="" coords="153,252,155,223,158,219,158,254"/>
+<area shape="rect" href="dir_000005_000003.html" title="1" alt="" coords="145,217,153,234"/>
+<area shape="poly" href="dir_000005_000004.html" alt="" coords="133,280,85,322,81,318,129,283"/>
+<area shape="rect" href="dir_000005_000004.html" title="1" alt="" coords="87,316,95,333"/>
 <area shape="rect" href="dir_8b6501f8d61e93aadc81d298febe161a.html" title="Shape" alt="" coords="117,329,179,357"/>
-<area shape="poly" href="dir_000004_000005.html" alt="" coords="150,280,150,315,146,313,146,284"/>
-<area shape="rect" href="dir_000004_000005.html" title="1" alt="" coords="152,302,160,319"/>
+<area shape="poly" href="dir_000005_000006.html" alt="" coords="150,280,150,315,146,313,146,284"/>
+<area shape="rect" href="dir_000005_000006.html" title="1" alt="" coords="152,302,160,319"/>
 <area shape="rect" href="dir_bfccd401955b95cf8c75461437045ac0.html" alt="" coords="16,16,256,368"/>
 </map>
 </div>

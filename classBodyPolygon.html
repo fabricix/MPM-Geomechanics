@@ -6,6 +6,7 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MPM-Geomechanics: BodyPolygon Class Reference</title>
+<link rel="icon" href="mpm-geomechanics-icon-light.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -24,15 +25,16 @@ window.MathJax = {
     processHtmlClass: 'tex2jax_process'
   },
   loader: {
-    load: ['[tex]/mathtools']
+    load: ['[tex]/ams','[tex]/mathtools','[tex]/boldsymbol']
   },
   tex: {
     macros: {},
-    packages: ['base','configmacros','mathtools']
+    packages: ['base','configmacros','ams','mathtools','boldsymbol']
   }
 };
 </script>
 <script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script type="text/javascript" src="darkmode_toggle.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -41,10 +43,11 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="mpm-geomechanics-icon-light.png"/></td>
   <td id="projectalign">
-   <div id="projectname">MPM-Geomechanics
+   <div id="projectname">MPM-Geomechanics<span id="projectnumber">&#160;v1.3</span>
    </div>
-   <div id="projectbrief">Material Point Method for simulating geo-materials under large deformation conditions</div>
+   <div id="projectbrief">Computational simulator for geomaterials under large deformation conditions using MPM</div>
   </td>
  </tr>
  </tbody>
@@ -211,23 +214,23 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Is a type of <a class="el" href="classBody.html" title="Represents a body in the space forming by a group of materials points and identified by a number.">Body</a> created by the extrusion of a 2D polygon. </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Introduction</h2>
 <p>This class allows to create a 3D body in the space by extrusion of a 2D polygon.</p>
 <p>The extrusion is performed according to a direction and to a displacement. The direction of the extrusion is represented by the <span class="tt"><a class="el" href="#a734484165b1e3c4ee93c7f2645bc8e02" title="extrude direction">extrudeDirection</a></span> attribute. The displacement of the extrusion is represented by the <span class="tt"><a class="el" href="#a4f875617a46ec15f4cb225b7b57e330c" title="extrude displacement">extrudeDisplacement</a></span> attribute. This body is fill up with particles according to a discretization parameter <span class="tt"><a class="el" href="#a115e3d227f3e53a599eafd8e3508f098" title="length of the local mesh used to create the body">distretizationLength</a></span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Extrusion direction</h2>
 <p>The extrude direction is the axis by with the polygon will be extruded.</p>
 <p>Extrusion in x Extrusion in y Extrusion in z</p>
 <p>z x y ^ ^ ^ | | | o---&gt; y o---&gt; z o---&gt; x</p>
 <p>o : is the axis pointing out of the plane</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Extrusion displacement</h2>
 <p>Is the total displacement of the polygon through the extrusion direction.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 The Discretization Length</h2>
 <p>When the particles are put in the body an auxiliary grid is used. The <span class="tt">discretizationLength</span> attribute is the dimension of a grid cell.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 How the material points are placed in the body</h2>
 <p>Once the body was created by extrusion, the material points need to be distributed inside the body. For do that the create method performs this operations:</p>
 <ol type="1">

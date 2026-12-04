@@ -5,7 +5,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MPM-Geomechanics: Main Page</title>
+<title>MPM-Geomechanics: MPM-Geomechanics</title>
+<link rel="icon" href="mpm-geomechanics-icon-light.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -24,15 +25,16 @@ window.MathJax = {
     processHtmlClass: 'tex2jax_process'
   },
   loader: {
-    load: ['[tex]/mathtools']
+    load: ['[tex]/ams','[tex]/mathtools','[tex]/boldsymbol']
   },
   tex: {
     macros: {},
-    packages: ['base','configmacros','mathtools']
+    packages: ['base','configmacros','ams','mathtools','boldsymbol']
   }
 };
 </script>
 <script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script type="text/javascript" src="darkmode_toggle.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -41,10 +43,11 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="mpm-geomechanics-icon-light.png"/></td>
   <td id="projectalign">
-   <div id="projectname">MPM-Geomechanics
+   <div id="projectname">MPM-Geomechanics<span id="projectnumber">&#160;v1.3</span>
    </div>
-   <div id="projectbrief">Material Point Method for simulating geo-materials under large deformation conditions</div>
+   <div id="projectbrief">Computational simulator for geomaterials under large deformation conditions using MPM</div>
   </td>
  </tr>
  </tbody>
@@ -104,10 +107,33 @@ $(function(){initNavTree('index.html','',''); });
 </div>
 </div>
 
-<div class="header">
-  <div class="headertitle"><div class="title">MPM-Geomechanics Documentation</div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title">MPM-Geomechanics </div></div>
 </div><!--header-->
 <div class="contents">
+<div class="textblock"><p><a class="anchor" id="mainpage"></a></p>
+<p>An open-source implementation of the material point method designed to simulate large deformations and dynamics in soils and rock mechanics.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+Code main features</h1>
+<ul>
+<li>Three-dimensional explicit dynamic formulation.</li>
+<li>Shared-memory parallelization using OpenMP.</li>
+<li>Body-based modeling with pre-defined bodies and particle lists.</li>
+<li>Constitutive models for soil and rock materials with softening/hardening behavior.</li>
+<li>Frictional contact algorithm using STL surfaces and the Slave-Master scheme.</li>
+<li><a class="el" href="namespaceSeismic.html">Seismic</a> boundary conditions.</li>
+<li>Prescribed velocity in bodies.</li>
+<li>Hydro-mechanical formulation using mixture approach.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+Manual contents</h1>
+<ul>
+<li><a class="el" href="theory.html">Theory and formulation</a></li>
+<li><a class="el" href="user_guide.html">User guide</a></li>
+<li><a class="el" href="verification.html">Verification problems</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->
