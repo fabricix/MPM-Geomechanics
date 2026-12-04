@@ -1,8 +1,8 @@
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="manual/mpmgeomechanics-icon-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="manual/mpmgeomechanics-icon-light.png">
-    <img alt="MPM-Geomechanics icon" src="manual/mpmgeomechanics-icon-light.png" width="45" style="vertical-align: middle; margin-bottom: 4px; margin-right: 8px;">
+    <source media="(prefers-color-scheme: dark)" srcset="manual/figures/mpm-geomechanics-icon-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="manual/figures/mpm-geomechanics-icon-light.png">
+    <img alt="MPM-Geomechanics icon" src="manual/figures/mpm-geomechanics-icon-light.png" width="45" style="vertical-align: middle; margin-bottom: 4px; margin-right: 8px;">
   </picture>
   MPM-Geomechanics
 </h1>
