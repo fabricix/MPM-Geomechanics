@@ -1,8 +1,8 @@
 var searchData=
 [
   ['base_20acceleration_20verification_0',['Base acceleration verification',['../verification.html#base_acceleration_test',1,'']]],
-  ['block_20sliding_1',['Multi block sliding',['../verification.html#autotoc_md74',1,'']]],
-  ['block_20sliding_20on_20an_20inclined_20plane_2',['Block sliding on an inclined plane',['../verification.html#autotoc_md73',1,'']]],
+  ['block_20sliding_1',['Multi block sliding',['../verification.html#autotoc_md75',1,'']]],
+  ['block_20sliding_20on_20an_20inclined_20plane_2',['Block sliding on an inclined plane',['../verification.html#autotoc_md74',1,'']]],
   ['bodies_3',['Bodies',['../namespaceInput.html#autotoc_md10',1,'']]],
   ['bodies_4',['bodies',['../classMPM.html#aa6a0e2948d663892851627f0cc52f2dd',1,'MPM::bodies'],['../classSolver.html#ae69d529fe554b2ca852ce3dfeb79315b',1,'Solver::bodies']]],
   ['body_5',['Body',['../classBody.html',1,'Body'],['../classBody.html#a7727b0d8c998bbc2942e4c802e31e2eb',1,'Body::Body()']]],

@@ -1,8 +1,8 @@
 var searchData=
 [
   ['base_20acceleration_20verification_0',['Base acceleration verification',['../verification.html#base_acceleration_test',1,'']]],
-  ['block_20sliding_1',['Multi block sliding',['../verification.html#autotoc_md74',1,'']]],
-  ['block_20sliding_20on_20an_20inclined_20plane_2',['Block sliding on an inclined plane',['../verification.html#autotoc_md73',1,'']]],
+  ['block_20sliding_1',['Multi block sliding',['../verification.html#autotoc_md75',1,'']]],
+  ['block_20sliding_20on_20an_20inclined_20plane_2',['Block sliding on an inclined plane',['../verification.html#autotoc_md74',1,'']]],
   ['bodies_3',['Bodies',['../namespaceInput.html#autotoc_md10',1,'']]],
   ['body_4',['How the material points are placed in the body',['../classBodyPolygon.html#autotoc_md6',1,'']]],
   ['body_20defined_20by_20particles_5',['Example of Body defined by particles',['../namespaceInput.html#autotoc_md12',1,'']]],

@@ -27,16 +27,18 @@ var NAVTREE =
   [ "MPM-Geomechanics", "index.html", [
     [ "Code main features", "index.html#autotoc_md49", null ],
     [ "Manual contents", "index.html#autotoc_md50", null ],
+    [ "Authors and contributors", "index.html#authors", null ],
+    [ "Citation", "index.html#autotoc_md51", null ],
     [ "Theory and formulation", "theory.html", [
       [ "Introduction to the material point method", "theory.html#sec_introduction", null ],
       [ "MPM formulation", "theory.html#sec_formulation", [
-        [ "Motion Equation and Weak Form", "theory.html#autotoc_md53", null ],
+        [ "Motion Equation and Weak Form", "theory.html#autotoc_md54", null ],
         [ "Linear interpolation formulation", "theory.html#sec_standard_linear", null ],
-        [ "Discrete Nodal Equations of Motion", "theory.html#autotoc_md54", null ],
-        [ "Grid-to-Particle Kinematics &amp; Strain Rate", "theory.html#autotoc_md55", null ],
+        [ "Discrete Nodal Equations of Motion", "theory.html#autotoc_md55", null ],
+        [ "Grid-to-Particle Kinematics &amp; Strain Rate", "theory.html#autotoc_md56", null ],
         [ "Generalized interpolation formulation", "theory.html#sec_generalized_gimp", null ],
         [ "Explicit central difference method for time integracion", "theory.html#sec_central_diff_time_integration", null ],
-        [ "Stability requirement and CFL condition", "theory.html#autotoc_md56", null ],
+        [ "Stability requirement and CFL condition", "theory.html#autotoc_md57", null ],
         [ "MPM computational cycle", "theory.html#mpm_explicit_algorithm", null ]
       ] ],
       [ "Numerical damping", "theory.html#sec_numerical_damping", [
@@ -44,19 +46,19 @@ var NAVTREE =
         [ "Kinetic damping with dynamic relaxation", "theory.html#kinetic_damping", null ]
       ] ],
       [ "Material contact formulation", "theory.html#sec_material_contact", [
-        [ "Contact detection and real distance correction", "theory.html#autotoc_md60", null ],
-        [ "Contact forces", "theory.html#autotoc_md61", null ]
+        [ "Contact detection and real distance correction", "theory.html#autotoc_md61", null ],
+        [ "Contact forces", "theory.html#autotoc_md62", null ]
       ] ],
       [ "Prescribed velocity condition", "theory.html#sec_prescribed_velocity_condition", [
-        [ "Constant prescribed velocity", "theory.html#autotoc_md63", null ],
-        [ "Reaction of the prescribed velocity", "theory.html#autotoc_md64", null ]
+        [ "Constant prescribed velocity", "theory.html#autotoc_md64", null ],
+        [ "Reaction of the prescribed velocity", "theory.html#autotoc_md65", null ]
       ] ]
     ] ],
     [ "User guide", "user_guide.html", [
       [ "Data Structure", "user_guide.html#sec_project_data_structure", null ],
       [ "Required programs", "user_guide.html#sec_required_programs", null ],
-      [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md68", null ],
-      [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md69", null ],
+      [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md69", null ],
+      [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md70", null ],
       [ "Documentation", "user_guide.html#sec_code_documentation", null ],
       [ "Build Commands", "user_guide.html#sec_build_commands", [
         [ "Program Execution", "user_guide.html#sec_program_execution", null ]
@@ -64,13 +66,13 @@ var NAVTREE =
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md73", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md74", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md75", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md74", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md75", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md76", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md76", null ],
-        [ "Governing Equations", "verification.html#autotoc_md77", null ]
+        [ "Problem Description", "verification.html#autotoc_md77", null ],
+        [ "Governing Equations", "verification.html#autotoc_md78", null ]
       ] ]
     ] ],
     [ "Namespaces", "namespaces.html", [
@@ -110,8 +112,8 @@ var NAVTREEINDEX =
 "classContactManager.html#a1a549fd38ea3a6f9f5979b5ee2cb272a",
 "classNode.html#a9f86329e8fb9d0bb3541929ba067088a",
 "classTerrainContact.html#ab9810c6c61d1e1238f4576d10f87caf9",
-"namespaceModelSetup.html#a840758c49dbf1762422cf753e2da09cb",
-"structLoads_1_1PressureBox.html#a84fe1e45c0fd5e30f82723316d18da8d"
+"namespaceModelSetup.html#a7d38963a1144a022e19623c1060d1a10",
+"structLoads_1_1PressureBox.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

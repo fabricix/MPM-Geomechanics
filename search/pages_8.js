@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['implementation_20algorithm_0',['Numerical Implementation Algorithm',['../theory.html#autotoc_md58',1,'']]],
+  ['implementation_20algorithm_0',['Numerical Implementation Algorithm',['../theory.html#autotoc_md59',1,'']]],
   ['in_20box_20example_1',['Distributed load in box example',['../namespaceInput.html#autotoc_md20',1,'']]],
   ['in_20particles_20inside_20a_20box_20example_2',['in particles inside a box example',['../namespaceInput.html#autotoc_md24',1,'Initial pore pressure in particles inside a box example'],['../namespaceInput.html#autotoc_md23',1,'Prescribed pore pressure in particles inside a box example']]],
   ['in_20the_20body_3',['How the material points are placed in the body',['../classBodyPolygon.html#autotoc_md6',1,'']]],
-  ['inclined_20plane_4',['Block sliding on an inclined plane',['../verification.html#autotoc_md73',1,'']]],
+  ['inclined_20plane_4',['Block sliding on an inclined plane',['../verification.html#autotoc_md74',1,'']]],
   ['initial_20pore_20pressure_20in_20particles_20inside_20a_20box_20example_5',['Initial pore pressure in particles inside a box example',['../namespaceInput.html#autotoc_md24',1,'']]],
   ['input_20file_20definition_20example_6',['Complete input file definition example',['../namespaceInput.html#autotoc_md46',1,'']]],
   ['inside_20a_20box_20example_7',['inside a box example',['../namespaceInput.html#autotoc_md24',1,'Initial pore pressure in particles inside a box example'],['../namespaceInput.html#autotoc_md23',1,'Prescribed pore pressure in particles inside a box example']]],

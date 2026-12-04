@@ -135,7 +135,7 @@ MPM computational cycle</div></div>
 <h1 class="doxsection"><a class="anchor" id="sec_formulation"></a>
 MPM formulation</h1>
 <p>The <a class="el" href="classMPM.html" title="Components and algorithms of the MPM This class contain the basic objects of a MPM model,...">MPM</a> formulation is based on the weak form of motion equations and hybrid Lagrangian-Eulerian interpolation scheme for solving equations.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 Motion Equation and Weak Form</h2>
 <p>The <a class="el" href="classMaterial.html" title="Represents a material.">Material</a> Point Method formulation is based on the 3D continuum mechanics equation of motion:</p>
 <p class="formulaDsp">
@@ -168,7 +168,7 @@ Linear interpolation formulation</h2>
 \]
 </p>
 <p>In 3D, the shape function is the tensor product \(N_I(\mathbf{x}_p) = N_I(x_p) N_I(y_p) N_I(z_p)\).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 Discrete Nodal Equations of Motion</h2>
 <p>Substituting the Dirac-delta fields and linear shape functions into the weak form yields the discrete momentum balance at grid node \(I\):</p>
 <p class="formulaDsp">
@@ -181,7 +181,7 @@ Discrete Nodal Equations of Motion</h2>
 <li>Internal nodal force: \(f_{iI}^{int} = -\sum_p \sigma_{ijp} N_{I,j}(\mathbf{x}_p) V_p\)</li>
 <li>External nodal force: \(f_{iI}^{ext} = \sum_p m_p b_{ip} N_I(\mathbf{x}_p) + \int_{\Gamma} t_i N_I(\mathbf{x}) \, dA\)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Grid-to-Particle Kinematics &amp; Strain Rate</h2>
 <p>Once nodal accelerations \(a_{iI} = \dot{p}_{iI} / m_I\) and updated velocities \(v_{iI}^{n+1}\) are computed on the grid, particle kinematics and strain increments are interpolated back using the same linear functions:</p>
 <p class="formulaDsp">
@@ -230,7 +230,7 @@ Explicit central difference method for time integracion</h2>
 <p class="formulaDsp">
 \[ u^{n+1} = u^n + \dot{u}^{n+1/2} \Delta t\]
 </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 Stability requirement and CFL condition</h2>
 <p>Because the central difference scheme is conditionally stable, the time step \(\Delta t\) must satisfy the Courant–Friedrichs–Lewy (CFL) condition so that a mechanical wave does not travel across more than one grid cell in a single step:</p>
 <p class="formulaDsp">
@@ -290,7 +290,7 @@ Kinetic damping with dynamic relaxation</h2>
 \[ \mathbf{v}_p^{n} = \mathbf{0} \quad \forall \, p \in \Omega_{\text{act}}, \qquad E_k^n \leftarrow 0 \]
 </p>
 <p>The simulation then continues from the current deformed configuration and stress state, repeating this peak-detection and velocity-reset cycle until residual kinetic energy peaks become negligible and static equilibrium is achieved.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Numerical Implementation Algorithm</h4>
 <p>Within each time step \(t^n\), the <span class="tt"><a class="el" href="namespaceDynamicRelaxation.html#a31ed910f26a9196fdddf8379c585c324">DynamicRelaxation::setStaticSolution</a></span> routine executes the following steps:</p>
 <ol type="1">
@@ -307,7 +307,7 @@ Numerical Implementation Algorithm</h4>
 <h1 class="doxsection"><a class="anchor" id="sec_material_contact"></a>
 Material contact formulation</h1>
 <p>In the Slave-Master contact approach implemented in MPM-Geomechanics, two separate nodal velocity fields are maintained at grid node \(I\): one for the master body ( \(v_{iI}^{M}\)) and one for the slave body ( \(v_{iI}^{S}\)).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Contact detection and real distance correction</h2>
 <p><a class="el" href="classContact.html" title="Represents a frictional contact between bodies.">Contact</a> between two bodies occurs at grid node \(I\) when:</p><ol type="1">
 <li>Both bodies map momentum to the same grid node \(I\).</li>
@@ -317,7 +317,7 @@ Contact detection and real distance correction</h2>
 </p>
  where \(d_c\) is the grid cell size and \(\lambda = 0.5\) by default (accounting for two particles per cell direction) to prevent spurious early contact.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 Contact forces</h2>
 <p>The unit normal vector is computed from the nodal mass gradient. To ensure momentum conservation ( \(n^{MS}_{iI} = -n^{SM}_{iI}\)), either an averaged collinear normal or the master body normal (when \(M\) is stiffer or flat/convex) is selected.</p>
 <p>Using a predictor–corrector scheme, each body is first integrated independently. If penetration occurs, sticking contact forces are computed and decomposed into normal ( \(f^{M,nor}_{iI}\)) and tangential components capped by Coulomb friction: </p><p class="formulaDsp">
@@ -326,7 +326,7 @@ Contact forces</h2>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="sec_prescribed_velocity_condition"></a>
 Prescribed velocity condition</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
 Constant prescribed velocity</h2>
 <p>The single-phase USL and MUSL solvers support a constant velocity on selected material points. For condition \(c\), the particle set \(\mathcal{P}_c\) is selected once in the reference configuration by a body identifier, an axis-aligned box, or their intersection, including particles on the box boundaries. The selected set of material points remains unchanged throughout the simulation.</p>
 <p>Let \(\mathcal{D}_c\) denote the constrained Cartesian components and \(\bar v_{ci}\) their prescribed values. The particle constraint is</p>
@@ -344,7 +344,7 @@ Constant prescribed velocity</h2>
 \]
 </p>
 <p>Prescribed nodal momenta are imposed after the ordinary momentum boundary conditions, after material-contact correction, and after MUSL remapping. Force components are set to zero after the ordinary force boundary conditions and before nodal momentum integration. Prescribed particle velocities and positions are imposed after the dynamic velocity and position updates. The solver stops with an error if two prescribed-velocity conditions impose different values on the same particle or nodal velocity component, if a condition selects no particles, or if a selected particle moves outside the computational mesh. Time-dependent velocities and two-phase problems are not supported by this implementation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
 Reaction of the prescribed velocity</h2>
 <p>The exported reaction is the force applied by the velocity restriction to the body. Its opposite is the body's reaction on the external constraint. The reaction combines two discrete corrections. First, the grid contribution balances the total nodal force in each prescribed-velocity direction:</p>
 <p class="formulaDsp">
