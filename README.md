@@ -25,15 +25,15 @@ The objective of this repository is to provide a platform for developing the MPM
 
 The main features of the program in the actuality are:
 
-* Three-dimensional explicit dynamic formulation.
-* Shared-memory parallelization using OpenMP.
-* Body-based modeling with pre-defined bodies and particle lists.
+* Three-dimensional explicit dynamic formulation
+* Shared-memory parallelization using OpenMP
+* Body-based modeling with pre-defined bodies and particle lists
 * Constitutive models for soil and rock materials
-* Softening and hardening constitutive models.
-* Frictional contact algorithm using STL surfaces and the Slave-Master scheme.
-* Seismic boundary conditions.
-* Prescribed velocity in bodies.
-* Hydro-mechanical formulation using mixture approach.
+* Softening and hardening constitutive models
+* Frictional contact algorithm using STL surfaces and the Slave-Master scheme
+* Seismic boundary conditions
+* Prescribed velocity in bodies
+* Hydro-mechanical formulation using mixture approach
 
 ## Documentation and Compilation
 
