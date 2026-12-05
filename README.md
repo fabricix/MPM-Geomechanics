@@ -25,10 +25,15 @@ The objective of this repository is to provide a platform for developing the MPM
 
 The main features of the program in the actuality are:
 
-- Three-dimensional formulation
-- Dynamic formulation suitable for earthquake and general dynamic problems.
-- Shared memory parallelization for computational time reduction
-- Several constitutive models for soils and rock, including softening and hardening options.
+* Three-dimensional explicit dynamic formulation.
+* Shared-memory parallelization using OpenMP.
+* Body-based modeling with pre-defined bodies and particle lists.
+* Constitutive models for soil and rock materials
+* Softening and hardening constitutive models.
+* Frictional contact algorithm using STL surfaces and the Slave-Master scheme.
+* Seismic boundary conditions.
+* Prescribed velocity in bodies.
+* Hydro-mechanical formulation using mixture approach.
 
 ## Documentation and Compilation
 
@@ -48,7 +53,7 @@ The documentation will be saved in the `/docs/` folder, with the main entry poin
 
 ## Examples
 
-### Simple mine slope failure
+### Mine slope failure
 In this example we show the use of an STL mesh for modelling the topography and material points for representing the failed mass.
 
 <img src="/examples/mine-slope/simple-mine-slope.gif" alt="Simple mine slope failure" width="640">
@@ -92,28 +97,29 @@ The way to contribution is to clone the repo and submit pull requests from your 
 
 If you are interested to collaborate with this project, please contact to contact@mpmgeomechanics.com. There are relevant topics for developing, here there are a few of them:
 
-- Advanced unsaturated constitutive model for clay and sand (CASM-X) [(Bui et al.,2008)](https://doi.org/10.1002/nag.688)
-- Contact method for large terrain models using STL meshes [(Zhang et al., 2023)](https://www.sciencedirect.com/science/article/abs/pii/S0266352X23001684) :white_check_mark:
-- Penalty method for avoiding any penetration in STL meshes :white_check_mark:
+- Unsaturated models for clay and sand (CASM-X) [(Bui et al.,2008)](https://doi.org/10.1002/nag.688)
+- Contact method using STL meshes [(Zhang et al., 2023)](https://www.sciencedirect.com/science/article/abs/pii/S0266352X23001684) :white_check_mark:
+- Penalty contact method for penetration in STL meshes :white_check_mark:
 - One direction hydro-mechanical coupling :white_check_mark:
 - Explicit fully hydro-mechanical coupling :white_check_mark: [(Liu et al., 2017)](https://doi.org/10.1016/j.powtec.2017.02.022
 )
 - Axisymmetric formulation [(Nairn & Guilkey, 2015)](https://www.cof.orst.edu/cof/wse/faculty/Nairn/papers/AxisymGIMP.pdf)
-- Implicit [(Nair & Roy, 2012)](https://doi.org/10.1080/15376494.2010.550082) and semi-implicit [(Kularathna et al., 2021)](https://doi.org/10.1002/nag.3207) time integration
+- Implicit formulation [(Nair & Roy, 2012)](https://doi.org/10.1080/15376494.2010.550082)
+- Semi-implicit formulation [(Kularathna et al., 2021)](https://doi.org/10.1002/nag.3207)
 - Convected particle domain interpolation [(Sadeghirad et al., 2011)](https://onlinelibrary.wiley.com/doi/10.1002/nme.3110)
 - Thermo-mechanics formulation [(Zhan et al., 2024)](https://ui.adsabs.harvard.edu/link_gateway/2024CGeot.17006313Z/doi:10.1016/j.compgeo.2024.106313)
-- Update stress schemes USF :construction:, USL :white_check_mark: and MUSL :white_check_mark: [(Buzzi et al., 2008)](https://www.newcastle.edu.au/__data/assets/pdf_file/0015/22236/Caveats-on-the-implementation-of-the-generalized-material-point-method.pdf)
+- First update stress scheme USF :construction:,
+- Last update stress scheme USL :white_check_mark:
+- Modified stress update MUSL :white_check_mark: [(Buzzi et al., 2008)](https://www.newcastle.edu.au/__data/assets/pdf_file/0015/22236/Caveats-on-the-implementation-of-the-generalized-material-point-method.pdf)
 - Damage constitutive models [(Homel & Herbold, 2016)](https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.5317)
 - Viscous constitutive models
 - Critical state constitutive models [(Sheng et al., 2000)](https://www.newcastle.edu.au/__data/assets/pdf_file/0015/22560/45_Aspects-of-finite-element-implementation-of-critical-state-models.pdf)
 - MPI implementation for process optimization [(Ku & Kim, 2023)](https://doi.org/10.1007/s40571-022-00480-y)
-- ...
 
 ## Disclaimer of Liability
 
 This simulator is provided for academic and research purposes. It is distributed "as is", without any warranties of any kind, express or implied, including but not limited to warranties of merchantability or fitness for a particular purpose.
-
-The use of this simulator and the interpretation of its results are the **sole responsibility of the user**. The developers and the affiliated institution shall not be held liable for any direct or indirect damages, economic losses, or consequences resulting from the use of this software.
+The use of this simulator and the interpretation of its results are the sole responsibility of the user. The developers and the affiliated institution shall not be held liable for any direct or indirect damages, economic losses, or consequences resulting from the use of this software.
 
 ## Citation
 
