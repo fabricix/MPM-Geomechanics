@@ -455,18 +455,8 @@ void MPM::createModel() {
 		const Input::MeshRefinement refinement = Input::getMeshRefinement();
 		if (refinement.enabled && !refinement.previewOnly) {
 			const auto reject = [](const char* message) { Warning::printMessage(message); throw 0; };
-			const auto& input = Input::getJson();
-			const auto requested = [&input](const char* key) {
-				return input.contains(key) && !input.at(key).is_null() && !input.at(key).empty();
-			};
 			if (ModelSetup::getInterpolationFunction() != ModelSetup::GIMP)
 				reject("Refined mesh simulation currently supports GIMP interpolation only");
-			if (Input::getSeismicAnalysisInfo().isActive)
-				reject("Seismic analysis is not yet supported in refined mesh simulations");
-			if (Input::getDampingType() != ModelSetup::UNDAMPED)
-				reject("Damping is not yet supported in refined mesh simulations");
-			if (requested("nodal_point_load"))
-				reject("Point loads are not yet supported in refined mesh simulations");
 		}
 
 		// configures the seismic analysis

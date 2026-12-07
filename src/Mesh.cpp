@@ -348,6 +348,11 @@ void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displa
         frontier.swap(next);
     }
     // A fine cell detects every coarser face/edge neighbour, including ghost cells.
+    const auto physical = [&](const Key& key) {
+        for (int a=0; a<3; ++a)
+            if (key[a+1]<nGhosts*scale || key[a+1]>=(nGhosts+nCells[a])*scale) return false;
+        return true;
+    };
     for (;;) {
         std::set<Key> toSplit;
         for (const auto& entry:leaves) {
@@ -357,7 +362,12 @@ void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displa
                 const int d[3]={dx,dy,dz}; Pos p;
                 for (int a=0; a<3; ++a) p[a]=k[a+1]+(d[a]<0 ? -1 : (d[a]>0 ? size : (size-1)/2));
                 auto neighbour=locate(p);
-                if (neighbour!=leaves.end() && k[0]>neighbour->first[0]+1) toSplit.insert(neighbour->first);
+                if (neighbour!=leaves.end()) {
+                    // Keep the exterior interpolation support at the boundary's resolution
+                    const bool boundarySupport = physical(k) && !physical(neighbour->first) &&
+                        k[0]>neighbour->first[0];
+                    if (k[0]>neighbour->first[0]+1 || boundarySupport) toSplit.insert(neighbour->first);
+                }
             }
         }
         if (toSplit.empty()) break;

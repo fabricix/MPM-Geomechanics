@@ -256,33 +256,70 @@ void Loads::configureNodalPointLoads(Mesh* mesh)
 {
 	Loads::NodalPointLoadData loadlist = Input::readNodalPointLoads();
 
-	for (auto& ipoint : loadlist.points)
+	if (!mesh->isRefined()) {
+		for (auto& ipoint : loadlist.points)
+		{
+			double min_distance = 1e10;
+			int node_id = -1;
+			size_t ipoint_indx = 0;
+
+			// for each load point calculate the min distance inside the nodes
+			for (const auto& inode : mesh->getNodesInCell(ipoint))
+			{
+				Vector3d xI = mesh->getNodes()->at(inode)->getCoordinates();
+				double new_distance = (xI - ipoint).norm();
+				if (new_distance <= min_distance)
+				{
+					min_distance = new_distance;
+					node_id = mesh->getNodes()->at(inode)->getId();
+				}
+			}
+
+			if (node_id==-1)
+				Warning::printMessage("Bad point load node id configuration");
+			else
+				loadlist.nodal_ids.at(ipoint_indx)=node_id;
+		}
+		nodalPointLoadList = loadlist;
+		return;
+	}
+
+	Loads::NodalPointLoadData configured;
+	for (size_t ipoint_indx = 0; ipoint_indx < loadlist.points.size(); ++ipoint_indx)
 	{	
-		double min_distance = 1e10;
+		const Vector3d& ipoint = loadlist.points[ipoint_indx];
+		Cell* cell = mesh->getContainingCell(ipoint);
+		if (!cell) throw std::runtime_error("Point load lies outside the physical mesh");
+		double min_distance = std::numeric_limits<double>::infinity();
 		int node_id = -1;
-		size_t ipoint_indx = 0;
 
 		// for each load point calculate the min distance inside the nodes
-		for (const auto& inode : mesh->getNodesInCell(ipoint))
+		for (const auto& entry : cell->getContributionNodes())
 		{	
-			Vector3d xI = mesh->getNodes()->at(inode)->getCoordinates();
+			Node* node = entry.second;
+			Vector3d xI = node->getCoordinates();
 			
 			double new_distance = (xI - ipoint).norm();
 
 			if (new_distance <= min_distance)
 			{
 				min_distance = new_distance;
-				node_id = mesh->getNodes()->at(inode)->getId();
+				node_id = node->getId();
 			}
 		}
 
-		if (node_id==-1)
-			Warning::printMessage("Bad point load node id configuration");
-		else
-			loadlist.nodal_ids.at(ipoint_indx)=node_id;
+		if (node_id == -1) throw std::runtime_error("Point load has no mesh node");
+		const auto append = [&](int id, double weight) {
+			configured.points.push_back(ipoint);
+			configured.loads.push_back(weight * loadlist.loads[ipoint_indx]);
+			configured.nodal_ids.push_back(id);
+		};
+		// Apply the transpose of the displacement constraint, preserving virtual work.
+		for (const auto& master : mesh->getIndependentNodes(node_id))
+			append(master.first, master.second);
 	}
 	// set nodal-id load vector
-	nodalPointLoadList = loadlist;
+	nodalPointLoadList = configured;
 }
 
 void Loads::setInitialPorePressureBox(vector<Body*>& bodies, vector<Loads::PressureBox> loads) {
