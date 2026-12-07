@@ -117,9 +117,10 @@ namespace Loads {
 	/// \param[in] bodies A list containing Body pointers 
 	void setGravity(vector<Body*>& bodies);
     
-    /// \brief Configure distributed load in particles inside of a box
-    /// \param[in] bodies A list containing Body pointers 
-    /// \param[in] loads A list containing loads to be applied
+    /// \brief Configures distributed loads on particles inside specified boxes.
+    /// \param[in] bodies Bodies whose particles are evaluated.
+    /// \param[in] loads Distributed loads and their associated box regions.
+    /// \param[in] refinedMesh Whether the mesh is refined.
     void setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistributedBox> loads, bool refinedMesh);
 
     /// \brief Configure prescribed pore pressure in particles inside of a box

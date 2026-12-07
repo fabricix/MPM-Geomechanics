@@ -45,6 +45,7 @@ using Eigen::Vector3d;
 /// | id | define a body identification | integer |
 /// | material_id | used to setup a defined material to the body | integer |
 /// | initial_velocity | used to setup the initial velocity to the body | integer |
+/// | excavation_time | optional finite nonnegative excavation time in seconds; absent means no excavation is scheduled | number |
 
 /// ### Particles
 ///	| Keyword | Description | Data type |
@@ -655,9 +656,9 @@ namespace Input {
 	/// \return pressure_force  Pore pressure force
 	vector<Loads::PressureBoundaryForceBox> getPressureBoundaryForceBox();
 
-	/// \brief Get the prescribed-velocity loads for the model bodies
-	/// \param[in] bodies Bodies used to resolve or configure the prescribed velocities
-	/// \return Prescribed velocity loads
+	/// \brief Get the prescribed-velocity loads for the model bodies.
+	/// \param[in] bodies Bodies used to resolve or configure the prescribed velocities.
+	/// \param[out] prescribed_velocity Prescribed-velocity loads.
 	void getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::PrescribedVelocity>& prescribed_velocity);
 
 	/// \brief Return the seismic data

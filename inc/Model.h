@@ -11,6 +11,9 @@ using Eigen::Vector3d;
 using std::string;
 
 #include <chrono>
+#include <vector>
+
+class Body;
 
 /// \namespace ModelSetup
 /// \brief Contain the configuration variables that defines an specific simulation

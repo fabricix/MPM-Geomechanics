@@ -1,0 +1,457 @@
+# Theory and formulation {#theory}
+
+This section describes the following topics:
+
+* @ref sec_introduction
+* @ref sec_formulation
+* @ref sec_standard_linear
+* @ref sec_generalized_gimp
+* @ref sec_central_diff_time_integration
+* @ref sec_numerical_damping
+* @ref sec_material_contact
+  
+---
+  
+# Introduction to the material point method {#sec_introduction}
+
+The Material Point Method (MPM) is a particle-based, meshfree numerical method well-suited for geomechanics problems involving large deformations, history-dependent materials, and multi-body contact. In MPM, a continuum body is discretized into a set of Lagrangian material points (particles) that carry all physical properties—such as mass, volume, position, velocity, stress, strain, and internal state variables. Simultaneously, a background Eulerian computational grid is used to solve the governing equations of motion. At the end of each time step, the deformed grid is discarded and reset, eliminating the mesh entanglement and distortion issues typical of the Finite Element Method (FEM) under large deformations.
+
+@image html mpm_cycle.png "MPM computational cycle" width=350px
+
+A computational MPM cycle consists in a) interpolate values from particles to nodes, b) solve equations in nodes, d) interpolate solution from nodes to particles, and c) update particle's position.
+
+---
+
+# MPM formulation {#sec_formulation}
+
+The MPM formulation is based on the weak form of motion equations and hybrid Lagrangian-Eulerian interpolation scheme for solving equations.
+
+## Motion Equation and Weak Form
+
+The Material Point Method formulation is based on the 3D continuum mechanics equation of motion:
+
+\f[ \frac{\partial \sigma_{ij}}{\partial x_j} + \rho b_i = \rho a_i \f]
+
+where \f$\sigma_{ij}\f$ is the Cauchy stress tensor, \f$\rho\f$ is the mass density, \f$b_i\f$ is the body force, and \f$a_i\f$ is the acceleration. Multiplying by arbitrary virtual displacements \f$\delta u_i\f$ (\f$\delta u_i|_{\Gamma} = 0\f$) and integrating by parts yields the weak form:
+
+\f[ -\int_{\Omega} \sigma_{ij} \delta u_{i,j} \, dV + \int_{\Gamma} t_i \delta u_i \, dA + \int_{\Omega} \rho b_i \delta u_i \, dV = \int_{\Omega} \rho a_i \delta u_i \, dV \f]
+
+where \f$t_i\f$ represents external tractions acting on boundary \f$\Gamma\f$.
+
+## Linear interpolation formulation {#sec_standard_linear}
+
+In the standard Material Point Method (sMPM), the continuum domain is discretized into a set of Lagrangian material points (particles) carrying mass \f$m_p\f$, volume \f$V_p\f$, velocity \f$\mathbf{v}_p\f$, and Cauchy stress \f$\boldsymbol{\sigma}_p\f$, while the equations of motion are solved on a background Eulerian grid. Unlike GIMP, standard MPM assumes each particle is concentrated at a single point \f$\mathbf{x}_p\f$ using Dirac delta functions \f$\delta(\mathbf{x} - \mathbf{x}_p)\f$:
+
+\f[
+\rho(\mathbf{x}) = \sum_p m_p \delta(\mathbf{x} - \mathbf{x}_p), \quad \boldsymbol{\sigma}(\mathbf{x}) = \sum_p \boldsymbol{\sigma}_p V_p \delta(\mathbf{x} - \mathbf{x}_p)
+\f]
+
+The nodal weighting functions \f$S_{Ip}\f$ and their gradients \f$\nabla S_{Ip}\f$ reduce directly to the standard piecewise-linear finite element shape functions \f$N_I(\mathbf{x})\f$ evaluated at the particle position \f$\mathbf{x}_p\f$:
+
+\f[
+S_{Ip} = N_I(\mathbf{x}_p), \quad \nabla S_{Ip} = \nabla N_I(\mathbf{x}_p)
+\f]
+
+In 1D, for a regular grid spacing \f$L\f$ and relative coordinate \f$\xi = x_p - x_I\f$:
+
+\f[
+N_I(x_p) = 
+\begin{cases} 
+1 - \dfrac{|\xi|}{L}, & |\xi| < L \\ 
+0, & |\xi| \ge L 
+\end{cases}
+\f]
+
+In 3D, the shape function is the tensor product \f$N_I(\mathbf{x}_p) = N_I(x_p) N_I(y_p) N_I(z_p)\f$.
+
+## Discrete Nodal Equations of Motion
+Substituting the Dirac-delta fields and linear shape functions into the weak form yields the discrete momentum balance at grid node \f$I\f$:
+
+\f[
+\dot{p}_{iI} = f_{iI}^{int} + f_{iI}^{ext}
+\f]
+
+where:
+* Lumped nodal mass: \f$m_I = \sum_p m_p N_I(\mathbf{x}_p)\f$
+* Nodal momentum: \f$p_{iI} = \sum_p m_p v_{ip} N_I(\mathbf{x}_p)\f$
+* Internal nodal force: \f$f_{iI}^{int} = -\sum_p \sigma_{ijp} N_{I,j}(\mathbf{x}_p) V_p\f$
+* External nodal force: \f$f_{iI}^{ext} = \sum_p m_p b_{ip} N_I(\mathbf{x}_p) + \int_{\Gamma} t_i N_I(\mathbf{x}) \, dA\f$
+
+## Grid-to-Particle Kinematics & Strain Rate
+Once nodal accelerations \f$a_{iI} = \dot{p}_{iI} / m_I\f$ and updated velocities \f$v_{iI}^{n+1}\f$ are computed on the grid, particle kinematics and strain increments are interpolated back using the same linear functions:
+
+\f[
+v_{ip}^{n+1} = v_{ip}^n + \Delta t \sum_I a_{iI}^n N_I(\mathbf{x}_p^n), \quad \mathbf{x}_p^{n+1} = \mathbf{x}_p^n + \Delta t \sum_I \mathbf{v}_I^{n+1} N_I(\mathbf{x}_p^n)
+\f]
+
+\f[
+\Delta \varepsilon_{ijp} = \frac{\Delta t}{2} \sum_I \left( v_{iI}^{n+1} N_{I,j}(\mathbf{x}_p^n) + v_{jI}^{n+1} N_{I,i}(\mathbf{x}_p^n) \right)
+\f]
+
+## Generalized interpolation formulation {#sec_generalized_gimp}
+
+In the GIMP formulation any spatial field \f$f(x_i)\f$ is approximated using the values stored at the particles \f$f_p\f$ and the particle characteristic function \f$\chi_p(x_i)\f$:
+
+\f[ f(x_i) = \sum_p f_p \chi_p(x_i), \quad V_p = \int_{\Omega_p \cap \Omega} \chi_p(x_i) \, dV \f]
+
+Using a Petrov–Galerkin scheme with nodal test functions \f$N_I(x_i)\f$, the discrete equation of motion at grid node \f$I\f$ becomes:
+
+\f[ f_{iI}^{int} + f_{iI}^{ext} = \dot{p}_{iI} \f]
+
+where:
+* Nodal momentum: \f$p_{iI} = \sum_p S_{Ip} p_{ip}\f$
+* Nodal internal force: \f$f_{iI}^{int} = -\sum_p \sigma_{ijp} S_{Ip,j} V_p\f$
+* Nodal external force: \f$f_{iI}^{ext} = \sum_p m_p S_{Ip} b_{ip} + \int_{\Gamma} t_i N_I(x_i) \, dA\f$
+
+The Generalized Interpolation Material Point (GIMP) weighting functions \f$S_{Ip}\f$ and their gradients \f$S_{Ip,j}\f$ are defined as:
+
+\f[ S_{Ip} = \frac{1}{V_p} \int_{\Omega_p \cap \Omega} \chi_p(x_i) N_I(x_i) \, dV, \quad S_{Ip,j} = \frac{1}{V_p} \int_{\Omega_p \cap \Omega} \chi_p(x_i) N_{I,j}(x_i) \, dV \f]
+
+In the contiguous particle cpGIMP approach, \f$\chi_p\f$ is a step function over the particle domain (\f$2l_p\f$) and \f$N_I\f$ is a piecewise linear hat function over cell size \f$L\f$. In 3D, the weighting function is constructed as the tensor product of three 1D functions:
+
+\f[ S_{Ip}(x_{ip}) = S_{Ip}(\xi) S_{Ip}(\eta) S_{Ip}(\zeta) \f]
+
+with relative coordinates \f$\xi = x_p - x_I\f$, \f$\eta = y_p - y_I\f$, and \f$\zeta = z_p - z_I\f$.
+
+## Explicit central difference method for time integracion {#sec_central_diff_time_integration}
+
+To advance the discrete equation of motion from time \f$t^n\f$ to \f$t^{n+1}\f$, the explicit scheme computes the updated state strictly from known quantities at step \f$t^n\f$.
+
+Using central differences, nodal velocity at half-step \f$t^{n+1/2}\f$ and nodal acceleration at \f$t^n\f$ are approximated as:
+
+\f[ \dot{u}^{n+1/2} = \frac{u^{n+1} - u^n}{\Delta t}, \quad \ddot{u}^n = \frac{\dot{u}^{n+1/2} - \dot{u}^{n-1/2}}{\Delta t}\f]
+
+From the equation of motion \f$\ddot{u}^n = f^n / m\f$, the velocity and displacement updates are:
+
+\f[ \dot{u}^{n+1/2} = \dot{u}^{n-1/2} + \frac{f^n}{m} \Delta t \f]
+
+\f[ u^{n+1} = u^n + \dot{u}^{n+1/2} \Delta t\f]
+
+## Stability requirement and CFL condition
+Because the central difference scheme is conditionally stable, the time step \f$\Delta t\f$ must satisfy the Courant–Friedrichs–Lewy (CFL) condition so that a mechanical wave does not travel across more than one grid cell in a single step:
+
+\f[ \Delta t_{cr} = \frac{l^e}{\max_p \left( c_p + |v_p| \right)}\f]
+
+where \f$l^e\f$ is the grid cell dimension, \f$|v_p|\f$ is the particle velocity magnitude, and \f$c_p\f$ is the elastic compression (P-wave) speed:
+
+\f[ c = \sqrt{\frac{E(1-\nu)}{(1+\nu)(1-2\nu)\rho}}\f]
+
+## MPM computational cycle {#mpm_explicit_algorithm}
+Within each time step \f$\Delta t\f$, the explicit algorithm executes the following sequence (Update Stress Last - USL):
+
+1. Reset Grid: Clear nodal mass, momentum, and force arrays from the previous step.
+2. Particle-to-Grid (P2G): Map particle masses and momenta to background grid nodes using GIMP weighting functions \f$S_{Ip}\f$.
+3. Nodal Forces: Compute internal forces (\f$f_{iI}^{int}\f$), external forces (\f$f_{iI}^{ext}\f$), and damping forces (\f$f_{iI}^{dnplocal}\f$).
+4. Integrate Grid Momentum: Update nodal momenta \f$\dot{p}_{iI}\f$ and apply essential boundary conditions and multi-body contact corrections.
+5. Grid-to-Particle (G2P): Interpolate nodal accelerations and velocities back to update particle velocities \f$v_{ip}^{n+1}\f$ and positions \f$x_{ip}^{n+1}\f$.
+6. Constitutive Update: Compute strain increments \f$\Delta \varepsilon_{ijp}\f$ at particles and update stresses \f$\sigma_{ijp}^{n+1}\f$ and state variables via the constitutive model.
+
+## Non-uniform Eulerian mesh {#sec-non-uniform-eulerian-mesh}
+
+The Eulerian mesh can be refined locally to increase the spatial resolution in a selected region without using the smallest cells throughout the computational domain. Refinement changes both the mesh resolution and the initial distribution of material points.
+
+The implemented mesh consists of axis-aligned hexahedral cells arranged in refinement levels. The refinement region is defined before the simulation and remains fixed during time integration. The particles can move between cells of different levels, while their state variables remain stored in the particles. The particle-to-mesh and mesh-to-particle transfers use the weights of the non-uniform mesh.
+
+### Refinement levels and transition cells
+
+The original mesh is level \f$0\f$. Refining a cell divides each of its three dimensions by two and replaces the parent cell with eight child cells. For direction \f$i\f$, the cell dimension at level \f$\ell\f$ is
+\f[
+ h_i^{(\ell)}=\frac{h_i^{(0)}}{2^\ell},\qquad \ell=0,1,\ldots,L,
+ \label{eq:nonuniform-cell-dimension}
+\f]
+where \f$L\f$ is the requested refinement level. Only the final cells, which have not been replaced by children, are used for interpolation and particle creation. A parent cell and its children do not contribute simultaneously.
+
+The refinement surface is obtained by extruding an open polyline along one Cartesian direction. The cells intersected by this surface are refined to level \f$L\f$. A surface on a cell boundary selects the cells on both sides. Additional layers can extend the region at the finest level. The algorithm then refines neighboring cells where necessary so that cells sharing a face or an edge differ by at most one level. This gives a \f$2:1\f$ transition between adjacent cell sizes. The requested surface therefore defines the initial refinement region; the final mesh also includes the cells required for the transition.
+
+At an interface between two levels, a fine-cell corner may lie in the middle of a coarse-cell edge or face. This node is called a hanging node. The implementation treats hanging nodes as dependent nodes, whose values are interpolated from independent nodes. The figure below illustrates this distinction in a two-dimensional section of the three-dimensional mesh.
+
+@image html nonuniform-mesh-transition.pdf "Transition between coarse and fine cells. Filled circles identify independent nodes and open circles identify dependent nodes. The particle domain can intersect cells on both sides of the interface. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh."
+@image latex nonuniform-mesh-transition.pdf "Transition between coarse and fine cells. Filled circles identify independent nodes and open circles identify dependent nodes. The particle domain can intersect cells on both sides of the interface. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh." width=\textwidth
+
+### Independent and dependent nodes
+
+Let \f$H\f$ denote a dependent node and \f$\mathcal{M}(H)\f$ its independent supporting nodes. A nodal vector field \f$\mathbf{q}\f$ at \f$H\f$ is expressed as
+\f[
+ \mathbf{q}_H=\sum_{I\in\mathcal{M}(H)} C_{HI}\mathbf{q}_I,
+ \qquad \sum_{I\in\mathcal{M}(H)} C_{HI}=1,
+ \label{eq:nonuniform-dependent-node}
+\f]
+where \f$C_{HI}\f$ are the interpolation coefficients of the coarse cell evaluated at \f$H\f$. For an edge midpoint, the two endpoint coefficients are \f$1/2\f$. At the center of a coarse face, the four corner coefficients are \f$1/4\f$. When a supporting node is itself dependent, its relation is expanded until only independent nodes remain.
+
+The coefficients also reproduce the node coordinates:
+\f[
+ \mathbf{x}_H=\sum_{I\in\mathcal{M}(H)} C_{HI}\mathbf{x}_I.
+ \label{eq:nonuniform-coordinate-reproduction}
+\f]
+Consequently, constant and linear fields can be transferred across the interface without introducing an additional independent degree of freedom at \f$H\f$. For an independent node, its own coefficient is one. The same relations are used for the interpolation weights and their gradients.
+
+Let \f$N_a^c\f$ denote the ordinary trilinear corner function of cell \f$c\f$, and let \f$C_{aI}\f$ express corner \f$a\f$ in terms of independent node \f$I\f$. The interpolation function associated with \f$I\f$ within that cell is
+\f[
+ \widetilde N_I^c(\mathbf{x})=
+ \sum_{a=1}^{8} C_{aI}N_a^c(\mathbf{x}).
+ \label{eq:nonuniform-effective-shape}
+\f]
+The field on the fine side of a transition then conforms to the coarse-cell interpolation on the common interface. The dependent-node relations must be applied to the complete particle contribution, rather than assigning independent mass and momentum to the hanging nodes.
+
+### GIMP interpolation across different cell sizes
+
+The GIMP weights retain the particle-domain definition. The non-uniform implementation evaluates the integral separately in every cell intersected by the particle domain. Let \f$\mathcal{C}_p\f$ be this set of cells. The weight and gradient for independent node \f$I\f$ are
+\f{align}{
+\widetilde S_{Ip}&=\frac{1}{V_p^\chi}
+ \sum_{c\in\mathcal{C}_p}\sum_{a=1}^{8} C_{aI}
+ \int_{\Omega_p\cap\Omega_c}N_a^c(\mathbf{x})\,dV,
+ \label{eq:nonuniform-gimp-weight}\\
+ \widetilde{\nabla S}_{Ip}&=\frac{1}{V_p^\chi}
+ \sum_{c\in\mathcal{C}_p}\sum_{a=1}^{8} C_{aI}
+ \int_{\Omega_p\cap\Omega_c}\nabla N_a^c(\mathbf{x})\,dV.
+ \label{eq:nonuniform-gimp-gradient}
+\f}
+Here \f$\Omega_c\f$ is the cell domain, \f$\Omega_p\f$ is the rectangular particle domain used for interpolation, and \f$V_p^\chi\f$ is the volume of that interpolation domain. Its dimensions remain fixed in the current implementation, while the physical particle volume \f$V_p\f$ used in the internal force can change with density. A particle is not restricted to the cell containing its center: all cells intersected by its domain contribute, including cells of different levels.
+
+Because both domains are axis-aligned, the cell integrals can be evaluated as products of one-dimensional integrals. Consider direction \f$i\f$, with cell limits \f$x_i^-\f$ and \f$x_i^+\f$, cell length \f$h_i\f$, particle center \f$x_{ip}\f$, and particle domain length \f$s_{ip}\f$. The intersection limits are
+\f[
+ a_i=\max\left(x_i^-,x_{ip}-\frac{s_{ip}}{2}\right),\qquad
+ b_i=\min\left(x_i^+,x_{ip}+\frac{s_{ip}}{2}\right).
+ \label{eq:nonuniform-intersection-limits}
+\f]
+If \f$b_i\leq a_i\f$ in any direction, the cell contribution is zero. Otherwise, define the midpoint coordinate within the cell as
+\f[
+ \bar\xi_i=\frac{a_i+b_i-2x_i^-}{2h_i}.
+ \label{eq:nonuniform-intersection-midpoint}
+\f]
+The normalized integrals of the lower and upper linear functions are
+\f{align}{
+ A_i^-&=\frac{b_i-a_i}{s_{ip}}(1-\bar\xi_i),&
+ A_i^+&=\frac{b_i-a_i}{s_{ip}}\bar\xi_i,\\
+ D_i^-&=-\frac{b_i-a_i}{h_i s_{ip}},&
+ D_i^+&=\frac{b_i-a_i}{h_i s_{ip}}.
+ \label{eq:nonuniform-one-dimensional-integrals}
+\f}
+For a corner with signs \f$\alpha_i\in\{-,+\}\f$, its cell contribution is \f$A_1^{\alpha_1}A_2^{\alpha_2}A_3^{\alpha_3}\f$. The derivative in direction \f$i\f$ replaces \f$A_i^{\alpha_i}\f$ by \f$D_i^{\alpha_i}\f$. These contributions are summed using Eqs. \f$\eqref{eq:nonuniform-gimp-weight}\f$ and \f$\eqref{eq:nonuniform-gimp-gradient}\f$.
+
+This procedure evaluates the same GIMP particle-domain average as the uniform Eulerian mesh formulation, while accounting for the local cell sizes and dependent-node relations. For a particle domain fully covered by the Eulerian mesh cells, the resulting weights satisfy
+\f[
+ \sum_I\widetilde S_{Ip}=1,\qquad
+ \sum_I\widetilde{\nabla S}_{Ip}=\mathbf{0}.
+ \label{eq:nonuniform-partition-of-unity}
+\f]
+
+The particle-to-mesh transfers therefore have the usual form, with the effective weights:
+\f[
+ m_I=\sum_p m_p\widetilde S_{Ip},\qquad
+ p_{iI}=\sum_p m_pv_{ip}\widetilde S_{Ip},\qquad
+ f_{iI}^{int}=-\sum_p V_p\sigma_{ijp}
+ \widetilde S_{Ip,j}.
+ \label{eq:nonuniform-particle-grid-transfer}
+\f]
+The same weights and gradients are used to update the particle velocity, position, and velocity gradient from the independent nodal fields. The uniform mesh continues to use its existing interpolation implementation.
+
+### Particle discretization and cell search
+
+For a polygonal body extruded in one Cartesian direction, the initial material points are generated from the final Eulerian mesh cells. Each cell contains up to eight particles in a \f$2\times2\times2\f$ arrangement. Only candidate particle centers inside both the body and the physical mesh are retained. The particle domain lengths are half the local cell dimensions:
+\f[
+ s_{ip}=\frac{h_i^{(\ell)}}{2},\qquad
+ V_p^0=\prod_{i=1}^{3}s_{ip}.
+ \label{eq:nonuniform-initial-particle-size}
+\f]
+Thus, smaller particles are created in refined cells while larger particles are retained in coarse cells. At a body boundary this center-based selection approximates the geometry; it does not cut the particle domains to the exact boundary surface.
+
+An explicitly defined particle body can also be used. The present implementation does not split particles automatically when they enter a finer region, and does not merge them when they return to a coarser region. The initial particle distribution and the position of the refined region must therefore be selected for the expected motion of the body. The refinement region does not follow a moving load or contact surface automatically.
+
+Cells are stored by refinement level and integer mesh coordinates. The particle position is mapped to the finest index scale, and the containing cell is located by checking the possible levels. For GIMP interpolation, the search visits the cells intersecting the complete particle domain. The particle domain must remain inside the Eulerian mesh, including the additional cells outside the physical domain.
+
+### Boundary support
+
+Additional cells outside the physical domain provide the extra nodes required for GIMP interpolation. When refinement reaches a physical boundary, the neighboring additional cells are refined to the resolution of the physical cells. This prevents a coarse face outside the physical domain from imposing a dependent-node relation on a fine physical boundary node. The specified fixed, sliding, or free boundary conditions continue to refer to the outer planes of the physical mesh.
+
+### Nodal loads
+
+A nodal point load is associated with the nearest node among the corner and hanging nodes of the cell containing the requested point. The load coordinates should coincide with a mesh node when an exact nodal application point is required. A point outside the physical mesh is rejected. If the selected node is dependent, its force is transferred to the independent nodes using the transpose of Eq. \f$\eqref{eq:nonuniform-dependent-node}\f$:
+\f[
+ \mathbf{f}_I^{ext}\mathrel{+}=C_{HI}\mathbf{F}_H,
+ \qquad I\in\mathcal{M}(H).
+ \label{eq:nonuniform-dependent-point-load}
+\f]
+The coefficient sum preserves the resultant force, and coordinate reproduction preserves its moment about any origin. The transfer also preserves virtual work. This distribution is required at an actual coarse-to-fine interface; it is not applied to an independent node merely because that node belongs to a refined cell.
+
+### Time step
+
+The explicit time step must account for the smallest cells. In the automatic time-step calculation, the characteristic mesh length is
+\f[
+ h_{\min}=\min_i h_i^{(L)},\qquad
+ \Delta t=\alpha\frac{h_{\min}}{c_{\max}},
+ \label{eq:nonuniform-time-step}
+\f]
+where \f$c_{\max}\f$ is the largest material wave speed used by the solver and \f$\alpha\f$ is `critical_time_step_multiplier`. Refinement reduces the time step as well as increasing the spatial resolution. A user-specified `time_step` must also be chosen for the finest cells.
+
+### Input definition and mesh preview
+
+Refinement is activated by the `refinement` object inside `mesh`. The required `level` is an integer from 1 to 30, and `same_level_layers` is a nonnegative integer. Each additional layer expands the finest-level region by neighboring finest-scale positions before the transition cells are generated; it is not a distance expressed in metres.
+
+The surface `points` define an open polyline with at least two distinct consecutive points. All points must have the same coordinate in the extrusion direction. The `extrude_direction` is `x`, `y`, or `z`, and `extrude_displacement` is finite and nonzero.
+
+The following input fragment shows only the interpolation, mesh, refinement, and body definitions relevant to this section. Material properties, time-integration settings, loads, and output options are specified elsewhere in the complete input file and are omitted here. The illustrated body is a unit cube represented by an extruded polygon. The cells intersected by the plane \f$x=0.5\f$ m are refined from the level-0 dimensions of \f$0.25\f$ m to the finest dimensions of \f$0.125\f$ m.
+
+```json
+{
+  "shape_function": "GIMP",
+  "mesh": {
+    "origin": [0, 0, 0],
+    "cells_dimension": [0.25, 0.25, 0.25],
+    "cells_number": [4, 4, 4],
+    "refinement": {
+      "level": 1,
+      "same_level_layers": 0,
+      "surface": {
+        "points": [[0.5, 0, 0], [0.5, 0, 1]],
+        "extrude_direction": "y",
+        "extrude_displacement": 1
+      }
+    }
+  },
+  "body": [
+    {"type": "polygon_2d", "id": 1, "material_id": 1,
+     "extrude_direction": "y", "extrude_displacement": 1,
+     "points": [[0, 0, 0], [1, 0, 0],
+                [1, 0, 1], [0, 0, 1]]}
+  ]
+}
+```
+
+---
+
+# Numerical damping {#sec_numerical_damping}
+
+To dissipate non-physical numerical oscillations or achieve static equilibrium in dynamic simulations, **MPM-Geomechanics** incorporates numerical damping mechanisms (such as local non-viscous damping and kinetic damping) applied directly to the nodal equations of motion.
+
+## Local damping {#mpm_quasi_static}
+
+Local damping is used to obtain a quasi-static solution of the dynamic system by applying a viscous nodal force proportional and opposite to the nodal velocity at each time step:
+
+\f[ f_{iI}^{dnplocal} = -\alpha \left| f_{iI}^{unb} \right| \hat{v}_{iI} \f]
+
+where \f$\alpha\f$ is the local damping factor, \f$\hat{v}_{iI}\f$ is the unit nodal velocity vector, and the unbalanced nodal force is:
+
+\f[ f_{iI}^{unb} = f_{iI}^{int} + f_{iI}^{ext} \f]
+
+The discrete equation of motion with local viscous damping is therefore:
+
+\f[ \dot{p}_{iI} = f_{iI}^{int} + f_{iI}^{ext} + f_{iI}^{dnplocal} \f]
+
+## Kinetic damping with dynamic relaxation {#kinetic_damping}
+
+Kinetic damping is an energy-based dissipation technique used in explicit dynamic MPM simulations to obtain quasi-static equilibrium solutions without introducing artificial viscous damping coefficients.
+
+The total kinetic energy \f$E_k^n\f$ of the discrete system at time step \f$t^n\f$ is computed by summing the contributions of all active material points \f$p\f$:
+
+\f[ E_k^n = \frac{1}{2} \sum_{p \in \Omega_{\text{act}}} m_p \left\| \mathbf{v}_p^n \right\|^2 \f]
+
+where \f$m_p\f$ is the particle mass and \f$\mathbf{v}_p^n = (v_{xp}^n, v_{yp}^n, v_{zp}^n)\f$ is the particle velocity vector at step \f$n\f$.
+
+During the dynamic oscillation of an elastic or elastoplastic body toward static equilibrium, the system passes through its minimum potential energy configuration precisely when the total kinetic energy reaches a local maximum. At each time step, the kinetic energy increment is evaluated as:
+
+\f[ \Delta E_k^n = E_k^n - E_k^{n-1} \f]
+
+A local peak in kinetic energy is detected when the increment becomes negative:
+
+\f[ \Delta E_k^n < 0 \f]
+
+When this condition is triggered, all kinetic energy is instantaneously removed from the system by resetting the velocity of every active material point to zero:
+
+\f[ \mathbf{v}_p^{n} = \mathbf{0} \quad \forall \, p \in \Omega_{\text{act}}, \qquad E_k^n \leftarrow 0 \f]
+
+The simulation then continues from the current deformed configuration and stress state, repeating this peak-detection and velocity-reset cycle until residual kinetic energy peaks become negligible and static equilibrium is achieved.
+
+#### Numerical Implementation Algorithm
+
+Within each time step \f$t^n\f$, the `DynamicRelaxation::setStaticSolution` routine executes the following steps:
+
+1. Compute System Kinetic Energy: Evaluate \f$E_k^n\f$ across all active particles and compute the increment \f$\Delta E_k^n = E_k^n - E_k^{n-1}\f$.
+2. Peak Detection: Check whether \f$\Delta E_k^n < 0\f$.
+3. Velocity Reset: If a peak is detected:
+   * Set \f$\mathbf{v}_p = (0, 0, 0)\f$ for all active particles in parallel (`#pragma omp parallel for`).
+   * Reset the current kinetic energy tracker \f$E_k^n = 0\f$.
+4. State History Update: Store \f$E_k^{n-1} \leftarrow E_k^n\f$ for the next time step evaluation.
+
+---
+
+# Material contact formulation {#sec_material_contact}
+
+In the Slave-Master contact approach implemented in MPM-Geomechanics, two separate nodal velocity fields are maintained at grid node \f$I\f$: one for the master body (\f$v_{iI}^{M}\f$) and one for the slave body (\f$v_{iI}^{S}\f$).
+
+## Contact detection and real distance correction
+
+Contact between two bodies occurs at grid node \f$I\f$ when:
+1. Both bodies map momentum to the same grid node \f$I\f$.
+2. Normal relative velocity satisfies \f$(v_{iI}^{M} - v_{iI}^{S}) n_{iI}^{M} > 0\f$.
+3. The projected real distance between the closest particles to node \f$I\f$ satisfies:
+   \f[D^{MS}_I = -X_I^M \cdot n_I^M - X_I^S \cdot n_I^S \leq \lambda \, d_c\f]
+   where \f$d_c\f$ is the grid cell size and \f$\lambda = 0.5\f$ by default (accounting for two particles per cell direction) to prevent spurious early contact.
+
+## Contact forces
+The unit normal vector is computed from the nodal mass gradient. To ensure momentum conservation (\f$n^{MS}_{iI} = -n^{SM}_{iI}\f$), either an averaged collinear normal or the master body normal (when \f$M\f$ is stiffer or flat/convex) is selected.
+
+Using a predictor–corrector scheme, each body is first integrated independently. If penetration occurs, sticking contact forces are computed and decomposed into normal (\f$f^{M,nor}_{iI}\f$) and tangential components capped by Coulomb friction:
+\f[f^{M,tan,k}_{iI,\text{corr}} = \min \Big( \|f^{M,tan,k}_{iI}\|, \mu \, \| f^{M,nor,k}_{iI}\| \Big) \frac{f^{M,tan,k}_{iI}}{ \|f^{M,tan,k}_{iI}\|}\f]
+
+---
+
+# Prescribed velocity condition {#sec_prescribed_velocity_condition}
+
+## Constant prescribed velocity
+
+The single-phase USL and MUSL solvers support a constant velocity on selected material points. For condition \f$c\f$, the particle set \f$\mathcal{P}_c\f$ is selected once in the reference configuration by a body identifier, an axis-aligned box, or their intersection, including particles on the box boundaries. The selected set of material points remains unchanged throughout the simulation.
+
+Let \f$\mathcal{D}_c\f$ denote the constrained Cartesian components and \f$\bar v_{ci}\f$ their prescribed values. The particle constraint is
+
+\f[
+ v_{ip}^{k+1/2}=\bar v_{ci},\qquad
+ x_{ip}^{k+1}=x_{ip}^{0}+\bar v_{ci}(t^k+\Delta t),
+ \quad p\in\mathcal{P}_c,\ i\in\mathcal{D}_c,
+\f]
+
+where \f$x_{ip}^{0}\f$ is the initial position. Components outside \f$\mathcal{D}_c\f$ retain their ordinary dynamic response.
+
+For nodal mass \f$m_I^{b,k}\f$ and momentum \f$p_{iI}^{b,k\pm1/2}\f$, where \f$b\f$ identifies the selected body's nodal field at contact nodes or the shared nodal field elsewhere, the prescribed nodal values are
+
+\f[
+ p_{iI}^{b,k\pm1/2}=m_I^{b,k}\bar v_{ci},\qquad
+ f_{iI}^{b,\mathrm{tot},k}=0,\quad i\in\mathcal{D}_c.
+\f]
+
+Prescribed nodal momenta are imposed after the ordinary momentum boundary conditions, after material-contact correction, and after MUSL remapping. Force components are set to zero after the ordinary force boundary conditions and before nodal momentum integration. Prescribed particle velocities and positions are imposed after the dynamic velocity and position updates. The solver stops with an error if two prescribed-velocity conditions impose different values on the same particle or nodal velocity component, if a condition selects no particles, or if a selected particle moves outside the computational mesh. Time-dependent velocities and two-phase problems are not supported by this implementation.
+
+## Reaction of the prescribed velocity
+
+The exported reaction is the force applied by the velocity restriction to the body. Its opposite is the body's reaction on the external constraint. The reaction combines two discrete corrections. First, the grid contribution balances the total nodal force in each prescribed-velocity direction:
+
+\f[
+ r_{iI,c}^{\mathrm{grid},k}=-f_{iI}^{b,\mathrm{tot,pre},k}.
+\f]
+
+The superscript "pre" denotes the force after the ordinary force boundary conditions have been applied, but before the prescribed-velocity condition sets its constrained components to zero. Second, let \f$\widetilde v_{ip}^{k+1/2}\f$ denote the particle velocity after the dynamic update and any particle-contact correction, but before the constrained velocity components are set to their prescribed values. The impulse required to enforce those values is
+
+\f[
+ \Delta p_{ip,c}^{\mathrm{corr},k+1/2}=m_p(\bar v_{ci}-\widetilde v_{ip}^{k+1/2}).
+\f]
+
+To convert this impulse into a force, let \f$\delta t_f^k\f$ denote the interval used by the solver to integrate forces. The staggered initialization uses half a time step for the first integration.
+
+The complementary particle force is then
+
+\f[
+ f_{ip,c}^{\mathrm{corr},k}=\frac{\Delta p_{ip,c}^{\mathrm{corr},k+1/2}}{\delta t_f^k}.
+\f]
+
+The particle correction forces are distributed to the grid nodes using the GIMP weights \f$S_{Ip}^k\f$ defined in @ref sec_formulation, preserving their total because the weights sum to one for each particle. To avoid double counting when compatible prescribed-velocity conditions overlap, each particle velocity component contributes only to the first applicable condition in input order. The set \f$\mathcal{P}_{ci}^{\mathrm{own}}\f$ contains the particles whose correction in direction \f$i\f$ is counted toward condition \f$c\f$. The exported nodal reaction and its total are then
+
+\f[
+ r_{iI,c}^{k}=r_{iI,c}^{\mathrm{grid},k}+
+ \sum_{p\in\mathcal{P}_{ci}^{\mathrm{own}}}S_{Ip}^k
+ f_{ip,c}^{\mathrm{corr},k},\qquad
+ R_{ic}^{k}=\sum_I r_{iI,c}^{k}.
+\f]
+
+The reaction contributions are reset at the start of each time step. Imposing prescribed nodal momenta, including after MUSL remapping, adds no separate contribution to the reaction. Forces already canceled by other boundary conditions are excluded.
+
+---
