@@ -165,8 +165,9 @@ The refinement surface is obtained by extruding an open polyline along one Carte
 
 At an interface between two levels, a fine-cell corner may lie in the middle of a coarse-cell edge or face. This node is called a hanging node. The implementation treats hanging nodes as dependent nodes, whose values are interpolated from independent nodes. The figure below illustrates this distinction in a two-dimensional section of the three-dimensional mesh.
 
-@image html nonuniform-mesh-transition.pdf "Transition between coarse and fine cells. Filled circles identify independent nodes and open circles identify dependent nodes. The particle domain can intersect cells on both sides of the interface. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh."
-@image latex nonuniform-mesh-transition.pdf "Transition between coarse and fine cells. Filled circles identify independent nodes and open circles identify dependent nodes. The particle domain can intersect cells on both sides of the interface. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh." width=\textwidth
+@image html nonuniform-mesh-transition.png "Transition between coarse and fine cells." width=350px
+
+Filled circles identify independent nodes and open circles identify dependent nodes. The particle domain can intersect cells on both sides of the interface. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh.
 
 ### Independent and dependent nodes
 
@@ -317,6 +318,14 @@ The following input fragment shows only the interpolation, mesh, refinement, and
   ]
 }
 ```
+
+The figure below shows the initial Eulerian mesh and particle distribution for this configuration. The physical domain contains 288 cells and 2,304 material points. The smaller cells and particles occupy the band \f$0.25\leq x\leq0.75\f$ m, since the refinement surface intersects the level-0 cells on both sides of \f$x=0.5\f$ m.
+
+@image html nonuniform-example-discretization.png "Initial discretization of the input example." width=350px
+
+Left: exterior edges of the physical Eulerian mesh; additional cells outside the physical domain are not displayed. Right: mesh section at y=0.5 m with particle centers projected onto the x-z plane. Coincident projected particle positions are drawn once. The line with triangular markers identifies the refinement surface, which selects cells for refinement.
+
+Omitting the `refinement` object retains the uniform Eulerian mesh. Refined simulations currently require `GIMP` interpolation. Supported body definitions are `polygon_2d` and explicitly specified particles; the polygon definition must not include a positive `discretization_length`, because particle sizes are obtained from the local cells.
 
 ---
 
