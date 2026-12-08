@@ -41,7 +41,7 @@ target_compile_definitions(MPM-Geomechanics PRIVATE USE_PARALLEL_COMPUTATION)
 # ---------------------------------------------------------
 
 file(GLOB_RECURSE TEST_SRC_FILES "../../src/*.cpp")
-list(FILTER TEST_SRC_FILES EXCLUDE REGEX ".*main\\.cpp$")
+list(FILTER TEST_SRC_FILES EXCLUDE REGEX ".*[Mm]ain\\.cpp$")
 
 file(GLOB_RECURSE QA_FILES "../../qa/*.cpp")
 

@@ -128,3 +128,18 @@ From the `build/CMake/` directory, compile the test binary (MPM-Geomechanics-Tes
 ```
 
 If all assertions succeed, MPM-Geomechanics-Tests exits with status 0; if any test fails, it prints the file, line number, and numerical discrepancy and exits with status 1.
+
+### Running via CTest
+
+Because `enable_testing()` is configured in `build/CMake/CMakeLists.txt`, you can also execute the test suite through CMake's built-in CTest runner from the internal `build/CMake/build/` directory:
+
+```bash
+cd build
+ctest --output-on-failure
+```
+
+To inspect the full console output ([Test Suite] and [Summary]) through CTest, run with the verbose flag:
+
+```bash
+ctest -V
+```

@@ -26,8 +26,8 @@ TEST_CASE(ShapeLinearTest, PartitionOfUnity3D) {
                                   static_cast<double>(iy),
                                   static_cast<double>(iz));
                 shape.update(p_pos, node_pos, cell_dim, p_size);
-                sum_shape += shape.getShape();
-                sum_grad  += shape.getGradient();
+                sum_shape += shape.getShape().prod();
+                sum_grad  += shape.getDerivate();
             }
         }
     }
@@ -38,22 +38,24 @@ TEST_CASE(ShapeLinearTest, PartitionOfUnity3D) {
     EXPECT_NEAR(sum_grad.z(), 0.0, 1e-12);
 }
 
-/// \test Verifies analytical GIMP shape function value and gradient at cell center.
+/// \test Verifies analytical GIMP shape function value and derivatives at cell center.
 TEST_CASE(ShapeGimpTest, AnalyticalCenterEvaluation) {
     ShapeGimp shape;
     const Vector3d cell_dim(1.0, 1.0, 1.0);
     const Vector3d p_size(0.5, 0.5, 0.5); // Half-size lp = 0.25
     const Vector3d node_pos(0.0, 0.0, 0.0);
-    const Vector3d p_pos(0.5, 0.0, 0.0);    // Relative distance |x_p - x_I| = 0.5
+    const Vector3d p_pos(0.5, 0.0, 0.0);    // Relative distance: xpi = (0.5, 0.0, 0.0)
 
     shape.update(p_pos, node_pos, cell_dim, p_size);
 
-    // For |x_p - x_I| = 0.5, L = 1.0, lp = 0.25: S_x = 0.5, S_y = 1.0, S_z = 1.0 -> S = 0.5
-    // Gradient dS_x/dx = -1.0 / L = -1.0
-    EXPECT_NEAR(shape.getShape(), 0.5, 1e-12);
-    EXPECT_NEAR(shape.getGradient().x(), -1.0, 1e-12);
-    EXPECT_NEAR(shape.getGradient().y(), 0.0, 1e-12);
-    EXPECT_NEAR(shape.getGradient().z(), 0.0, 1e-12);
+    // For L = 1.0, lp = 0.25:
+    // S_x(0.5) = 1 - 0.5/1.0 = 0.5
+    // S_y(0.0) = S_z(0.0) = 1 - lp/(2*L) = 0.875
+    // S = S_x * S_y * S_z = 0.5 * 0.875 * 0.875 = 0.3828125
+    EXPECT_NEAR(shape.getShape().prod(), 0.3828125, 1e-12);
+    EXPECT_NEAR(shape.getDerivate().x(), -1.0, 1e-12);
+    EXPECT_NEAR(shape.getDerivate().y(),  0.0, 1e-12);
+    EXPECT_NEAR(shape.getDerivate().z(),  0.0, 1e-12);
 }
 
 /// \test Verifies linear time interpolation of a 3D vector in Interpolation::interpolateVector.
