@@ -35,14 +35,14 @@ inline std::vector<TestCase>& registry() {
     return tests;
 }
 
-/// \struct Registrar
+/// \struct Register
 /// \brief Helper struct that registers a test case automatically before main().
-struct Registrar {
+struct Register {
     /// \brief Registers a test function into the global registry.
     /// \param[in] suite Test suite identifier.
     /// \param[in] name Test case identifier.
     /// \param[in] fn Callable test body.
-    Registrar(const std::string& suite, const std::string& name, std::function<void()> fn) {
+    Register(const std::string& suite, const std::string& name, std::function<void()> fn) {
         registry().push_back({suite, name, std::move(fn)});
     }
 };
@@ -121,7 +121,7 @@ inline int runAll() {
 /// \brief Defines and auto-registers a unit test function.
 #define TEST_CASE(suite, name) \
     static void suite##_##name(); \
-    static mpm_test::Registrar reg_##suite##_##name(#suite, #name, suite##_##name); \
+    static mpm_test::Register reg_##suite##_##name(#suite, #name, suite##_##name); \
     static void suite##_##name()
 
 /// \def EXPECT_TRUE(cond)
