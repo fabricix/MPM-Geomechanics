@@ -35,3 +35,26 @@ file(GLOB EXECUTABLES "../../src/*.cpp")
 
 add_executable(MPM-Geomechanics ${EXECUTABLES})
 target_compile_definitions(MPM-Geomechanics PRIVATE USE_PARALLEL_COMPUTATION)
+
+# ---------------------------------------------------------
+# Unit Tests Target (MPM-Geomechanics-Tests)
+# ---------------------------------------------------------
+
+file(GLOB_RECURSE TEST_SRC_FILES "../../src/*.cpp")
+list(FILTER TEST_SRC_FILES EXCLUDE REGEX ".*main\\.cpp$")
+
+file(GLOB_RECURSE QA_FILES "../../qa/*.cpp")
+
+add_executable(MPM-Geomechanics-Tests ${TEST_SRC_FILES} ${QA_FILES})
+
+target_compile_definitions(MPM-Geomechanics-Tests PRIVATE USE_PARALLEL_COMPUTATION)
+target_include_directories(MPM-Geomechanics-Tests PRIVATE "../../inc" "../../qa")
+
+# Link OpenMP
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(MPM-Geomechanics-Tests PRIVATE OpenMP::OpenMP_CXX)
+endif()
+
+# Enable `ctest`
+enable_testing()
+add_test(NAME UnitTests COMMAND MPM-Geomechanics-Tests)

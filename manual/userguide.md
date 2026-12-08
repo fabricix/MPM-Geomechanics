@@ -84,3 +84,46 @@ Simulations are configured via a `.json` input file. To run a simulation:
 ```bash
 ./build/MPM-Geomechanics path/to/input_model.json
 ```
+
+# Unit testing framework {#unit_testing_guide}
+
+MPM-Geomechanics includes a lightweight C++17 unit testing framework located in `qa/TestRunner.h`. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.
+
+## Writing a unit test
+
+1. Create a `.cpp` file inside the `qa/` directory.
+2. Include `TestRunner.h` along with the simulator headers to be tested.
+3. Define tests using the `TEST_CASE(SuiteName, TestName)` macro and verify results with the built-in assertions:
+   * `EXPECT_TRUE(condition)`: Checks that a boolean expression is true.
+   * `EXPECT_EQ(a, b)`: Checks exact equality (`a == b`).
+   * `EXPECT_NEAR(actual, expected, tol)`: Checks floating-point proximity \f$|a - b| \le \text{tol}\f$.
+
+### Minimal example
+
+```cpp
+#include "TestRunner.h"
+#include "Interpolation.h"
+
+TEST_CASE(InterpolationTest, LinearTimeVectorInterpolation) {
+    std::vector<double> times = {0.0, 2.0};
+    std::vector<Eigen::Vector3d> values = {
+        Eigen::Vector3d(0.0, 0.0, 0.0),
+        Eigen::Vector3d(2.0, 4.0, 6.0)
+    };
+
+    Eigen::Vector3d v = Interpolation::interpolateVector(times, values, 1.0);
+    EXPECT_NEAR(v.x(), 1.0, 1e-12);
+    EXPECT_NEAR(v.y(), 2.0, 1e-12);
+    EXPECT_NEAR(v.z(), 3.0, 1e-12);
+}
+```
+
+## Building and running tests
+From the `build/CMake/` directory, compile the test binary (MPM-Geomechanics-Tests) and execute it directly or via ctest:
+
+```bash
+./cmake-build.bash
+./MPM-Geomechanics-Tests
+```
+
+If all assertions succeed, MPM-Geomechanics-Tests exits with status 0; if any test fails, it prints the file, line number, and numerical discrepancy and exits with status 1.
