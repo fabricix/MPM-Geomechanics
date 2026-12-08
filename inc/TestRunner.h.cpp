@@ -17,7 +17,7 @@
 /// \brief Lightweight C++17 unit testing framework for MPM-Geomechanics.
 ///
 /// Provides zero-dependency test registration and floating-point assertions
-/// tailored for numerical verification. See \ref unit_testing_guide for usage.
+/// tailored for numerical verification. See \ref sec_unit_testing for usage.
 namespace mpm_test {
 
 /// \struct TestCase

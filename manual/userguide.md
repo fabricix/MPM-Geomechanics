@@ -7,6 +7,7 @@ This guide covers the repository organization, software dependencies, compilatio
 * @ref sec_code_documentation
 * @ref sec_build_commands
 * @ref sec_program_execution
+* @ref sec_unit_testing
   
 ---
 
@@ -60,7 +61,7 @@ The generated HTML site is placed in the `docs/` directory (`docs/index.html`).
 
 ---
 
-## Build Commands {#sec_build_commands}
+## Build commands {#sec_build_commands}
 
 To compile the program we use CMake for out-of-source builds. From the repository root, run:
 
@@ -77,7 +78,7 @@ cd build/CMake/
 ./cmake-build.bash
 ```
 
-### Program Execution {#sec_program_execution}
+### Program execution {#sec_program_execution}
 
 Simulations are configured via a `.json` input file. To run a simulation:
 
@@ -85,7 +86,7 @@ Simulations are configured via a `.json` input file. To run a simulation:
 ./build/MPM-Geomechanics path/to/input_model.json
 ```
 
-# Unit testing framework {#unit_testing_guide}
+# Unit testing framework {#sec_unit_testing}
 
 MPM-Geomechanics includes a lightweight C++17 unit testing framework located in `qa/TestRunner.h`. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.
 
