@@ -167,7 +167,7 @@ At an interface between two levels, a fine-cell corner may lie in the middle of 
 
 @image html nonuniform-mesh-transition.png "Transition between coarse and fine cells." width=350px
 
-Filled circles identify independent nodes and open circles identify dependent nodes. The particle domain can intersect cells on both sides of the interface. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh.
+Filled circles identify independent nodes and open circles identify dependent nodes. The illustrated particle was initialized in the fine region with a square interpolation domain of side \f$h/4\f$, which remains fixed as it moves across the interface and can intersect cells on both sides. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh.
 
 ### Independent and dependent nodes
 
