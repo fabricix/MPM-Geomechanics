@@ -11,7 +11,7 @@ This guide covers the repository organization, software dependencies, compilatio
   
 ---
 
-## Data Structure {#sec_project_data_structure}
+## Data structure {#sec_project_data_structure}
 
 The repository directories are organized as follows:
 
