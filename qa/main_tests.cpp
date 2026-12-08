@@ -6,5 +6,5 @@
 
 /// \brief Entry point for the MPM-Geomechanics unit test runner.
 int main() {
-    return mpm_test::runAll();
+    return MPMTest::runAll();
 }

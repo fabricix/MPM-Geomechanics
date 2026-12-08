@@ -13,12 +13,12 @@
 #include <string>
 #include <vector>
 
-/// \namespace mpm_test
+/// \namespace MPMTest
 /// \brief Lightweight C++17 unit testing framework for MPM-Geomechanics.
 ///
 /// Provides zero-dependency test registration and floating-point assertions
 /// tailored for numerical verification. See \ref sec_unit_testing for usage.
-namespace mpm_test {
+namespace MPMTest {
 
 /// \struct TestCase
 /// \brief Stores metadata and the executable callable for a single unit test.
@@ -115,28 +115,28 @@ inline int runAll() {
     return (failed == 0) ? 0 : 1;
 }
 
-} // namespace mpm_test
+} // namespace MPMTest
 
 /// \def TEST_CASE(suite, name)
 /// \brief Defines and auto-registers a unit test function.
 #define TEST_CASE(suite, name) \
     static void suite##_##name(); \
-    static mpm_test::Register reg_##suite##_##name(#suite, #name, suite##_##name); \
+    static MPMTest::Register reg_##suite##_##name(#suite, #name, suite##_##name); \
     static void suite##_##name()
 
 /// \def EXPECT_TRUE(cond)
 /// \brief Asserts that \p cond evaluates to \c true.
 #define EXPECT_TRUE(cond) \
-    mpm_test::expectTrue(static_cast<bool>(cond), #cond, __FILE__, __LINE__)
+    MPMTest::expectTrue(static_cast<bool>(cond), #cond, __FILE__, __LINE__)
 
 /// \def EXPECT_EQ(a, b)
 /// \brief Asserts exact equality \f$a == b\f$.
 #define EXPECT_EQ(a, b) \
-    mpm_test::expectTrue((a) == (b), #a " == " #b, __FILE__, __LINE__)
+    MPMTest::expectTrue((a) == (b), #a " == " #b, __FILE__, __LINE__)
 
 /// \def EXPECT_NEAR(actual, expected, tol)
 /// \brief Asserts floating-point proximity \f$|\text{actual} - \text{expected}| \le \text{tol}\f$.
 #define EXPECT_NEAR(actual, expected, tol) \
-    mpm_test::expectNear((actual), (expected), (tol), #actual, #expected, __FILE__, __LINE__)
+    MPMTest::expectNear((actual), (expected), (tol), #actual, #expected, __FILE__, __LINE__)
 
 #endif /* TESTRUNNER_H_ */
