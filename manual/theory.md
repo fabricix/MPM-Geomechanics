@@ -166,8 +166,9 @@ The refinement surface is obtained by extruding an open polyline along one Carte
 At an interface between two levels, a fine-cell corner may lie in the middle of a coarse-cell edge or face. This node is called a hanging node. The implementation treats hanging nodes as dependent nodes, whose values are interpolated from independent nodes. The figure below illustrates this distinction in a two-dimensional section of the three-dimensional mesh.
 
 @image html nonuniform-mesh-transition.png "Transition between coarse and fine cells." width=350px
+@image latex nonuniform-mesh-transition.png "Transition between coarse and fine cells." width=14cm
 
-Filled circles identify independent nodes and open circles identify dependent nodes. The illustrated particle was initialized in the fine region with a square interpolation domain of side \f$h/4\f$, which remains fixed as it moves across the interface and can intersect cells on both sides. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh.
+Filled circles identify independent nodes and open circles identify dependent nodes. The illustrated particle is shown at its initial position inside a fine cell of side \f$h/2\f$. Its square interpolation domain has side \f$h/4\f$ and lies entirely within that cell. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh.
 
 ### Independent and dependent nodes
 
