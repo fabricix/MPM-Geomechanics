@@ -110,6 +110,16 @@ Simulations are configured via a `.json` input file. To run a simulation from th
 /build/CMake/MPM-Geomechanics path/to/input_model.json
 ```
 
+---
+
+## Compiled binaries
+
+1. Go to the [Actions page](https://github.com/fabricix/MPM-Geomechanics/actions).
+2. Select the latest run of the `MSBuild` or `CMake-Windows` workflow for Window, or `CMake-Linux` for Linux.
+3. At the bottom, you will find the available artifacts under the `Artifacts` section.
+4. Download the `compiled-binaries` artifact to get the compiled code.
+
+---
 ## Unit testing framework {#sec_unit_testing}
 
 MPM-Geomechanics includes a lightweight C++17 unit testing framework located in `qa/TestRunner.h`. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.
