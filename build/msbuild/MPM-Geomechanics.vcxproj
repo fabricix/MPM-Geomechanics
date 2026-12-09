@@ -181,7 +181,7 @@
     <ClCompile Include="..\..\src\STLReader.cpp" />
     <ClCompile Include="..\..\src\TerrainContact.cpp" />
     <ClCompile Include="..\..\src\Update.cpp" />
-    <ClCompile Include="..\..\src\Warning.cpp" />
+    <ClCompile Include="..\..\src\Logger.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\inc\Body\Body.h" />
@@ -228,7 +228,7 @@
     <ClInclude Include="..\..\inc\States.h" />
     <ClInclude Include="..\..\inc\TerrainContact.h" />
     <ClInclude Include="..\..\inc\Update.h" />
-    <ClInclude Include="..\..\inc\Warning.h" />
+    <ClInclude Include="..\..\inc\Logger.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

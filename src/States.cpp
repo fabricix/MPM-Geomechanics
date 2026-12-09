@@ -13,7 +13,7 @@ using Eigen::Matrix3d;
 #include "Json/json.hpp"
 using json = nlohmann::json;
 
-#include "Warning.h"
+#include "Logger.h"
 
 void States::saveParticleStress(const std::string& filename, const std::vector<Particle*>& particles) {
 
@@ -46,7 +46,7 @@ void States::saveParticleStress(const std::string& filename, const std::vector<P
     // create output file and verify if is it open
     std::ofstream outFile(filename);
     if (!outFile.is_open()) {
-        Warning::printMessage("Can not open state field.");
+        Logger::warning("Can not open state field.");
         return;
     }
 
@@ -60,7 +60,7 @@ void States::loadParticleStress(const std::string& filename, std::vector<Particl
     // open state file and check if is it open
     std::ifstream inFile(filename);
     if (!inFile.is_open()) {
-        Warning::printMessage("Error: Can not load state file.");
+        Logger::warning("Error: Can not load state file.");
         return;
     }
 

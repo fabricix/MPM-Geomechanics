@@ -14,7 +14,7 @@
 #include "Body/BodyGmsh.h"
 #include "Particle/Particle.h"
 #include "Particle/ParticleMixture.h"
-#include "Warning.h"
+#include "Logger.h"
 #include "Loads.h"
 #include "Seismic.h"
 #include "GmshMeshReader.h"
@@ -109,7 +109,7 @@ void Input::readInputFile(string filename)
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: input file reading");
+		Logger::error("Failed to read input file.");
 		throw;
 	}
 }
@@ -128,7 +128,7 @@ double Input::getSimulationTime(){
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: simulation time negative");
+		Logger::error("Negative simulation time negative.");
 		throw;
 	}
 }
@@ -170,13 +170,13 @@ Solver* Input::getSolver() {
 
 	catch(std::string& key)
 	{
-		Warning::printMessage("Error: invalid keyword. " + key);
+		Logger::error("Invalid keyword: " + key+".");
 		throw;
 	}
 
 	catch(...)
 	{
-		Warning::printMessage("Error: solver definition");
+		Logger::error("Not solver definition.");
 		throw;
 	}
 }
@@ -212,7 +212,7 @@ ModelSetup::InterpolationFunctionType Input::getInterpolationFunction() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: shape function definition");
+		Logger::error("Not shape function definition.");
 		throw;
 	}
 }
@@ -233,7 +233,7 @@ double Input::getTimeStep(){
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: time step definition");
+		Logger::error("Not time step definition.");
 		throw;
 	}
 }
@@ -255,7 +255,7 @@ double Input::getCriticalTimeStepMultiplier()
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: critical time step multiplier");
+		Logger::error("Not critical time step multiplier definition.");
 		throw;
 	}	
 }
@@ -279,7 +279,7 @@ Vector3i Input::getCellsNum()
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: cell number definition");
+		Logger::error("Not cells number definition.");
 		throw;
 	}
 }
@@ -302,7 +302,7 @@ Vector3d Input::getCellDimension() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: cell dimension definition");
+		Logger::error("Not cell dimension definition.");
 		throw;
 	}
 }
@@ -330,7 +330,7 @@ Vector3d Input::getOrigin() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: reading mesh origin");
+		Logger::error("Not mesh origin definition.");
 		throw;
 	}
 }
@@ -454,7 +454,7 @@ vector<Material*> Input::getMaterialList(){
 							if (referenceGravity > 0.0) {
 								material->setReferenceGravity(referenceGravity);
 							} else {
-								Warning::printMessage("Reference gravity must be positive. Using default (9.81).");
+								Logger::warning("Reference gravity must be positive. Using default (9.81).");
 							}
 						}
 					}
@@ -477,7 +477,7 @@ vector<Material*> Input::getMaterialList(){
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: materials definition");
+		Logger::error("Not material definition.");
 		throw;
 	}
 }
@@ -499,7 +499,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 				if (it->contains("excavation_time")) {
 					const json& value = (*it)["excavation_time"];
 					if (!value.is_number() || value.get<double>() < 0.0) {
-						Warning::printMessage("Body '" + it.key() + "': excavation_time must be a number greater than or equal to zero, in seconds");
+						Logger::warning("Body '" + it.key() + "': excavation_time must be a number greater than or equal to zero, in seconds");
 						throw(0);
 					}
 					excavationTime = value.get<double>();
@@ -525,7 +525,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						center(1) = (*it)["center"][1];
 						center(2) = (*it)["center"][2];
 					} else {
-						Warning::printMessage("Error: sphere center not defined");
+						Logger::error("Not center sphere definition.");
 						throw(0);
 					}
 
@@ -534,7 +534,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 					if ((*it)["diameter"].is_number()) {
 						diameter = ((*it)["diameter"]);
 					} else {
-						Warning::printMessage("Error: sphere diameter not defined");
+						Logger::error("Not diameter sphere definition.");
 						throw(0);
 					}
 
@@ -543,7 +543,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 					if ((*it)["material_id"].is_number()) {
 						material_id = ((*it)["material_id"]);
 					} else {
-						Warning::printMessage("Error: sphere material not defined");
+						Logger::error("Not material sphere definition.");
 						throw(0);
 					}
 
@@ -599,7 +599,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 					}
 					else
 					{
-						Warning::printMessage("Error: cuboid point P1 not defined");
+						Logger::error("Cuboid point P1 not defined.");
 						throw(0);
 					}
 					
@@ -612,7 +612,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						pointP2(2)=(*it)["point_p2"][2];
 					}
 					else{
-						Warning::printMessage("Error: cuboid point P2 not defined");
+						Logger::error("Cuboid point P2 not defined.");
 						throw(0);
 					}
 
@@ -623,7 +623,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						material_id = ((*it)["material_id"]);
 					}
 					else{
-						Warning::printMessage("Error: cuboid material not defined");
+						Logger::error("Bad material in cuboid definition.");
 						throw(0);
 					}
 
@@ -641,7 +641,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 
 					if (iBody==NULL)
 					{
-						Warning::printMessage("Error: cuboid body creaation");
+						Logger::error("Bad body cuboid definition.");
 						throw(0);
 					}
 					else
@@ -672,7 +672,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						material_id = ((*it)["material_id"]);
 					}
 					else{
-						Warning::printMessage("Error: polygon material not defined");
+						Logger::error("Not polygon material defined.");
 						throw(0);
 					}
 
@@ -683,7 +683,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						extrude_direction = ((*it)["extrude_direction"]);
 					}
 					else{
-						Warning::printMessage("Error: polygon extrude direction not defined");
+						Logger::error("Bad polygon extrude direction definition.");
 						throw(0);
 					}
 
@@ -694,7 +694,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						extrude_displacement = ((*it)["extrude_displacement"]);
 					}
 					else{
-						Warning::printMessage("Error: extrude displacement not defined");
+						Logger::error("Bad extrude displacement definition.");
 						throw(0);
 					}
 
@@ -726,7 +726,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 
 							if (iBody==NULL)
 							{
-								Warning::printMessage("Error: could not create polygon body");
+								Logger::error("Polygon body null pointer.");
 								throw(0);
 							}
 							else
@@ -776,7 +776,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 					// open the file
 					std::ifstream file_stream(filename);
 					if (!file_stream.is_open()) {
-						Warning::printMessage("Error: cannot open file " + filename);
+						Logger::error("Cannot open file: " + filename);
 						throw(0);
 					}
 
@@ -791,15 +791,15 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 					for (const auto& p : json_particles) 
 					{
 						if (!p.contains("position") ) {
-							Warning::printMessage("Error: position keyword not found");
+							Logger::error("Bad position keyword definition.");
 							throw(0);
 						}
 						if (!p.contains("volume")) {
-							Warning::printMessage("Error: volume keyword not found");
+							Logger::error("Bad volume keyword definition.");
 							throw(0);
 						}
 						if (!p.contains("material_id") && homogeneous_flag == false) {
-							Warning::printMessage("Error: material_id keyword not found");
+							Logger::error("Bad material id keyword definition.");
 							throw(0);
 						}
 
@@ -850,7 +850,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 							// verify in material is defined
 							if (imat == nullptr) 
 							{
-								Warning::printMessage("Error: material_id not found in material list");
+								Logger::error("Material id null pointer in material list.");
 								throw(0);
 							}
 
@@ -961,7 +961,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 
 							// verify in material is defined
 							if (imat == nullptr) {
-								Warning::printMessage("Error: material_id not found in material list");
+								Logger::error("Material id null in material list.");
 								throw(0);
 							}
 						
@@ -989,7 +989,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						mesh_file = ((*it)["mesh_file"]);
 					}
 					else{
-						Warning::printMessage("Error: no mesh file in gmsh body");
+						Logger::error("Not  mesh file definition in gmsh body.");
 						throw(0);
 					}
 					// material to physical group
@@ -1003,7 +1003,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						}
 					}
 					else{
-						Warning::printMessage("Error: no material in gmsh body");
+						Logger::error("Not material definition in gmsh body.");
 						throw(0);
 					}
 
@@ -1016,8 +1016,8 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 						
 						if (particles_in_cell_distribution!="barycentric" && particles_in_cell_distribution!="gaussian")
 						{	
-							Warning::printMessage("Error: particle distribution in gmsh body");
-							Warning::printMessage("assuming barycentric distribution");
+							Logger::warning("Not particle distribution defined in gmsh body.");
+							Logger::warning("Assuming barycentric distribution.");
 							particles_in_cell_distribution="barycentric";
 						}
 					}
@@ -1040,7 +1040,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 		}
 
 		if (bodies.empty()){
-			Warning::printMessage("Error: no bodies were created");
+			Logger::error("Not bodies created.");
 			throw(0);
 		}
 
@@ -1048,7 +1048,7 @@ vector<Body*> Input::getBodyList(const vector<Material*>* materials){
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: in body definition in input file");
+		Logger::error("Not body definition in input file.");
 		throw;
 	}
 }
@@ -1064,7 +1064,7 @@ vector<Contact*> Input::getContactList() {
 			pairsArray = &inputFile["material_contact"]["pairs"];
 		}
 		else if (inputFile.contains("contact") && inputFile["contact"].is_array()) {
-			Warning::printMessage("Deprecated contact key 'contact'; use 'material_contact.pairs' instead");
+			Logger::warning("Deprecated contact key 'contact'; use 'material_contact.pairs' instead");
 			pairsArray = &inputFile["contact"];
 		}
 
@@ -1096,7 +1096,7 @@ vector<Contact*> Input::getContactList() {
 					master_id = (*it)["master_body_id"];
 				}
 				else if ((*it)["master_id"].is_number()) {
-					Warning::printMessage("Deprecated contact key 'master_id'; use 'master_body_id' instead");
+					Logger::warning("Deprecated contact key 'master_id'; use 'master_body_id' instead");
 					master_id = (*it)["master_id"];
 				}
 				else {
@@ -1109,7 +1109,7 @@ vector<Contact*> Input::getContactList() {
 					slave_id = (*it)["slave_body_id"];
 				}
 				else if ((*it)["slave_id"].is_number()) {
-					Warning::printMessage("Deprecated contact key 'slave_id'; use 'slave_body_id' instead");
+					Logger::warning("Deprecated contact key 'slave_id'; use 'slave_body_id' instead");
 					slave_id = (*it)["slave_id"];
 				}
 				else {
@@ -1122,8 +1122,8 @@ vector<Contact*> Input::getContactList() {
 					string normal_type_str = ((*it)["normal_type"]);
 
 					if (normal_type_str != "collinear" && normal_type_str != "master" && normal_type_str != "slave") {
-						Warning::printMessage("Error: invalid normal type in contact definition");
-						Warning::printMessage("Error: Assuming normal type 'master'");
+						Logger::warning("Invalid normal type in contact definition.");
+						Logger::warning("Assuming normal type 'master'");
 
 						normal_type_str = "master";
 					}
@@ -1131,7 +1131,7 @@ vector<Contact*> Input::getContactList() {
 					normal_type = Contact::getNormalTypeString(normal_type_str);
 				}
 				else {
-					Warning::printMessage("Error: Bad normal type definition");
+					Logger::error("Bad normal type definition.");
 					throw(0);
 				}
 
@@ -1153,7 +1153,7 @@ vector<Contact*> Input::getContactList() {
 	}
 	catch (...)
 	{
-		Warning::printMessage("Error in contact definition in input file");
+		Logger::error("Not contact definition in input file.");
 		throw;
 	}
 }
@@ -1182,7 +1182,7 @@ Vector3d Input::getGravity(){
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: reading gravity");
+		Logger::error("Not gravity defined.");
 		throw;
 	}
 }
@@ -1207,7 +1207,7 @@ int Input::getResultNum(){
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: reading number of results");
+		Logger::error("Not results number defined.");
 		throw;
 	}
 }
@@ -1240,7 +1240,7 @@ vector<string> Input::getWriteSTLMeshFields()
 	}
 	catch (...)
 	{
-		Warning::printMessage("Error: reading STL mesh results");
+		Logger::error("Bad STL mesh results defined.");
 		throw;
 	}
 }
@@ -1308,7 +1308,7 @@ vector<string> Input::getGridResultFields()
 	}
 	catch (...)
 	{
-		Warning::printMessage("Error: reading grid field results");
+		Logger::error("Bad grid field results definition.");
 		throw;
 	}
 }
@@ -1336,7 +1336,7 @@ vector<string> Input::getResultFields()
 		{
 			fields.push_back("id");
 			fields.push_back("displacement");
-			Warning::printMessage("assuming default results fields");
+			Logger::warning("assuming default results fields");
 			return fields;
 		}
 
@@ -1387,7 +1387,7 @@ vector<string> Input::getResultFields()
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: during the field results creation");
+		Logger::error("Bad field results definition.");
 		throw;
 	}
 }
@@ -1420,7 +1420,7 @@ ModelSetup::DampingType Input::getDampingType() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: in damping keyword");
+		Logger::error("Bad damping keyword definition.");
 		throw;
 	}
 }
@@ -1446,7 +1446,7 @@ double Input::getDampingValue() {
 				return inputFile["damping"]["alpha"];
 			}
 				
-			std::cout<<"   Warning : Assuming alpha=0 (undaped)\n";
+			Logger::warning("Assuming alpha=0 (undaped)");
 			return 0.0;
 		}
 
@@ -1454,7 +1454,7 @@ double Input::getDampingValue() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: damping value definition");
+		Logger::error("Bad damping value definition.");
 		throw;
 	}
 }
@@ -1503,7 +1503,7 @@ vector<Boundary::BoundaryType> Input::getMeshBoundaryConditions() {
 		return restrictions;
 	}
 	catch (...) {
-		Warning::printMessage("Error: reading boundary conditions");
+		Logger::error("Bad boundary conditions definition.");
 		throw;
 	}
 }
@@ -1532,7 +1532,7 @@ vector<Boundary::BoundaryType> Input::getMeshBoundaryConditionsFluid() {
 		return restrictions;
 	}
 	catch (...) {
-		Warning::printMessage("Error: reading boundary conditions in fluid");
+		Logger::error("Bad fluid boundary conditions definition.");
 		throw;
 	}
 }
@@ -1556,7 +1556,7 @@ unsigned Input::getNumThreads() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: reading number of threads");
+		Logger::error("Bad number of threads definition.");
 		throw;
 	}
 }
@@ -1590,14 +1590,14 @@ unsigned Input::getNumberPhases(){
 
 	catch(std::string& keyword)
 	{
-		Warning::printMessage("Error:\""+string(keyword)+"\" not number");
+		Logger::error("Bad keyword: '" + std::string(keyword) + "'");
 		throw;
 	}
 
 	catch(unsigned nPhases)
 	{
 		(void)nPhases;
-		Warning::printMessage("Error: phases must be 1 or 2");
+		Logger::error("Bad number of phases (must be 1 or 2).");
 		throw;
 	}
 }
@@ -1628,7 +1628,7 @@ NodalPointLoadData Input::readNodalPointLoads( ) {
 				nodalPointLoads.nodal_ids.push_back(id);
 
             } else {
-                throw std::runtime_error("Invalid structure in nodal_point_load");
+                Logger::error("Invalid nodal point load definition.");
             }
         }
     }
@@ -1683,7 +1683,7 @@ vector<Loads::LoadDistributedBox> Input::getLoadDistributedBox() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: load box definition");
+		Logger::error("Bad load box definition.");
 		throw;
 	}
 }
@@ -1736,7 +1736,7 @@ vector<Loads::PressureBox> Input::getPrescribedPressureBox() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: prescribed pressure definition");
+		Logger::error("Bad prescribed pressure definition.");
 		throw;
 	}
 }
@@ -1789,7 +1789,7 @@ vector<Loads::PressureBox> Input::getInitialPressureBox() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: initial pressure box definition");
+		Logger::error("Bad initial pressure box definition.");
 		throw;
 	}
 }
@@ -1826,7 +1826,7 @@ vector<Loads::PressureMaterial> Input::getInitialPressureMaterial() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: initial pressure by material definition");
+		Logger::error("Bad initial pressure by material definition.");
 		throw;
 	}
 }
@@ -1879,7 +1879,7 @@ vector<Loads::PressureBoundaryForceBox> Input::getPressureBoundaryForceBox() {
 	}
 	catch (...)
 	{
-		Warning::printMessage("Error: pressure force box definition");
+		Logger::error("Bad pressure force box definition.");
 		throw;
 	}
 };
@@ -1907,7 +1907,7 @@ double Input::getDistanceThreshold(){
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: reading distance threshold");
+		Logger::error("Bad distance threshold definition.");
 		throw;
 	}
 }
@@ -1921,7 +1921,7 @@ bool Input::getContactActive()
 		}
 
 		if (inputFile.contains("contact_manager") && !inputFile["contact_manager"].is_null()) {
-			Warning::printMessage("Deprecated contact key 'contact_manager'; use 'material_contact' instead");
+			Logger::warning("Deprecated contact key 'contact_manager'; use 'material_contact' instead");
 			return get_boolean(inputFile["contact_manager"], "active", false);
 		}
 
@@ -1929,7 +1929,7 @@ bool Input::getContactActive()
 	}
 	catch (...)
 	{
-		Warning::printMessage("Error during reading the contact active keyword");
+		Logger::error("Bad contact keyword");
 		throw;
 	}
 }
@@ -1957,7 +1957,7 @@ double Input::getFrictionCoefficient() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: reading friction coefficient");
+		Logger::error("Bad friction coefficient definition.");
 		throw;
 	}
 }
@@ -1985,7 +1985,7 @@ double Input::getFrictionCoefficientContact() {
 	}
 	catch (...)
 	{
-		Warning::printMessage("Error during reading the friction coefficient in contact");
+		Logger::error("Bad contact friction coefficient definition.");
 		throw;
 	}
 }
@@ -2002,7 +2002,7 @@ double Input::RealDistanceCorrectionCoefficient() {
 		}
 
 		if (inputFile.contains("contact_manager") && inputFile["contact_manager"].contains("real_distance_correction_coefficient")) {
-			Warning::printMessage("Deprecated contact key 'contact_manager'; move 'real_distance_lambda' into 'material_contact'");
+			Logger::warning("Deprecated contact key 'contact_manager'; move 'real_distance_lambda' into 'material_contact'");
 			if (inputFile["contact_manager"]["real_distance_correction_coefficient"].is_number()) {
 				return inputFile["contact_manager"]["real_distance_correction_coefficient"];
 			}
@@ -2013,7 +2013,7 @@ double Input::RealDistanceCorrectionCoefficient() {
 	}
 	catch (...)
 	{
-		Warning::printMessage("Error during reading the real distance correction coefficient in contact");
+		Logger::error("Bad real distance coefficient definition.");
 		throw;
 	}
 }
@@ -2041,7 +2041,7 @@ bool Input::getTerrainContactActive()
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: reading terrain flag");
+		Logger::error("Bad terrain flag definition.");
 		throw;
 	}
 }
@@ -2059,7 +2059,7 @@ bool Input::getPenaltyContactActive()
     }
     catch (...)
     {
-        Warning::printMessage("Error: reading penalty contact");
+        Logger::error("Bad penalty contact definition.");
         throw;
     }
 }
@@ -2077,7 +2077,7 @@ double Input::getPenaltyStiffness()
     }
     catch (...)
     {
-        Warning::printMessage("Error: reading penalty stiffness");
+        Logger::error("Bad penalty stiffness definition.");
         throw;
     }
 }
@@ -2096,12 +2096,12 @@ std::string Input::getSTLMeshFile()
 			return inputFile["terrain_contact"]["stl_mesh"];
 		}
 
-		Warning::printMessage("Error: no STL mesh file defined");
+		Logger::error("Bad STL mesh file definition.");
 		throw(0);
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error: reading STL file");
+		Logger::error("Bad STL file definition.");
 		throw;
 	}
 }
@@ -2128,7 +2128,7 @@ SeismicAnalysis Input::getSeismicAnalysisInfo()
 
 		// If active, ensure file name exists
 		if (!eq.contains("file") || !eq["file"].is_string()) {
-			Warning::printMessage("Error: Earthquake field missing");
+			Logger::error("Bad earthquake definition.");
 			throw(0);
 		}
 		info.filename = eq["file"];
@@ -2141,7 +2141,7 @@ SeismicAnalysis Input::getSeismicAnalysisInfo()
 		return info;
 	}
 	catch (...) {
-		Warning::printMessage("Error: reading earthquake information");
+		Logger::error("Bad earthquake definition.");
 		throw;
 	}
 }
@@ -2153,7 +2153,9 @@ SeismicData Input::readSeismicData(const std::string& filename, bool hasHeader =
 	std::ifstream file(filename);
 	
 	if (!file.is_open()) {
-		std::cerr << "Error during opening seismic data: " << filename << std::endl;
+		std::ostringstream oss;
+		oss << "Bad seismic data definition: " << filename << std::endl;
+		Logger::error(oss.str());
 		return data;
 	}
 
@@ -2217,12 +2219,12 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
     const auto& input = Input::getJson();
     if (!input.contains("prescribed_velocity")) return;
     if (ModelSetup::getTwoPhaseActive()) {
-        Warning::printMessage("prescribed_velocity currently supports single-phase USL/MUSL only; conditions ignored");
+        Logger::warning("prescribed_velocity currently supports single-phase USL/MUSL only; conditions ignored");
         return;
     }
     const auto& entries = input.at("prescribed_velocity");
     if (!entries.is_array()) {
-        Warning::printMessage("prescribed_velocity must be an array; conditions ignored");
+        Logger::warning("prescribed_velocity must be an array; conditions ignored");
         return;
     }
     for (size_t index = 0; index < entries.size(); ++index) {
@@ -2243,7 +2245,7 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
                 }
             }
             if (!validVelocity || !any) {
-                Warning::printMessage("prescribed_velocity: 'velocity' must be an array [vx, vy, vz] with exactly three entries. "
+                Logger::warning("prescribed_velocity: 'velocity' must be an array [vx, vy, vz] with exactly three entries. "
                                       "Each entry must be a finite number or null to leave that direction unconstrained; "
                                       "At least one entry must be a number; for example, [0.01, null, 0.0].");
                 throw(0);
@@ -2252,7 +2254,7 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
                 (!entry["body_id"].is_number_integer() ||
                  entry["body_id"].get<double>() < std::numeric_limits<int>::min() ||
                  entry["body_id"].get<double>() > std::numeric_limits<int>::max())) {
-                Warning::printMessage("Invalid body_id (expected an integer)");
+                Logger::warning("Invalid body_id (expected an integer)");
                 throw(0);
             }
             const auto& velocity = entry.at("velocity");
@@ -2263,7 +2265,7 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
             }
             const bool box = entry.contains("point_p1") || entry.contains("point_p2");
             if (!box && !entry.contains("body_id")) {
-                Warning::printMessage("prescribed_velocity: select particles using 'body_id', a box ('point_p1' and 'point_p2'), or both");
+                Logger::warning("prescribed_velocity: select particles using 'body_id', a box ('point_p1' and 'point_p2'), or both");
                 throw(0);
             }
             Vector3d p1 = Vector3d::Zero(), p2 = Vector3d::Zero();
@@ -2286,7 +2288,7 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
                     }
                 }
                 if (!validBox) {
-                    Warning::printMessage("prescribed_velocity: a box requires 'point_p1' and 'point_p2', each with three finite numeric coordinates [x, y, z]. "
+                    Logger::warning("prescribed_velocity: a box requires 'point_p1' and 'point_p2', each with three finite numeric coordinates [x, y, z]. "
                                           "Each coordinate of point_p1 must be less than or equal to the corresponding coordinate of point_p2.");
                     throw(0);
                 }
@@ -2301,7 +2303,7 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
                         for (int axis = 0; axis < 3; ++axis)
                             if (previous.constrained[axis] && condition.constrained[axis] &&
                                 previous.velocity[axis] != condition.velocity[axis]) {
-                                Warning::printMessage("Conflicting prescribed velocities on a particle");
+                                Logger::warning("Conflicting prescribed velocities on a particle");
                                 throw(0);
                             }
                     }
@@ -2309,7 +2311,7 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
                 }
             }
             if (condition.particles.empty()) {
-                Warning::printMessage("prescribed_velocity selects no particles");
+                Logger::warning("prescribed_velocity selects no particles");
                 throw(0);
             }
             // Validate the whole condition before changing any particle velocity.
@@ -2323,7 +2325,7 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
         }
         catch (...)
         {
-            Warning::printMessage("prescribed_velocity condition " + std::to_string(index + 1) +
+            Logger::warning("prescribed_velocity condition " + std::to_string(index + 1) +
                                   ": invalid definition");
             throw;
         }

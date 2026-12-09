@@ -6,7 +6,7 @@
 #include "Particle/ParticleMixture.h"
 #include "Model.h"
 #include "GmshMeshReader.h"
-#include "Warning.h"
+#include "Logger.h"
 
 #include <unordered_set>
 #include <cmath>
@@ -68,7 +68,7 @@ BodyGmsh::~BodyGmsh() { }
 void BodyGmsh::create(Mesh& bg_mesh, Material* material)
 {
     if (!material) {
-        Warning::printMessage("BodyGmsh::create: null material pointer");
+        Logger::warning("Null material pointer in gmesh body");
         return;
     }
 
@@ -83,13 +83,13 @@ void BodyGmsh::create(Mesh& bg_mesh, Material* material)
     if (!s_mesh) {
         auto m = std::make_shared<GMSH::GmshMesh>();
         if (!GMSH::GmshMeshReader::load(meshFile, *m)) {
-            Warning::printMessage("BodyGmsh::create: can't read " + meshFile);
+            Logger::warning("BodyGmsh::create: can't read " + meshFile);
             return;
         }
         s_mesh = std::move(m);
         s_meshPath = meshFile;
     } else if (meshFile != s_meshPath) {
-        Warning::printMessage(
+        Logger::warning(
             "BodyGmsh::create: mesh already loaded from '" + s_meshPath +
             "', skipping reload of '" + meshFile + "'.");
     }
@@ -247,7 +247,7 @@ void BodyGmsh::create(Mesh& bg_mesh, Material* material)
     }
 
     if (seeds == 0) {
-        Warning::printMessage("BodyGmsh::create: can't create material points in material id="
+        Logger::warning("BodyGmsh::create: can't create material points in material id="
                               + std::to_string(thisMatId));
     }
 }
@@ -256,7 +256,7 @@ void BodyGmsh::resetSharedMesh() {
 
     // warn if mesh is still referenced
     if (s_mesh && s_mesh.use_count() > 1) {
-        Warning::printMessage("BodyGmsh::resetSharedMesh: mesh still referenced (" +
+        Logger::warning("BodyGmsh::resetSharedMesh: mesh still referenced (" +
                               std::to_string(s_mesh.use_count()) + " bodies)");
     }
 

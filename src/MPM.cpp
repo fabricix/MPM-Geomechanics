@@ -2,9 +2,9 @@
 // Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "MPM.h"
-#include "Warning.h"
+#include "Logger.h"
 #include "Solver/SolverExplicitUSL.h"
-#include "Warning.h"
+#include "Logger.h"
 #include "Materials/Elastic.h"
 #include "Body/BodyCuboid.h"
 #include "Body/BodyGmsh.h"
@@ -45,7 +45,7 @@ void MPM::readInputFile(int argc, char **argv) {
 	try{
 		if (argc!=2){
 
-			Warning::printMessage("Bad argument list");
+			Logger::warning("Bad argument list");
 		}
 		else{
 
@@ -54,8 +54,8 @@ void MPM::readInputFile(int argc, char **argv) {
 	}
 	catch(...)
 	{	
-		Warning::printMessage("Error during reading the input file");
-		Warning::printMessage("The program finished");
+		Logger::warning("Error during reading the input file");
+		Logger::warning("The program finished");
 		Output::farewellScreen();
 		exit(EXIT_FAILURE);
 	}
@@ -67,7 +67,7 @@ void MPM::setSimulationTime() {
 	
 	if(ModelSetup::getTime()<=0.0){
 		
-		Warning::printMessage("Simulation time must be greater that zero");
+		Logger::warning("Simulation time must be greater that zero");
 		throw (0);
 	}
 }
@@ -116,7 +116,7 @@ void MPM::setTimeStep() {
 
 		if (ModelSetup::getTimeStep()!=0 && ModelSetup::getTimeStep()>criticalTimeStep){
 
-			Warning::printMessage("time step is greater than critical time step: "+to_string(criticalTimeStep));
+			Logger::warning("time step is greater than critical time step: "+to_string(criticalTimeStep));
 		}
 
 		else if (ModelSetup::getTimeStep()==0)
@@ -127,7 +127,7 @@ void MPM::setTimeStep() {
 	}
 	else
 	{
-		Warning::printMessage("verify the material sound speed: "+to_string(maxSoundSpeed));
+		Logger::warning("verify the material sound speed: "+to_string(maxSoundSpeed));
 		throw (0);
 	}
 }
@@ -199,7 +199,7 @@ void MPM::setupTerrainContact()
 		if (success) 
 			stlMesh->recalculateNormals();
 		else {
-			Warning::printMessage("Error reading STL mesh file: "+stlMeshFile);
+			Logger::warning("Error reading STL mesh file: "+stlMeshFile);
 			throw (0);
 		}
 		
@@ -297,7 +297,7 @@ void MPM::setupParticles() {
 					break;
 
 				default:
-				Warning::printMessage("Bad definition of shape function in particle");
+				Logger::warning("Bad definition of shape function in particle");
 				throw (0);
 			}
 
@@ -478,11 +478,10 @@ void MPM::createModel() {
 	}
 	catch(...)
 	{
-		Warning::printMessage("Error during model creation");
-		Warning::printMessage("Verify the input file");
-		Warning::printMessage("The program finished");
+		Logger::error("Bad model creation: please verify the input file", false);
 		Output::farewellScreen();
-		exit(EXIT_FAILURE);
+		Logger::close();
+		std::exit(EXIT_FAILURE);
 	}
 }
 
@@ -490,10 +489,10 @@ void MPM::solve(){
 	
 	if (solver==0){
 
-		Warning::printMessage("The solver was not correctly defined");
-		Warning::printMessage("The program finished");
+		Logger::error("Bad solver definition.");
 		Output::farewellScreen();
-		exit(EXIT_FAILURE);
+		Logger::close();
+		std::exit(EXIT_FAILURE);
 	}
 	else{
 		ModelSetup::setInitialSimulationTime(std::chrono::system_clock::now());
