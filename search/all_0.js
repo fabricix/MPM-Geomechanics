@@ -1,7 +1,7 @@
 var searchData=
 [
   ['a_20box_20example_0',['a box example',['../namespaceInput.html#autotoc_md24',1,'Initial pore pressure in particles inside a box example'],['../namespaceInput.html#autotoc_md23',1,'Prescribed pore pressure in particles inside a box example']]],
-  ['a_20unit_20test_1',['Writing a unit test',['../user_guide.html#autotoc_md76',1,'']]],
+  ['a_20unit_20test_1',['Writing a unit test',['../user_guide.html#autotoc_md75',1,'']]],
   ['absorbing_2',['ABSORBING',['../classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5ae298e0b055454c73150abd1c56744b74',1,'Boundary']]],
   ['acceleration_3',['acceleration',['../structSeismicData.html#ad212066f4a4daef83abf2ee2e4f7eb3f',1,'SeismicData']]],
   ['acceleration_20verification_4',['Base acceleration verification',['../verification.html#base_acceleration_test',1,'']]],
@@ -19,18 +19,18 @@ var searchData=
   ['addmomentumfluid_16',['addMomentumFluid',['../classNode.html#a1c9442fd5fde01803a0a13aa965785b1',1,'Node::addMomentumFluid()'],['../classNodeMixture.html#a81ce62f4ebbd0cbe14280449b858c03f',1,'NodeMixture::addMomentumFluid()']]],
   ['addplasticstrain_17',['addPlasticStrain',['../classParticle.html#a49b197c3a37ad792289581d13f99bf1c',1,'Particle']]],
   ['algorithm_18',['Numerical Implementation Algorithm',['../theory.html#autotoc_md59',1,'']]],
-  ['an_20inclined_20plane_19',['Block sliding on an inclined plane',['../verification.html#autotoc_md81',1,'']]],
+  ['an_20inclined_20plane_19',['Block sliding on an inclined plane',['../verification.html#autotoc_md80',1,'']]],
   ['and_20cfl_20condition_20',['Stability requirement and CFL condition',['../theory.html#autotoc_md57',1,'']]],
   ['and_20contributors_21',['Authors and contributors',['../index.html#authors',1,'']]],
-  ['and_20distance_20correction_22',['Contact detection and distance correction',['../verification.html#autotoc_md83',1,'']]],
+  ['and_20distance_20correction_22',['Contact detection and distance correction',['../verification.html#autotoc_md82',1,'']]],
   ['and_20formulation_23',['Theory and formulation',['../theory.html',1,'index']]],
   ['and_20real_20distance_20correction_24',['Contact detection and real distance correction',['../theory.html#autotoc_md61',1,'']]],
-  ['and_20running_20tests_25',['Building and running tests',['../user_guide.html#autotoc_md78',1,'']]],
+  ['and_20running_20tests_25',['Building and running tests',['../user_guide.html#autotoc_md77',1,'']]],
   ['and_20weak_20form_26',['Motion Equation and Weak Form',['../theory.html#autotoc_md54',1,'']]],
   ['apply_27',['apply',['../classTerrainContact.html#a2e453e1e74221e486103e8df6aa66ef3',1,'TerrainContact::apply()'],['../namespaceExcavation.html#ac6e4506e161a20fcf23acaad8a9f0a3f',1,'Excavation::apply()']]],
   ['applyseismicvelocitymarkedstlnodes_28',['applySeismicVelocityMarkedSTLNodes',['../namespaceSeismic.html#a4aed6a906097df08e741f79131f86f12',1,'Seismic']]],
   ['applyvelocitycontactcorrection_29',['applyVelocityContactCorrection',['../classContactManager.html#a5275ee89623c1b260cf57551d862d6aa',1,'ContactManager']]],
-  ['apt_30',['Linux (Debian/Ubuntu via &lt;span class=&quot;tt&quot;&gt;apt&lt;/span&gt;)',['../user_guide.html#autotoc_md70',1,'']]],
+  ['apt_30',['Linux (Debian/Ubuntu via &lt;span class=&quot;tt&quot;&gt;apt&lt;/span&gt;)',['../user_guide.html#autotoc_md69',1,'']]],
   ['are_20placed_20in_20the_20body_31',['How the material points are placed in the body',['../classBodyPolygon.html#autotoc_md6',1,'']]],
   ['authors_20and_20contributors_32',['Authors and contributors',['../index.html#authors',1,'']]]
 ];

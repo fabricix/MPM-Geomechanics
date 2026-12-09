@@ -8,8 +8,8 @@ var searchData=
   ['windows_5',['WINDOWS',['../namespaceModelSetup.html#a840758c49dbf1762422cf753e2da09cbacb5bab293b2e292d8dc4a13d79e08fb3',1,'ModelSetup']]],
   ['windows_6',['Visual Studio (Windows)',['../user_guide.html#build_visualstudio',1,'']]],
   ['windows_20msys2_7',['CMake (Linux &amp;amp; Windows MSYS2)',['../user_guide.html#build_linux',1,'']]],
-  ['windows_20via_20winget_20msys2_8',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md69',1,'']]],
-  ['winget_20msys2_9',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md69',1,'']]],
+  ['windows_20via_20winget_20msys2_8',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md68',1,'']]],
+  ['winget_20msys2_9',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md68',1,'']]],
   ['with_20dynamic_20relaxation_10',['Kinetic damping with dynamic relaxation',['../theory.html#kinetic_damping',1,'']]],
   ['write_5fstl_5fresults_11',['write_stl_results',['../classSTLReader.html#abac2957fa2b384e3ee18e5481688ca47',1,'STLReader']]],
   ['writebodies_12',['writeBodies',['../namespaceOutput.html#ad655a53d67a6ef825633d31329cff727',1,'Output']]],
@@ -23,5 +23,5 @@ var searchData=
   ['writestl_20',['writeSTL',['../classSTLReader.html#a191deaeb194a838a3401816a688dc21f',1,'STLReader']]],
   ['writestlcontact_21',['writeSTLContact',['../namespaceOutput.html#a29231684f963477b950d84a4fb63b836',1,'Output']]],
   ['writestlcontactinstep_22',['writeSTLContactInStep',['../namespaceOutput.html#a43cb382fafdfa725055eba4e04765683',1,'Output']]],
-  ['writing_20a_20unit_20test_23',['Writing a unit test',['../user_guide.html#autotoc_md76',1,'']]]
+  ['writing_20a_20unit_20test_23',['Writing a unit test',['../user_guide.html#autotoc_md75',1,'']]]
 ];

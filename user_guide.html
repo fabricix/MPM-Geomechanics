@@ -45,7 +45,7 @@ window.MathJax = {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="mpm-geomechanics-icon-light.png"/></td>
   <td id="projectalign">
-   <div id="projectname">MPM-Geomechanics<span id="projectnumber">&#160;v1.3</span>
+   <div id="projectname">MPM-Geomechanics<span id="projectnumber">&#160;v1.4</span>
    </div>
    <div id="projectbrief">Computational simulator for geomaterials under large deformation conditions using MPM</div>
   </td>
@@ -112,20 +112,14 @@ $(function(){initNavTree('user_guide.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_manual_2userguide"></a></p>
-<p>This section describes the following topics:</p>
+<p>This section provides practical instructions for setting up, building, and testing MPM-Geomechanics, covering the following topics:</p>
 <ul>
 <li><a class="el" href="#sec_project_data_structure">Data structure</a></li>
 <li><a class="el" href="#sec_required_programs">Required programs</a></li>
 <li><a class="el" href="#sec_code_documentation">Documentation</a></li>
-<li><a class="el" href="#sec_build_commands">Build commands</a><ul>
-<li><a class="el" href="#build_linux">CMake (Linux &amp; Windows MSYS2)</a></li>
-<li><a class="el" href="#build_visualstudio">Visual Studio (Windows)</a></li>
-</ul>
-</li>
-<li><a class="el" href="#sec_program_execution">Program execution</a></li>
+<li><a class="el" href="#sec_build_commands">Build commands</a></li>
 <li><a class="el" href="#sec_unit_testing">Unit testing framework</a></li>
 </ul>
-<hr  />
 <h1 class="doxsection"><a class="anchor" id="sec_project_data_structure"></a>
 Data structure</h1>
 <p>The repository directories are organized as follows:</p>
@@ -141,7 +135,7 @@ Data structure</h1>
 <h1 class="doxsection"><a class="anchor" id="sec_required_programs"></a>
 Required programs</h1>
 <p>To build and run the simulator, the following tools are required: Git, CMake, a build generator (Make or Ninja), a C++17 compiler with OpenMP support (GCC / G++), and Python 3 (for post-processing scripts). Doxygen and Graphviz are optionally required to build the HTML/PDF documentation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
 Windows (via Winget &amp; MSYS2)</h2>
 <ol type="1">
 <li>Install Git and MSYS2 using Winget: <div class="fragment"><div class="line">winget install --id Git.Git -e --source winget</div>
@@ -150,11 +144,11 @@ Windows (via Winget &amp; MSYS2)</h2>
 <li>Install the requiered toolchain inside the MSYS2 MINGW64 terminal: <div class="fragment"><div class="line">pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake make mingw-w64-x86_64-python</div>
 </div><!-- fragment --></li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
 Linux (Debian/Ubuntu via <span class="tt">apt</span>)</h2>
 <div class="fragment"><div class="line">sudo apt update</div>
 <div class="line">sudo sudo apt install -y git cmake build-essential python3</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 Documentation Tools (Optional)</h2>
 <p>To build the HTML and PDF documentation locally, install Doxygen and Graphviz:</p>
 <ul>
@@ -178,30 +172,30 @@ Build commands</h1>
 CMake (Linux &amp; Windows MSYS2)</h2>
 <p>The project uses CMake as its primary cross-platform build system. On Linux or Windows (inside the MSYS2 MINGW64 terminal), you can compile both the simulator (<span class="tt">MPM-Geomechanics</span>) and the unit test suite (<span class="tt">MPM-Geomechanics-Tests</span>) using the provided build script:</p>
 <div class="fragment"><div class="line">cd build/CMake</div>
-<div class="line">./cmake-build.bash</div>
+<div class="line">./cmake_build.bash</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="build_visualstudio"></a>
 Visual Studio (Windows)</h2>
 <p>A preconfigured Visual Studio solution is provided under <span class="tt">build/msbuild/</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 Using the Visual Studio IDE</h3>
 <ol type="1">
 <li>Open <span class="tt">build/msbuild/MPM-Geomechanics.sln</span> in Visual Studio, with the Desktop development with C++ workload installed.</li>
 <li>In the top toolbar, set the solution configuration to Release and the platform to x64.</li>
 <li>Build the solution by pressing <span class="tt">Ctrl + Shift + B</span> or selecting <span class="tt">Build &gt; Build Solution</span>.</li>
 </ol>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
-Using the Developer Command Prompt (<span class="tt">sec_build_MSBuild</span>)</h3>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+Using the Developer Command Prompt {sec_build_MSBuild}</h3>
 <p>From the repository root in the Developer Command Prompt for VS, or Developer PowerShell, run:</p>
-<div class="fragment"><div class="line">msbuild /m /p:Configuration=Release /p:Platform=x64 build\msbuild\MPM-Geomechanics.sln</div>
-<div class="line">The compiled executable (MPM-Geomechanics.exe) is generated in build/msbuild/x64/Release/.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="sec_program_execution"></a>
+<div class="fragment"><div class="line">msbuild /m /p:Configuration=Release /p:Platform=x64 /p:Configuration=Release MPM-Geomechanics.sln</div>
+</div><!-- fragment --><p>The compiled executable (MPM-Geomechanics.exe) is generated in <span class="tt">build/msbuild/x64/Release/</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="sec_program_execution"></a>
 Program execution</h2>
 <p>Simulations are configured via a <span class="tt">.<a class="el" href="Input_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a></span> input file. To run a simulation from the repository root:</p>
-<div class="fragment"><div class="line">./build/CMake/MPM-Geomechanics path/to/input_model.json</div>
+<div class="fragment"><div class="line">/build/CMake/MPM-Geomechanics path/to/input_model.json</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="sec_unit_testing"></a>
 Unit testing framework</h1>
 <p>MPM-Geomechanics includes a lightweight C++17 unit testing framework located in <span class="tt">qa/TestRunner.h</span>. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 Writing a unit test</h2>
 <ol type="1">
 <li>Create a <span class="tt">.cpp</span> file inside the <span class="tt">qa/</span> directory.</li>
@@ -213,8 +207,8 @@ Writing a unit test</h2>
 </ul>
 </li>
 </ol>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
-Minimal example</h3>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+Minimal example</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="TestRunner_8h.html">TestRunner.h</a>&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="Interpolation_8h.html">Interpolation.h</a>&quot;</span></div>
 <div class="line"> </div>
@@ -235,14 +229,14 @@ Minimal example</h3>
 <div class="ttc" id="aTestRunner_8h_html_a3dc5cee0e6414eaf17d3727017f3886d"><div class="ttname"><a href="TestRunner_8h.html#a3dc5cee0e6414eaf17d3727017f3886d">TEST_CASE</a></div><div class="ttdeci">#define TEST_CASE(suite, name)</div><div class="ttdoc">Defines and auto-registers a unit test function.</div><div class="ttdef"><b>Definition</b> TestRunner.h:122</div></div>
 <div class="ttc" id="aTestRunner_8h_html_ae05d699b903119494ccbda586a28648a"><div class="ttname"><a href="TestRunner_8h.html#ae05d699b903119494ccbda586a28648a">EXPECT_NEAR</a></div><div class="ttdeci">#define EXPECT_NEAR(actual, expected, tol)</div><div class="ttdoc">Asserts floating-point proximity .</div><div class="ttdef"><b>Definition</b> TestRunner.h:139</div></div>
 <div class="ttc" id="anamespaceInterpolation_html_acf4f657fde41c48336f1d5030cd63958"><div class="ttname"><a href="namespaceInterpolation.html#acf4f657fde41c48336f1d5030cd63958">Interpolation::interpolateVector</a></div><div class="ttdeci">Eigen::Vector3d interpolateVector(const std::vector&lt; double &gt; &amp;times, const std::vector&lt; Eigen::Vector3d &gt; &amp;values, double itime)</div><div class="ttdoc">Interpolate a vector3d in time using linear interpolation.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 Building and running tests</h2>
 <p>From the <span class="tt">build/CMake/</span> directory, compile the test binary (MPM-Geomechanics-Tests) and execute it directly or via ctest:</p>
 <div class="fragment"><div class="line">./cmake_build.bash</div>
 <div class="line">./MPM-Geomechanics-Tests</div>
 </div><!-- fragment --><p>If all assertions succeed, MPM-Geomechanics-Tests exits with status 0; if any test fails, it prints the file, line number, and numerical discrepancy and exits with status 1.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
-Running via CTest</h3>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+Running via CTest</h2>
 <p>Because <span class="tt">enable_testing()</span> is configured in <span class="tt">build/CMake/CMakeLists.txt</span>, you can also execute the test suite through CMake's built-in CTest runner from the internal <span class="tt">build/CMake/build/</span> directory:</p>
 <div class="fragment"><div class="line">cd build</div>
 <div class="line">ctest --output-on-failure</div>

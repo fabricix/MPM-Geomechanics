@@ -57,37 +57,35 @@ var NAVTREE =
     [ "User guide", "user_guide.html", [
       [ "Data structure", "user_guide.html#sec_project_data_structure", null ],
       [ "Required programs", "user_guide.html#sec_required_programs", [
-        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md69", null ],
-        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md70", null ],
-        [ "Documentation Tools (Optional)", "user_guide.html#autotoc_md71", null ]
+        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md68", null ],
+        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md69", null ],
+        [ "Documentation Tools (Optional)", "user_guide.html#autotoc_md70", null ]
       ] ],
       [ "Documentation", "user_guide.html#sec_code_documentation", null ],
       [ "Build commands", "user_guide.html#sec_build_commands", [
         [ "CMake (Linux &amp; Windows MSYS2)", "user_guide.html#build_linux", null ],
         [ "Visual Studio (Windows)", "user_guide.html#build_visualstudio", [
-          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md74", null ],
-          [ "Using the Developer Command Prompt (<span class=\"tt\">sec_build_MSBuild</span>)", "user_guide.html#autotoc_md75", null ]
+          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md73", null ],
+          [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md74", null ]
         ] ],
         [ "Program execution", "user_guide.html#sec_program_execution", null ]
       ] ],
       [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
-        [ "Writing a unit test", "user_guide.html#autotoc_md76", [
-          [ "Minimal example", "user_guide.html#autotoc_md77", null ]
-        ] ],
-        [ "Building and running tests", "user_guide.html#autotoc_md78", [
-          [ "Running via CTest", "user_guide.html#autotoc_md79", null ]
-        ] ]
+        [ "Writing a unit test", "user_guide.html#autotoc_md75", null ],
+        [ "Minimal example", "user_guide.html#autotoc_md76", null ],
+        [ "Building and running tests", "user_guide.html#autotoc_md77", null ],
+        [ "Running via CTest", "user_guide.html#autotoc_md78", null ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md81", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md82", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md83", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md80", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md81", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md82", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md84", null ],
-        [ "Governing Equations", "verification.html#autotoc_md85", null ]
+        [ "Problem Description", "verification.html#autotoc_md83", null ],
+        [ "Governing Equations", "verification.html#autotoc_md84", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],
