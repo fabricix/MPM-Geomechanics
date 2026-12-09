@@ -1,11 +1,13 @@
 # User guide {#user_guide}
 
-This guide covers the repository organization, dependencies, compilation workflow, simulation execution and unit tests:
+This section describes the following topics:
 
 * @ref sec_project_data_structure
 * @ref sec_required_programs
 * @ref sec_code_documentation
 * @ref sec_build_commands
+  * @ref build_linux
+  * @ref build_visualstudio
 * @ref sec_program_execution
 * @ref sec_unit_testing
   
@@ -78,11 +80,30 @@ The generated HTML site is placed in the `docs/` directory (`docs/index.html`).
 
 ## Build commands {#sec_build_commands}
 
-To compile the program we use CMake. On Linux or Windows under MSYS2 MINGW64 you can use the pre-defined scripts:
+### CMake (Linux & Windows MSYS2) {#build_linux}
+
+The project uses CMake as its primary cross-platform build system. On Linux or Windows (inside the MSYS2 MINGW64 terminal), you can compile both the simulator (`MPM-Geomechanics`) and the unit test suite (`MPM-Geomechanics-Tests`) using the provided build script:
 
 ```bash
-cd build/CMake/
-./cmake_build.bash
+cd build/CMake
+./cmake-build.bash
+```
+
+### Visual Studio (Windows) {#build_visualstudio}
+
+A preconfigured Visual Studio solution is provided under `build/msbuild/`.
+
+#### Using the Visual Studio IDE
+1. Open `build/msbuild/MPM-Geomechanics.sln` in Visual Studio, with the Desktop development with C++ workload installed.
+2. In the top toolbar, set the solution configuration to Release and the platform to x64.
+3. Build the solution by pressing `Ctrl + Shift + B` or selecting `Build > Build Solution`.
+
+#### Using the Developer Command Prompt (`sec_build_MSBuild`)
+From the repository root in the Developer Command Prompt for VS, or Developer PowerShell, run:
+
+```powershell
+msbuild /m /p:Configuration=Release /p:Platform=x64 build\msbuild\MPM-Geomechanics.sln
+The compiled executable (MPM-Geomechanics.exe) is generated in build/msbuild/x64/Release/.
 ```
 
 ### Program execution {#sec_program_execution}
