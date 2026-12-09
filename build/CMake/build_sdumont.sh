@@ -10,5 +10,5 @@ if [ "$1" == "clean" ]; then
     rm -rf build
 fi
 
-chmod +x cmake-build.bash
-./cmake-build.bash
+chmod +x cmake_build.bash
+./cmake_build.bash

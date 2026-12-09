@@ -63,19 +63,11 @@ The generated HTML site is placed in the `docs/` directory (`docs/index.html`).
 
 ## Build commands {#sec_build_commands}
 
-To compile the program we use CMake for out-of-source builds. From the repository root, run:
-
-```bash
-mkdir -p build && cd build
-cmake ..
-make -j$(nproc)
-```
-
-On Windows under MSYS2 MINGW64, use `cmake -G "MinGW Makefiles" ..` followed by `mingw32-make -j4`).*, or you can use the pre-defined scripts:
+To compile the program we use CMake. On Linux or Windows under MSYS2 MINGW64 you can use the pre-defined scripts:
 
 ```bash
 cd build/CMake/
-./cmake-build.bash
+./cmake_build.bash
 ```
 
 ### Program execution {#sec_program_execution}
@@ -123,7 +115,7 @@ TEST_CASE(InterpolationTest, LinearTimeVectorInterpolation) {
 From the `build/CMake/` directory, compile the test binary (MPM-Geomechanics-Tests) and execute it directly or via ctest:
 
 ```bash
-./cmake-build.bash
+./cmake_build.bash
 ./MPM-Geomechanics-Tests
 ```
 
