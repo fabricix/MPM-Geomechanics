@@ -1,17 +1,12 @@
 # User guide {#user_guide}
 
-This section describes the following topics:
+This section provides practical instructions for setting up, building, and testing MPM-Geomechanics, covering the following topics:
 
 * @ref sec_project_data_structure
 * @ref sec_required_programs
 * @ref sec_code_documentation
 * @ref sec_build_commands
-  * @ref build_linux
-  * @ref build_visualstudio
-* @ref sec_program_execution
 * @ref sec_unit_testing
-  
----
 
 ## Data structure {#sec_project_data_structure}
 
@@ -98,7 +93,7 @@ A preconfigured Visual Studio solution is provided under `build/msbuild/`.
 2. In the top toolbar, set the solution configuration to Release and the platform to x64.
 3. Build the solution by pressing `Ctrl + Shift + B` or selecting `Build > Build Solution`.
 
-#### Using the Developer Command Prompt (`sec_build_MSBuild`)
+#### Using the Developer Command Prompt {sec_build_MSBuild}
 From the repository root in the Developer Command Prompt for VS, or Developer PowerShell, run:
 
 ```powershell
@@ -114,11 +109,11 @@ Simulations are configured via a `.json` input file. To run a simulation from th
 ./build/CMake/MPM-Geomechanics path/to/input_model.json
 ```
 
-# Unit testing framework {#sec_unit_testing}
+## Unit testing framework {#sec_unit_testing}
 
 MPM-Geomechanics includes a lightweight C++17 unit testing framework located in `qa/TestRunner.h`. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.
 
-## Writing a unit test
+### Writing a unit test
 
 1. Create a `.cpp` file inside the `qa/` directory.
 2. Include `TestRunner.h` along with the simulator headers to be tested.
@@ -147,7 +142,7 @@ TEST_CASE(InterpolationTest, LinearTimeVectorInterpolation) {
 }
 ```
 
-## Building and running tests
+### Building and running tests
 From the `build/CMake/` directory, compile the test binary (MPM-Geomechanics-Tests) and execute it directly or via ctest:
 
 ```bash
