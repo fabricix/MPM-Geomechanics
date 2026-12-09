@@ -1,7 +1,7 @@
 var searchData=
 [
   ['ubuntu_20via_20apt_0',['Linux (Debian/Ubuntu via &lt;span class=&quot;tt&quot;&gt;apt&lt;/span&gt;)',['../user_guide.html#autotoc_md69',1,'']]],
-  ['unit_20test_1',['Writing a unit test',['../user_guide.html#autotoc_md75',1,'']]],
+  ['unit_20test_1',['Writing a unit test',['../user_guide.html#autotoc_md78',1,'']]],
   ['unit_20testing_20framework_2',['Unit testing framework',['../user_guide.html#sec_unit_testing',1,'']]],
   ['update_20scheme_3',['Stress update scheme',['../namespaceInput.html#autotoc_md34',1,'']]],
   ['update_20scheme_20definition_20example_4',['Stress update scheme definition example',['../namespaceInput.html#autotoc_md35',1,'']]],

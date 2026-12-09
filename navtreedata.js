@@ -70,22 +70,23 @@ var NAVTREE =
         ] ],
         [ "Program execution", "user_guide.html#sec_program_execution", null ]
       ] ],
+      [ "Compiled binaries", "user_guide.html#autotoc_md76", null ],
       [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
-        [ "Writing a unit test", "user_guide.html#autotoc_md75", null ],
-        [ "Minimal example", "user_guide.html#autotoc_md76", null ],
-        [ "Building and running tests", "user_guide.html#autotoc_md77", null ],
-        [ "Running via CTest", "user_guide.html#autotoc_md78", null ]
+        [ "Writing a unit test", "user_guide.html#autotoc_md78", null ],
+        [ "Minimal example", "user_guide.html#autotoc_md79", null ],
+        [ "Building and running tests", "user_guide.html#autotoc_md80", null ],
+        [ "Running via CTest", "user_guide.html#autotoc_md81", null ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md80", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md81", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md82", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md83", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md84", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md85", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md83", null ],
-        [ "Governing Equations", "verification.html#autotoc_md84", null ]
+        [ "Problem Description", "verification.html#autotoc_md86", null ],
+        [ "Governing Equations", "verification.html#autotoc_md87", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],

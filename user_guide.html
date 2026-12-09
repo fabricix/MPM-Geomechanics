@@ -192,10 +192,20 @@ Using the Developer Command Prompt {sec_build_MSBuild}</h3>
 Program execution</h2>
 <p>Simulations are configured via a <span class="tt">.<a class="el" href="Input_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a></span> input file. To run a simulation from the repository root:</p>
 <div class="fragment"><div class="line">/build/CMake/MPM-Geomechanics path/to/input_model.json</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="sec_unit_testing"></a>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+Compiled binaries</h1>
+<ol type="1">
+<li>Go to the <a href="https://github.com/fabricix/MPM-Geomechanics/actions">Actions page</a>.</li>
+<li>Select the latest run of the <span class="tt">MSBuild</span> or <span class="tt">CMake-Windows</span> workflow for Window, or <span class="tt">CMake-Linux</span> for Linux.</li>
+<li>At the bottom, you will find the available artifacts under the <span class="tt">Artifacts</span> section.</li>
+<li>Download the <span class="tt">compiled-binaries</span> artifact to get the compiled code.</li>
+</ol>
+<hr  />
+ <h1 class="doxsection"><a class="anchor" id="sec_unit_testing"></a>
 Unit testing framework</h1>
 <p>MPM-Geomechanics includes a lightweight C++17 unit testing framework located in <span class="tt">qa/TestRunner.h</span>. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
 Writing a unit test</h2>
 <ol type="1">
 <li>Create a <span class="tt">.cpp</span> file inside the <span class="tt">qa/</span> directory.</li>
@@ -207,7 +217,7 @@ Writing a unit test</h2>
 </ul>
 </li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
 Minimal example</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="TestRunner_8h.html">TestRunner.h</a>&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="Interpolation_8h.html">Interpolation.h</a>&quot;</span></div>
@@ -229,13 +239,13 @@ Minimal example</h2>
 <div class="ttc" id="aTestRunner_8h_html_a3dc5cee0e6414eaf17d3727017f3886d"><div class="ttname"><a href="TestRunner_8h.html#a3dc5cee0e6414eaf17d3727017f3886d">TEST_CASE</a></div><div class="ttdeci">#define TEST_CASE(suite, name)</div><div class="ttdoc">Defines and auto-registers a unit test function.</div><div class="ttdef"><b>Definition</b> TestRunner.h:122</div></div>
 <div class="ttc" id="aTestRunner_8h_html_ae05d699b903119494ccbda586a28648a"><div class="ttname"><a href="TestRunner_8h.html#ae05d699b903119494ccbda586a28648a">EXPECT_NEAR</a></div><div class="ttdeci">#define EXPECT_NEAR(actual, expected, tol)</div><div class="ttdoc">Asserts floating-point proximity .</div><div class="ttdef"><b>Definition</b> TestRunner.h:139</div></div>
 <div class="ttc" id="anamespaceInterpolation_html_acf4f657fde41c48336f1d5030cd63958"><div class="ttname"><a href="namespaceInterpolation.html#acf4f657fde41c48336f1d5030cd63958">Interpolation::interpolateVector</a></div><div class="ttdeci">Eigen::Vector3d interpolateVector(const std::vector&lt; double &gt; &amp;times, const std::vector&lt; Eigen::Vector3d &gt; &amp;values, double itime)</div><div class="ttdoc">Interpolate a vector3d in time using linear interpolation.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
 Building and running tests</h2>
 <p>From the <span class="tt">build/CMake/</span> directory, compile the test binary (MPM-Geomechanics-Tests) and execute it directly or via ctest:</p>
 <div class="fragment"><div class="line">./cmake_build.bash</div>
 <div class="line">./MPM-Geomechanics-Tests</div>
 </div><!-- fragment --><p>If all assertions succeed, MPM-Geomechanics-Tests exits with status 0; if any test fails, it prints the file, line number, and numerical discrepancy and exits with status 1.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 Running via CTest</h2>
 <p>Because <span class="tt">enable_testing()</span> is configured in <span class="tt">build/CMake/CMakeLists.txt</span>, you can also execute the test suite through CMake's built-in CTest runner from the internal <span class="tt">build/CMake/build/</span> directory:</p>
 <div class="fragment"><div class="line">cd build</div>
