@@ -2,6 +2,7 @@
 // Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "Logger.h"
+#include "Output.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -116,8 +117,9 @@ namespace Logger {
         }
 
         if (fatal) {
-            close();
-            std::exit(EXIT_FAILURE);
+                Output::farewellScreen();
+                close();
+                std::exit(EXIT_FAILURE);
         }
     }
 

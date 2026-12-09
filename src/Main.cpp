@@ -42,10 +42,7 @@ int main(int argc, char **argv)
 	}
     catch (...)
     {
-        Logger::error("Bad model creation: please verify the input file", false);
-        Output::farewellScreen();
-        Logger::close();
-        return EXIT_FAILURE;
+        Logger::error("Bad model creation: please verify the input file");
     }
 
 	return 0;

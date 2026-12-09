@@ -54,10 +54,7 @@ void MPM::readInputFile(int argc, char **argv) {
 	}
 	catch(...)
 	{	
-		Logger::warning("Error during reading the input file");
-		Logger::warning("The program finished");
-		Output::farewellScreen();
-		exit(EXIT_FAILURE);
+		Logger::error("Bad input file reading.");
 	}
 }
 
@@ -478,21 +475,14 @@ void MPM::createModel() {
 	}
 	catch(...)
 	{
-		Logger::error("Bad model creation: please verify the input file", false);
-		Output::farewellScreen();
-		Logger::close();
-		std::exit(EXIT_FAILURE);
+		Logger::error("Bad model creation: please verify the input file");
 	}
 }
 
 void MPM::solve(){
 	
 	if (solver==0){
-
 		Logger::error("Bad solver definition.");
-		Output::farewellScreen();
-		Logger::close();
-		std::exit(EXIT_FAILURE);
 	}
 	else{
 		ModelSetup::setInitialSimulationTime(std::chrono::system_clock::now());
