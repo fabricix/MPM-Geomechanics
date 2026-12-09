@@ -5,6 +5,7 @@
 #include "Geometry.h"
 #include "Model.h"
 #include "Particle/ParticleMixture.h"
+#include "Warning.h"
 
 #include <math.h>
 
@@ -14,6 +15,45 @@ materialId(0),extrudeDirection(""),extrudeDisplacement(0),distretizationLength(0
 BodyPolygon::~BodyPolygon() { }
 
 void BodyPolygon::create(Mesh& mesh, Material* material) {
+
+	if (mesh.isRefined()) {
+		if (distretizationLength > 0.0) {
+			Warning::printMessage("discretization_length is not supported for polygon bodies with mesh refinement");
+			throw 0;
+		}
+		const int axis = extrudeDirection == "x" ? 0 : (extrudeDirection == "y" ? 1 : (extrudeDirection == "z" ? 2 : -1));
+		if (axis < 0 || polygonPoints.size() < 3 || !std::isfinite(extrudeDisplacement) || extrudeDisplacement <= 0.0) {
+			Warning::printMessage("Invalid polygon body extrusion for refined mesh");
+			throw 0;
+		}
+		double start = polygonPoints.front()[axis];
+		for (const Vector3d& point : polygonPoints) {
+			if (!point.allFinite() || point[axis] != start) {
+				Warning::printMessage("Polygon points must be finite and lie in the extrusion plane");
+				throw 0;
+			}
+		}
+		const double end = start + extrudeDisplacement;
+		if (!std::isfinite(end)) {
+			Warning::printMessage("Invalid polygon body extrusion limit");
+			throw 0;
+		}
+		const bool twoPhase = ModelSetup::getTwoPhaseActive();
+		for (Cell* cell : *mesh.getCells()) {
+			const std::vector<Node*> nodes = cell->getNodes();
+			const Vector3d minimum = nodes.at(0)->getCoordinates();
+			const Vector3d size = (nodes.at(7)->getCoordinates() - minimum) / 2.0;
+			for (int i = 0; i < 8; ++i) {
+				Vector3d point = minimum + size.cwiseProduct(Vector3d((i & 1) ? 1.5 : 0.5,
+					(i & 2) ? 1.5 : 0.5, (i & 4) ? 1.5 : 0.5));
+				if (!mesh.getIsInsideMesh(point) || point[axis] < start || point[axis] >= end ||
+					!Geometry::getInsidePolygon(polygonPoints, point, extrudeDirection)) continue;
+				particles.push_back(twoPhase ? new ParticleMixture(point, material, size) : new Particle(point, material, size));
+			}
+		}
+		polygonPoints.clear();
+		return;
+	}
 
 	// unused for now
 	(void)mesh;

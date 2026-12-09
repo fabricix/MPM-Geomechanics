@@ -3,6 +3,8 @@
 
 #include "ContactManager.h"
 #include <numeric>
+#include <cmath>
+#include <stdexcept>
 #include "Update.h"
 
 ContactManager::ContactManager(vector<Contact*> contact_List, double real_distance_correction_coefficient):
@@ -208,6 +210,7 @@ void ContactManager::realDistanceCorrection(Mesh* mesh, vector<Body*>* bodies) {
 						if (dPN < d && dPN >= 0.0) {
 							//set closest distance to body
 							contactNodeData.closestParticleDistanceMaster = dPN;
+							if (mesh->isRefined()) contactNodeData.closestParticleSizeMaster = particles->at(i)->getSize().cwiseAbs().dot(n.cwiseAbs());
 						}
 					}
 					// add mass at node of the slave body 
@@ -225,6 +228,7 @@ void ContactManager::realDistanceCorrection(Mesh* mesh, vector<Body*>* bodies) {
 						if (dPN < d && dPN >= 0.0) {
 							//set closest distance to slave body
 							contactNodeData.closestParticleDistanceSlave = dPN;
+							if (mesh->isRefined()) contactNodeData.closestParticleSizeSlave = particles->at(i)->getSize().cwiseAbs().dot(n.cwiseAbs());
 						}
 					}
 				}
@@ -239,8 +243,19 @@ void ContactManager::realDistanceCorrection(Mesh* mesh, vector<Body*>* bodies) {
 		if (!contactNodeData.hasContact) {
 			continue;
 		}
+		if (mesh->isRefined() && (contactNodeData.closestParticleSizeMaster <= 0.0 ||
+			contactNodeData.closestParticleSizeSlave <= 0.0)) {
+			contactNodeData.hasContact = false;
+			continue;
+		}
 
-		const double cellDimension = mesh->getCellDimension()[0];
+		// Polygon particles are generated two per cell direction: their projected
+		// sizes sum to the mean of the two equivalent generating cell dimensions.
+		const double cellDimension = mesh->isRefined() ?
+			contactNodeData.closestParticleSizeMaster + contactNodeData.closestParticleSizeSlave :
+			mesh->getCellDimension()[0];
+		if (mesh->isRefined() && (!std::isfinite(cellDimension) || cellDimension <= 0.0))
+			throw std::runtime_error("Contact correction has no valid particle size");
 		const double contactDistance =
 			contactNodeData.closestParticleDistanceMaster
 			+ contactNodeData.closestParticleDistanceSlave;

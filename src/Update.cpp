@@ -10,6 +10,9 @@
 #include <map>
 #include <set>
 #include <limits>
+#include <exception>
+#include <sstream>
+#include <stdexcept>
 
 void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
 	
@@ -1098,6 +1101,37 @@ void Update::boundaryConditionsForceFluid(Mesh* mesh) {
 
 void Update::contributionNodes(Mesh* mesh, vector<Particle*>* particles) 
 {
+	if (mesh->isRefined()) {
+		std::exception_ptr failure;
+		int failedIndex = -1;
+#ifdef _OPENMP
+		#pragma omp parallel for shared(particles, mesh, failure, failedIndex)
+#endif
+		for (int i = 0; i < static_cast<int>(particles->size()); ++i) {
+			Particle* particle = particles->at(i);
+			if (!particle->getActive()) continue;
+			try {
+				particle->updateContributionNodes(mesh);
+			} catch (...) {
+#ifdef _OPENMP
+				#pragma omp critical(refined_contribution_failure)
+#endif
+				{
+					if (failedIndex < 0) { failedIndex = i; failure = std::current_exception(); }
+				}
+			}
+		}
+		if (failedIndex >= 0) {
+			std::ostringstream message;
+			message << "Refined mesh interpolation failed for particle " << particles->at(failedIndex)->getId();
+			try { std::rethrow_exception(failure); }
+			catch (const std::exception& e) { message << ": " << e.what(); }
+			catch (...) { message << ": unknown interpolation error"; }
+			throw std::runtime_error(message.str());
+		}
+		return;
+	}
+
 	// for each particle
 #ifdef _OPENMP
 	#pragma omp parallel for shared(particles, mesh)

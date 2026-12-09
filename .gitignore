@@ -54,3 +54,5 @@ manual/**/*.main_manual_temporal_for_merge.pdf
 manual/**/*.pdf
 !/manual/latex/figures/direct-shear-consolidation.pdf
 !/manual/latex/figures/direct-shear-velocity-check.pdf
+!/manual/latex/figures/nonuniform-mesh-transition.pdf
+!/manual/latex/figures/nonuniform-example-discretization.pdf

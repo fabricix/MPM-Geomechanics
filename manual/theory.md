@@ -146,6 +146,188 @@ Within each time step \f$\Delta t\f$, the explicit algorithm executes the follow
 5. Grid-to-Particle (G2P): Interpolate nodal accelerations and velocities back to update particle velocities \f$v_{ip}^{n+1}\f$ and positions \f$x_{ip}^{n+1}\f$.
 6. Constitutive Update: Compute strain increments \f$\Delta \varepsilon_{ijp}\f$ at particles and update stresses \f$\sigma_{ijp}^{n+1}\f$ and state variables via the constitutive model.
 
+## Non-uniform Eulerian mesh {#sec-non-uniform-eulerian-mesh}
+
+The Eulerian mesh can be refined locally to increase the spatial resolution in a selected region without using the smallest cells throughout the computational domain. Refinement changes both the mesh resolution and the initial distribution of material points.
+
+The implemented mesh consists of axis-aligned hexahedral cells arranged in refinement levels. The refinement region is defined before the simulation and remains fixed during time integration. The particles can move between cells of different levels, while their state variables remain stored in the particles. The particle-to-mesh and mesh-to-particle transfers use the weights of the non-uniform mesh.
+
+### Refinement levels and transition cells
+
+The original mesh is level \f$0\f$. Refining a cell divides each of its three dimensions by two and replaces the parent cell with eight child cells. For direction \f$i\f$, the cell dimension at level \f$\ell\f$ is
+\f[
+ h_i^{(\ell)}=\frac{h_i^{(0)}}{2^\ell},\qquad \ell=0,1,\ldots,L,
+ \label{eq:nonuniform-cell-dimension}
+\f]
+where \f$L\f$ is the requested refinement level. Only the final cells, which have not been replaced by children, are used for interpolation and particle creation. A parent cell and its children do not contribute simultaneously.
+
+The refinement surface is obtained by extruding an open polyline along one Cartesian direction. The cells intersected by this surface are refined to level \f$L\f$. A surface on a cell boundary selects the cells on both sides. Additional layers can extend the region at the finest level. The algorithm then refines neighboring cells where necessary so that cells sharing a face or an edge differ by at most one level. This gives a \f$2:1\f$ transition between adjacent cell sizes. The requested surface therefore defines the initial refinement region; the final mesh also includes the cells required for the transition.
+
+At an interface between two levels, a fine-cell corner may lie in the middle of a coarse-cell edge or face. This node is called a hanging node. The implementation treats hanging nodes as dependent nodes, whose values are interpolated from independent nodes. The figure below illustrates this distinction in a two-dimensional section of the three-dimensional mesh.
+
+@image html nonuniform-mesh-transition.png "Transition between coarse and fine cells." width=350px
+@image latex nonuniform-mesh-transition.png "Transition between coarse and fine cells." width=14cm
+
+Filled circles identify independent nodes and open circles identify dependent nodes. The illustrated particle is shown at its initial position inside a fine cell of side \f$h/2\f$. Its square interpolation domain has side \f$h/4\f$ and lies entirely within that cell. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh.
+
+### Independent and dependent nodes
+
+Let \f$H\f$ denote a dependent node and \f$\mathcal{M}(H)\f$ its independent supporting nodes. A nodal vector field \f$\mathbf{q}\f$ at \f$H\f$ is expressed as
+\f[
+ \mathbf{q}_H=\sum_{I\in\mathcal{M}(H)} C_{HI}\mathbf{q}_I,
+ \qquad \sum_{I\in\mathcal{M}(H)} C_{HI}=1,
+ \label{eq:nonuniform-dependent-node}
+\f]
+where \f$C_{HI}\f$ are the interpolation coefficients of the coarse cell evaluated at \f$H\f$. For an edge midpoint, the two endpoint coefficients are \f$1/2\f$. At the center of a coarse face, the four corner coefficients are \f$1/4\f$. When a supporting node is itself dependent, its relation is expanded until only independent nodes remain.
+
+The coefficients also reproduce the node coordinates:
+\f[
+ \mathbf{x}_H=\sum_{I\in\mathcal{M}(H)} C_{HI}\mathbf{x}_I.
+ \label{eq:nonuniform-coordinate-reproduction}
+\f]
+Consequently, constant and linear fields can be transferred across the interface without introducing an additional independent degree of freedom at \f$H\f$. For an independent node, its own coefficient is one. The same relations are used for the interpolation weights and their gradients.
+
+Let \f$N_a^c\f$ denote the ordinary trilinear corner function of cell \f$c\f$, and let \f$C_{aI}\f$ express corner \f$a\f$ in terms of independent node \f$I\f$. The interpolation function associated with \f$I\f$ within that cell is
+\f[
+ \widetilde N_I^c(\mathbf{x})=
+ \sum_{a=1}^{8} C_{aI}N_a^c(\mathbf{x}).
+ \label{eq:nonuniform-effective-shape}
+\f]
+The field on the fine side of a transition then conforms to the coarse-cell interpolation on the common interface. The dependent-node relations must be applied to the complete particle contribution, rather than assigning independent mass and momentum to the hanging nodes.
+
+### GIMP interpolation across different cell sizes
+
+The GIMP weights retain the particle-domain definition. The non-uniform implementation evaluates the integral separately in every cell intersected by the particle domain. Let \f$\mathcal{C}_p\f$ be this set of cells. The weight and gradient for independent node \f$I\f$ are
+\f{align}{
+\widetilde S_{Ip}&=\frac{1}{V_p^\chi}
+ \sum_{c\in\mathcal{C}_p}\sum_{a=1}^{8} C_{aI}
+ \int_{\Omega_p\cap\Omega_c}N_a^c(\mathbf{x})\,dV,
+ \label{eq:nonuniform-gimp-weight}\\
+ \widetilde{\nabla S}_{Ip}&=\frac{1}{V_p^\chi}
+ \sum_{c\in\mathcal{C}_p}\sum_{a=1}^{8} C_{aI}
+ \int_{\Omega_p\cap\Omega_c}\nabla N_a^c(\mathbf{x})\,dV.
+ \label{eq:nonuniform-gimp-gradient}
+\f}
+Here \f$\Omega_c\f$ is the cell domain, \f$\Omega_p\f$ is the rectangular particle domain used for interpolation, and \f$V_p^\chi\f$ is the volume of that interpolation domain. Its dimensions remain fixed in the current implementation, while the physical particle volume \f$V_p\f$ used in the internal force can change with density. A particle is not restricted to the cell containing its center: all cells intersected by its domain contribute, including cells of different levels.
+
+Because both domains are axis-aligned, the cell integrals can be evaluated as products of one-dimensional integrals. Consider direction \f$i\f$, with cell limits \f$x_i^-\f$ and \f$x_i^+\f$, cell length \f$h_i\f$, particle center \f$x_{ip}\f$, and particle domain length \f$s_{ip}\f$. The intersection limits are
+\f[
+ a_i=\max\left(x_i^-,x_{ip}-\frac{s_{ip}}{2}\right),\qquad
+ b_i=\min\left(x_i^+,x_{ip}+\frac{s_{ip}}{2}\right).
+ \label{eq:nonuniform-intersection-limits}
+\f]
+If \f$b_i\leq a_i\f$ in any direction, the cell contribution is zero. Otherwise, define the midpoint coordinate within the cell as
+\f[
+ \bar\xi_i=\frac{a_i+b_i-2x_i^-}{2h_i}.
+ \label{eq:nonuniform-intersection-midpoint}
+\f]
+The normalized integrals of the lower and upper linear functions are
+\f{align}{
+ A_i^-&=\frac{b_i-a_i}{s_{ip}}(1-\bar\xi_i),&
+ A_i^+&=\frac{b_i-a_i}{s_{ip}}\bar\xi_i,\\
+ D_i^-&=-\frac{b_i-a_i}{h_i s_{ip}},&
+ D_i^+&=\frac{b_i-a_i}{h_i s_{ip}}.
+ \label{eq:nonuniform-one-dimensional-integrals}
+\f}
+For a corner with signs \f$\alpha_i\in\{-,+\}\f$, its cell contribution is \f$A_1^{\alpha_1}A_2^{\alpha_2}A_3^{\alpha_3}\f$. The derivative in direction \f$i\f$ replaces \f$A_i^{\alpha_i}\f$ by \f$D_i^{\alpha_i}\f$. These contributions are summed using Eqs. \f$\eqref{eq:nonuniform-gimp-weight}\f$ and \f$\eqref{eq:nonuniform-gimp-gradient}\f$.
+
+This procedure evaluates the same GIMP particle-domain average as the uniform Eulerian mesh formulation, while accounting for the local cell sizes and dependent-node relations. For a particle domain fully covered by the Eulerian mesh cells, the resulting weights satisfy
+\f[
+ \sum_I\widetilde S_{Ip}=1,\qquad
+ \sum_I\widetilde{\nabla S}_{Ip}=\mathbf{0}.
+ \label{eq:nonuniform-partition-of-unity}
+\f]
+
+The particle-to-mesh transfers therefore have the usual form, with the effective weights:
+\f[
+ m_I=\sum_p m_p\widetilde S_{Ip},\qquad
+ p_{iI}=\sum_p m_pv_{ip}\widetilde S_{Ip},\qquad
+ f_{iI}^{int}=-\sum_p V_p\sigma_{ijp}
+ \widetilde S_{Ip,j}.
+ \label{eq:nonuniform-particle-grid-transfer}
+\f]
+The same weights and gradients are used to update the particle velocity, position, and velocity gradient from the independent nodal fields. The uniform mesh continues to use its existing interpolation implementation.
+
+### Particle discretization and cell search
+
+For a polygonal body extruded in one Cartesian direction, the initial material points are generated from the final Eulerian mesh cells. Each cell contains up to eight particles in a \f$2\times2\times2\f$ arrangement. Only candidate particle centers inside both the body and the physical mesh are retained. The particle domain lengths are half the local cell dimensions:
+\f[
+ s_{ip}=\frac{h_i^{(\ell)}}{2},\qquad
+ V_p^0=\prod_{i=1}^{3}s_{ip}.
+ \label{eq:nonuniform-initial-particle-size}
+\f]
+Thus, smaller particles are created in refined cells while larger particles are retained in coarse cells. At a body boundary this center-based selection approximates the geometry; it does not cut the particle domains to the exact boundary surface.
+
+An explicitly defined particle body can also be used. The present implementation does not split particles automatically when they enter a finer region, and does not merge them when they return to a coarser region. The initial particle distribution and the position of the refined region must therefore be selected for the expected motion of the body. The refinement region does not follow a moving load or contact surface automatically.
+
+Cells are stored by refinement level and integer mesh coordinates. The particle position is mapped to the finest index scale, and the containing cell is located by checking the possible levels. For GIMP interpolation, the search visits the cells intersecting the complete particle domain. The particle domain must remain inside the Eulerian mesh, including the additional cells outside the physical domain.
+
+### Boundary support
+
+Additional cells outside the physical domain provide the extra nodes required for GIMP interpolation. When refinement reaches a physical boundary, the neighboring additional cells are refined to the resolution of the physical cells. This prevents a coarse face outside the physical domain from imposing a dependent-node relation on a fine physical boundary node. The specified fixed, sliding, or free boundary conditions continue to refer to the outer planes of the physical mesh.
+
+### Nodal loads
+
+A nodal point load is associated with the nearest node among the corner and hanging nodes of the cell containing the requested point. The load coordinates should coincide with a mesh node when an exact nodal application point is required. A point outside the physical mesh is rejected. If the selected node is dependent, its force is transferred to the independent nodes using the transpose of Eq. \f$\eqref{eq:nonuniform-dependent-node}\f$:
+\f[
+ \mathbf{f}_I^{ext}\mathrel{+}=C_{HI}\mathbf{F}_H,
+ \qquad I\in\mathcal{M}(H).
+ \label{eq:nonuniform-dependent-point-load}
+\f]
+The coefficient sum preserves the resultant force, and coordinate reproduction preserves its moment about any origin. The transfer also preserves virtual work. This distribution is required at an actual coarse-to-fine interface; it is not applied to an independent node merely because that node belongs to a refined cell.
+
+### Time step
+
+The explicit time step must account for the smallest cells. In the automatic time-step calculation, the characteristic mesh length is
+\f[
+ h_{\min}=\min_i h_i^{(L)},\qquad
+ \Delta t=\alpha\frac{h_{\min}}{c_{\max}},
+ \label{eq:nonuniform-time-step}
+\f]
+where \f$c_{\max}\f$ is the largest material wave speed used by the solver and \f$\alpha\f$ is `critical_time_step_multiplier`. Refinement reduces the time step as well as increasing the spatial resolution. A user-specified `time_step` must also be chosen for the finest cells.
+
+### Input definition and mesh preview
+
+Refinement is activated by the `refinement` object inside `mesh`. The required `level` is an integer from 1 to 30, and `same_level_layers` is a nonnegative integer. Each additional layer expands the finest-level region by neighboring finest-scale positions before the transition cells are generated; it is not a distance expressed in metres.
+
+The surface `points` define an open polyline with at least two distinct consecutive points. All points must have the same coordinate in the extrusion direction. The `extrude_direction` is `x`, `y`, or `z`, and `extrude_displacement` is finite and nonzero.
+
+The following input fragment shows only the interpolation, mesh, refinement, and body definitions relevant to this section. Material properties, time-integration settings, loads, and output options are specified elsewhere in the complete input file and are omitted here. The illustrated body is a unit cube represented by an extruded polygon. The cells intersected by the plane \f$x=0.5\f$ m are refined from the level-0 dimensions of \f$0.25\f$ m to the finest dimensions of \f$0.125\f$ m.
+
+```json
+{
+  "shape_function": "GIMP",
+  "mesh": {
+    "origin": [0, 0, 0],
+    "cells_dimension": [0.25, 0.25, 0.25],
+    "cells_number": [4, 4, 4],
+    "refinement": {
+      "level": 1,
+      "same_level_layers": 0,
+      "surface": {
+        "points": [[0.5, 0, 0], [0.5, 0, 1]],
+        "extrude_direction": "y",
+        "extrude_displacement": 1
+      }
+    }
+  },
+  "body": [
+    {"type": "polygon_2d", "id": 1, "material_id": 1,
+     "extrude_direction": "y", "extrude_displacement": 1,
+     "points": [[0, 0, 0], [1, 0, 0],
+                [1, 0, 1], [0, 0, 1]]}
+  ]
+}
+```
+
+The figure below shows the initial Eulerian mesh and particle distribution for this configuration. The physical domain contains 288 cells and 2,304 material points. The smaller cells and particles occupy the band \f$0.25\leq x\leq0.75\f$ m, since the refinement surface intersects the level-0 cells on both sides of \f$x=0.5\f$ m.
+
+@image html nonuniform-example-discretization.png "Initial discretization of the input example." width=350px
+
+Left: exterior edges of the physical Eulerian mesh; additional cells outside the physical domain are not displayed. Right: mesh section at y=0.5 m with particle centers projected onto the x-z plane. Coincident projected particle positions are drawn once. The line with triangular markers identifies the refinement surface, which selects cells for refinement.
+
+Omitting the `refinement` object retains the uniform Eulerian mesh. Refined simulations currently require `GIMP` interpolation. Supported body definitions are `polygon_2d` and explicitly specified particles; the polygon definition must not include a positive `discretization_length`, because particle sizes are obtained from the local cells.
+
 ---
 
 # Numerical damping {#sec_numerical_damping}

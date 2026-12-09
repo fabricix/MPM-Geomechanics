@@ -5,11 +5,14 @@
 #include "Warning.h"
 #include "Solver/SolverExplicitUSL.h"
 #include "Warning.h"
-#include "Materials/Elastic.h"
 #include "Body/BodyCuboid.h"
 #include "Body/BodyGmsh.h"
+#include "Body/BodyParticle.h"
+#include "Body/BodyPolygon.h"
 #include "Shape/ShapeGimp.h"
+#include "Shape/ShapeGimpMultiLevel.h"
 #include "Shape/ShapeLinear.h"
+#include "Shape/ShapeLinearMultiLevel.h"
 #include "Loads.h"
 #include "TerrainContact.h"
 #include "ContactManager.h"
@@ -23,6 +26,10 @@
 using json = nlohmann::json;
 
 #include <chrono>
+#include <filesystem>
+#include <sstream>
+#include <iomanip>
+#include <typeinfo>
 
 #include <iostream>
 using std::cout;
@@ -106,8 +113,9 @@ void MPM::setTimeStep() {
 		if (currentSoundSpeed>maxSoundSpeed) { maxSoundSpeed=currentSoundSpeed;	}
 	}
 
-	// mean cells dimensions
-	double cellsDimention = mesh.getCellDimension().mean();
+	// Mean cells dimensions for uniform-grid calculation, 
+	// and minimal cells dimensionsedge for multilevel-grid.
+	const double cellsDimention = mesh.isRefined() ? mesh.getMinimumCellDimension() : mesh.getCellDimension().mean();
 
 	// critical time step
 	if (maxSoundSpeed!=0.0)
@@ -116,7 +124,13 @@ void MPM::setTimeStep() {
 
 		if (ModelSetup::getTimeStep()!=0 && ModelSetup::getTimeStep()>criticalTimeStep){
 
-			Warning::printMessage("time step is greater than critical time step: "+to_string(criticalTimeStep));
+			if (mesh.isRefined()) {
+				std::ostringstream message;
+				message << "time step is greater than critical time step: " << std::scientific << std::setprecision(6) << criticalTimeStep;
+				Warning::printMessage(message.str());
+			} else {
+				Warning::printMessage("time step is greater than critical time step: "+to_string(criticalTimeStep));
+			}
 		}
 
 		else if (ModelSetup::getTimeStep()==0)
@@ -145,6 +159,15 @@ void MPM::setupMesh() {
 
 	// create the mesh
 	mesh.createGrid(ModelSetup::getTwoPhaseActive());
+
+	const Input::MeshRefinement refinement = Input::getMeshRefinement();
+	if (refinement.enabled) {
+		mesh.refineSurface(refinement.points, refinement.extrudeAxis, refinement.extrudeDisplacement,
+			refinement.level, refinement.same_level_layers, ModelSetup::getTwoPhaseActive());
+		std::cout << "Mesh refinement: " << mesh.getCells()->size() << " cells, "
+			<< mesh.getNumNodes() << " nodes (including ghosts)" << std::endl;
+	}
+
 
 	// compute the nodal volumes
 	mesh.computeNodeVolumes();
@@ -289,11 +312,11 @@ void MPM::setupParticles() {
 			switch(ModelSetup::getInterpolationFunction())
 			{
 				case ModelSetup::LINEAR:
-					particles->at(j)->setShape(new ShapeLinear);
+					particles->at(j)->setShape(mesh.isRefined() ? static_cast<Shape*>(new ShapeLinearMultiLevel()) : static_cast<Shape*>(new ShapeLinear()));
 					break;
 
 				case ModelSetup::GIMP:
-					particles->at(j)->setShape(new ShapeGimp);
+					particles->at(j)->setShape(mesh.isRefined() ? static_cast<Shape*>(new ShapeGimpMultiLevel()) : static_cast<Shape*>(new ShapeGimp));
 					break;
 
 				default:
@@ -314,7 +337,7 @@ void MPM::setupLoads() {
 	Loads::setGravity(bodies);
 
 	// set external forces in particles
-	Loads::setLoadDistributedBox(bodies, Input::getLoadDistributedBox());
+	Loads::setLoadDistributedBox(bodies, Input::getLoadDistributedBox(), mesh.isRefined());
 
 	// set nodal loads
 	Loads::configureNodalPointLoads(&mesh);
@@ -431,6 +454,13 @@ void MPM::createModel() {
 		// set number of phases in the simulations
 		setNumberPhasesInSimulation();
 
+		const Input::MeshRefinement refinement = Input::getMeshRefinement();
+		if (refinement.enabled && !refinement.previewOnly) {
+			const auto reject = [](const char* message) { Warning::printMessage(message); throw 0; };
+			if (ModelSetup::getInterpolationFunction() != ModelSetup::GIMP)
+				reject("Refined mesh simulation currently supports GIMP interpolation only");
+		}
+
 		// configures the seismic analysis
 		setupSeismicAnalysis();
 
@@ -439,6 +469,48 @@ void MPM::createModel() {
 
 		// setup the background mesh
 		setupMesh();
+
+		if (mesh.isRefined() && refinement.previewOnly) {
+			setupMaterialList();
+			setupBodyList();
+			for (Body* body : bodies) {
+				if (!dynamic_cast<BodyPolygon*>(body) && !dynamic_cast<BodyParticle*>(body)) {
+					Warning::printMessage("Body type is not yet supported for particle creation on a refined mesh");
+					throw 0;
+				}
+			}
+			createBodies();
+			setupParticles();
+			setupResults();
+			if (Input::getLoadState())
+				Warning::printMessage("The refined mesh preview does not load a saved particle state");
+			size_t particleCount = 0;
+			for (Body* body : bodies) particleCount += body->getParticles()->size();
+			std::cout << "Refined mesh: " << particleCount << " body particles created" << std::endl;
+			// Isolate the preview from previous simulation results.
+			namespace fs = std::filesystem;
+			const fs::path originalDirectory = fs::current_path();
+			fs::path previewDirectory = originalDirectory / "refined-mesh-preview";
+			for (unsigned suffix = 1; !fs::create_directory(previewDirectory); ++suffix)
+				previewDirectory = originalDirectory / ("refined-mesh-preview-" + std::to_string(suffix));
+			try {
+				fs::current_path(previewDirectory);
+				Output::writeBodies(&bodies, 0.0);
+				Output::writeGrid(&mesh, Output::CELLS, 0.0);
+				if (!fs::exists("particles/particles_1.vtu") || !fs::exists("grid/eulerianGrid_1.vtu") ||
+					fs::file_size("particles/particles_1.vtu") == 0 || fs::file_size("grid/eulerianGrid_1.vtu") == 0)
+					throw std::runtime_error("Could not write the refined mesh preview");
+				fs::current_path(originalDirectory);
+			} catch (...) {
+				fs::current_path(originalDirectory);
+				Warning::printMessage("Could not write the refined mesh preview");
+				throw;
+			}
+			std::cout << "Initial state written to " << previewDirectory.string() << std::endl;
+			std::cout << "Refined mesh preview completed; simulation not started" << std::endl;
+			Output::farewellScreen();
+			exit(EXIT_SUCCESS);
+		}
 
 		// setup terrain contact
 		setupTerrainContact();
@@ -451,6 +523,14 @@ void MPM::createModel() {
 
 		// setup the body list
 		setupBodyList();
+		if (mesh.isRefined()) {
+			for (Body* body : bodies) {
+				if (!dynamic_cast<BodyPolygon*>(body) && !dynamic_cast<BodyParticle*>(body)) {
+					Warning::printMessage("Body type is not yet supported for particle creation on a refined mesh");
+					throw 0;
+				}
+			}
+		}
 
 		// create the bodies
 		createBodies();
@@ -497,7 +577,19 @@ void MPM::solve(){
 	}
 	else{
 		ModelSetup::setInitialSimulationTime(std::chrono::system_clock::now());
-		solver->Solve();
+		if (mesh.isRefined()) {
+			try { solver->Solve(); }
+			catch (const std::exception& error) {
+				Warning::printMessage(std::string("Refined mesh simulation stopped: ") + error.what());
+				Output::farewellScreen();
+				exit(EXIT_FAILURE);
+			}
+			catch (...) {
+				Warning::printMessage("Refined mesh simulation stopped due to an unexpected error");
+				Output::farewellScreen();
+				exit(EXIT_FAILURE);
+			}
+		} else solver->Solve();
 	}
 }
 

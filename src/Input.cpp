@@ -74,6 +74,64 @@ inline const json& Input::getJson( ) { return inputFile; }
 
 inline string Input::getFileName( ) { return inputFileName; }
 
+Input::MeshRefinement Input::getMeshRefinement() {
+	MeshRefinement result;
+	if (!inputFile.contains("mesh") || !inputFile["mesh"].contains("refinement")) return result;
+	try {
+		const auto& r = inputFile.at("mesh").at("refinement");
+		if (!r.is_object() || !r.contains("level") || !r.at("level").is_number_integer() ||
+			r.at("level").get<long long>() < 1 || r.at("level").get<long long>() > 30 ||
+			!r.contains("same_level_layers") || !r.at("same_level_layers").is_number_integer() ||
+			(r.at("same_level_layers").is_number_unsigned() ?
+			 r.at("same_level_layers").get<unsigned long long>() > std::numeric_limits<unsigned>::max() :
+			 r.at("same_level_layers").get<long long>() < 0 ||
+			 static_cast<unsigned long long>(r.at("same_level_layers").get<long long>()) > std::numeric_limits<unsigned>::max())) {
+			Warning::printMessage("mesh.refinement requires a level (1 to 30) and nonnegative same_level_layers"); throw 0;
+		}
+		result.level = r.at("level").get<unsigned>();
+		result.same_level_layers = r.at("same_level_layers").get<unsigned>();
+		if (r.contains("preview_only")) {
+			if (!r.at("preview_only").is_boolean()) {
+				Warning::printMessage("mesh.refinement.preview_only must be a boolean"); throw 0;
+			}
+			result.previewOnly = r.at("preview_only").get<bool>();
+		}
+		const auto& surface = r.at("surface");
+		const std::string axis = surface.at("extrude_direction").get<std::string>();
+		if (axis != "x" && axis != "y" && axis != "z") {
+			Warning::printMessage("refinement surface extrude_direction must be x, y or z"); throw 0;
+		}
+		result.extrudeAxis = axis == "x" ? 0 : (axis == "y" ? 1 : 2);
+		result.extrudeDisplacement = surface.at("extrude_displacement").get<double>();
+		if (!std::isfinite(result.extrudeDisplacement) || result.extrudeDisplacement == 0.0) {
+			Warning::printMessage("refinement surface extrude_displacement must be finite and nonzero"); throw 0;
+		}
+		const auto& points = surface.at("points");
+		if (!points.is_array() || points.size() < 2) { Warning::printMessage("refinement surface needs at least two points"); throw 0; }
+		for (const auto& p : points) {
+			if (!p.is_array() || p.size() != 3) { Warning::printMessage("refinement surface points require three coordinates"); throw 0; }
+			Vector3d point;
+			for (int a=0; a<3; ++a) {
+				if (!p.at(a).is_number()) { Warning::printMessage("refinement surface coordinates must be numeric"); throw 0; }
+				point[a] = p.at(a).get<double>();
+				if (!std::isfinite(point[a])) { Warning::printMessage("refinement surface coordinates must be finite"); throw 0; }
+			}
+			if (!result.points.empty() && point[result.extrudeAxis] != result.points.front()[result.extrudeAxis]) {
+				Warning::printMessage("refinement surface points must lie in the same extrusion plane"); throw 0;
+			}
+			if (!result.points.empty() && (point - result.points.back()).norm() == 0.0) {
+				Warning::printMessage("refinement surface contains a zero-length segment"); throw 0;
+			}
+			result.points.push_back(point);
+		}
+		if ((result.points.front() - result.points.back()).norm() == 0.0) {
+			Warning::printMessage("refinement surface polyline must be open"); throw 0;
+		}
+		result.enabled = true;
+	} catch (...) { Warning::printMessage("Error reading mesh refinement surface definition"); throw; }
+	return result;
+}
+
 bool Input::getLoadState() { 
 	return Input::get_boolean(Input::getJson(), "load_state", false);
 }
@@ -1648,6 +1706,21 @@ vector<Loads::LoadDistributedBox> Input::getLoadDistributedBox() {
 			for(it = inputFile[key].begin(); it!=inputFile[key].end();it++) {
 
 				Loads::LoadDistributedBox iload;
+				if (it.value().contains("surface_normal")) {
+					const auto& normal = it.value().at("surface_normal");
+					if (!normal.is_string()) {
+						Warning::printMessage("load_distributed_box surface_normal must be +x, -x, +y, -y, +z or -z");
+						throw 0;
+					}
+					const string direction = normal.get<string>();
+					if (direction.size() != 2 || (direction[0] != '+' && direction[0] != '-') ||
+						(direction[1] != 'x' && direction[1] != 'y' && direction[1] != 'z')) {
+						Warning::printMessage("load_distributed_box surface_normal must be +x, -x, +y, -y, +z or -z");
+						throw 0;
+					}
+					iload.surfaceAxis = direction[1] - 'x';
+					iload.surfaceSide = direction[0] == '+' ? 1 : -1;
+				}
 
 				Vector3d p1(0,0,0), p2(0,0,0), load(0,0,0); 
 				
