@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['name_0',['name',['../structGMSH_1_1PhysicalGroup.html#ae6a1e5771798a70c9809e16fc212c003',1,'GMSH::PhysicalGroup']]],
+  ['name_0',['name',['../structGMSH_1_1PhysicalGroup.html#ae6a1e5771798a70c9809e16fc212c003',1,'GMSH::PhysicalGroup::name'],['../structMPMTest_1_1TestCase.html#a075d569bf92e34cf3685a7048c43ebe3',1,'MPMTest::TestCase::name']]],
   ['ncells_1',['nCells',['../classMesh.html#a64370d667c6ea5953e6282ea0eff29ad',1,'Mesh']]],
   ['nghosts_2',['nGhosts',['../classMesh.html#adbcc26ba65b26ce2d1b3b8f697e94d27',1,'Mesh']]],
   ['nodal_5fids_3',['nodal_ids',['../structLoads_1_1NodalPointLoadData.html#a14fd981401531322fd2572c17b3416f7',1,'Loads::NodalPointLoadData']]],

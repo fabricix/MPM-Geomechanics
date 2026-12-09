@@ -12,8 +12,11 @@ var searchData=
   ['verification_20problems_9',['Verification problems',['../verification.html',1,'index']]],
   ['verification_2emd_10',['verification.md',['../verification_8md.html',1,'']]],
   ['via_20apt_11',['Linux (Debian/Ubuntu via &lt;span class=&quot;tt&quot;&gt;apt&lt;/span&gt;)',['../user_guide.html#autotoc_md70',1,'']]],
-  ['via_20winget_20msys2_12',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md69',1,'']]],
-  ['viscosity_13',['Viscosity',['../classNewtonian.html#af03c34a0aa14fdfcc01cb6689241b524',1,'Newtonian']]],
-  ['volume_14',['volume',['../classCell.html#a426862431a79984cb040c6f396a8e1d9',1,'Cell::volume'],['../classNode.html#ac1dd81b5a10e0d6b6eb4857a221a7382',1,'Node::volume']]],
-  ['vorticityincrement_15',['vorticityIncrement',['../classParticle.html#a6766a701558c1679342e20e97f7f9f9e',1,'Particle']]]
+  ['via_20ctest_12',['Running via CTest',['../user_guide.html#autotoc_md79',1,'']]],
+  ['via_20winget_20msys2_13',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md69',1,'']]],
+  ['viscosity_14',['Viscosity',['../classNewtonian.html#af03c34a0aa14fdfcc01cb6689241b524',1,'Newtonian']]],
+  ['visual_20studio_20ide_15',['Using the Visual Studio IDE',['../user_guide.html#autotoc_md74',1,'']]],
+  ['visual_20studio_20windows_16',['Visual Studio (Windows)',['../user_guide.html#build_visualstudio',1,'']]],
+  ['volume_17',['volume',['../classCell.html#a426862431a79984cb040c6f396a8e1d9',1,'Cell::volume'],['../classNode.html#ac1dd81b5a10e0d6b6eb4857a221a7382',1,'Node::volume']]],
+  ['vorticityincrement_18',['vorticityIncrement',['../classParticle.html#a6766a701558c1679342e20e97f7f9f9e',1,'Particle']]]
 ];

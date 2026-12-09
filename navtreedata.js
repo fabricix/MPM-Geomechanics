@@ -55,26 +55,42 @@ var NAVTREE =
       ] ]
     ] ],
     [ "User guide", "user_guide.html", [
-      [ "Data Structure", "user_guide.html#sec_project_data_structure", null ],
-      [ "Required programs", "user_guide.html#sec_required_programs", null ],
-      [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md69", null ],
-      [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md70", null ],
+      [ "Data structure", "user_guide.html#sec_project_data_structure", null ],
+      [ "Required programs", "user_guide.html#sec_required_programs", [
+        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md69", null ],
+        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md70", null ],
+        [ "Documentation Tools (Optional)", "user_guide.html#autotoc_md71", null ]
+      ] ],
       [ "Documentation", "user_guide.html#sec_code_documentation", null ],
-      [ "Build Commands", "user_guide.html#sec_build_commands", [
-        [ "Program Execution", "user_guide.html#sec_program_execution", null ]
+      [ "Build commands", "user_guide.html#sec_build_commands", [
+        [ "CMake (Linux &amp; Windows MSYS2)", "user_guide.html#build_linux", null ],
+        [ "Visual Studio (Windows)", "user_guide.html#build_visualstudio", [
+          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md74", null ],
+          [ "Using the Developer Command Prompt (<span class=\"tt\">sec_build_MSBuild</span>)", "user_guide.html#autotoc_md75", null ]
+        ] ],
+        [ "Program execution", "user_guide.html#sec_program_execution", null ]
+      ] ],
+      [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
+        [ "Writing a unit test", "user_guide.html#autotoc_md76", [
+          [ "Minimal example", "user_guide.html#autotoc_md77", null ]
+        ] ],
+        [ "Building and running tests", "user_guide.html#autotoc_md78", [
+          [ "Running via CTest", "user_guide.html#autotoc_md79", null ]
+        ] ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md74", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md75", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md76", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md81", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md82", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md83", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md77", null ],
-        [ "Governing Equations", "verification.html#autotoc_md78", null ]
+        [ "Problem Description", "verification.html#autotoc_md84", null ],
+        [ "Governing Equations", "verification.html#autotoc_md85", null ]
       ] ]
     ] ],
+    [ "Test List", "test.html", null ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
@@ -100,7 +116,9 @@ var NAVTREE =
       [ "File List", "files.html", "files_dup" ],
       [ "File Members", "globals.html", [
         [ "All", "globals.html", null ],
-        [ "Typedefs", "globals_type.html", null ]
+        [ "Functions", "globals_func.html", null ],
+        [ "Typedefs", "globals_type.html", null ],
+        [ "Macros", "globals_defs.html", null ]
       ] ]
     ] ]
   ] ]
@@ -109,11 +127,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "BodyCuboid_8h.html",
-"classContactManager.html#a1a549fd38ea3a6f9f5979b5ee2cb272a",
-"classNode.html#a9f86329e8fb9d0bb3541929ba067088a",
-"classTerrainContact.html#ab9810c6c61d1e1238f4576d10f87caf9",
-"namespaceModelSetup.html#a7d38963a1144a022e19623c1060d1a10",
-"structLoads_1_1PressureBox.html"
+"classContact.html#ac6b07691cc644aa87ae48e0b2a6ca13f",
+"classNode.html#a8666ff4a58d2b5dabb5888e9d1f13e61",
+"classTerrainContact.html#a5653c6a91a4f0447b2bfbd7e6d8d2e46",
+"namespaceModelSetup.html#a52a1faeec98cc872b3511b6ca577422c",
+"structLoads_1_1PrescribedVelocity.html#a1a93a8424a56abcec9d4d85718e78410"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

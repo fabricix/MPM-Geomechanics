@@ -1,8 +1,8 @@
 var searchData=
 [
   ['base_20acceleration_20verification_0',['Base acceleration verification',['../verification.html#base_acceleration_test',1,'']]],
-  ['block_20sliding_1',['Multi block sliding',['../verification.html#autotoc_md75',1,'']]],
-  ['block_20sliding_20on_20an_20inclined_20plane_2',['Block sliding on an inclined plane',['../verification.html#autotoc_md74',1,'']]],
+  ['block_20sliding_1',['Multi block sliding',['../verification.html#autotoc_md82',1,'']]],
+  ['block_20sliding_20on_20an_20inclined_20plane_2',['Block sliding on an inclined plane',['../verification.html#autotoc_md81',1,'']]],
   ['bodies_3',['Bodies',['../namespaceInput.html#autotoc_md10',1,'']]],
   ['bodies_4',['bodies',['../classMPM.html#aa6a0e2948d663892851627f0cc52f2dd',1,'MPM::bodies'],['../classSolver.html#ae69d529fe554b2ca852ce3dfeb79315b',1,'Solver::bodies']]],
   ['body_5',['Body',['../classBody.html',1,'Body'],['../classBody.html#a7727b0d8c998bbc2942e4c802e31e2eb',1,'Body::Body()']]],
@@ -35,8 +35,9 @@ var searchData=
   ['boundaryplane_32',['BoundaryPlane',['../classBoundary.html#af26eedc4e6bdfcc2b12815b0afd0ca70',1,'Boundary']]],
   ['boundarytype_33',['BoundaryType',['../classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5',1,'Boundary']]],
   ['box_20example_34',['box example',['../namespaceInput.html#autotoc_md20',1,'Distributed load in box example'],['../namespaceInput.html#autotoc_md24',1,'Initial pore pressure in particles inside a box example'],['../namespaceInput.html#autotoc_md23',1,'Prescribed pore pressure in particles inside a box example']]],
-  ['build_20commands_35',['Build Commands',['../user_guide.html#sec_build_commands',1,'']]],
-  ['bulk_36',['Bulk',['../classNewtonian.html#ad12b730269f0df771f8125724a2077a0',1,'Newtonian']]],
-  ['bulkmodulusfluid_37',['bulkModulusFluid',['../classMaterial.html#af273c3103e5a1ff733b77edd3da8a5ff',1,'Material']]],
-  ['by_20particles_38',['Example of Body defined by particles',['../namespaceInput.html#autotoc_md12',1,'']]]
+  ['build_20commands_35',['Build commands',['../user_guide.html#sec_build_commands',1,'']]],
+  ['building_20and_20running_20tests_36',['Building and running tests',['../user_guide.html#autotoc_md78',1,'']]],
+  ['bulk_37',['Bulk',['../classNewtonian.html#ad12b730269f0df771f8125724a2077a0',1,'Newtonian']]],
+  ['bulkmodulusfluid_38',['bulkModulusFluid',['../classMaterial.html#af273c3103e5a1ff733b77edd3da8a5ff',1,'Material']]],
+  ['by_20particles_39',['Example of Body defined by particles',['../namespaceInput.html#autotoc_md12',1,'']]]
 ];

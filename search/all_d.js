@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['name_0',['name',['../structGMSH_1_1PhysicalGroup.html#ae6a1e5771798a70c9809e16fc212c003',1,'GMSH::PhysicalGroup']]],
+  ['name_0',['name',['../structGMSH_1_1PhysicalGroup.html#ae6a1e5771798a70c9809e16fc212c003',1,'GMSH::PhysicalGroup::name'],['../structMPMTest_1_1TestCase.html#a075d569bf92e34cf3685a7048c43ebe3',1,'MPMTest::TestCase::name']]],
   ['ncells_1',['nCells',['../classMesh.html#a64370d667c6ea5953e6282ea0eff29ad',1,'Mesh']]],
   ['newtonian_2',['NEWTONIAN',['../classMaterial.html#aaaec00187d5d2d1827eb7b7a684cf439a4afc7413b07eb3ec68898418b424c749',1,'Material']]],
   ['newtonian_3',['Newtonian',['../classNewtonian.html',1,'Newtonian'],['../classNewtonian.html#a314e18731c89d65843d5a1c991714d45',1,'Newtonian::Newtonian()']]],

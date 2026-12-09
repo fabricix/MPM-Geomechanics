@@ -7,5 +7,7 @@ var searchData=
   ['required_20programs_4',['Required programs',['../user_guide.html#sec_required_programs',1,'']]],
   ['requirement_20and_20cfl_20condition_5',['Stability requirement and CFL condition',['../theory.html#autotoc_md57',1,'']]],
   ['results_6',['Results',['../namespaceInput.html#autotoc_md44',1,'']]],
-  ['results_20definition_20example_7',['Results definition example',['../namespaceInput.html#autotoc_md45',1,'']]]
+  ['results_20definition_20example_7',['Results definition example',['../namespaceInput.html#autotoc_md45',1,'']]],
+  ['running_20tests_8',['Building and running tests',['../user_guide.html#autotoc_md78',1,'']]],
+  ['running_20via_20ctest_9',['Running via CTest',['../user_guide.html#autotoc_md79',1,'']]]
 ];
