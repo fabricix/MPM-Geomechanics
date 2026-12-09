@@ -81,7 +81,7 @@ The project uses CMake as its primary cross-platform build system. On Linux or W
 
 ```bash
 cd build/CMake
-./cmake-build.bash
+./cmake_build.bash
 ```
 
 ### Visual Studio (Windows) {#build_visualstudio}
@@ -97,16 +97,17 @@ A preconfigured Visual Studio solution is provided under `build/msbuild/`.
 From the repository root in the Developer Command Prompt for VS, or Developer PowerShell, run:
 
 ```powershell
-msbuild /m /p:Configuration=Release /p:Platform=x64 build\msbuild\MPM-Geomechanics.sln
-The compiled executable (MPM-Geomechanics.exe) is generated in build/msbuild/x64/Release/.
+msbuild /m /p:Configuration=Release /p:Platform=x64 /p:Configuration=Release MPM-Geomechanics.sln
 ```
+
+The compiled executable (MPM-Geomechanics.exe) is generated in `build/msbuild/x64/Release/`.
 
 ### Program execution {#sec_program_execution}
 
 Simulations are configured via a `.json` input file. To run a simulation from the repository root:
 
 ```bash
-./build/CMake/MPM-Geomechanics path/to/input_model.json
+/build/CMake/MPM-Geomechanics path/to/input_model.json
 ```
 
 ## Unit testing framework {#sec_unit_testing}
