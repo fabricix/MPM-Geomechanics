@@ -95,15 +95,16 @@ private:
     void integrateMomentumSemiImplicit(double dt);
 
 public:
-    /// \brief Accumulates particle drag conductance onto the grid node during P2G mapping.
-    /// \param[in] dragCoeff Weighted particle drag conductance vector \f$S_{Ip}\mathbf{c}_p\f$.
+    /// \brief Accumulates particle drag conductance onto a grid node component during P2G mapping.
+    /// \param[in] axis Cartesian component index to accumulate the drag conductance into.
+    /// \param[in] value Weighted particle drag conductance component \f$S_{Ip}c_{ip}\f$.
     void addDragCoefficient(int axis, double value) {
         #ifdef _OPENMP
         #pragma omp atomic
         #endif
         this->dragCoefficient[axis] += value;
     }
-    
+
     /// \brief Returns the accumulated nodal drag conductance vector.
     /// \return Nodal drag conductance \f$\mathbf{C}_I\f$ in \f$[\mathrm{kg/s}]\f$.
     const Vector3d& getDragCoefficient() const { return this->dragCoefficient; }

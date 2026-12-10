@@ -9,7 +9,8 @@ This section describes the following topics:
 * @ref sec_central_diff_time_integration
 * @ref sec_numerical_damping
 * @ref sec_material_contact
-  
+* @ref sec_hydro_mechanical_coupling
+
 ---
   
 # Introduction to the material point method {#sec_introduction}
@@ -146,6 +147,82 @@ Within each time step \f$\Delta t\f$, the explicit algorithm executes the follow
 5. Grid-to-Particle (G2P): Interpolate nodal accelerations and velocities back to update particle velocities \f$v_{ip}^{n+1}\f$ and positions \f$x_{ip}^{n+1}\f$.
 6. Constitutive Update: Compute strain increments \f$\Delta \varepsilon_{ijp}\f$ at particles and update stresses \f$\sigma_{ijp}^{n+1}\f$ and state variables via the constitutive model.
 
+---
+
+
+## Coupled hydro-mechanical formulation {#sec_hydro_mechanical_coupling}
+
+To model saturated porous media under dynamic and consolidation regimes, MPM-Geomechanics implements a two-phase velocity–velocity (\f$v\text{-}w\f$) formulation in which both the solid skeleton (\f$S\f$) and the pore fluid (\f$F\f$) are represented by a single set of mixture material points carrying separate phase velocities, masses, and stresses.
+
+### Governing balance equations
+
+At each mixture material point \f$p\f$ with porosity \f$n_p\f$, the partial mass densities of the solid and fluid phases are defined as:
+
+\f[
+\bar{\rho}_p^S = (1 - n_p)\rho_p^S, \quad \bar{\rho}_p^F = n_p \rho_p^F
+\f]
+
+where \f$\rho_p^S\f$ and \f$\rho_p^F\f$ denote the intrinsic densities of the solid grains and pore fluid, respectively. Neglecting convective acceleration terms, the discrete nodal momentum balance equations at grid node \f$I\f$ for the solid and fluid phases read:
+
+\f[
+\dot{p}_{iI}^S = f_{iI}^{S,\text{int}} + f_{iI}^{S,\text{ext}} + f_{iI}^{\text{drag}}
+\f]
+
+\f[
+\dot{p}_{iI}^F = f_{iI}^{F,\text{int}} + f_{iI}^{F,\text{ext}} - f_{iI}^{\text{drag}}
+\f]
+
+where \f$p_{iI}^\alpha = m_I^\alpha v_{iI}^\alpha\f$ (\f$\alpha \in \{S, F\}\f$) is the nodal momentum, \f$f_{iI}^{\alpha,\text{int}}\f$ and \f$f_{iI}^{\alpha,\text{ext}}\f$ are the internal and external nodal forces (incorporating effective stress \f$\sigma'_{ijp}\f$ and pore pressure \f$p_p^F\f$), and \f$f_{iI}^{\text{drag}}\f$ is the interphase Darcy drag force.
+
+### Interphase Darcy drag force
+
+Assuming laminar seepage governed by Darcy's law, the viscous drag force exerted by the fluid on the solid skeleton at particle \f$p\f$ is proportional to the relative velocity between phases:
+
+\f[
+f_{ip}^{\text{drag}} = c_{ip} \left( v_{ip}^F - v_{ip}^S \right)
+\f]
+
+with the per-direction Darcy drag conductance coefficient \f$c_{ip}\f$ given by:
+
+\f[
+c_{ip} = \frac{m_p^F \, g_{\text{ref}} \, n_p}{k_{ip}^F}
+\f]
+
+where \f$m_p^F = \bar{\rho}_p^F V_p\f$ is the fluid mass associated with particle \f$p\f$, \f$g_{\text{ref}}\f$ is the reference gravitational acceleration, and \f$k_{ip}^F\f$ is the hydraulic conductivity along Cartesian direction \f$i \in \{x, y, z\}\f$.
+
+### Local semi-implicit time integration
+
+In a fully explicit scheme (`full_explicit`), evaluating \f$f_{iI}^{\text{drag}}\f$ at time \f$t^n\f$ imposes a severe diffusive stability restriction on the critical time step (\f$\Delta t \propto k^F\f$), making low-permeability or nearly undrained simulations computationally prohibitive.
+
+To remove this time-step bottleneck while keeping the mechanical and acoustic wave integration explicit, MPM-Geomechanics provides a local semi-implicit scheme (`semi_implicit`):
+
+1. P2G Drag conductance mapping:
+   During the Particle-to-Grid phase, particle drag conductances are projected onto grid nodes using the shape functions \f$S_{Ip}\f$:
+   \f[
+   C_{iI} = \sum_p S_{Ip} \, c_{ip}
+   \f]
+
+2. Explicit trial momentum step:
+   Nodal momenta are first advanced over \f$\Delta t\f$ using only internal and external forces, excluding Darcy drag:
+   \f[
+   \hat{p}_{iI}^S = p_{iI}^{S,n} + \Delta t \left( f_{iI}^{S,\text{int}} + f_{iI}^{S,\text{ext}} \right), \quad
+   \hat{p}_{iI}^F = p_{iI}^{F,n} + \Delta t \left( f_{iI}^{F,\text{int}} + f_{iI}^{F,\text{ext}} \right)
+   \f]
+   yielding trial nodal velocities \f$\hat{v}_{iI}^S = \hat{p}_{iI}^S / m_I^S\f$ and \f$\hat{v}_{iI}^F = \hat{p}_{iI}^F / m_I^F\f$.
+
+3. Local analytical implicit coupling:
+   At each active mixture node \f$I\f$ and Cartesian direction \f$i\f$, the implicit momentum exchange satisfies:
+   \f[
+   p_{iI}^{S,n+1} = \hat{p}_{iI}^S + \Delta I_{iI}, \quad
+   p_{iI}^{F,n+1} = \hat{p}_{iI}^F - \Delta I_{iI}
+   \f]
+   where \f$\Delta I_{iI} = D_{iI} \left( v_{iI}^{F,n+1} - v_{iI}^{S,n+1} \right)\f$ and \f$D_{iI} = \Delta t \, C_{iI}\f$. Solving this local \f$2 \times 2\f$ linear system in closed form gives the exact conservative impulse:
+   \f[
+   \Delta I_{iI} = \frac{D_{iI} \, m_I^S \, m_I^F}{m_I^S m_I^F + D_{iI} \left( m_I^S + m_I^F \right)} \left( \hat{v}_{iI}^F - \hat{v}_{iI}^S \right)
+   \f]
+   
+   This formulation is unconditionally stable with respect to hydraulic conductivity \f$k_{ip}^F\f$, preserves total nodal momentum (\f$p_{iI}^{S,n+1} + p_{iI}^{F,n+1} = \hat{p}_{iI}^S + \hat{p}_{iI}^F\f$), and smoothly recovers the undrained mixture limit (\f$v_{iI}^{S,n+1} = v_{iI}^{F,n+1}\f$) as \f$k_{ip}^F \to 0\f$.
+   
 ---
 
 # Numerical damping {#sec_numerical_damping}
