@@ -20,27 +20,24 @@ namespace HydroMechanicalCoupling {
     }
 
     void configureOneDirectionCoupling(std::vector<Particle*>& particles) {
-        
-        // Check if hydro-mechanical coupling is enabled and set the type
-        if (Input::getHydroMechCouplingEnabled() && Input::getHydroMechCouplingOneWay())
-        {
-            ModelSetup::setHydroMechanicalCouplingType(ModelSetup::HydroMechanicalCouplingType::ONE_WAY);
-        }
-        else
-        {
+
+        if (!isOneWayEnabled()) {
             return;
         }
 
-        // Compute spatial tolerance based on mesh cell dimensions
-        double tolerance = Input::getCellDimension().mean() * 0.5;
+        const std::string filename = Input::getPorePressureFilename();
+        if (filename.empty()) {
+            Logger::error("One-way hydro-mechanical coupling requires 'pore_pressure_field'.");
+            return;
+        }
 
-        // Read JSON file containing pore pressure field
-        std::ifstream file(Input::getPorePressureFilename());
+        std::ifstream file(filename);
         if (!file.is_open()) {
-            std::cerr << "[Error] Cannot open pore pressure file: "
-                    << Input::getPorePressureFilename() << std::endl;
+            Logger::error("Cannot open pore pressure file: " + filename);
             return;
         }
+
+        const double tolerance = Input::getCellDimension().mean() * 0.5;
 
         nlohmann::json jpressure;
         file >> jpressure;
@@ -71,4 +68,4 @@ namespace HydroMechanicalCoupling {
         return sigma_effective + pore_pressure * Eigen::Matrix3d::Identity();
     }
 
-} // namespace HydroMechanicalCoupling
+}

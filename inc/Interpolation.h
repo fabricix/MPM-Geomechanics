@@ -154,6 +154,15 @@ namespace Interpolation
 	/// \param[in] itime Time to interpolate
 	/// \return Interpolated vector3d
 	Eigen::Vector3d interpolateVector(const std::vector<double>& times, const std::vector<Eigen::Vector3d>& values, double itime);
+
+	/// \brief Maps particle Darcy drag conductance coefficients to background grid nodes.
+	///
+	/// Assembles \f$C_{iI} = \sum_p S_{Ip} c_{ip}\f$ on active mixture nodes for the
+	/// semi-implicit hydro-mechanical coupling formulation.
+	///
+	/// \param[in,out] mesh Background computational mesh containing NodeMixture instances.
+	/// \param[in] bodies List of simulation bodies containing saturated ParticleMixture points.
+	void nodalDragCoefficientFluid(Mesh* mesh, const std::vector<Body*>& bodies);
 };
 
 #endif /* INTERPOLATION_H_ */

@@ -64,7 +64,7 @@ namespace ModelSetup {
 
 	/// \enum HydroMechanicalCouplingType
 	/// \brief Defines the type of hydro-mechanical coupling
-	enum class HydroMechanicalCouplingType { NONE, ONE_WAY, FULL_EXPLICIT };
+	enum class HydroMechanicalCouplingType { NONE, ONE_WAY, FULL_EXPLICIT, SEMI_IMPLICIT };
 
 	/// \brief Return true is the system is Windows
 	/// \return True if is Windows system

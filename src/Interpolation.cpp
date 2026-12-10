@@ -8,6 +8,8 @@
 #include "Loads.h"
 #include "TerrainContact.h"
 #include "Seismic.h"
+#include "Particle/ParticleMixture.h"
+#include "Mesh/NodeMixture.h"
 
 #ifdef _OPENMP
 #include <omp.h>
@@ -967,4 +969,36 @@ Eigen::Vector3d Interpolation::interpolateVector(const std::vector<double>& time
 	Eigen::Vector3d interpolatedValue = v0 + factor * (v1 - v0);
 
 	return interpolatedValue;
+}
+
+void Interpolation::nodalDragCoefficientFluid(Mesh* mesh, const std::vector<Body*>& bodies) {
+
+    std::vector<Node*>* nodes = mesh->getNodes();
+
+    for (size_t ib = 0; ib < bodies.size(); ++ib) {
+        std::vector<Particle*>* particles = bodies[ib]->getParticles();
+
+        #ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+        #endif
+        for (int ip = 0; ip < static_cast<int>(particles->size()); ++ip) {
+            ParticleMixture* pm = dynamic_cast<ParticleMixture*>((*particles)[ip]);
+            if (!pm || pm->getSaturation() <= 0.0) {
+                continue;
+            }
+
+            const Vector3d dragCoeff = pm->getDragCoefficient();
+            const std::vector<Contribution>* contributions = pm->getContributionNodes();
+
+            for (size_t in = 0; in < contributions->size(); ++in) {
+                const Contribution& contrib = (*contributions)[in];
+                NodeMixture* nm = static_cast<NodeMixture*>((*nodes)[contrib.getNodeId()]);
+                const Vector3d weightedCoeff = dragCoeff * contrib.getWeight();
+
+                nm->addDragCoefficient(0, weightedCoeff[0]);
+                nm->addDragCoefficient(1, weightedCoeff[1]);
+                nm->addDragCoefficient(2, weightedCoeff[2]);
+            }
+        }
+    }
 }

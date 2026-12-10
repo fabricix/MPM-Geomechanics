@@ -693,6 +693,10 @@ namespace Input {
 	/// \return hydro_mech_coupling_type Hydro-mechanical coupling type
 	bool getHydroMechCouplingOneWay();
 
+	/// \brief Reads and validates the hydro-mechanical coupling configuration.
+	/// \return Active HydroMechanicalCouplingType (NONE, ONE_WAY, FULL_EXPLICIT, or SEMI_IMPLICIT).
+	ModelSetup::HydroMechanicalCouplingType getHydroMechanicalCouplingType();
+
     /// \brief Return the pore pressure filename
 	/// \return pore_pressure_filename Pore pressure filename
 	std::string getPorePressureFilename();

@@ -30,7 +30,7 @@ namespace ModelSetup {
 	void setTerrainContactActive(bool d) { terrainContactActive=d; }
 
 	// coupled hydro-mechanical analysis 
-	bool twoPhaseCalculationActive=false; //!< is two-phase calculation active
+	bool twoPhaseActive=false; //!< is two-phase calculation active
 
 	// master slave contact
 	bool contactActive = false; //!< is contact active
@@ -98,8 +98,7 @@ namespace ModelSetup {
 	bool seismicAnalysisActive = false; //!< is seismic analysis
 
 	// hydro-mechanical coupling type
-	HydroMechanicalCouplingType hydroCouplingType = HydroMechanicalCouplingType::NONE;
-	
+	HydroMechanicalCouplingType hydroMechanicalCouplingType = HydroMechanicalCouplingType::NONE;	
 	///
 	/// Function members
 	///
@@ -154,8 +153,12 @@ namespace ModelSetup {
 	}
 
 	// coupled analysis
-	bool getTwoPhaseActive() { return twoPhaseCalculationActive; }
-	void setTwoPhaseActive(bool d) { twoPhaseCalculationActive=d; }
+	bool getTwoPhaseActive() { 
+		return (hydroMechanicalCouplingType == HydroMechanicalCouplingType::FULL_EXPLICIT ||
+            hydroMechanicalCouplingType == HydroMechanicalCouplingType::SEMI_IMPLICIT);
+
+	}
+	void setTwoPhaseActive(bool d) { twoPhaseActive=d; }
 
     // simulation time
     void setInitialSimulationTime(std::chrono::system_clock::time_point initialTime) { ModelSetup::initialSimulationTime = initialTime; }
@@ -225,14 +228,19 @@ namespace ModelSetup {
 	// hydro-mechanical coupling
 
 	/// get hydro-mechanical coupling type
-	HydroMechanicalCouplingType getHydroMechanicalCouplingType() { return hydroCouplingType; }
+	HydroMechanicalCouplingType getHydroMechanicalCouplingType() {
+        return hydroMechanicalCouplingType;
+    }
 
-	/// set hydro-mechanical coupling type
-	void setHydroMechanicalCouplingType(HydroMechanicalCouplingType type) { hydroCouplingType = type; }
+    void setHydroMechanicalCouplingType(HydroMechanicalCouplingType type) {
+        hydroMechanicalCouplingType = type;
+        twoPhaseActive = (type == HydroMechanicalCouplingType::FULL_EXPLICIT ||
+                          type == HydroMechanicalCouplingType::SEMI_IMPLICIT);
+    }
 
 	/// get hydro-mechanical coupling enabled
 	bool getHydroMechOneWayEnabled() {
-		return hydroCouplingType == HydroMechanicalCouplingType::ONE_WAY;
+		return hydroMechanicalCouplingType == HydroMechanicalCouplingType::ONE_WAY;
 	}
 }
 

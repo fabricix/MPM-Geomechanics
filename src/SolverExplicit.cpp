@@ -65,6 +65,11 @@ void SolverExplicit::Solve()
 		if (twoPhaseActive) {
 			Interpolation::nodalMassFluid(mesh, bodies);
 			Interpolation::nodalMomentumFluid(mesh, bodies);
+
+			if (ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT) {
+				Interpolation::nodalDragCoefficientFluid(mesh, *bodies);
+			}
+
 		}
 
 		// Nodal unit normal for contact
@@ -93,8 +98,10 @@ void SolverExplicit::Solve()
 			// nodal external force of fluid phase
 			Interpolation::nodalExternalForceFluid(mesh, bodies);
 
-			// nodal drag force of fluid
-			Interpolation::nodalDragForceFluid(mesh, bodies);
+			// explicit drag force is only assembled in FULL_EXPLICIT mode
+    		if (ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT) {
+				Interpolation::nodalDragForceFluid(mesh, bodies);
+			}
 		}
 
 		// Total force nodal force
@@ -104,7 +111,9 @@ void SolverExplicit::Solve()
 		Update::boundaryConditionsForce(mesh);
 		Update::prescribedVelocityNodes(mesh, true);
 
-		if (twoPhaseActive) { Update::boundaryConditionsForceFluid(mesh); }
+		if (twoPhaseActive) { 
+			Update::boundaryConditionsForceFluid(mesh);
+		}
 
 		// Integrate nodal momentum
 		Integration::nodalMomentum(mesh, loopCounter == 1 ? dt / 2.0 : dt);

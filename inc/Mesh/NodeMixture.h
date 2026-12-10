@@ -65,10 +65,6 @@ public:
     /// \return Vector containing the nodal total force of fluid phase
     virtual inline const Vector3d* getTotalForceFluid() const { return &(this->totalForceFluid); }
 
-    /// brief Integrate momentum
-    ///
-    virtual void integrateMomentum(double dt);
-
     /// \brief Return the nodal mass of fluid phase
     /// \return Nodal mass of fluid phase
     virtual inline double getMassFluid() const { return massFluid; }
@@ -82,9 +78,43 @@ public:
     virtual inline const Vector3d* getVelocityFluid() const { return &(this->velocityFluid); }
 
 private:
+    /// \brief Accumulated nodal Darcy drag conductance \f$C_{iI} = \sum_p S_{Ip} c_{ip}\f$ in \f$[\mathrm{kg/s}]\f$.
+    Vector3d dragCoefficient;
 
+    /// \brief Advances solid and fluid momenta using a local analytical implicit Darcy drag scheme.
+    ///
+    /// First integrates trial momenta explicitly without drag forces, then solves the local
+    /// \f$2 \times 2\f$ implicit momentum exchange per Cartesian direction \f$i \in \{x,y,z\}\f$:
+    /// \f[
+    /// \Delta I_{iI} = \frac{D_{iI} m_I^S m_I^F}{m_I^S m_I^F + D_{iI}(m_I^S + m_I^F)} \left(\hat{v}_{iI}^F - \hat{v}_{iI}^S\right),
+    /// \quad D_{iI} = \Delta t \, C_{iI}
+    /// \f]
+    /// removing the explicit time-step stability limit associated with low hydraulic conductivity.
+    ///
+    /// \param[in] dt Time-step increment \f$\Delta t\f$ (or \f$\Delta t / 2\f$ on the first step).
+    void integrateMomentumSemiImplicit(double dt);
+
+public:
+    /// \brief Accumulates particle drag conductance onto the grid node during P2G mapping.
+    /// \param[in] dragCoeff Weighted particle drag conductance vector \f$S_{Ip}\mathbf{c}_p\f$.
+    void addDragCoefficient(int axis, double value) {
+        #ifdef _OPENMP
+        #pragma omp atomic
+        #endif
+        this->dragCoefficient[axis] += value;
+    }
+    
+    /// \brief Returns the accumulated nodal drag conductance vector.
+    /// \return Nodal drag conductance \f$\mathbf{C}_I\f$ in \f$[\mathrm{kg/s}]\f$.
+    const Vector3d& getDragCoefficient() const { return this->dragCoefficient; }
+
+    /// \brief Integrates nodal momenta of solid and fluid phases according to the active coupling scheme.
+    /// \param[in] dt Time-step increment \f$\Delta t\f$ (or \f$\Delta t / 2\f$ on the first step).
+    void integrateMomentum(double dt) override;
+    
+    private:
+    
     double massFluid; //!< nodal mass of fluid: \f$m_I^{f}\f$
-
     Vector3d momentumFluid; //!< nodal momentum of fluid: \f$p_{iI}^{f}\f$
     Vector3d velocityFluid; //!< nodal velocity of fluid: \f$v_{iI}^{f}\f$
     Vector3d externalForceFluid; //!< nodal external force of fluid: \f$f_{iI}^{ext,f}\f$
