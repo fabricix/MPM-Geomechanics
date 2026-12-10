@@ -5,7 +5,8 @@ var searchData=
   ['enablepenaltycontact_2',['enablePenaltyContact',['../classTerrainContact.html#a0eca447fa28df2d702abe5b09c1a1bfb',1,'TerrainContact']]],
   ['end_3',['end',['../classMPM.html#aaef55a9b211eb9068eb9a9c47f3d7471',1,'MPM']]],
   ['entitykey_4',['entityKey',['../namespaceGMSH.html#a5178a9841df696dc9e3793def2b02c0e',1,'GMSH']]],
-  ['expectnear_5',['expectNear',['../namespaceMPMTest.html#ac4d4fe2c7ebe97bba5fbdcf0b3643531',1,'MPMTest']]],
-  ['expecttrue_6',['expectTrue',['../namespaceMPMTest.html#a6a9b38c441376e9153f55084fd28b430',1,'MPMTest']]],
-  ['exponentialsoftening_7',['exponentialSoftening',['../classMohrCoulomb_1_1Softening.html#a558bf48fc76822866cdc5586647bd90c',1,'MohrCoulomb::Softening']]]
+  ['error_5',['error',['../namespaceLogger.html#abbb7b2881e57755853055ab172b1ca39',1,'Logger']]],
+  ['expectnear_6',['expectNear',['../namespaceMPMTest.html#ac4d4fe2c7ebe97bba5fbdcf0b3643531',1,'MPMTest']]],
+  ['expecttrue_7',['expectTrue',['../namespaceMPMTest.html#a6a9b38c441376e9153f55084fd28b430',1,'MPMTest']]],
+  ['exponentialsoftening_8',['exponentialSoftening',['../classMohrCoulomb_1_1Softening.html#a558bf48fc76822866cdc5586647bd90c',1,'MohrCoulomb::Softening']]]
 ];

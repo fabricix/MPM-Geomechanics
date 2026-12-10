@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['materialtype_0',['MaterialType',['../classMaterial.html#aaaec00187d5d2d1827eb7b7a684cf439',1,'Material']]]
+  ['level_0',['Level',['../namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8f',1,'Logger']]]
 ];

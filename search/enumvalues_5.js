@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['kinetic_5fdynamic_5frelaxation_0',['KINETIC_DYNAMIC_RELAXATION',['../namespaceModelSetup.html#a00e7195f09f9bd709ef76fce4eb77698a36b31c36195ef200c90074b1f1788dd5',1,'ModelSetup']]]
+  ['info_0',['INFO',['../namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fa551b723eafd6a31d444fcb2f5920fbd3',1,'Logger']]]
 ];

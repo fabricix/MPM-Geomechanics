@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['warning_0',['Warning',['../namespaceWarning.html',1,'']]],
-  ['warning_2eh_1',['Warning.h',['../Warning_8h.html',1,'']]],
+  ['warning_0',['WARNING',['../namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fa059e9861e0400dfbe05c98a841f3f96b',1,'Logger']]],
+  ['warning_1',['warning',['../namespaceLogger.html#a5164af2f632902fa3c477d5c0cb463f7',1,'Logger']]],
   ['weak_20form_2',['Motion Equation and Weak Form',['../theory.html#autotoc_md54',1,'']]],
   ['weight_3',['weight',['../classContribution.html#a1b51bfbf5103349bf1890fbef503ca43',1,'Contribution']]],
   ['welcomescreen_4',['welcomeScreen',['../namespaceOutput.html#add7bb39c03192d2c4f8f887402f75ef4',1,'Output']]],

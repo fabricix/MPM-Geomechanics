@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['x_0',['X',['../namespaceUpdate.html#a2cd2a66c096a164b7e316cb94eedf1aea0fa9391e3ee101fb57dcc864cfa4f87f',1,'Update']]],
-  ['x0_1',['X0',['../classBoundary.html#af26eedc4e6bdfcc2b12815b0afd0ca70a038d17d9e5dbead38560ff2cd1fd863a',1,'Boundary']]],
-  ['xn_2',['Xn',['../classBoundary.html#af26eedc4e6bdfcc2b12815b0afd0ca70a2f473b0116c885ef1cacb1198fe906a5',1,'Boundary']]]
+  ['warning_0',['WARNING',['../namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fa059e9861e0400dfbe05c98a841f3f96b',1,'Logger']]],
+  ['windows_1',['WINDOWS',['../namespaceModelSetup.html#a840758c49dbf1762422cf753e2da09cbacb5bab293b2e292d8dc4a13d79e08fb3',1,'ModelSetup']]]
 ];

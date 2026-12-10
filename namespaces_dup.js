@@ -103,6 +103,20 @@ var namespaces_dup =
       [ "particleVorticityIncrement", "namespaceInterpolation.html#a894002304b773547cadcce41d29ca4cc", null ]
     ] ],
     [ "Loads", "namespaceLoads.html", "namespaceLoads" ],
+    [ "Logger", "namespaceLogger.html", [
+      [ "Level", "namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8f", [
+        [ "INFO", "namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fa551b723eafd6a31d444fcb2f5920fbd3", null ],
+        [ "WARNING", "namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fa059e9861e0400dfbe05c98a841f3f96b", null ],
+        [ "ERROR", "namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fabb1ca97ec761fc37101737ba0aa2e7c5", null ]
+      ] ],
+      [ "close", "namespaceLogger.html#afee2bab560c2db0190c980884d33868c", null ],
+      [ "error", "namespaceLogger.html#abbb7b2881e57755853055ab172b1ca39", null ],
+      [ "getErrorCount", "namespaceLogger.html#a94b2ed9c152dc51ab2b0a676fe6b5013", null ],
+      [ "getWarningCount", "namespaceLogger.html#a048045d4a7e781276ca804cefab6dcf3", null ],
+      [ "info", "namespaceLogger.html#ab4c4d86279176eb0ede726bc5b4d5ddb", null ],
+      [ "init", "namespaceLogger.html#a164bbf28ed2e640295e7ab4d912e65ed", null ],
+      [ "warning", "namespaceLogger.html#a5164af2f632902fa3c477d5c0cb463f7", null ]
+    ] ],
     [ "ModelSetup", "namespaceModelSetup.html", [
       [ "DampingType", "namespaceModelSetup.html#a00e7195f09f9bd709ef76fce4eb77698", [
         [ "UNDAMPED", "namespaceModelSetup.html#a00e7195f09f9bd709ef76fce4eb77698a26d01b79aba72ed5718e0346f5a2dfb8", null ],
@@ -268,8 +282,5 @@ var namespaces_dup =
       [ "setPlaneMomentum", "namespaceUpdate.html#a7fd5c990916d1cbfd00c1ed3747cf4e8", null ],
       [ "setPlaneMomentumContact", "namespaceUpdate.html#a836e7ed3302dddce8a8879e5de05f51d", null ],
       [ "setPlaneMomentumFluid", "namespaceUpdate.html#a9956550681717d8e93dd8fb626dbac8f", null ]
-    ] ],
-    [ "Warning", "namespaceWarning.html", [
-      [ "printMessage", "namespaceWarning.html#a0dc7513a4b03d9790a79774ae3f900df", null ]
     ] ]
 ];

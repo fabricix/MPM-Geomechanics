@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['normaltype_0',['NormalType',['../classContact.html#aa92c688ff4db690e51788eb19f3cedba',1,'Contact']]]
+  ['materialtype_0',['MaterialType',['../classMaterial.html#aaaec00187d5d2d1827eb7b7a684cf439',1,'Material']]]
 ];
