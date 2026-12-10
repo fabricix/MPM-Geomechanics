@@ -5,7 +5,7 @@
 #include "Model.h"
 #include "Geometry.h"
 #include "Input.h"
-#include "Warning.h"
+#include "Logger.h"
 #include <cmath>
 #include <algorithm>
 #include <stdexcept>
@@ -208,7 +208,7 @@ void Loads::configureNodalPointLoads(Mesh* mesh)
 		}
 
 		if (node_id==-1)
-			Warning::printMessage("Bad point load node id configuration");
+			Logger::warning("Bad point load node id configuration");
 		else
 			loadlist.nodal_ids.at(ipoint_indx)=node_id;
 	}

@@ -3,7 +3,7 @@
 
 #include "Update.h"
 #include "Loads.h"
-#include "Warning.h"
+#include "Logger.h"
 #include "Interpolation.h"
 #include "Seismic.h"
 #include <array>
@@ -26,7 +26,7 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
             auto& condition = conditions[conditionIndex];
             for (auto* p : condition.particles) {
                 if (!p->getActive()) {
-                    Warning::printMessage("Prescribed velocity particle is inactive; inactive particles skipped");
+                    Logger::warning("Prescribed velocity particle is inactive; inactive particles skipped");
                     continue;
                 }
                 for (const auto& contribution : *p->getContributionNodes()) {
@@ -39,7 +39,7 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
                     for (int axis = 0; axis < 3; ++axis) {
                         if (!condition.constrained[axis]) continue;
                         if (!std::isnan(v[axis]) && v[axis] != condition.velocity[axis]) {
-                            Warning::printMessage("Conflicting prescribed velocities on a shared grid field");
+                            Logger::warning("Conflicting prescribed velocities on a shared grid field");
                             throw(0);
                         }
                         // Attribute a shared component to the first condition, without duplicating its reaction.
@@ -66,7 +66,7 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
                 auto& data = it->second;
                 const bool master = entry.first.second == data.bodyMasterId;
                 if (!master && entry.first.second != data.bodySlaveId) {
-                    Warning::printMessage("Prescribed velocity body is absent from contact field");
+                    Logger::warning("Prescribed velocity body is absent from contact field");
                     throw(0);
                 }
                 Vector3d& value = constrainForce ? (master ? data.totalForceMaster : data.totalForceSlave)
@@ -84,7 +84,7 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
     }
     catch (...)
     {
-        Warning::printMessage("Unable to apply prescribed nodal velocities");
+        Logger::warning("Unable to apply prescribed nodal velocities");
         throw;
     }
 }

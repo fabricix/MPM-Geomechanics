@@ -1,6 +1,6 @@
 {
   "stress_scheme_update": "USL",
-  "shape_function": "GIMP",
+  "shape_function": "GasdasIMP",
   "n_phases": 1,
   "time": 8.0,
   "critical_time_step_multiplier": 0.2,

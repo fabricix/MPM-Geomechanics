@@ -8,7 +8,7 @@ using namespace Eigen;
 
 #include <Materials/Material.h>
 #include <Materials/MohrCoulomb.h>
-#include "Warning.h"
+#include "Logger.h"
 
 #ifndef PI
 #define PI 3.141592653589793

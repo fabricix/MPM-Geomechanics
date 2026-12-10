@@ -5,6 +5,7 @@
 #include "Input.h"
 #include "Model.h"
 #include "Particle/Particle.h"
+#include "Logger.h"
 
 #include "Json/json.hpp"
 using json = nlohmann::json;
@@ -58,8 +59,9 @@ namespace HydroMechanicalCoupling {
             }
 
             if (!assigned) {
-                std::cerr << "[Warning] No particle found near position ("
-                        << pos.transpose() << ") to assign pressure " << pressure << std::endl;
+                std::ostringstream oss;
+                oss << "No particle found near position (" << pos.transpose() << ") to assign pressure";
+                Logger::warning(oss.str());
             }
         }
     }

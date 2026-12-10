@@ -13,7 +13,7 @@ using std::floor;
 #include "Mesh/Mesh.h"
 #include "Mesh/Node.h"
 #include "Mesh/NodeMixture.h"
-#include "Warning.h"
+#include "Logger.h"
 #include "Particle/Particle.h"
 
 Mesh::Mesh() {
@@ -37,7 +37,7 @@ void Mesh::setCellDimension(double dx, double dy, double dz) {
 
     if (dx<=0.0 || dy<=0.0 || dz<=0.0)
     {
-        Warning::printMessage("Cell dimension must be greater that 0");
+        Logger::warning("Cell dimension must be greater that 0");
         throw (0);
     }
 
@@ -53,7 +53,7 @@ void Mesh::setNumCells(int nx, int ny, int nz) {
 
     if (nx<=0 || ny<=0 || nz<=0) {
         
-        Warning::printMessage("Number of cells must be greater that 0");
+        Logger::warning("Number of cells must be greater that 0");
         throw (0);
     }
 
@@ -69,7 +69,7 @@ void Mesh::setNumGhosts(int ng) {
 
     if (ng<0){
 
-        Warning::printMessage("Number of Ghosts must be positive");
+        Logger::warning("Number of Ghosts must be positive");
         throw (0);
     }
 
@@ -346,7 +346,7 @@ void Mesh::setBoundaryRestrictions(vector<Boundary::BoundaryType> restrictions) 
     	this->boundary.setRestrictions(Boundary::BoundaryPlane::Zn, restrictions.at(5));
     }
     else{
-        Warning::printMessage("Error setting the boundary conditions");
+        Logger::warning("Error setting the boundary conditions");
     }
 }
 
@@ -368,7 +368,7 @@ void Mesh::setBoundaryRestrictionsFluid(vector<Boundary::BoundaryType> restricti
         this->boundary.setRestrictionsFluid(Boundary::BoundaryPlane::Zn, restrictions.at(5));
     }
     else{
-        Warning::printMessage("Error setting the boundary conditions in fluid");
+        Logger::warning("Error setting the boundary conditions in fluid");
     }
 }
 

@@ -10,29 +10,40 @@ using std::vector;
 
 #include "MPM.h"
 #include "Output.h"
+#include"Logger.h"
 
 int main(int argc, char **argv)
 {
-	// print splash
-	Output::welcomeScreen();
+	// logger open
+	Logger::init("mpm.log");
 
-	// create a mpm instance
-	MPM mpm;
+	try
+    {
+		// print splash
+		Output::welcomeScreen();
 
-	// read the input file
-	mpm.readInputFile(argc,argv);
+		// create a mpm instance
+		MPM mpm;
 
-	// create the model
-	mpm.createModel();
+		// read the input file
+		mpm.readInputFile(argc,argv);
 
-	// solve the problem in time
-	mpm.solve();
+		// create the model
+		mpm.createModel();
 
-	// save state
-	mpm.saveState();
+		// solve the problem in time
+		mpm.solve();
 
-	// finish the program
-	mpm.end();
+		// save state
+		mpm.saveState();
+
+		// finish the program
+		mpm.end();
+	}
+    catch (...)
+    {
+        Logger::error("Bad model creation: please verify the input file");
+    }
 
 	return 0;
 }
