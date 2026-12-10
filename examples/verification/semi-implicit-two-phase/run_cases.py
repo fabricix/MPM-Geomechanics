@@ -6,11 +6,22 @@ import subprocess
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", ".."))
 
-bin_name = "MPM-Geomechanics.exe" if os.name == "nt" else "MPM-Geomechanics"
-BIN = os.path.join(REPO_ROOT, "build", "msbuild","x64", "Release", bin_name)
+if os.name == "nt":
+    candidate_bins = [
+        os.path.join(REPO_ROOT, "build", "msbuild", "x64", "Release", "MPM-Geomechanics.exe"),
+        os.path.join(REPO_ROOT, "build", "CMake", "MPM-Geomechanics.exe"),
+    ]
+else:
+    candidate_bins = [
+        os.path.join(REPO_ROOT, "build", "CMake", "MPM-Geomechanics"),
+    ]
 
-if not os.path.isfile(BIN):
-    sys.exit(f"Error: Simulator binary not found at: {BIN}")
+BIN = next((p for p in candidate_bins if os.path.isfile(p)), None)
+if BIN is None:
+    searched = "\n  - ".join(candidate_bins)
+    sys.exit(f"Error: Simulator binary not found. Searched:\n  - {searched}")
+
+print(f"Using binary: {BIN}\n", flush=True)
 
 cases = {
     "explicit": "consolidation_explicit.json",
