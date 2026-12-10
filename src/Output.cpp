@@ -1144,6 +1144,9 @@ namespace Output{
 		else if(ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT){
 			std::cout << "  Coupling : Full explicit" << std::endl;
 		}
+		else if(ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT){
+			std::cout << "  Coupling : Semi implicit" << std::endl;
+		}
 
 		if (ModelSetup::getDampingType() == ModelSetup::DampingType::LOCAL) {
 			std::cout << "   Damping : Local (alpha = "
