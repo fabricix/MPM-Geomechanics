@@ -13,15 +13,12 @@ class NodeMixture: public Node {
 public:
 
     /// \brief Default constructor
-    ///
 	NodeMixture();
 
     /// \brief Default destructor
-    ///
 	virtual ~NodeMixture();
 
     /// \brief Delete all values stored in node
-    ///
     virtual void resetValues();
 
     /// \brief Add fluid mass increment to the nodal mass
@@ -49,11 +46,9 @@ public:
     virtual inline const Vector3d* getMomentumFluid() const { return &(this->momentumFluid); }
 
     /// \brief Calculate the total nodal force
-    ///
     virtual void updateTotalForce();
 
     /// \brief Calculate the damping nodal force
-    ///
     virtual void updateDampingForce();
 
     /// \brief Configure the total nodal force in fluid phase
@@ -78,14 +73,11 @@ public:
     virtual inline const Vector3d* getVelocityFluid() const { return &(this->velocityFluid); }
 
 private:
-    /// \brief Accumulated nodal Darcy drag conductance \f$C_{iI} = \sum_p S_{Ip} c_{ip}\f$ in \f$[\mathrm{kg/s}]\f$.
-    Vector3d dragCoefficient;
 
-    /// \brief Advances solid and fluid momenta using a local analytical implicit Darcy drag scheme.
-    ///
-    /// First integrates trial momenta explicitly without drag forces, then solves the local
-    /// \f$2 \times 2\f$ implicit momentum exchange per Cartesian direction \f$i \in \{x,y,z\}\f$:
-    /// \f[
+/// \brief Advances solid and fluid momenta using a local analytical implicit Darcy drag scheme.
+/// First integrates trial momenta explicitly without drag forces, then solves the local
+/// \f$2 \times 2\f$ implicit momentum exchange per Cartesian direction \f$i \in \{x,y,z\}\f$:
+/// \f[
     /// \Delta I_{iI} = \frac{D_{iI} m_I^S m_I^F}{m_I^S m_I^F + D_{iI}(m_I^S + m_I^F)} \left(\hat{v}_{iI}^F - \hat{v}_{iI}^S\right),
     /// \quad D_{iI} = \Delta t \, C_{iI}
     /// \f]
@@ -93,8 +85,8 @@ private:
     ///
     /// \param[in] dt Time-step increment \f$\Delta t\f$ (or \f$\Delta t / 2\f$ on the first step).
     void integrateMomentumSemiImplicit(double dt);
-
-public:
+    
+    public:
     /// \brief Accumulates particle drag conductance onto a grid node component during P2G mapping.
     /// \param[in] axis Cartesian component index to accumulate the drag conductance into.
     /// \param[in] value Weighted particle drag conductance component \f$S_{Ip}c_{ip}\f$.
@@ -104,24 +96,33 @@ public:
         #endif
         this->dragCoefficient[axis] += value;
     }
-
+    
     /// \brief Returns the accumulated nodal drag conductance vector.
     /// \return Nodal drag conductance \f$\mathbf{C}_I\f$ in \f$[\mathrm{kg/s}]\f$.
     const Vector3d& getDragCoefficient() const { return this->dragCoefficient; }
-
+    
     /// \brief Integrates nodal momenta of solid and fluid phases according to the active coupling scheme.
     /// \param[in] dt Time-step increment \f$\Delta t\f$ (or \f$\Delta t / 2\f$ on the first step).
     void integrateMomentum(double dt) override;
     
     private:
     
-    double massFluid; //!< nodal mass of fluid: \f$m_I^{f}\f$
-    Vector3d momentumFluid; //!< nodal momentum of fluid: \f$p_{iI}^{f}\f$
-    Vector3d velocityFluid; //!< nodal velocity of fluid: \f$v_{iI}^{f}\f$
-    Vector3d externalForceFluid; //!< nodal external force of fluid: \f$f_{iI}^{ext,f}\f$
-    Vector3d internalForceFluid; //!< nodal internal force of fluid: \f$f_{iI}^{int,f}\f$
-    Vector3d dampingForceFluid; //!< nodal damping force of fluid: \f$f_{iI}^{dmp,f}\f$
-    Vector3d totalForceFluid; //!< nodal total force of fluid: \f$f_{iI}^{f}\f$
+    /// \brief Nodal mass of fluid: \f$m_I^{f}\f$.
+    double massFluid;
+    /// \brief Nodal momentum of fluid: \f$p_{iI}^{f}\f$.
+    Vector3d momentumFluid;
+    /// \brief Nodal velocity of fluid: \f$v_{iI}^{f}\f$.
+    Vector3d velocityFluid;
+    /// \brief Nodal external force of fluid: \f$f_{iI}^{ext,f}\f$.
+    Vector3d externalForceFluid;
+    /// \brief Nodal internal force of fluid: \f$f_{iI}^{int,f}\f$.
+    Vector3d internalForceFluid;
+    /// \brief Nodal damping force of fluid: \f$f_{iI}^{dmp,f}\f$.
+    Vector3d dampingForceFluid;
+    /// \brief Nodal total force of fluid: \f$f_{iI}^{f}\f$.
+    Vector3d totalForceFluid;
+    /// \brief Accumulated nodal Darcy drag conductance \f$C_{iI} = \sum_p S_{Ip} c_{ip}\f$ in \f$[\mathrm{kg/s}]\f$.
+    Vector3d dragCoefficient;
 };
 
 inline NodeMixture::NodeMixture()
@@ -133,12 +134,13 @@ inline NodeMixture::NodeMixture()
     internalForceFluid.setZero();
     dampingForceFluid.setZero();
     totalForceFluid.setZero();
+    dragCoefficient.setZero();
 }
 
 inline void NodeMixture::resetValues()
 {
     Node::resetValues();
-
+    dragCoefficient.setZero();
     massFluid=0.0;
     momentumFluid.setZero();
     externalForceFluid.setZero();
