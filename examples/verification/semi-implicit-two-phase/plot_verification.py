@@ -192,9 +192,9 @@ def main():
             valid_i = np.isfinite(ei) & (ei > 0)
             ax.semilogy(ti[valid_i], ei[valid_i], "r-s", ms=3.5, label="Semi-Implicit (stable)")
 
-        ax.set_xlabel("Time $t$ (s)")
-        ax.set_ylabel("Total Kinetic Energy $E_k$ (J)")
-        ax.set_title("Low-Permeability Stability Test ($k = 10^{-8}$ m/s, $\Delta t = 10^{-4}$ s)")
+        ax.set_xlabel(r"Time $t$ (s)")
+        ax.set_ylabel(r"Total Kinetic Energy $E_k$ (J)")
+        ax.set_title(r"Low-Permeability Stability Test ($k = 10^{-8}$ m/s, $\Delta t = 10^{-4}$ s)")
         ax.grid(True, which="both", linestyle="--", alpha=0.35)
         ax.legend(loc="best", frameon=True)
         fig.tight_layout()
