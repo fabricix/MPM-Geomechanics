@@ -64,7 +64,7 @@ namespace ModelSetup {
 
 	/// \enum HydroMechanicalCouplingType
 	/// \brief Defines the type of hydro-mechanical coupling
-	enum class HydroMechanicalCouplingType { NONE, ONE_WAY, FULL_EXPLICIT };
+	enum class HydroMechanicalCouplingType { NONE, ONE_WAY, FULL_EXPLICIT, SEMI_IMPLICIT };
 
 	/// \brief Return true is the system is Windows
 	/// \return True if is Windows system
@@ -296,6 +296,14 @@ namespace ModelSetup {
 	/// \brief Set hydro-mechanical coupling type
 	/// \param[in] type HydroMechanicalCouplingType
 	void setHydroMechanicalCouplingType(HydroMechanicalCouplingType type);
+
+	/// \brief Get the pressure projection factor
+	/// \return Pressure projection factor
+	double getPressureProjectionFactor();
+
+	/// \brief Set the pressure projection factor
+	/// \param[in] factor Pressure projection factor
+	void setPressureProjectionFactor(double factor);
 
 	/// \brief Return if one way hydro-mechanical coupling is enabled
 	/// \return True if one-way hydro-mechanical coupling is enabled

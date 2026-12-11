@@ -180,6 +180,13 @@ namespace Update {
 	/// \param[in] direction Direction to apply de boundary condition 
 	/// \f$x=0\f$, \f$y=1\f$ , \f$z=2\f$ 
 	void setPlaneMomentumFluid(const Boundary::planeBoundary* boundary, vector<Node*>* nodes, unsigned direction);
+
+
+	/// \brief Project particle pressure values onto the mesh.
+	/// \param[in] mesh Computational mesh used for the projection.
+	/// \param[in] bodies Bodies whose particles provide the pressure values.
+	/// \param[in] theta Parameter controlling the pressure projection.
+	void particlePressureProjection(Mesh* mesh, vector<Body*>* bodies, double theta);
 };
 
 #endif /* UPDATE_H_ */

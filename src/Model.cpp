@@ -30,7 +30,7 @@ namespace ModelSetup {
 	void setTerrainContactActive(bool d) { terrainContactActive=d; }
 
 	// coupled hydro-mechanical analysis 
-	bool twoPhaseCalculationActive=false; //!< is two-phase calculation active
+	bool twoPhaseActive=false; //!< is two-phase calculation active
 
 	// master slave contact
 	bool contactActive = false; //!< is contact active
@@ -70,36 +70,39 @@ namespace ModelSetup {
 	// results
 	unsigned resultNumber=10; //!< number of results to write
 
+	double pressureProjectionFactor = 0.0;
+    double getPressureProjectionFactor() { return pressureProjectionFactor; }
+    void setPressureProjectionFactor(double factor) { pressureProjectionFactor = factor; }
+	
 	// time
 	double dt = 0.0; //!< time step
 	double time = 0.0; //!< simulation time
 	double dt_critical_multiplier = 0.25; //!< default critical time step fraction
 	double currentTime = 0.0; //!< current simulation time
-
+	
 	// initial time simulation
     std::chrono::system_clock::time_point initialSimulationTime;
-
+	
 	// default damping
 	DampingType damping=DampingType::UNDAMPED; //!< damping type
 	
 	// default local damping value
 	double localDamping=0.0; //!< local damping value
-
+	
 	// input file
 	string inputFile=""; //!< input file name
-
+	
 	// default stress update scheme
 	StressUpdateScheme stress=StressUpdateScheme::USL; //!< current stress scheme
-
+	
 	// default interpolation functions
     InterpolationFunctionType interpolationType = InterpolationFunctionType::GIMP; //!< interpolation function type
 	
     // seismic analysis
 	bool seismicAnalysisActive = false; //!< is seismic analysis
-
-	// hydro-mechanical coupling type
-	HydroMechanicalCouplingType hydroCouplingType = HydroMechanicalCouplingType::NONE;
 	
+	// hydro-mechanical coupling type
+	HydroMechanicalCouplingType hydroMechanicalCouplingType = HydroMechanicalCouplingType::NONE;	
 	///
 	/// Function members
 	///
@@ -154,8 +157,12 @@ namespace ModelSetup {
 	}
 
 	// coupled analysis
-	bool getTwoPhaseActive() { return twoPhaseCalculationActive; }
-	void setTwoPhaseActive(bool d) { twoPhaseCalculationActive=d; }
+	bool getTwoPhaseActive() { 
+		return (hydroMechanicalCouplingType == HydroMechanicalCouplingType::FULL_EXPLICIT ||
+            hydroMechanicalCouplingType == HydroMechanicalCouplingType::SEMI_IMPLICIT);
+
+	}
+	void setTwoPhaseActive(bool d) { twoPhaseActive=d; }
 
     // simulation time
     void setInitialSimulationTime(std::chrono::system_clock::time_point initialTime) { ModelSetup::initialSimulationTime = initialTime; }
@@ -225,14 +232,19 @@ namespace ModelSetup {
 	// hydro-mechanical coupling
 
 	/// get hydro-mechanical coupling type
-	HydroMechanicalCouplingType getHydroMechanicalCouplingType() { return hydroCouplingType; }
+	HydroMechanicalCouplingType getHydroMechanicalCouplingType() {
+        return hydroMechanicalCouplingType;
+    }
 
-	/// set hydro-mechanical coupling type
-	void setHydroMechanicalCouplingType(HydroMechanicalCouplingType type) { hydroCouplingType = type; }
+    void setHydroMechanicalCouplingType(HydroMechanicalCouplingType type) {
+        hydroMechanicalCouplingType = type;
+        twoPhaseActive = (type == HydroMechanicalCouplingType::FULL_EXPLICIT ||
+                          type == HydroMechanicalCouplingType::SEMI_IMPLICIT);
+    }
 
 	/// get hydro-mechanical coupling enabled
 	bool getHydroMechOneWayEnabled() {
-		return hydroCouplingType == HydroMechanicalCouplingType::ONE_WAY;
+		return hydroMechanicalCouplingType == HydroMechanicalCouplingType::ONE_WAY;
 	}
 }
 

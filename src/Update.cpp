@@ -10,6 +10,7 @@
 #include <map>
 #include <set>
 #include <limits>
+#include "Mesh/NodeMixture.h"
 
 void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
 	
@@ -1110,4 +1111,37 @@ void Update::contributionNodes(Mesh* mesh, vector<Particle*>* particles)
 		// update the contribution nodes
 		particles->at(i)->updateContributionNodes(mesh);
 	}
+}
+
+void Update::particlePressureProjection(Mesh* mesh, vector<Body*>* bodies, double theta) {
+    if (!ModelSetup::getTwoPhaseActive() || theta <= 0.0) return;
+
+    vector<Node*>* nodes = mesh->getNodes();
+
+    for (size_t ibody = 0; ibody < bodies->size(); ++ibody) {
+        vector<Particle*>* particles = bodies->at(ibody)->getParticles();
+
+#ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+#endif
+        for (int i = 0; i < static_cast<int>(particles->size()); ++i) {
+            if (!particles->at(i)->getActive()) continue;
+            if (particles->at(i)->getSaturation() <= 0.0) continue;
+
+            const vector<Contribution>* contribution = particles->at(i)->getContributionNodes();
+            double projectedPressure = 0.0;
+
+            for (size_t j = 0; j < contribution->size(); ++j) {
+                const double w = contribution->at(j).getWeight();
+                if (w <= 0.0) continue;
+
+                const NodeMixture* nodeI = static_cast<const NodeMixture*>((*nodes)[contribution->at(j).getNodeId()]);
+                projectedPressure += nodeI->getPressureFluid() * w;
+            }
+
+            const double currentPressure = particles->at(i)->getPressureFluid();
+            const double smoothedPressure = (1.0 - theta) * currentPressure + theta * projectedPressure;
+            particles->at(i)->setPressureFluid(smoothedPressure);
+        }
+    }
 }

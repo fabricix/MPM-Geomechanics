@@ -5,6 +5,7 @@
 #define INC_MESH_NODEMIXTURE_H_
 
 #include <Mesh/Node.h>
+#include "Eigen/Core"
 
 /// \class NodeMixture
 /// \brief Represents a mesh node for calculations using the mixture theory
@@ -13,15 +14,12 @@ class NodeMixture: public Node {
 public:
 
     /// \brief Default constructor
-    ///
 	NodeMixture();
 
     /// \brief Default destructor
-    ///
 	virtual ~NodeMixture();
 
     /// \brief Delete all values stored in node
-    ///
     virtual void resetValues();
 
     /// \brief Add fluid mass increment to the nodal mass
@@ -49,11 +47,9 @@ public:
     virtual inline const Vector3d* getMomentumFluid() const { return &(this->momentumFluid); }
 
     /// \brief Calculate the total nodal force
-    ///
     virtual void updateTotalForce();
 
     /// \brief Calculate the damping nodal force
-    ///
     virtual void updateDampingForce();
 
     /// \brief Configure the total nodal force in fluid phase
@@ -64,10 +60,6 @@ public:
     /// \brief Return the nodal total force of fluid phase
     /// \return Vector containing the nodal total force of fluid phase
     virtual inline const Vector3d* getTotalForceFluid() const { return &(this->totalForceFluid); }
-
-    /// brief Integrate momentum
-    ///
-    virtual void integrateMomentum(double dt);
 
     /// \brief Return the nodal mass of fluid phase
     /// \return Nodal mass of fluid phase
@@ -80,38 +72,84 @@ public:
     /// \brief Return the nodal velocity of fluid phase
     /// \return Vector containing the nodal velocity of fluid phase
     virtual inline const Vector3d* getVelocityFluid() const { return &(this->velocityFluid); }
+    
+    /// \brief Accumulates particle drag conductance onto a grid node component during P2G mapping.
+    /// \param[in] axis Cartesian component index to accumulate the drag conductance into.
+    /// \param[in] value Weighted particle drag conductance component \f$S_{Ip}c_{ip}\f$.
+    void addDragCoefficient(int axis, double value) {
+        #ifdef _OPENMP
+        #pragma omp atomic
+        #endif
+        this->dragCoefficient[axis] += value;
+    }
+    
+    /// \brief Returns the accumulated nodal drag conductance vector.
+    /// \return Nodal drag conductance \f$\mathbf{C}_I\f$ in \f$[\mathrm{kg/s}]\f$.
+    const Vector3d& getDragCoefficient() const { return this->dragCoefficient; }
+    
+    /// \brief Integrates nodal momenta of solid and fluid phases according to the active coupling scheme.
+    /// \param[in] dt Time-step increment \f$\Delta t\f$ (or \f$\Delta t / 2\f$ on the first step).
+    void integrateMomentum(double dt) override;
 
-private:
+    /// \brief Advances solid and fluid momenta using a local analytical implicit Darcy drag scheme.
+    /// First integrates trial momenta explicitly without drag forces, then solves the local
+    /// \f$2 \times 2\f$ implicit momentum exchange per Cartesian direction \f$i \in \{x,y,z\}\f$:
+    /// \f[ \Delta I_{iI} = \frac{D_{iI} m_I^S m_I^F}{m_I^S m_I^F + D_{iI}(m_I^S + m_I^F)} \left(\hat{v}_{iI}^F - \hat{v}_{iI}^S\right), \quad D_{iI} = \Delta t \, C_{iI} \f] 
+    /// removing the explicit time-step stability limit associated with low hydraulic conductivity.
+    /// \param[in] dt Time-step increment \f$\Delta t\f$ (or \f$\Delta t / 2\f$ on the first step).
+    void integrateMomentumSemiImplicit(double dt);
 
-    double massFluid; //!< nodal mass of fluid: \f$m_I^{f}\f$
+    /// \brief Accumulates a mass-weighted fluid pressure contribution onto the node.
+    /// \param[in] val Pressure contribution weighted by the corresponding nodal fluid mass.
+    inline void addWeightedPressureFluid(double val) {
+#ifdef _OPENMP
+        #pragma omp atomic update
+#endif
+        weightedPressureFluid += val;
+    }
 
-    Vector3d momentumFluid; //!< nodal momentum of fluid: \f$p_{iI}^{f}\f$
-    Vector3d velocityFluid; //!< nodal velocity of fluid: \f$v_{iI}^{f}\f$
-    Vector3d externalForceFluid; //!< nodal external force of fluid: \f$f_{iI}^{ext,f}\f$
-    Vector3d internalForceFluid; //!< nodal internal force of fluid: \f$f_{iI}^{int,f}\f$
-    Vector3d dampingForceFluid; //!< nodal damping force of fluid: \f$f_{iI}^{dmp,f}\f$
-    Vector3d totalForceFluid; //!< nodal total force of fluid: \f$f_{iI}^{f}\f$
+    /// \brief Return the mass-weighted nodal pressure of the fluid phase.
+    /// \return Fluid pressure at the node, or 0.0 when the fluid mass is zero.
+    inline double getPressureFluid() const {
+        return (massFluid > 0.0) ? (weightedPressureFluid / massFluid) : 0.0;
+    }
+    
+    private:
+
+    /// \brief Nodal mass of fluid: \f$m_I^{f}\f$.
+    double massFluid{0.0};
+    /// \brief Nodal momentum of fluid: \f$p_{iI}^{f}\f$.
+    Vector3d momentumFluid{Vector3d::Zero()};
+    /// \brief Nodal velocity of fluid: \f$v_{iI}^{f}\f$.
+    Vector3d velocityFluid{Vector3d::Zero()};
+    /// \brief Nodal external force of fluid: \f$f_{iI}^{ext,f}\f$.
+    Vector3d externalForceFluid{Vector3d::Zero()};
+    /// \brief Nodal internal force of fluid: \f$f_{iI}^{int,f}\f$.
+    Vector3d internalForceFluid{Vector3d::Zero()};
+    /// \brief Nodal damping force of fluid: \f$f_{iI}^{dmp,f}\f$.
+    Vector3d dampingForceFluid{Vector3d::Zero()};
+    /// \brief Nodal total force of fluid: \f$f_{iI}^{f}\f$.
+    Vector3d totalForceFluid{Vector3d::Zero()};
+    /// \brief Nodal Darcy drag conductance: \f$C_{iI} = \sum_p S_{Ip} c_{ip}\f$ in \f$[\mathrm{kg/s}]\f$.
+    Vector3d dragCoefficient{Vector3d::Zero()};
+    /// \brief Accumulated weighted fluid pressure at the node.
+    double weightedPressureFluid = 0.0;
 };
 
-inline NodeMixture::NodeMixture()
-{
-    massFluid=0;
-    momentumFluid.setZero();
-    velocityFluid.setZero();
-    externalForceFluid.setZero();
-    internalForceFluid.setZero();
-    dampingForceFluid.setZero();
-    totalForceFluid.setZero();
-}
+inline NodeMixture::NodeMixture() = default;
 
 inline void NodeMixture::resetValues()
 {
     Node::resetValues();
-
-    massFluid=0.0;
-    momentumFluid.setZero();
-    externalForceFluid.setZero();
-    internalForceFluid.setZero();
+    this->massFluid = 0.0;
+    this->momentumFluid.setZero();
+    this->velocityFluid.setZero();
+    this->externalForceFluid.setZero();
+    this->internalForceFluid.setZero();
+    this->dampingForceFluid.setZero();
+    this->totalForceFluid.setZero();
+    this->dragCoefficient.setZero();
+    this->weightedPressureFluid = 0.0;
 }
 
 #endif /* INC_MESH_NODEMIXTURE_H_ */

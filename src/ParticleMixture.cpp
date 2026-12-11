@@ -105,3 +105,19 @@ double ParticleMixture::getCurrentVolume() const {
     double currentVolumeMixture = totalMass / (porosity * fluidDensity + (1 - porosity) * solidDensity);
     return currentVolumeMixture;
 }
+
+Vector3d ParticleMixture::getDragCoefficient() const {
+
+    const double g_ref = this->material->getReferenceGravity();
+    const Vector3d k = this->material->getHydraulicConductivity();
+    const double numerator = this->massFluid * g_ref * this->porosityMixture;
+
+    Vector3d dragCoeff = Vector3d::Zero();
+    for (int i = 0; i < 3; ++i) {
+        // Guard against division by zero in strictly undrained limits;
+        // the nodal analytical solver smoothly converges to the undrained mixture velocity.
+        dragCoeff[i] = (k[i] > 1.0e-30) ? (numerator / k[i]) : 1.0e30;
+    }
+
+    return dragCoeff;
+}

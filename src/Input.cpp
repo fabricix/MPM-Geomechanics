@@ -2332,3 +2332,81 @@ void Input::getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::Prescribe
         }
     }
 }
+
+ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() {
+
+    // Unified block hydro_mechanical_coupling
+    if (inputFile.contains("hydro_mechanical_coupling") && inputFile["hydro_mechanical_coupling"].is_object()) {
+        const auto& hmc = inputFile["hydro_mechanical_coupling"];
+
+        // Optional "enabled" flag (defaults to true if "type" is explicitly provided)
+        bool enabled = true;
+        if (hmc.contains("enabled")) {
+            if (!hmc["enabled"].is_boolean()) {
+                Logger::error("Bad keyword in 'hydro_mechanical_coupling': 'enabled' must be a boolean.");
+                return ModelSetup::HydroMechanicalCouplingType::NONE;
+            }
+            enabled = hmc["enabled"].get<bool>();
+        }
+
+        if (!enabled) {
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
+        }
+
+		double projFactor = 0.0;
+		if (hmc.contains("pressure_projection_factor")) {
+			projFactor = hmc["pressure_projection_factor"].get<double>();
+			if (projFactor < 0.0 || projFactor > 1.0) {
+				Logger::error("Invalid 'pressure_projection_factor': must be within [0.0, 1.0].");
+				projFactor = 0.0;
+			}
+			else if (projFactor > 0.0 && !ModelSetup::getTwoPhaseActive()) {
+				Logger::warning("'pressure_projection_factor' is ignored when two-phase coupling is inactive.");
+				projFactor = 0.0;
+			}
+		}
+		ModelSetup::setPressureProjectionFactor(projFactor);
+
+        if (!hmc.contains("type") || !hmc["type"].is_string()) {
+            Logger::error("Bad keyword in 'hydro_mechanical_coupling': missing or invalid 'type' (expected 'one_way', 'full_explicit', or 'semi_implicit').");
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
+        }
+
+        const std::string typeStr = hmc["type"].get<std::string>();
+
+        if (typeStr == "none") {
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
+        }
+        else if (typeStr == "one_way") {
+            return ModelSetup::HydroMechanicalCouplingType::ONE_WAY;
+        }
+        else if (typeStr == "full_explicit") {
+            return ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT;
+        }
+        else if (typeStr == "semi_implicit") {
+            return ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT;
+        }
+        else {
+            Logger::error("Invalid hydro-mechanical coupling type: '" + typeStr + "'.");
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
+        }
+    }
+
+    // Legacy fallback: "n_phases"
+    if (inputFile.contains("n_phases") && inputFile["n_phases"].is_number_integer()) {
+        const int nPhases = inputFile["n_phases"].get<int>();
+        if (nPhases == 2) {
+            Logger::warning("Deprecated keyword 'n_phases: 2'; use '\"hydro_mechanical_coupling\": {\"enabled\": true, \"type\": \"full_explicit\"}' instead.");
+            return ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT;
+        }
+        else if (nPhases == 1) {
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
+        }
+        else {
+            Logger::error("Bad number of phases (must be 1 or 2).");
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
+        }
+    }
+
+    return ModelSetup::HydroMechanicalCouplingType::NONE;
+}
