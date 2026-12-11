@@ -2396,3 +2396,15 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
 
     return ModelSetup::HydroMechanicalCouplingType::NONE;
 }
+
+double Input::getPressureProjectionFactor() {
+    if (!inputFile.contains("pressure_projection_factor")) {
+        return 0.0;
+    }
+    double factor = inputFile["pressure_projection_factor"].get<double>();
+    if (factor < 0.0 || factor > 1.0) {
+        Logger::error("Invalid 'pressure_projection_factor': must be within [0.0, 1.0].");
+        return 0.0;
+    }
+    return factor;
+}

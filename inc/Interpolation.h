@@ -163,6 +163,13 @@ namespace Interpolation
 	/// \param[in,out] mesh Background computational mesh containing NodeMixture instances.
 	/// \param[in] bodies List of simulation bodies containing saturated ParticleMixture points.
 	void nodalDragCoefficientFluid(Mesh* mesh, const std::vector<Body*>& bodies);
+
+
+	/// \brief Interpolate fluid pressure from particles to mesh nodes.
+	///
+	/// \param[in] mesh Background computational mesh.
+	/// \param[in] bodies Bodies containing the fluid particles.
+	void nodalPressureFluid(Mesh* mesh, vector<Body*>* bodies);
 };
 
 #endif /* INTERPOLATION_H_ */

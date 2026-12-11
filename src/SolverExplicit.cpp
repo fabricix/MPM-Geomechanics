@@ -195,6 +195,13 @@ void SolverExplicit::Solve()
 
 			// update particle pressure
 			Update::particlePressure(bodies, dt);
+
+			// smooth by project pore pressure to suppress sub-cell modes
+			const double projFactor = ModelSetup::getPressureProjectionFactor();
+			if (projFactor > 0.0) {
+				Interpolation::nodalPressureFluid(mesh, bodies);
+				Update::particlePressureProjection(mesh, bodies, projFactor);
+			}
 		}
 
 		// Update stress

@@ -98,6 +98,21 @@ public:
     /// removing the explicit time-step stability limit associated with low hydraulic conductivity.
     /// \param[in] dt Time-step increment \f$\Delta t\f$ (or \f$\Delta t / 2\f$ on the first step).
     void integrateMomentumSemiImplicit(double dt);
+
+    /// \brief Accumulates a mass-weighted fluid pressure contribution onto the node.
+    /// \param[in] val Pressure contribution weighted by the corresponding nodal fluid mass.
+    inline void addWeightedPressureFluid(double val) {
+#ifdef _OPENMP
+        #pragma omp atomic update
+#endif
+        weightedPressureFluid += val;
+    }
+
+    /// \brief Return the mass-weighted nodal pressure of the fluid phase.
+    /// \return Fluid pressure at the node, or 0.0 when the fluid mass is zero.
+    inline double getPressureFluid() const {
+        return (massFluid > 0.0) ? (weightedPressureFluid / massFluid) : 0.0;
+    }
     
     private:
 
@@ -117,6 +132,8 @@ public:
     Vector3d totalForceFluid{Vector3d::Zero()};
     /// \brief Nodal Darcy drag conductance: \f$C_{iI} = \sum_p S_{Ip} c_{ip}\f$ in \f$[\mathrm{kg/s}]\f$.
     Vector3d dragCoefficient{Vector3d::Zero()};
+    /// \brief Accumulated weighted fluid pressure at the node.
+    double weightedPressureFluid = 0.0;
 };
 
 inline NodeMixture::NodeMixture() = default;
@@ -132,6 +149,7 @@ inline void NodeMixture::resetValues()
     this->dampingForceFluid.setZero();
     this->totalForceFluid.setZero();
     this->dragCoefficient.setZero();
+    this->weightedPressureFluid = 0.0;
 }
 
 #endif /* INC_MESH_NODEMIXTURE_H_ */

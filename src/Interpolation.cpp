@@ -1002,3 +1002,33 @@ void Interpolation::nodalDragCoefficientFluid(Mesh* mesh, const std::vector<Body
         }
     }
 }
+
+void Interpolation::nodalPressureFluid(Mesh* mesh, vector<Body*>* bodies) {
+    if (!ModelSetup::getTwoPhaseActive()) return;
+
+    vector<Node*>* nodes = mesh->getNodes();
+
+    for (size_t ibody = 0; ibody < bodies->size(); ++ibody) {
+        vector<Particle*>* particles = bodies->at(ibody)->getParticles();
+
+#ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+#endif
+        for (int i = 0; i < static_cast<int>(particles->size()); ++i) {
+            if (!particles->at(i)->getActive()) continue;
+            if (particles->at(i)->getSaturation() <= 0.0) continue;
+
+            const vector<Contribution>* contribution = particles->at(i)->getContributionNodes();
+            const double pMassFluid = particles->at(i)->getMassFluid();
+            const double pPressure = particles->at(i)->getPressureFluid();
+
+            for (size_t j = 0; j < contribution->size(); ++j) {
+                const double w = contribution->at(j).getWeight();
+                if (w <= 0.0) continue;
+
+                NodeMixture* nodeI = static_cast<NodeMixture*>((*nodes)[contribution->at(j).getNodeId()]);
+                nodeI->addWeightedPressureFluid(pMassFluid * pPressure * w);
+            }
+        }
+    }
+}

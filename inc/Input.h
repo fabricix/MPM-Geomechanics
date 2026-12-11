@@ -236,6 +236,10 @@ namespace Input {
     /// \brief Return the pore pressure filename
 	/// \return pore_pressure_filename Pore pressure filename
 	std::string getPorePressureFilename();
+
+	/// \brief Return the pressure projection factor
+	/// \return Pressure projection factor used in the hydro-mechanical coupling
+	double getPressureProjectionFactor();
 };
 
 #endif /* INPUT_H_ */
