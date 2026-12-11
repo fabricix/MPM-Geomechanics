@@ -2353,6 +2353,20 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
             return ModelSetup::HydroMechanicalCouplingType::NONE;
         }
 
+		double projFactor = 0.0;
+		if (hmc.contains("pressure_projection_factor")) {
+			projFactor = hmc["pressure_projection_factor"].get<double>();
+			if (projFactor < 0.0 || projFactor > 1.0) {
+				Logger::error("Invalid 'pressure_projection_factor': must be within [0.0, 1.0].");
+				projFactor = 0.0;
+			}
+			else if (projFactor > 0.0 && !ModelSetup::getTwoPhaseActive()) {
+				Logger::warning("'pressure_projection_factor' is ignored when two-phase coupling is inactive.");
+				projFactor = 0.0;
+			}
+		}
+		ModelSetup::setPressureProjectionFactor(projFactor);
+
         if (!hmc.contains("type") || !hmc["type"].is_string()) {
             Logger::error("Bad keyword in 'hydro_mechanical_coupling': missing or invalid 'type' (expected 'one_way', 'full_explicit', or 'semi_implicit').");
             return ModelSetup::HydroMechanicalCouplingType::NONE;
@@ -2376,19 +2390,6 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
             Logger::error("Invalid hydro-mechanical coupling type: '" + typeStr + "'.");
             return ModelSetup::HydroMechanicalCouplingType::NONE;
         }
-
-		double projFactor = 0.0;
-		if (hmc.contains("pressure_projection_factor")) {
-			projFactor = hmc["pressure_projection_factor"].get<double>();
-			if (projFactor < 0.0 || projFactor > 1.0) {
-				Logger::error("Invalid 'pressure_projection_factor': must be within [0.0, 1.0].");
-				projFactor = 0.0;
-			} else if (projFactor > 0.0 && !ModelSetup::getTwoPhaseActive()) {
-				Logger::warning("'pressure_projection_factor' is ignored when two-phase coupling is inactive.");
-				projFactor = 0.0;
-			}
-		}
-		ModelSetup::setPressureProjectionFactor(projFactor);
     }
 
     // Legacy fallback: "n_phases"

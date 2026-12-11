@@ -83,13 +83,16 @@ void SolverExplicit::Solve()
 		Update::prescribedVelocityNodes(mesh);
 
 		// Impose momentum boundary condition in fluid phase
-		if (twoPhaseActive) { Update::boundaryConditionsMomentumFluid(mesh);
+		if (twoPhaseActive) { 
+			Update::boundaryConditionsMomentumFluid(mesh);
 		}
 
 		// Nodal internal forces
 		Interpolation::nodalInternalForce(mesh, particles);
 
-		if (twoPhaseActive) { Interpolation::nodalInternalForceFluid(mesh, particles); }
+		if (twoPhaseActive) {
+			Interpolation::nodalInternalForceFluid(mesh, particles);
+		}
 
 		// Nodal external forces
 		Interpolation::nodalExternalForce(mesh, particles);
@@ -152,14 +155,21 @@ void SolverExplicit::Solve()
 		{
 			// Reset nodal momentum
 			Update::resetNodalMomentum(mesh);
-			if (twoPhaseActive) { Update::resetNodalMomentumFluid(mesh); }
+			if (twoPhaseActive) { 
+				Update::resetNodalMomentumFluid(mesh);
+			}
 
 			// update contact momentum
-			if (contactActive) { contactManager->nodalMomentumContactUpdate(mesh, dt); }
+			if (contactActive) { 
+				contactManager->nodalMomentumContactUpdate(mesh, dt);
+			}
 
 			// Recalculate nodal momentum with nodal velocities
 			Interpolation::nodalMomentum(mesh, particles);
-			if(twoPhaseActive){Interpolation::nodalMomentumFluid(mesh, bodies);}
+
+			if(twoPhaseActive){ 
+				Interpolation::nodalMomentumFluid(mesh, bodies);
+			}
 
 			// Reapply BCs on nodal momentum
 			Update::boundaryConditionsMomentum(mesh);
@@ -178,7 +188,9 @@ void SolverExplicit::Solve()
 		// Update strain increments
 		Interpolation::particleStrainIncrement(mesh, particles, dt);
 
-		if (twoPhaseActive) { Interpolation::particleStrainIncrementFluid(mesh, bodies, dt); }
+		if (twoPhaseActive) {
+			Interpolation::particleStrainIncrementFluid(mesh, bodies, dt);
+		}
 
 		// Update vorticity increments
 		Interpolation::particleVorticityIncrement(mesh, particles, dt);
