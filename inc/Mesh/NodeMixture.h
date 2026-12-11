@@ -124,7 +124,14 @@ inline NodeMixture::NodeMixture() = default;
 inline void NodeMixture::resetValues()
 {
     Node::resetValues();
-    *this = NodeMixture();
+    this->massFluid = 0.0;
+    this->momentumFluid.setZero();
+    this->velocityFluid.setZero();
+    this->externalForceFluid.setZero();
+    this->internalForceFluid.setZero();
+    this->dampingForceFluid.setZero();
+    this->totalForceFluid.setZero();
+    this->dragCoefficient.setZero();
 }
 
 #endif /* INC_MESH_NODEMIXTURE_H_ */
