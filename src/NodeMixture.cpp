@@ -97,27 +97,12 @@ void NodeMixture::integrateMomentumSemiImplicit(double dt) {
             if (D <= 0.0) {
                 continue;
             }
+            
+            const double denom = mS * mF + D * (mS + mF);
+            const double impulse = (D * mS * mF / denom) * (vF_trial[i] - vS_trial[i]);
 
-            // Respect zero-velocity boundary conditions applied prior to momentum integration
-            const bool solidFixed = (Node::momentum[i] == 0.0 && Node::totalForce[i] == 0.0);
-            const bool fluidFixed = (this->momentumFluid[i] == 0.0 && this->totalForceFluid[i] == 0.0);
-
-            if (solidFixed && fluidFixed) {
-                continue;
-            }
-            else if (solidFixed) {
-                this->momentumFluid[i] *= (mF / (mF + D));
-            }
-            else if (fluidFixed) {
-                Node::momentum[i] *= (mS / (mS + D));
-            }
-            else {
-                const double denom = mS * mF + D * (mS + mF);
-                const double impulse = (D * mS * mF / denom) * (vF_trial[i] - vS_trial[i]);
-
-                Node::momentum[i] += impulse;
-                this->momentumFluid[i] -= impulse;
-            }
+            Node::momentum[i] += impulse;
+            this->momentumFluid[i] -= impulse;
         }
     }
 }
