@@ -114,8 +114,43 @@ public:
         return (massFluid > 0.0) ? (weightedPressureFluid / massFluid) : 0.0;
     }
     
-    private:
+    /// \brief Resets all fluid-phase boundary conditions on the node to FREE.
+    void resetFluidBoundaryConditions();
 
+    /// \brief Registers a fluid-phase boundary condition along a Cartesian axis.
+    /// \param[in] axis Cartesian axis index (0 = x, 1 = y, 2 = z).
+    /// \param[in] type Boundary condition type for the fluid phase.
+    void setFluidBoundaryCondition(int axis, Boundary::BoundaryType type);
+
+    /// \brief Checks if the fluid degree of freedom is kinematically constrained along an axis.
+    /// \param[in] axis Cartesian axis index (0 = x, 1 = y, 2 = z).
+    inline bool isFixedFluid(int axis) const { return this->fixedFluidDof[axis]; }
+
+    /// \brief Return a reference to the accumulated mass-weighted fluid pressure.
+    /// \return Reference to the weighted fluid-pressure accumulator.
+    double& getWeightedPressureFluidRef() { return this->weightedPressureFluid; }
+    
+    /// \brief Returns the active fluid boundary type along a Cartesian axis.
+    /// \param[in] axis Cartesian axis index (0 = x, 1 = y, 2 = z).
+    inline Boundary::BoundaryType getFluidBoundaryType(int axis) const { return this->fluidBoundaryType[axis]; }
+
+    /// \brief Return a reference to the x-component of the nodal drag conductance.
+    /// \return Reference to \f$C_{xI}\f$ in \f$[\mathrm{kg/s}]\f$.
+    double& getDragCoefficientXRef() { return this->dragCoefficient.x(); }
+
+    /// \brief Return a reference to the y-component of the nodal drag conductance.
+    /// \return Reference to \f$C_{yI}\f$ in \f$[\mathrm{kg/s}]\f$.
+    double& getDragCoefficientYRef() { return this->dragCoefficient.y(); }
+
+    /// \brief Return a reference to the z-component of the nodal drag conductance.
+    /// \return Reference to \f$C_{zI}\f$ in \f$[\mathrm{kg/s}]\f$.
+    double& getDragCoefficientZRef() { return this->dragCoefficient.z(); }
+
+private:
+    /// \brief Per-axis fluid boundary type
+    std::array<Boundary::BoundaryType, 3> fluidBoundaryType;
+    /// \brief Per-axis fluid kinematic constraint flag
+    std::array<bool, 3> fixedFluidDof;                       
     /// \brief Nodal mass of fluid: \f$m_I^{f}\f$.
     double massFluid{0.0};
     /// \brief Nodal momentum of fluid: \f$p_{iI}^{f}\f$.

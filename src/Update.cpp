@@ -785,6 +785,7 @@ void Update::boundaryConditionsMomentum(Mesh* mesh)
 	if (!ModelSetup::getSeismicAnalysisActive() && mesh->getBoundary()->getPlaneZ0()->restriction == Boundary::BoundaryType::EARTHQUAKE) {
 		// change EARTHQUAKE to FIXED for the mesh boundary
 		mesh->getBoundary()->setRestrictions(Boundary::BoundaryType::FIXED);
+		mesh->updateNodeBoundaryRegistry();
 	}
 
 	// get nodes
@@ -1130,18 +1131,26 @@ void Update::particlePressureProjection(Mesh* mesh, vector<Body*>* bodies, doubl
 
             const vector<Contribution>* contribution = particles->at(i)->getContributionNodes();
             double projectedPressure = 0.0;
+			double totalFluidWeight = 0.0;
 
             for (size_t j = 0; j < contribution->size(); ++j) {
                 const double w = contribution->at(j).getWeight();
                 if (w <= 0.0) continue;
 
-                const NodeMixture* nodeI = static_cast<const NodeMixture*>((*nodes)[contribution->at(j).getNodeId()]);
-                projectedPressure += nodeI->getPressureFluid() * w;
+				const NodeMixture* nodeI = static_cast<const NodeMixture*>((*nodes)[contribution->at(j).getNodeId()]);
+				if (nodeI->getMassFluid() > 0.0) {
+					projectedPressure += nodeI->getPressureFluid() * w;
+					totalFluidWeight += w;
+				}
+
             }
 
-            const double currentPressure = particles->at(i)->getPressureFluid();
-            const double smoothedPressure = (1.0 - theta) * currentPressure + theta * projectedPressure;
-            particles->at(i)->setPressureFluid(smoothedPressure);
+			if (totalFluidWeight > 0.0) {
+				projectedPressure /= totalFluidWeight;
+				const double currentPressure = particles->at(i)->getPressureFluid();
+				const double smoothedPressure = (1.0 - theta) * currentPressure + theta * projectedPressure;
+				particles->at(i)->setPressureFluid(smoothedPressure);
+			}
         }
     }
 }

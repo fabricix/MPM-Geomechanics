@@ -983,7 +983,7 @@ void Interpolation::nodalDragCoefficientFluid(Mesh* mesh, const std::vector<Body
         #endif
         for (int ip = 0; ip < static_cast<int>(particles->size()); ++ip) {
             ParticleMixture* pm = dynamic_cast<ParticleMixture*>((*particles)[ip]);
-            if (!pm || pm->getSaturation() <= 0.0) {
+            if (!pm || !pm->getActive() || pm->getSaturation() <= 0.0) {
                 continue;
             }
 
@@ -993,11 +993,27 @@ void Interpolation::nodalDragCoefficientFluid(Mesh* mesh, const std::vector<Body
             for (size_t in = 0; in < contributions->size(); ++in) {
                 const Contribution& contrib = (*contributions)[in];
                 NodeMixture* nm = static_cast<NodeMixture*>((*nodes)[contrib.getNodeId()]);
-                const Vector3d weightedCoeff = dragCoeff * contrib.getWeight();
+                const double shapeValue = contrib.getWeight();
 
-                nm->addDragCoefficient(0, weightedCoeff[0]);
-                nm->addDragCoefficient(1, weightedCoeff[1]);
-                nm->addDragCoefficient(2, weightedCoeff[2]);
+				double& cdX = nm->getDragCoefficientXRef();
+				double& cdY = nm->getDragCoefficientYRef();
+				double& cdZ = nm->getDragCoefficientZRef();
+
+				#ifdef _OPENMP
+				#pragma omp atomic update
+				#endif
+				cdX += dragCoeff.x() * shapeValue;
+
+				#ifdef _OPENMP
+				#pragma omp atomic update
+				#endif
+				cdY += dragCoeff.y() * shapeValue;
+
+				#ifdef _OPENMP
+				#pragma omp atomic update
+				#endif
+				cdZ += dragCoeff.z() * shapeValue;
+
             }
         }
     }
@@ -1015,19 +1031,24 @@ void Interpolation::nodalPressureFluid(Mesh* mesh, vector<Body*>* bodies) {
         #pragma omp parallel for schedule(static)
 #endif
         for (int i = 0; i < static_cast<int>(particles->size()); ++i) {
-            if (!particles->at(i)->getActive()) continue;
-            if (particles->at(i)->getSaturation() <= 0.0) continue;
+            Particle* p = particles->at(i);
+            if (!p->getActive()) continue;
+            if (p->getSaturation() <= 0.0) continue;
 
-            const vector<Contribution>* contribution = particles->at(i)->getContributionNodes();
-            const double pMassFluid = particles->at(i)->getMassFluid();
-            const double pPressure = particles->at(i)->getPressureFluid();
+            const vector<Contribution>* contribution = p->getContributionNodes();
+            const double weightedPressure = p->getMassFluid() * p->getPressureFluid();
 
             for (size_t j = 0; j < contribution->size(); ++j) {
                 const double w = contribution->at(j).getWeight();
                 if (w <= 0.0) continue;
 
                 NodeMixture* nodeI = static_cast<NodeMixture*>((*nodes)[contribution->at(j).getNodeId()]);
-                nodeI->addWeightedPressureFluid(pMassFluid * pPressure * w);
+                double& pFluidRef = nodeI->getWeightedPressureFluidRef();
+
+#ifdef _OPENMP
+                #pragma omp atomic update
+#endif
+                pFluidRef += weightedPressure * w;
             }
         }
     }

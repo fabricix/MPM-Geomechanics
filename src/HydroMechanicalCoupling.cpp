@@ -64,8 +64,7 @@ namespace HydroMechanicalCoupling {
     }
 
     Eigen::Matrix3d computeTotalStress(const Eigen::Matrix3d& sigma_effective, double pore_pressure) {
-        // Return total stress = effective stress + pore pressure * identity
-        return sigma_effective + pore_pressure * Eigen::Matrix3d::Identity();
+        return sigma_effective - pore_pressure * Eigen::Matrix3d::Identity();
     }
 
 }
