@@ -176,7 +176,6 @@
     <ClCompile Include="..\..\src\ShapeGimp.cpp" />
     <ClCompile Include="..\..\src\ShapeLinear.cpp" />
     <ClCompile Include="..\..\src\SolverExplicit.cpp" />
-    <ClCompile Include="..\..\src\SolverExplicitTwoPhaseUSL.cpp" />
     <ClCompile Include="..\..\src\States.cpp" />
     <ClCompile Include="..\..\src\STLReader.cpp" />
     <ClCompile Include="..\..\src\TerrainContact.cpp" />
@@ -224,7 +223,6 @@
     <ClInclude Include="..\..\inc\Shape\ShapeGimp.h" />
     <ClInclude Include="..\..\inc\Shape\ShapeLinear.h" />
     <ClInclude Include="..\..\inc\Solver\Solver.h" />
-    <ClInclude Include="..\..\inc\Solver\SolverExplicitTwoPhaseUSL.h" />
     <ClInclude Include="..\..\inc\States.h" />
     <ClInclude Include="..\..\inc\TerrainContact.h" />
     <ClInclude Include="..\..\inc\Update.h" />
