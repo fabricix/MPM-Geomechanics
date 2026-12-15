@@ -2351,6 +2351,36 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
 
         if (!enabled) {
             return ModelSetup::HydroMechanicalCouplingType::NONE;
+			ModelSetup::setTwoPhaseActive(false);
+        }
+
+        if (!hmc.contains("type") || !hmc["type"].is_string()) {
+            Logger::error("Bad keyword in 'hydro_mechanical_coupling': missing or invalid 'type' (expected 'one_way', 'full_explicit', or 'semi_implicit').");
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
+			ModelSetup::setTwoPhaseActive(false);
+        }
+
+        const std::string typeStr = hmc["type"].get<std::string>();
+
+        if (typeStr == "none") {
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
+			ModelSetup::setTwoPhaseActive(false);
+        }
+        else if (typeStr == "one_way") {
+            return ModelSetup::HydroMechanicalCouplingType::ONE_WAY;
+			ModelSetup::setTwoPhaseActive(false);
+        }
+        else if (typeStr == "full_explicit") {
+            return ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT;
+			ModelSetup::setTwoPhaseActive(true);
+        }
+        else if (typeStr == "semi_implicit") {
+            return ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT;
+			ModelSetup::setTwoPhaseActive(true);
+        }
+        else {
+            Logger::error("Invalid hydro-mechanical coupling type: '" + typeStr + "'.");
+            return ModelSetup::HydroMechanicalCouplingType::NONE;
         }
 
 		double projFactor = 0.0;
@@ -2366,30 +2396,6 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
 			}
 		}
 		ModelSetup::setPressureProjectionFactor(projFactor);
-
-        if (!hmc.contains("type") || !hmc["type"].is_string()) {
-            Logger::error("Bad keyword in 'hydro_mechanical_coupling': missing or invalid 'type' (expected 'one_way', 'full_explicit', or 'semi_implicit').");
-            return ModelSetup::HydroMechanicalCouplingType::NONE;
-        }
-
-        const std::string typeStr = hmc["type"].get<std::string>();
-
-        if (typeStr == "none") {
-            return ModelSetup::HydroMechanicalCouplingType::NONE;
-        }
-        else if (typeStr == "one_way") {
-            return ModelSetup::HydroMechanicalCouplingType::ONE_WAY;
-        }
-        else if (typeStr == "full_explicit") {
-            return ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT;
-        }
-        else if (typeStr == "semi_implicit") {
-            return ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT;
-        }
-        else {
-            Logger::error("Invalid hydro-mechanical coupling type: '" + typeStr + "'.");
-            return ModelSetup::HydroMechanicalCouplingType::NONE;
-        }
     }
 
     // Legacy fallback: "n_phases"
