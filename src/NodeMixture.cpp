@@ -111,13 +111,13 @@ void NodeMixture::updateVelocity(){
 }
 
 void NodeMixture::integrateMomentumSemiImplicit(double dt) {
-    // explicit integration without Darcy effect (trial)
+    // Explicit integration without Darcy effect (trial)
     Node::integrateMomentum(dt);
     this->momentumFluid += this->totalForceFluid * dt;
 
     const double mS = Node::mass;
     const double mF = this->massFluid;
-    if (mS <= 0.0 || mF <= 0.0) return;
+    if (mS <= 0.0 || mF <= 0.0 || dt <= 0.0) return;
 
     const bool seismicActive = ModelSetup::getSeismicAnalysisActive();
     const bool isMUSL = (ModelSetup::getUpdateStressScheme() == ModelSetup::StressUpdateScheme::MUSL);
@@ -131,6 +131,9 @@ void NodeMixture::integrateMomentumSemiImplicit(double dt) {
         const bool fixedF = this->isFixedFluid(i);
         const bool earthquakeS = seismicActive && (this->boundaryType[i] == Boundary::EARTHQUAKE);
 
+        const double pS_trial = Node::momentum[i];
+        const double pF_trial = this->momentumFluid[i];
+
         if (fixedS && fixedF) {
             Node::momentum[i] = 0.0;
             this->momentumFluid[i] = 0.0;
@@ -138,34 +141,40 @@ void NodeMixture::integrateMomentumSemiImplicit(double dt) {
         else if (fixedS) {
             // Sólido fijo (mS -> inf): solo se amortigua el fluido
             Node::momentum[i] = 0.0;
-            this->momentumFluid[i] *= (mF / (mF + D));
+            this->momentumFluid[i] = pF_trial * (mF / (mF + D));
+            this->totalForceFluid[i] += (this->momentumFluid[i] - pF_trial) / dt;
         }
         else if (earthquakeS) {
             // Base sísmica: velocidad del sólido impuesta; el fluido se acopla a ella
-            const double vS_seismic = isMUSL ? seismicVel[i] : (Node::momentum[i] / mS);
+            const double vS_seismic = isMUSL ? seismicVel[i] : (pS_trial / mS);
             if (isMUSL) {
                 Node::momentum[i] = mS * vS_seismic;
             }
             if (!fixedF) {
-                this->momentumFluid[i] = (mF * this->momentumFluid[i] + D * mF * vS_seismic) / (mF + D);
+                this->momentumFluid[i] = (mF * pF_trial + D * mF * vS_seismic) / (mF + D);
+                this->totalForceFluid[i] += (this->momentumFluid[i] - pF_trial) / dt;
             } else {
                 this->momentumFluid[i] = 0.0;
             }
         }
         else if (fixedF) {
             // Fluido impermeable/fijo (mF -> inf): solo se amortigua el sólido
-            Node::momentum[i] *= (mS / (mS + D));
+            Node::momentum[i] = pS_trial * (mS / (mS + D));
             this->momentumFluid[i] = 0.0;
+            Node::totalForce[i] += (Node::momentum[i] - pS_trial) / dt;
         }
         else {
             // Ambas fases libres: intercambio analítico exacto
-            const double vS_trial = Node::momentum[i] / mS;
-            const double vF_trial = this->momentumFluid[i] / mF;
+            const double vS_trial = pS_trial / mS;
+            const double vF_trial = pF_trial / mF;
             const double denom = mS * mF + D * (mS + mF);
             const double impulse = (D * mS * mF / denom) * (vF_trial - vS_trial);
 
-            Node::momentum[i] += impulse;
-            this->momentumFluid[i] -= impulse;
+            Node::momentum[i] = pS_trial + impulse;
+            this->momentumFluid[i] = pF_trial - impulse;
+
+            Node::totalForce[i] += impulse / dt;
+            this->totalForceFluid[i] -= impulse / dt;
         }
     }
 }
