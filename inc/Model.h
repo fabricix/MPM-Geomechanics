@@ -25,29 +25,6 @@ namespace ModelSetup {
 
 	/// \enum DampingType
 	/// \brief Defines the type of damping used in the simulation.
-	///
-	/// This enumeration specifies the damping scheme applied during the analysis.
-	/// The damping configuration is defined in the input file.
-	///
-	/// - **UNDAMPED**:  
-	///   No damping is applied. No need to specify any parameter in the input.
-	///
-	/// - **LOCAL**:  
-	///   Local damping is activated when `"local"` is specified in the input.  
-	///   The damping coefficient is defined through the parameter `"value"`.  
-	///   Example:
-	///   \code{.json}
-	///   "damping": { "type": "local", "value": 0.02 }
-	///   \endcode
-	///
-	/// - **KINETIC_DYNAMIC_RELAXATION**:  
-	///   Kinetic dynamic relaxation is activated when `"kinetic"` is specified in the input.  
-	///   No additional parameter is required.  
-	///   Example:
-	///   \code{.json}
-	///   "damping": { "type": "kinetic" }
-	///   \endcode
-	///
 	enum DampingType { 
 		UNDAMPED,                  ///< No damping applied
 		LOCAL,                     ///< Local damping (requires "value")
@@ -328,6 +305,30 @@ namespace ModelSetup {
 	/// @brief Get real distance coefficient active
 	/// @return active
 	bool getRealDistanceActive();
+
+	/// \brief Get the critical time step
+	/// \return Critical time step
+	double getCriticalTimeStep();
+
+	/// \brief Set the critical time step
+	/// \param[in] d Critical time step value
+	void setCriticalTimeStep(double d);
+
+	/// \brief Get whether automatic time stepping is enabled
+	/// \return True if automatic time stepping is enabled
+	bool getAutoTimeStep();
+
+	/// \brief Set whether automatic time stepping is enabled
+	/// \param[in] b True to enable automatic time stepping
+	void setAutoTimeStep(bool b);
+
+	/// \brief Get the criterion used to limit the time step
+	/// \return Time-step limit criterion
+	std::string getTimeStepLimitCriterion();
+
+	/// \brief Set the criterion used to limit the time step
+	/// \param[in] s Time-step limit criterion
+	void setTimeStepLimitCriterion(const std::string& s);
 };
 
 #endif /* MODEL_H_ */

@@ -150,6 +150,20 @@ void MPM::setTimeStep() {
 		}
 	}
 
+	const double userTimeStep = Input::getTimeStep();
+	const double userMultiplier = Input::getCriticalTimeStepMultiplier();
+
+	if (userTimeStep < 0.0) {
+		Logger::error("Negative 'time_step' is not allowed.");
+	}
+	if (userMultiplier < 0.0) {
+		Logger::error("Negative 'critical_time_step_multiplier' is not allowed.");
+	}
+
+	if (userMultiplier > 0.0) {
+		ModelSetup::setCriticalTimeStepMultiplier(userMultiplier);
+	}
+
 	if (maxWaveSpeed > 0.0) {
 		const double cflTimeStep = minCellDim / maxWaveSpeed;
 		const double criticalTimeStep = (twoPhaseActive && isFullExplicit)

@@ -77,9 +77,23 @@ namespace ModelSetup {
 	// time
 	double dt = 0.0; //!< time step
 	double time = 0.0; //!< simulation time
-	double dt_critical_multiplier = 0.25; //!< default critical time step fraction
 	double currentTime = 0.0; //!< current simulation time
 	
+	// critical time step
+	double dt_critical = 0.0;
+	double dt_critical_multiplier = 0.20; //!< default critical time step fraction
+	bool autoTimeStep = true;
+	std::string timeStepLimitCriterion = "CFL-acoustic";
+
+	double getCriticalTimeStep() { return dt_critical; }
+	void setCriticalTimeStep(double d) { dt_critical = d; }
+
+	bool getAutoTimeStep() { return autoTimeStep; }
+	void setAutoTimeStep(bool b) { autoTimeStep = b; }
+
+	std::string getTimeStepLimitCriterion() { return timeStepLimitCriterion; }
+	void setTimeStepLimitCriterion(const std::string& s) { timeStepLimitCriterion = s; }
+
 	// initial time simulation
     std::chrono::system_clock::time_point initialSimulationTime;
 	
