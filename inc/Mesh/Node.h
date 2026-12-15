@@ -321,9 +321,8 @@ public:
 	Vector3d dampingForce; //!< nodal damping force: \f$f_{iI}^{dmp}\f$, or damping force in solid in two-phase calculations: \f$f_{iI}^{dmp,s}\f$
 	Vector3d totalForce; //!< nodal total force: \f$f_{iI}\f$, or total force in solid in two-phase calculations: \f$f_{iI}^{s}\f$
 	
-	std::array<Boundary::BoundaryType, 3> boundaryType; //!< Per-axis mechanical boundary type
-	std::array<bool, 3> fixedDof;                       //!< Per-axis kinematic constraint flag
-	
+	std::array<Boundary::BoundaryType, 3> boundaryType = { Boundary::FREE, Boundary::FREE, Boundary::FREE }; //!< Per-axis mechanical boundary type
+	std::array<bool, 3> fixedDof = { false, false, false }; //!< Per-axis kinematic constraint flag
 };
 
 inline Node::Node() {

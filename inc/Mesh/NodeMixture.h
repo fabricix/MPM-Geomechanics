@@ -148,9 +148,9 @@ public:
 
 private:
     /// \brief Per-axis fluid boundary type
-    std::array<Boundary::BoundaryType, 3> fluidBoundaryType;
+    std::array<Boundary::BoundaryType, 3> fluidBoundaryType = { Boundary::FREE, Boundary::FREE, Boundary::FREE };
     /// \brief Per-axis fluid kinematic constraint flag
-    std::array<bool, 3> fixedFluidDof;                       
+    std::array<bool, 3> fixedFluidDof = { false, false, false };
     /// \brief Nodal mass of fluid: \f$m_I^{f}\f$.
     double massFluid{0.0};
     /// \brief Nodal momentum of fluid: \f$p_{iI}^{f}\f$.
