@@ -23,6 +23,8 @@
 using json = nlohmann::json;
 
 #include <chrono>
+#include <cmath>
+#include <algorithm>
 
 #include <iostream>
 using std::cout;
@@ -90,41 +92,79 @@ void MPM::setTimeStep() {
 	ModelSetup::setTimeStep(Input::getTimeStep());
 
 	// critical time step multiplier
-	ModelSetup::setCriticalTimeStepMultiplier(Input::getCriticalTimeStepMultiplier()>0 ? Input::getCriticalTimeStepMultiplier(): ModelSetup::getCriticalTimeStepMultiplier());
+	ModelSetup::setCriticalTimeStepMultiplier(
+		Input::getCriticalTimeStepMultiplier() > 0
+			? Input::getCriticalTimeStepMultiplier()
+			: ModelSetup::getCriticalTimeStepMultiplier());
 
-	// verify the Courant-Friedrichs-Lewy condition
-	
-	// maximum sound speed of materials
-	double maxSoundSpeed = 0.0;
-	for (size_t i = 0; i < materials.size(); ++i){
+	const bool twoPhaseActive = ModelSetup::getTwoPhaseActive();
+	const bool isFullExplicit =
+		(ModelSetup::getHydroMechanicalCouplingType() ==
+		 ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT);
 
-		double currentSoundSpeed = materials.at(i)->getSoundSpeed();
-		
-		if (currentSoundSpeed>maxSoundSpeed) { maxSoundSpeed=currentSoundSpeed;	}
-	}
+	// minimum cell dimension for CFL condition
+	const double minCellDim = mesh.getCellDimension().minCoeff();
 
-	// mean cells dimensions
-	double cellsDimention = mesh.getCellDimension().mean();
+	double maxWaveSpeed = 0.0;
+	double minDragCriticalDt = std::numeric_limits<double>::max();
 
-	// critical time step
-	if (maxSoundSpeed!=0.0)
-	{
-		double criticalTimeStep = cellsDimention/maxSoundSpeed;
+	for (size_t i = 0; i < materials.size(); ++i) {
+		Material* mat = materials.at(i);
+		double waveSpeed = mat->getSoundSpeed();
 
-		if (ModelSetup::getTimeStep()!=0 && ModelSetup::getTimeStep()>criticalTimeStep){
+		if (twoPhaseActive) {
+			const double rho_s = mat->getDensity();
+			const double rho_f = mat->getDensityFluid();
+			const double n     = mat->getPorosity();
+			const double Kf    = mat->getBulkModulusFluid();
 
-			Logger::warning("time step is greater than critical time step: "+to_string(criticalTimeStep));
+			// Constrained drained modulus M_s = rho_s * c_s^2 = K_s + 4/3 G
+			const double Ms = rho_s * waveSpeed * waveSpeed;
+			const double rho_mix = (1.0 - n) * rho_s + n * rho_f;
+
+			if (n > 0.0 && rho_mix > 0.0) {
+				// Undrained mixture P-wave speed
+				const double c_undrained = std::sqrt((Ms + Kf / n) / rho_mix);
+				waveSpeed = std::max(waveSpeed, c_undrained);
+			}
+			if (rho_f > 0.0 && Kf > 0.0) {
+				// Pure pore-fluid acoustic wave speed
+				const double c_fluid = std::sqrt(Kf / rho_f);
+				waveSpeed = std::max(waveSpeed, c_fluid);
+			}
+
+			// Diffusive Darcy drag stability limit (only restricts FULL_EXPLICIT)
+			if (isFullExplicit && n > 0.0 && rho_s > 0.0 && (1.0 - n) > 0.0) {
+				const double k_min = mat->getHydraulicConductivity().minCoeff();
+				const double g_ref = mat->getReferenceGravity();
+				if (k_min > 0.0 && g_ref > 0.0) {
+					const double mass_ratio_factor = 1.0 + (n * rho_f) / ((1.0 - n) * rho_s);
+					const double dt_drag = (2.0 * k_min) / (n * g_ref * mass_ratio_factor);
+					minDragCriticalDt = std::min(minDragCriticalDt, dt_drag);
+				}
+			}
 		}
 
-		else if (ModelSetup::getTimeStep()==0)
-		{
-			// set the default time step using critical time step multiplier
-			ModelSetup::setTimeStep(ModelSetup::getCriticalTimeStepMultiplier()*criticalTimeStep);
+		if (waveSpeed > maxWaveSpeed) {
+			maxWaveSpeed = waveSpeed;
 		}
 	}
-	else
-	{
-		Logger::warning("verify the material sound speed: "+to_string(maxSoundSpeed));
+
+	if (maxWaveSpeed > 0.0) {
+		const double cflTimeStep = minCellDim / maxWaveSpeed;
+		const double criticalTimeStep = (twoPhaseActive && isFullExplicit)
+			? std::min(cflTimeStep, minDragCriticalDt)
+			: cflTimeStep;
+
+		if (ModelSetup::getTimeStep() != 0.0 && ModelSetup::getTimeStep() > criticalTimeStep) {
+			Logger::warning("time step is greater than critical time step: " + to_string(criticalTimeStep));
+		}
+		else if (ModelSetup::getTimeStep() == 0.0) {
+			ModelSetup::setTimeStep(ModelSetup::getCriticalTimeStepMultiplier() * criticalTimeStep);
+		}
+	}
+	else {
+		Logger::warning("verify the material sound speed: " + to_string(maxWaveSpeed));
 		throw (0);
 	}
 }
