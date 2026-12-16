@@ -21,7 +21,7 @@
 	"hydro_mechanical_coupling": {
 		"enabled": true,
 		"type": "semi_implicit",
-		"pressure_projection_factor": 1.0
+		"pressure_projection_factor": 0.0
 	},
 	"mesh": {
 		"cells_dimension": [
