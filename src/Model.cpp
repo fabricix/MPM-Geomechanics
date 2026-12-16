@@ -81,9 +81,14 @@ namespace ModelSetup {
 	
 	// critical time step
 	double dt_critical = 0.0;
-	double dt_critical_multiplier = 0.20; //!< default critical time step fraction
+	double dt_critical_multiplier = 0.25; //!< default critical time step fraction
 	bool autoTimeStep = true;
 	std::string timeStepLimitCriterion = "CFL-acoustic";
+
+	bool customMultiplier = false;
+	
+    bool getCustomMultiplier() { return customMultiplier; }
+    void setCustomMultiplier(bool b) { customMultiplier = b; }
 
 	double getCriticalTimeStep() { return dt_critical; }
 	void setCriticalTimeStep(double d) { dt_critical = d; }

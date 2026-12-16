@@ -25,7 +25,9 @@ using json = nlohmann::json;
 #include <chrono>
 #include <cmath>
 #include <algorithm>
-
+#include <limits>
+#include <sstream>
+#include <iomanip>
 #include <iostream>
 using std::cout;
 
@@ -88,21 +90,27 @@ void MPM::setInterpolationFunctions() {
 
 void MPM::setTimeStep() {
 
-	// time step
-	ModelSetup::setTimeStep(Input::getTimeStep());
+	const double userTimeStep = Input::getTimeStep();
+	const double userMultiplier = Input::getCriticalTimeStepMultiplier();
 
-	// critical time step multiplier
-	ModelSetup::setCriticalTimeStepMultiplier(
-		Input::getCriticalTimeStepMultiplier() > 0
-			? Input::getCriticalTimeStepMultiplier()
-			: ModelSetup::getCriticalTimeStepMultiplier());
+	ModelSetup::setCustomMultiplier(userMultiplier > 0.0);
+
+	if (userTimeStep < 0.0) {
+		Logger::error("Negative 'time_step' is not allowed.");
+	}
+	if (userMultiplier < 0.0) {
+		Logger::error("Negative 'critical_time_step_multiplier' is not allowed.");
+	}
+	if (userMultiplier > 0.0) {
+		ModelSetup::setCriticalTimeStepMultiplier(userMultiplier);
+	}
 
 	const bool twoPhaseActive = ModelSetup::getTwoPhaseActive();
 	const bool isFullExplicit =
 		(ModelSetup::getHydroMechanicalCouplingType() ==
 		 ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT);
 
-	// minimum cell dimension for CFL condition
+	// Minimum cell dimension for CFL condition
 	const double minCellDim = mesh.getCellDimension().minCoeff();
 
 	double maxWaveSpeed = 0.0;
@@ -145,41 +153,48 @@ void MPM::setTimeStep() {
 			}
 		}
 
-		if (waveSpeed > maxWaveSpeed) {
-			maxWaveSpeed = waveSpeed;
+		maxWaveSpeed = std::max(maxWaveSpeed, waveSpeed);
+	}
+
+	if (maxWaveSpeed <= 0.0) {
+		Logger::error("Invalid material sound speed (<= 0): verify material properties.");
+	}
+
+	const double cflTimeStep = minCellDim / maxWaveSpeed;
+	const bool dragGoverns = (twoPhaseActive && isFullExplicit && minDragCriticalDt < cflTimeStep);
+	const double criticalTimeStep = dragGoverns ? minDragCriticalDt : cflTimeStep;
+	const std::string criterion = dragGoverns ? "Darcy-drag" : (twoPhaseActive ? "CFL-undrained" : "CFL-acoustic");
+
+	// Always store the critical time step and governing criterion
+	ModelSetup::setCriticalTimeStep(criticalTimeStep);
+	ModelSetup::setTimeStepLimitCriterion(criterion);
+
+	if (userTimeStep > 0.0) {
+		ModelSetup::setAutoTimeStep(false);
+		ModelSetup::setTimeStep(userTimeStep);
+
+		if (userMultiplier > 0.0) {
+			Logger::warning("Both 'time_step' and 'critical_time_step_multiplier' are defined; using manual 'time_step'.");
 		}
-	}
-
-	const double userTimeStep = Input::getTimeStep();
-	const double userMultiplier = Input::getCriticalTimeStepMultiplier();
-
-	if (userTimeStep < 0.0) {
-		Logger::error("Negative 'time_step' is not allowed.");
-	}
-	if (userMultiplier < 0.0) {
-		Logger::error("Negative 'critical_time_step_multiplier' is not allowed.");
-	}
-
-	if (userMultiplier > 0.0) {
-		ModelSetup::setCriticalTimeStepMultiplier(userMultiplier);
-	}
-
-	if (maxWaveSpeed > 0.0) {
-		const double cflTimeStep = minCellDim / maxWaveSpeed;
-		const double criticalTimeStep = (twoPhaseActive && isFullExplicit)
-			? std::min(cflTimeStep, minDragCriticalDt)
-			: cflTimeStep;
-
-		if (ModelSetup::getTimeStep() != 0.0 && ModelSetup::getTimeStep() > criticalTimeStep) {
-			Logger::warning("time step is greater than critical time step: " + to_string(criticalTimeStep));
-		}
-		else if (ModelSetup::getTimeStep() == 0.0) {
-			ModelSetup::setTimeStep(ModelSetup::getCriticalTimeStepMultiplier() * criticalTimeStep);
+		if (userTimeStep > criticalTimeStep) {
+			std::ostringstream oss;
+			oss << std::scientific << std::setprecision(4)
+			    << "Manual time step " << userTimeStep << " s exceeds critical limit "
+			    << criticalTimeStep << " s (" << criterion << ").";
+			Logger::warning(oss.str());
 		}
 	}
 	else {
-		Logger::warning("verify the material sound speed: " + to_string(maxWaveSpeed));
-		throw (0);
+		ModelSetup::setAutoTimeStep(true);
+		ModelSetup::setTimeStep(ModelSetup::getCriticalTimeStepMultiplier() * criticalTimeStep);
+
+		if (dragGoverns && minDragCriticalDt < 0.1 * cflTimeStep) {
+			std::ostringstream oss;
+			oss << std::scientific << std::setprecision(4)
+			    << "Explicit time step is governed by Darcy drag (" << criticalTimeStep
+			    << " s vs. acoustic CFL " << cflTimeStep << " s). Consider 'semi_implicit' coupling.";
+			Logger::warning(oss.str());
+		}
 	}
 }
 

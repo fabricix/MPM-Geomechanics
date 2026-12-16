@@ -329,6 +329,14 @@ namespace ModelSetup {
 	/// \brief Set the criterion used to limit the time step
 	/// \param[in] s Time-step limit criterion
 	void setTimeStepLimitCriterion(const std::string& s);
+
+	/// \brief Get whether the custom multiplier is enabled
+	/// \return True if the custom multiplier is enabled
+	bool getCustomMultiplier();
+
+	/// \brief Set whether the custom multiplier is enabled
+	/// \param[in] b True to enable the custom multiplier
+	void setCustomMultiplier(bool b);
 };
 
 #endif /* MODEL_H_ */

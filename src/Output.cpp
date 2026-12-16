@@ -1132,17 +1132,18 @@ namespace Output{
 		(void)bodies;
 		(void)itime;
 
-		std::cout << "      Time : " << std::scientific << std::setprecision(4)
-		          << ModelSetup::getTime() << " s\n";
-		
 		std::cout << " Time step : " << std::scientific << std::setprecision(4)
-		          << ModelSetup::getTimeStep() << " s ";
-		
-		if (ModelSetup::getAutoTimeStep()) {
-			std::cout << "(auto, CFL = " << std::defaultfloat << std::setprecision(3)
-			          << ModelSetup::getCriticalTimeStepMultiplier() << ")\n";
-		} else {
+	   			<< ModelSetup::getTimeStep() << " s ";
+		if (!ModelSetup::getAutoTimeStep()) {
 			std::cout << "(manual)\n";
+		} 
+		else if (ModelSetup::getCustomMultiplier()) {
+			std::cout << "(CFL = " << std::defaultfloat << std::setprecision(3)
+					<< ModelSetup::getCriticalTimeStepMultiplier() << ")\n";
+		} 
+		else {
+			std::cout << "(auto, CFL = " << std::defaultfloat << std::setprecision(3)
+				<< ModelSetup::getCriticalTimeStepMultiplier() << ")\n";
 		}
 
 		std::cout << "Crit. step : " << std::scientific << std::setprecision(4)
