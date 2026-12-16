@@ -19,8 +19,7 @@ except ImportError as exc:
         "PyVista is required to read .vtu outputs. Install it with: pip install pyvista matplotlib"
     ) from exc
 
-BASE_DIR = Path(__file__).resolve().parent
-STUDY_DIR = BASE_DIR / "sensitivity"
+STUDY_DIR = Path(__file__).resolve().parent
 FIG_DIR = STUDY_DIR / "figures"
 
 K_VALUES = [5e-3, 5e-4, 1e-4, 1e-5, 1e-6, 1e-7]
@@ -224,7 +223,7 @@ def main() -> None:
     # -------------------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(7.2, 4.6))
     for scheme, marker, label in [
-        ("semi_implicit", "o", "Semi-implicit (pressure projection)"),
+        ("semi_implicit", "o", "Semi-implicit"),
         ("full_explicit", "s", "Full explicit"),
     ]:
         data = records[scheme]
