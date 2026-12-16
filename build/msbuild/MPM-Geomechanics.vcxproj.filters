@@ -25,24 +25,10 @@
     <ClCompile Include="..\..\src\ParticleMixture.cpp" />
     <ClCompile Include="..\..\src\ShapeGimp.cpp" />
     <ClCompile Include="..\..\src\ShapeLinear.cpp" />
-    <ClCompile Include="..\..\src\SolverExplicitTwoPhaseUSL.cpp" />
     <ClCompile Include="..\..\src\States.cpp" />
     <ClCompile Include="..\..\src\Update.cpp" />
-    <ClCompile Include="..\..\src\Warning.cpp" />
-    <ClCompile Include="..\..\tests\inputFile\inputFileTest.cpp">
-      <Filter>tests</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\tests\geometry\GeometryTest.cpp">
-      <Filter>tests</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\tests\deformation-gradient\testDeformationGradient.cpp">
-      <Filter>tests</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\BodySphere.cpp" />
     <ClCompile Include="..\..\src\STLReader.cpp" />
-    <ClCompile Include="..\..\tests\stl-mesh-reader\stl-mesh-reader-test.cpp">
-      <Filter>tests</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\TerrainContact.cpp" />
     <ClCompile Include="..\..\src\SolverExplicit.cpp" />
     <ClCompile Include="..\..\src\Seismic.cpp" />
@@ -53,6 +39,7 @@
     <ClCompile Include="..\..\src\BodyGmsh.cpp" />
     <ClCompile Include="..\..\src\GmshMeshReader.cpp" />
     <ClCompile Include="..\..\src\Excavation.cpp" />
+    <ClCompile Include="..\..\src\Logger.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\inc\Body\Body.h" />
@@ -84,10 +71,8 @@
     <ClInclude Include="..\..\inc\Shape\ShapeGimp.h" />
     <ClInclude Include="..\..\inc\Shape\ShapeLinear.h" />
     <ClInclude Include="..\..\inc\Solver\Solver.h" />
-    <ClInclude Include="..\..\inc\Solver\SolverExplicitTwoPhaseUSL.h" />
     <ClInclude Include="..\..\inc\States.h" />
     <ClInclude Include="..\..\inc\Update.h" />
-    <ClInclude Include="..\..\inc\Warning.h" />
     <ClInclude Include="..\..\inc\Body\BodySphere.h" />
     <ClInclude Include="..\..\inc\Mesh\STLReader.h" />
     <ClInclude Include="..\..\inc\TerrainContact.h" />
@@ -100,6 +85,7 @@
     <ClInclude Include="..\..\inc\GmshMeshReader.h" />
     <ClInclude Include="..\..\inc\Body\BodyGmsh.h" />
     <ClInclude Include="..\..\inc\Excavation.h" />
+    <ClInclude Include="..\..\inc\Logger.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="tests">

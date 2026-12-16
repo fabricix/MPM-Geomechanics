@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <LocalDebuggerCommandArguments>consolidation.json</LocalDebuggerCommandArguments>
-    <LocalDebuggerWorkingDirectory>C:\Users\fabri\Estructura_Fabricio\PROFESIONAL\Backup_Codigo\MPM\MPM-Geomechanics\tests\consolidation\consolidation</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommandArguments>consolidation_semi_implicit.json</LocalDebuggerCommandArguments>
+    <LocalDebuggerWorkingDirectory>C:\Users\fabri\Estructura_Fabricio\PROFESIONAL\Backup_Codigo\MPM\MPM-Geomechanics\examples\verification\semi-implicit-two-phase\semi_implicit</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">

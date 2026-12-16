@@ -1132,17 +1132,39 @@ namespace Output{
 		(void)bodies;
 		(void)itime;
 
-		std::cout << "      Time : " << std::setw(8) << std::scientific << std::setprecision(4) << ModelSetup::getTime() << "s" << std::endl;
-		std::cout << " Time step : " << std::setw(8) << std::scientific << std::setprecision(4) << ModelSetup::getTimeStep() << "s" << std::endl;
+		std::cout << " Time step : " << std::scientific << std::setprecision(4)
+	   			<< ModelSetup::getTimeStep() << " s ";
+		if (!ModelSetup::getAutoTimeStep()) {
+			std::cout << "(manual)\n";
+		} 
+		else if (ModelSetup::getCustomMultiplier()) {
+			std::cout << "(CFL = " << std::defaultfloat << std::setprecision(3)
+					<< ModelSetup::getCriticalTimeStepMultiplier() << ")\n";
+		} 
+		else {
+			std::cout << "(auto, CFL = " << std::defaultfloat << std::setprecision(3)
+				<< ModelSetup::getCriticalTimeStepMultiplier() << ")\n";
+		}
+
+		std::cout << "Crit. step : " << std::scientific << std::setprecision(4)
+		          << ModelSetup::getCriticalTimeStep() << " s ("
+		          << ModelSetup::getTimeStepLimitCriterion() << ")\n";
+
 		std::cout << " Particles : " << Particle::getTotalParticles() << std::endl;
 		std::cout << "   Results : " << ModelSetup::getResultNum() << std::endl;
 		std::cout << "    Solver : " << (ModelSetup::getUpdateStressScheme() == ModelSetup::StressUpdateScheme::USL ? "USL" : "MUSL") << std::endl;
-		
-		if(ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::ONE_WAY){
-			std::cout << "  Coupling : One-way" << std::endl;
+
+		const auto couplingType = ModelSetup::getHydroMechanicalCouplingType();
+		if (couplingType == ModelSetup::HydroMechanicalCouplingType::ONE_WAY) {
+			std::cout << "  Coupling : One-way\n";
 		}
-		else if(ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT){
-			std::cout << "  Coupling : Full explicit" << std::endl;
+		else if (couplingType == ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT) {
+			std::cout << "  Coupling : Full explicit\n";
+		}
+		else if (couplingType == ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT) {
+			std::cout << "  Coupling : Semi-implicit (projection = "
+			          << std::defaultfloat << std::setprecision(4)
+			          << ModelSetup::getPressureProjectionFactor() << ")\n";
 		}
 
 		if (ModelSetup::getDampingType() == ModelSetup::DampingType::LOCAL) {
