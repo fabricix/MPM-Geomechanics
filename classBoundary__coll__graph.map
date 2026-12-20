@@ -1,5 +1,5 @@
 <map id="Boundary" name="Boundary">
-<area shape="rect" id="Node000001" title="Mesh boundary nodes." alt="" coords="58,218,141,245"/>
+<area shape="rect" id="Node000001" title="Mesh boundary planes and nodal restriction definitions." alt="" coords="58,218,141,245"/>
 <area shape="rect" id="Node000002" href="$structBoundary_1_1planeBoundary.html" title="Represents the nodes and the type of restrictions." alt="" coords="5,5,194,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,48,102,217,97,217,97,50"/>
 </map>

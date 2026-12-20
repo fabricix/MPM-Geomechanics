@@ -157,6 +157,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a097ed7e9bae80879977b1fc81ff6fd04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the external force of fluid.  <br /></td></tr>
 <tr class="memitem:a2acf72214181ddc76d75c79c5f57b204" id="r_a2acf72214181ddc76d75c79c5f57b204"><td class="memItemLeft" align="right" valign="top">virtual Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2acf72214181ddc76d75c79c5f57b204">getDragForceFluid</a> () const</td></tr>
 <tr class="memdesc:a2acf72214181ddc76d75c79c5f57b204"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the drag force of fluid in skeleton.  <br /></td></tr>
+<tr class="memitem:a1d29175f8c77070ac14cb32957761f21" id="r_a1d29175f8c77070ac14cb32957761f21"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d29175f8c77070ac14cb32957761f21">getDragCoefficient</a> () const</td></tr>
+<tr class="memdesc:a1d29175f8c77070ac14cb32957761f21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the diagonal Darcy drag conductance coefficients of the particle.  <br /></td></tr>
 <tr class="memitem:a850940942bdf74e62cc57187afd0c0f4" id="r_a850940942bdf74e62cc57187afd0c0f4"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a850940942bdf74e62cc57187afd0c0f4">getPressureFluid</a> () const</td></tr>
 <tr class="memdesc:a850940942bdf74e62cc57187afd0c0f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns pressure of fluid.  <br /></td></tr>
 <tr class="memitem:aa3a4562ad105e9e87fac52b901087d3c" id="r_aa3a4562ad105e9e87fac52b901087d3c"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3a4562ad105e9e87fac52b901087d3c">getPorosity</a> () const</td></tr>
@@ -526,6 +528,27 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classParticle.html" title="Represents a Lagrangian material point This class contain all Lagrangian variables that represents th...">Particle</a> density of fluid </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classParticle.html#afdc8a82367efdc31687ba36341866947">Particle</a>.</p>
+
+</div>
+</div>
+<a id="a1d29175f8c77070ac14cb32957761f21" name="a1d29175f8c77070ac14cb32957761f21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d29175f8c77070ac14cb32957761f21">&#9670;&#160;</a></span>getDragCoefficient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector3d ParticleMixture::getDragCoefficient </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the diagonal Darcy drag conductance coefficients of the particle. </p>
+<p>Evaluates the per-direction drag coefficient \(c_{ip} = \frac{m_p^F g_{\mathrm{ref}} n_p}{k_{ip}^F}\) used by the local semi-implicit hydro-mechanical coupling scheme to assemble nodal drag resistance without time-step restrictions as \(k_{ip}^F \to 0\).</p>
+<dl class="section return"><dt>Returns</dt><dd>Vector3d containing the drag conductance coefficients \((c_{xp}, c_{yp}, c_{zp})\) in \([\mathrm{kg/s}]\). </dd></dl>
 
 </div>
 </div>

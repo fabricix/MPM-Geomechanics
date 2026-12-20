@@ -8,5 +8,6 @@ var searchData=
   ['internalforcefluid_5',['internalForceFluid',['../classNodeMixture.html#a52bc800e0625674313bda9d740f9a8a8',1,'NodeMixture::internalForceFluid'],['../classParticleMixture.html#ac8423fea0174c71ac288e90e5e06b218',1,'ParticleMixture::internalForceFluid']]],
   ['internalforcemaster_6',['internalForceMaster',['../structNode_1_1ContactNodeData.html#a8261c61b9d4d6a7b440eb2bae7e5cab4',1,'Node::ContactNodeData']]],
   ['internalforceslave_7',['internalForceSlave',['../structNode_1_1ContactNodeData.html#ad414a822996ca28e6434c53a04db51f1',1,'Node::ContactNodeData']]],
-  ['isactive_8',['isActive',['../structSeismicAnalysis.html#a22bc762cb36796d6533bd7d22b2bd2ed',1,'SeismicAnalysis']]]
+  ['isactive_8',['isActive',['../structSeismicAnalysis.html#a22bc762cb36796d6533bd7d22b2bd2ed',1,'SeismicAnalysis']]],
+  ['istwophase_9',['isTwoPhase',['../classMesh.html#a9a8aa02be885cb3ed929d0f0c403fe69',1,'Mesh']]]
 ];

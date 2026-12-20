@@ -5,6 +5,7 @@ var classParticleMixture =
     [ "addExternalForceFluid", "classParticleMixture.html#aa8d07cea4574806c878b28c2f77bdaff", null ],
     [ "getCurrentVolume", "classParticleMixture.html#a34d47cad48c4ae77ab065a049d926b35", null ],
     [ "getDensityFluid", "classParticleMixture.html#a74a05cf95f6be86befba9736659cf145", null ],
+    [ "getDragCoefficient", "classParticleMixture.html#a1d29175f8c77070ac14cb32957761f21", null ],
     [ "getDragForceFluid", "classParticleMixture.html#a2acf72214181ddc76d75c79c5f57b204", null ],
     [ "getExternalForceFluid", "classParticleMixture.html#a097ed7e9bae80879977b1fc81ff6fd04", null ],
     [ "getInitialPorosity", "classParticleMixture.html#a68b403be60f9522c7660724ec356244c", null ],

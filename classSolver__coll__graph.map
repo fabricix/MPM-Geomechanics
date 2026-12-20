@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Represents the operations to solve the equations in time." alt="" coords="179,419,241,447"/>
 <area shape="rect" id="Node000002" href="$classMesh.html" title="Class representing a rectangular grid mesh." alt="" coords="73,318,129,346"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,355,163,393,194,419,189,419,159,397,122,360"/>
-<area shape="rect" id="Node000003" href="$classBoundary.html" title="Mesh boundary nodes." alt="" coords="58,218,141,245"/>
+<area shape="rect" id="Node000003" href="$classBoundary.html" title="Mesh boundary planes and nodal restriction definitions." alt="" coords="58,218,141,245"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,259,103,318,98,317,99,263"/>
 <area shape="rect" id="Node000004" href="$structBoundary_1_1planeBoundary.html" title="Represents the nodes and the type of restrictions." alt="" coords="5,5,194,33"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="101,47,102,217,97,217,98,51"/>

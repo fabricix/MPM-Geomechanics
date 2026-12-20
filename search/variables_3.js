@@ -15,5 +15,6 @@ var searchData=
   ['dilation_5fsoftening_5factive_12',['dilation_softening_active',['../classMohrCoulomb_1_1Softening.html#a453210352f4ed8e2f2f0be361e1196f5',1,'MohrCoulomb::Softening']]],
   ['dim_13',['dim',['../structGMSH_1_1PhysicalGroup.html#a498d6a953ef90237f559948886a6efda',1,'GMSH::PhysicalGroup::dim'],['../structGMSH_1_1Entity.html#a78a2ecb645ca1535c73426b810fbf1d5',1,'GMSH::Entity::dim']]],
   ['distancelevelset_14',['distanceLevelSet',['../classNode.html#a2cb95712bded1fcb53e046c23d1e0e6d',1,'Node::distanceLevelSet'],['../classParticle.html#ac154826414667897c157989be6c64a34',1,'Particle::distanceLevelSet']]],
-  ['distretizationlength_15',['distretizationLength',['../classBodyPolygon.html#a115e3d227f3e53a599eafd8e3508f098',1,'BodyPolygon']]]
+  ['distretizationlength_15',['distretizationLength',['../classBodyPolygon.html#a115e3d227f3e53a599eafd8e3508f098',1,'BodyPolygon']]],
+  ['dragcoefficient_16',['dragCoefficient',['../classNodeMixture.html#a8cc76d5425ac0470589eaa549997e016',1,'NodeMixture']]]
 ];

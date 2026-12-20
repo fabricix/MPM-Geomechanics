@@ -25,68 +25,80 @@
 var NAVTREE =
 [
   [ "MPM-Geomechanics", "index.html", [
-    [ "Code main features", "index.html#autotoc_md49", null ],
-    [ "Manual contents", "index.html#autotoc_md50", null ],
+    [ "Code main features", "index.html#autotoc_md9", null ],
+    [ "Manual contents", "index.html#autotoc_md10", null ],
     [ "Authors and contributors", "index.html#authors", null ],
-    [ "Citation", "index.html#autotoc_md51", null ],
+    [ "Citation", "index.html#autotoc_md11", null ],
     [ "Theory and formulation", "theory.html", [
       [ "Introduction to the material point method", "theory.html#sec_introduction", null ],
       [ "MPM formulation", "theory.html#sec_formulation", [
-        [ "Motion Equation and Weak Form", "theory.html#autotoc_md54", null ],
+        [ "Motion Equation and Weak Form", "theory.html#autotoc_md14", null ],
         [ "Linear interpolation formulation", "theory.html#sec_standard_linear", null ],
-        [ "Discrete Nodal Equations of Motion", "theory.html#autotoc_md55", null ],
-        [ "Grid-to-Particle Kinematics &amp; Strain Rate", "theory.html#autotoc_md56", null ],
+        [ "Discrete Nodal Equations of Motion", "theory.html#autotoc_md15", null ],
+        [ "Grid-to-Particle Kinematics &amp; Strain Rate", "theory.html#autotoc_md16", null ],
         [ "Generalized interpolation formulation", "theory.html#sec_generalized_gimp", null ],
         [ "Explicit central difference method for time integracion", "theory.html#sec_central_diff_time_integration", null ],
-        [ "Stability requirement and CFL condition", "theory.html#autotoc_md57", null ],
-        [ "MPM computational cycle", "theory.html#mpm_explicit_algorithm", null ]
+        [ "Stability requirement and CFL condition", "theory.html#autotoc_md17", null ],
+        [ "MPM computational cycle", "theory.html#mpm_explicit_algorithm", null ],
+        [ "Coupled hydro-mechanical formulation", "theory.html#sec_hydro_mechanical_coupling", [
+          [ "Governing balance equations", "theory.html#autotoc_md19", null ],
+          [ "Interphase Darcy drag force", "theory.html#autotoc_md20", null ],
+          [ "Local semi-implicit time integration", "theory.html#autotoc_md21", null ],
+          [ "Critical time-step requirement in two-phase media", "theory.html#autotoc_md22", null ],
+          [ "Pore-pressure projection smoothing", "theory.html#autotoc_md23", null ]
+        ] ]
       ] ],
       [ "Numerical damping", "theory.html#sec_numerical_damping", [
         [ "Local damping", "theory.html#mpm_quasi_static", null ],
         [ "Kinetic damping with dynamic relaxation", "theory.html#kinetic_damping", null ]
       ] ],
       [ "Material contact formulation", "theory.html#sec_material_contact", [
-        [ "Contact detection and real distance correction", "theory.html#autotoc_md61", null ],
-        [ "Contact forces", "theory.html#autotoc_md62", null ]
+        [ "Contact detection and real distance correction", "theory.html#autotoc_md27", null ],
+        [ "Contact forces", "theory.html#autotoc_md28", null ]
       ] ],
       [ "Prescribed velocity condition", "theory.html#sec_prescribed_velocity_condition", [
-        [ "Constant prescribed velocity", "theory.html#autotoc_md64", null ],
-        [ "Reaction of the prescribed velocity", "theory.html#autotoc_md65", null ]
+        [ "Constant prescribed velocity", "theory.html#autotoc_md30", null ],
+        [ "Reaction of the prescribed velocity", "theory.html#autotoc_md31", null ]
       ] ]
     ] ],
     [ "User guide", "user_guide.html", [
       [ "Data structure", "user_guide.html#sec_project_data_structure", null ],
       [ "Required programs", "user_guide.html#sec_required_programs", [
-        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md68", null ],
-        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md69", null ],
-        [ "Documentation Tools (Optional)", "user_guide.html#autotoc_md70", null ]
+        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md33", null ],
+        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md34", null ],
+        [ "Documentation Tools (Optional)", "user_guide.html#autotoc_md35", null ]
       ] ],
       [ "Documentation", "user_guide.html#sec_code_documentation", null ],
       [ "Build commands", "user_guide.html#sec_build_commands", [
         [ "CMake (Linux &amp; Windows MSYS2)", "user_guide.html#build_linux", null ],
         [ "Visual Studio (Windows)", "user_guide.html#build_visualstudio", [
-          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md73", null ],
-          [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md74", null ]
+          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md38", null ],
+          [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md39", null ]
         ] ],
         [ "Program execution", "user_guide.html#sec_program_execution", null ]
       ] ],
-      [ "Compiled binaries", "user_guide.html#autotoc_md76", null ],
+      [ "Compiled binaries", "user_guide.html#autotoc_md41", null ],
       [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
-        [ "Writing a unit test", "user_guide.html#autotoc_md78", null ],
-        [ "Minimal example", "user_guide.html#autotoc_md79", null ],
-        [ "Building and running tests", "user_guide.html#autotoc_md80", null ],
-        [ "Running via CTest", "user_guide.html#autotoc_md81", null ]
+        [ "Writing a unit test", "user_guide.html#autotoc_md43", null ],
+        [ "Minimal example", "user_guide.html#autotoc_md44", null ],
+        [ "Building and running tests", "user_guide.html#autotoc_md45", null ],
+        [ "Running via CTest", "user_guide.html#autotoc_md46", null ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md83", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md84", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md85", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md48", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md49", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md50", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md86", null ],
-        [ "Governing Equations", "verification.html#autotoc_md87", null ]
+        [ "Problem Description", "verification.html#autotoc_md52", null ],
+        [ "Governing Equations", "verification.html#autotoc_md53", null ]
+      ] ],
+      [ "1D Poroelastic consolidation column", "verification.html#poroelastic_column_test", [
+        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md55", null ],
+        [ "Setup", "verification.html#autotoc_md56", null ],
+        [ "Results", "verification.html#autotoc_md57", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],
@@ -126,11 +138,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "BodyCuboid_8h.html",
-"classContact.html#ac6b07691cc644aa87ae48e0b2a6ca13f",
-"classNode.html#a8666ff4a58d2b5dabb5888e9d1f13e61",
-"classTerrainContact.html#a5653c6a91a4f0447b2bfbd7e6d8d2e46",
-"namespaceModelSetup.html#a31009b398464ca9a7a95a479ef04f236",
-"structLoads_1_1PrescribedPorePressure.html#a306996afb77c490a0d9e3652b5bf2bc9"
+"classContact.html#a943305c1862ca8e586556fc5c237a41c",
+"classNode.html#a53ec4cc9f72890708bb0c0f7383723a7",
+"classShapeLinear.html",
+"namespaceLoads.html#ad1bdf63efb9003ccfe1f0a7f60d31edc",
+"structGMSH_1_1Entity.html#a78a2ecb645ca1535c73426b810fbf1d5"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

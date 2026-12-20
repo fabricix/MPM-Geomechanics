@@ -177,6 +177,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a836e7ed3302dddce8a8879e5de05f51d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the momentum in each node in boundary planes.  <br /></td></tr>
 <tr class="memitem:a9956550681717d8e93dd8fb626dbac8f" id="r_a9956550681717d8e93dd8fb626dbac8f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9956550681717d8e93dd8fb626dbac8f">setPlaneMomentumFluid</a> (const <a class="el" href="structBoundary_1_1planeBoundary.html">Boundary::planeBoundary</a> *boundary, vector&lt; <a class="el" href="classNode.html">Node</a> * &gt; *nodes, unsigned direction)</td></tr>
 <tr class="memdesc:a9956550681717d8e93dd8fb626dbac8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the momentum of fluid phase in each node in boundary planes.  <br /></td></tr>
+<tr class="memitem:aee5ea304505e1e351013e2e2c502918e" id="r_aee5ea304505e1e351013e2e2c502918e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee5ea304505e1e351013e2e2c502918e">particlePressureProjection</a> (<a class="el" href="classMesh.html">Mesh</a> *mesh, vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; *bodies, double theta)</td></tr>
+<tr class="memdesc:aee5ea304505e1e351013e2e2c502918e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Project particle pressure values onto the mesh.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Represents operations to update values in nodes and particles. </p>
@@ -536,6 +538,42 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aee5ea304505e1e351013e2e2c502918e" name="aee5ea304505e1e351013e2e2c502918e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee5ea304505e1e351013e2e2c502918e">&#9670;&#160;</a></span>particlePressureProjection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Update::particlePressureProjection </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMesh.html">Mesh</a> *</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; *</td>          <td class="paramname"><span class="paramname"><em>bodies</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>theta</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Project particle pressure values onto the mesh. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>Computational mesh used for the projection. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bodies</td><td>Bodies whose particles provide the pressure values. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">theta</td><td>Parameter controlling the pressure projection. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a27a8415d39ce8d44ff2e22d6565b2e08" name="a27a8415d39ce8d44ff2e22d6565b2e08"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a27a8415d39ce8d44ff2e22d6565b2e08">&#9670;&#160;</a></span>particleStress()</h2>
 
@@ -779,7 +817,7 @@ Functions</h2></td></tr>
 <p>Configure the force in each node in boundary planes. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary nodes.">Boundary</a> plane </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> plane </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nodes</td><td><a class="el" href="classNode.html" title="Represents a mesh node.">Node</a> list pointer </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td><a class="el" href="#a2cd2a66c096a164b7e316cb94eedf1ae" title="Principal direction in the model. This enumeration is used to update the boundary conditions in each ...">Direction</a> to apply de boundary condition </td></tr>
   </table>
@@ -815,7 +853,7 @@ Functions</h2></td></tr>
 <p>Configure the force in each node in boundary planes for contact points. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary nodes.">Boundary</a> plane </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> plane </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>Computational mesh </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td><a class="el" href="#a2cd2a66c096a164b7e316cb94eedf1ae" title="Principal direction in the model. This enumeration is used to update the boundary conditions in each ...">Direction</a> to apply de boundary condition </td></tr>
   </table>
@@ -851,7 +889,7 @@ Functions</h2></td></tr>
 <p>Configure the force in fluid phase in each node in boundary planes. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary nodes.">Boundary</a> plane </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> plane </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nodes</td><td><a class="el" href="classNode.html" title="Represents a mesh node.">Node</a> list pointer </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td><a class="el" href="#a2cd2a66c096a164b7e316cb94eedf1ae" title="Principal direction in the model. This enumeration is used to update the boundary conditions in each ...">Direction</a> to apply de boundary condition </td></tr>
   </table>
@@ -887,7 +925,7 @@ Functions</h2></td></tr>
 <p>Configure the momentum in each node in boundary planes. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary nodes.">Boundary</a> plane </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> plane </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nodes</td><td><a class="el" href="classNode.html" title="Represents a mesh node.">Node</a> list pointer </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td><a class="el" href="#a2cd2a66c096a164b7e316cb94eedf1ae" title="Principal direction in the model. This enumeration is used to update the boundary conditions in each ...">Direction</a> to apply de boundary condition \(x=0\), \(y=1\) , \(z=2\) </td></tr>
   </table>
@@ -923,7 +961,7 @@ Functions</h2></td></tr>
 <p>Configure the momentum in each node in boundary planes. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary nodes.">Boundary</a> plane </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> plane </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>Eulerian mesh pointer </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td><a class="el" href="#a2cd2a66c096a164b7e316cb94eedf1ae" title="Principal direction in the model. This enumeration is used to update the boundary conditions in each ...">Direction</a> to apply de boundary condition \(x=0\), \(y=1\) , \(z=2\) </td></tr>
   </table>
@@ -959,7 +997,7 @@ Functions</h2></td></tr>
 <p>Configure the momentum of fluid phase in each node in boundary planes. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary nodes.">Boundary</a> plane </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">boundary</td><td><a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> plane </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nodes</td><td><a class="el" href="classNode.html" title="Represents a mesh node.">Node</a> list pointer </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td><a class="el" href="#a2cd2a66c096a164b7e316cb94eedf1ae" title="Principal direction in the model. This enumeration is used to update the boundary conditions in each ...">Direction</a> to apply de boundary condition \(x=0\), \(y=1\) , \(z=2\) </td></tr>
   </table>

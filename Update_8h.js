@@ -17,6 +17,7 @@ var Update_8h =
     [ "Update::particlePorosity", "namespaceUpdate.html#a34e3553bcfe27d951b5266f5b8d549c6", null ],
     [ "Update::particlePosition", "namespaceUpdate.html#af45cf34ca31c8169e9891dfbbd7a080d", null ],
     [ "Update::particlePressure", "namespaceUpdate.html#a87da375cf673e75a6ba04c22a6baadc5", null ],
+    [ "Update::particlePressureProjection", "namespaceUpdate.html#aee5ea304505e1e351013e2e2c502918e", null ],
     [ "Update::particleStress", "namespaceUpdate.html#a27a8415d39ce8d44ff2e22d6565b2e08", null ],
     [ "Update::particleVelocity", "namespaceUpdate.html#ab635d5fe5107b783c73cdb0d676597d3", null ],
     [ "Update::particleVelocityFluid", "namespaceUpdate.html#a53ff3fd126882deabd18cff824c37f57", null ],

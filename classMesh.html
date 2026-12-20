@@ -122,7 +122,7 @@ Collaboration diagram for Mesh:</div>
 <div class="center"><img src="classMesh__coll__graph.png" border="0" usemap="#aMesh_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aMesh_coll__map" id="aMesh_coll__map">
 <area shape="rect" title="Class representing a rectangular grid mesh." alt="" coords="71,318,128,346"/>
-<area shape="rect" href="classBoundary.html" title="Mesh boundary nodes." alt="" coords="58,218,141,245"/>
+<area shape="rect" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions." alt="" coords="58,218,141,245"/>
 <area shape="poly" title=" " alt="" coords="102,259,102,318,97,317,97,263"/>
 <area shape="rect" href="structBoundary_1_1planeBoundary.html" title="Represents the nodes and the type of restrictions." alt="" coords="5,5,194,33"/>
 <area shape="poly" title=" " alt="" coords="102,47,102,217,97,217,97,50"/>
@@ -194,9 +194,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab215e9dfa14b5e1b15e11c461b857990"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return compute the nodal volumes.  <br /></td></tr>
 <tr class="memitem:a936b4664bee7ecc9e006020569cc72ef" id="r_a936b4664bee7ecc9e006020569cc72ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a936b4664bee7ecc9e006020569cc72ef">clearContactNodes</a> ()</td></tr>
 <tr class="memdesc:a936b4664bee7ecc9e006020569cc72ef"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classContact.html" title="Represents a frictional contact between bodies.">Contact</a> Nodes.  <br /></td></tr>
+<tr class="memitem:a2717255797c03ea10f260cb56e88dcd4" id="r_a2717255797c03ea10f260cb56e88dcd4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2717255797c03ea10f260cb56e88dcd4">updateNodeBoundaryRegistry</a> ()</td></tr>
+<tr class="memdesc:a2717255797c03ea10f260cb56e88dcd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronizes solid boundary conditions from <a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> planes onto individual grid nodes.  <br /></td></tr>
+<tr class="memitem:ae64e88f58905e34ae7fed9875fe5a625" id="r_ae64e88f58905e34ae7fed9875fe5a625"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae64e88f58905e34ae7fed9875fe5a625">updateNodeFluidBoundaryRegistry</a> ()</td></tr>
+<tr class="memdesc:ae64e88f58905e34ae7fed9875fe5a625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronizes fluid boundary conditions from <a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> planes onto <a class="el" href="classNodeMixture.html" title="Represents a mesh node for calculations using the mixture theory.">NodeMixture</a> nodes.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:a8842677852024a86ed7f44600c3766ab" id="r_a8842677852024a86ed7f44600c3766ab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8842677852024a86ed7f44600c3766ab">applyPlaneRestrictionToNodes</a> (const vector&lt; int &gt; &amp;nodeIds, <a class="el" href="classBoundary.html#af26eedc4e6bdfcc2b12815b0afd0ca70">Boundary::BoundaryPlane</a> plane, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a> restriction, bool isFluid=false)</td></tr>
+<tr class="memdesc:a8842677852024a86ed7f44600c3766ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a plane boundary condition to its affected Cartesian axes on a set of nodes.  <br /></td></tr>
 <tr class="memitem:ade4b002312c14f36c0261a7be1a4d3bc" id="r_ade4b002312c14f36c0261a7be1a4d3bc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade4b002312c14f36c0261a7be1a4d3bc">getCellIdbyPosition</a> (const Vector3d &amp;point) const</td></tr>
 <tr class="memdesc:ade4b002312c14f36c0261a7be1a4d3bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the cell id in a position coordinates.  <br /></td></tr>
 <tr class="memitem:a5f27570721cfbd31cd9b68206c2c5316" id="r_a5f27570721cfbd31cd9b68206c2c5316"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f27570721cfbd31cd9b68206c2c5316">getGridCoordinates</a> (const Vector3d &amp;point) const</td></tr>
@@ -230,6 +236,8 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:ae856f697db9b5c61445e64cff311c46a"><td class="mdescLeft">&#160;</td><td class="mdescRight">mesh boundary  <br /></td></tr>
 <tr class="memitem:a4931ce7c346e2b23096f8b2f22867371" id="r_a4931ce7c346e2b23096f8b2f22867371"><td class="memItemLeft" align="right" valign="top">unordered_map&lt; int, <a class="el" href="structNode_1_1ContactNodeData.html">Node::ContactNodeData</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4931ce7c346e2b23096f8b2f22867371">contactNodes</a></td></tr>
 <tr class="memdesc:a4931ce7c346e2b23096f8b2f22867371"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodes in contact  <br /></td></tr>
+<tr class="memitem:a9a8aa02be885cb3ed929d0f0c403fe69" id="r_a9a8aa02be885cb3ed929d0f0c403fe69"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a8aa02be885cb3ed929d0f0c403fe69">isTwoPhase</a></td></tr>
+<tr class="memdesc:a9a8aa02be885cb3ed929d0f0c403fe69"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if nodes are instantiated as <a class="el" href="classNodeMixture.html" title="Represents a mesh node for calculations using the mixture theory.">NodeMixture</a>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Class representing a rectangular grid mesh. </p>
@@ -347,6 +355,47 @@ Private Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a8842677852024a86ed7f44600c3766ab" name="a8842677852024a86ed7f44600c3766ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8842677852024a86ed7f44600c3766ab">&#9670;&#160;</a></span>applyPlaneRestrictionToNodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mesh::applyPlaneRestrictionToNodes </td>
+          <td>(</td>
+          <td class="paramtype">const vector&lt; int &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>nodeIds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBoundary.html#af26eedc4e6bdfcc2b12815b0afd0ca70">Boundary::BoundaryPlane</a></td>          <td class="paramname"><span class="paramname"><em>plane</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a></td>          <td class="paramname"><span class="paramname"><em>restriction</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>isFluid</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Maps a plane boundary condition to its affected Cartesian axes on a set of nodes. </p>
 
 </div>
 </div>
@@ -472,7 +521,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>return mesh boundaries </p>
-<dl class="section return"><dt>Returns</dt><dd>boundary_pointer A pointer to the <a class="el" href="classBoundary.html" title="Mesh boundary nodes.">Boundary</a> structure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>boundary_pointer A pointer to the <a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> structure </dd></dl>
 
 </div>
 </div>
@@ -1287,6 +1336,44 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a2717255797c03ea10f260cb56e88dcd4" name="a2717255797c03ea10f260cb56e88dcd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2717255797c03ea10f260cb56e88dcd4">&#9670;&#160;</a></span>updateNodeBoundaryRegistry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mesh::updateNodeBoundaryRegistry </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Synchronizes solid boundary conditions from <a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> planes onto individual grid nodes. </p>
+
+</div>
+</div>
+<a id="ae64e88f58905e34ae7fed9875fe5a625" name="ae64e88f58905e34ae7fed9875fe5a625"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae64e88f58905e34ae7fed9875fe5a625">&#9670;&#160;</a></span>updateNodeFluidBoundaryRegistry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mesh::updateNodeFluidBoundaryRegistry </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Synchronizes fluid boundary conditions from <a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> planes onto <a class="el" href="classNodeMixture.html" title="Represents a mesh node for calculations using the mixture theory.">NodeMixture</a> nodes. </p>
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="ae856f697db9b5c61445e64cff311c46a" name="ae856f697db9b5c61445e64cff311c46a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae856f697db9b5c61445e64cff311c46a">&#9670;&#160;</a></span>boundary</h2>
@@ -1405,6 +1492,30 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>all nodes in mesh </p>
+
+</div>
+</div>
+<a id="a9a8aa02be885cb3ed929d0f0c403fe69" name="a9a8aa02be885cb3ed929d0f0c403fe69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a8aa02be885cb3ed929d0f0c403fe69">&#9670;&#160;</a></span>isTwoPhase</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Mesh::isTwoPhase</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True if nodes are instantiated as <a class="el" href="classNodeMixture.html" title="Represents a mesh node for calculations using the mixture theory.">NodeMixture</a>. </p>
 
 </div>
 </div>

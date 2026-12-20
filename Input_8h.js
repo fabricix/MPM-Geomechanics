@@ -15,6 +15,7 @@ var Input_8h =
     [ "Input::getFrictionCoefficientContact", "namespaceInput.html#a7d01cf5b64a589467b383470ba814281", null ],
     [ "Input::getGravity", "namespaceInput.html#a4855a7486e30198da32c4b2c5cc31379", null ],
     [ "Input::getGridResultFields", "namespaceInput.html#a5180c88a040e1ade2d2522400eb4919e", null ],
+    [ "Input::getHydroMechanicalCouplingType", "namespaceInput.html#ab06e9fcb41f33db5196493deffaad429", null ],
     [ "Input::getHydroMechCouplingEnabled", "namespaceInput.html#a5b2048602b6a82bfd8c510d4d48c0256", null ],
     [ "Input::getHydroMechCouplingOneWay", "namespaceInput.html#a9b349adc98df2b56c394260e211f6efa", null ],
     [ "Input::getInitialPressureBox", "namespaceInput.html#a97422e69d79524393797b06479882bb6", null ],

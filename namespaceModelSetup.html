@@ -138,6 +138,7 @@ Enumerations</h2></td></tr>
 <tr class="memitem:a674a0b34f56c6cdda86026c8b6ba5ab2" id="r_a674a0b34f56c6cdda86026c8b6ba5ab2"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a674a0b34f56c6cdda86026c8b6ba5ab2">HydroMechanicalCouplingType</a> { <a class="el" href="#a674a0b34f56c6cdda86026c8b6ba5ab2ab50339a10e1de285ac99d4c3990b8693">NONE</a>
 , <a class="el" href="#a674a0b34f56c6cdda86026c8b6ba5ab2aaa30404ca3fb4604d829dacae0444dd1">ONE_WAY</a>
 , <a class="el" href="#a674a0b34f56c6cdda86026c8b6ba5ab2a5ad4a615a657afb4900cdc8bbdb6ae6e">FULL_EXPLICIT</a>
+, <a class="el" href="#a674a0b34f56c6cdda86026c8b6ba5ab2a6baeef65d1b7994b26d0c217fd45a329">SEMI_IMPLICIT</a>
  }</td></tr>
 <tr class="memdesc:a674a0b34f56c6cdda86026c8b6ba5ab2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the type of hydro-mechanical coupling.  <a href="#a674a0b34f56c6cdda86026c8b6ba5ab2">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -257,6 +258,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a6fc238b7690e1baac965b1e293f56e7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the hydro-mechanical coupling type  <br /></td></tr>
 <tr class="memitem:a33bc09348a4dd18652f62ee157cf55df" id="r_a33bc09348a4dd18652f62ee157cf55df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33bc09348a4dd18652f62ee157cf55df">setHydroMechanicalCouplingType</a> (<a class="el" href="#a674a0b34f56c6cdda86026c8b6ba5ab2">HydroMechanicalCouplingType</a> type)</td></tr>
 <tr class="memdesc:a33bc09348a4dd18652f62ee157cf55df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set hydro-mechanical coupling type.  <br /></td></tr>
+<tr class="memitem:ae0f17c9c5623949bd23fad0f192cf2c6" id="r_ae0f17c9c5623949bd23fad0f192cf2c6"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0f17c9c5623949bd23fad0f192cf2c6">getPressureProjectionFactor</a> ()</td></tr>
+<tr class="memdesc:ae0f17c9c5623949bd23fad0f192cf2c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the pressure projection factor.  <br /></td></tr>
+<tr class="memitem:abc8cd2bb1bb27d20d491b567b76652cb" id="r_abc8cd2bb1bb27d20d491b567b76652cb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc8cd2bb1bb27d20d491b567b76652cb">setPressureProjectionFactor</a> (double factor)</td></tr>
+<tr class="memdesc:abc8cd2bb1bb27d20d491b567b76652cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the pressure projection factor.  <br /></td></tr>
 <tr class="memitem:a0bfce42397ffc5da1c79e6c951862cb5" id="r_a0bfce42397ffc5da1c79e6c951862cb5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0bfce42397ffc5da1c79e6c951862cb5">getHydroMechOneWayEnabled</a> ()</td></tr>
 <tr class="memdesc:a0bfce42397ffc5da1c79e6c951862cb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return if one way hydro-mechanical coupling is enabled.  <br /></td></tr>
 <tr class="memitem:a751ba95c19cbb373b61db97c44acfcb5" id="r_a751ba95c19cbb373b61db97c44acfcb5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a751ba95c19cbb373b61db97c44acfcb5">getLoopCounter</a> ()</td></tr>
@@ -269,6 +274,22 @@ Functions</h2></td></tr>
 <tr class="memdesc:a9a888aec23ab6b2c2a9c65a16a00a93b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set real distance coefficient active.  <br /></td></tr>
 <tr class="memitem:a9f26be4a324df27f6b47375b4d7e1450" id="r_a9f26be4a324df27f6b47375b4d7e1450"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f26be4a324df27f6b47375b4d7e1450">getRealDistanceActive</a> ()</td></tr>
 <tr class="memdesc:a9f26be4a324df27f6b47375b4d7e1450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get real distance coefficient active.  <br /></td></tr>
+<tr class="memitem:a2b63063b864744b62eedd453c67126a3" id="r_a2b63063b864744b62eedd453c67126a3"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b63063b864744b62eedd453c67126a3">getCriticalTimeStep</a> ()</td></tr>
+<tr class="memdesc:a2b63063b864744b62eedd453c67126a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the critical time step.  <br /></td></tr>
+<tr class="memitem:a6a9c948ee3d4e1b5302d9995eca987cb" id="r_a6a9c948ee3d4e1b5302d9995eca987cb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a9c948ee3d4e1b5302d9995eca987cb">setCriticalTimeStep</a> (double d)</td></tr>
+<tr class="memdesc:a6a9c948ee3d4e1b5302d9995eca987cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the critical time step.  <br /></td></tr>
+<tr class="memitem:a18dcdab45532df0b758dc8b39984150f" id="r_a18dcdab45532df0b758dc8b39984150f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18dcdab45532df0b758dc8b39984150f">getAutoTimeStep</a> ()</td></tr>
+<tr class="memdesc:a18dcdab45532df0b758dc8b39984150f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get whether automatic time stepping is enabled.  <br /></td></tr>
+<tr class="memitem:a9ccfc7532af1adf9502ab2451b932a0b" id="r_a9ccfc7532af1adf9502ab2451b932a0b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ccfc7532af1adf9502ab2451b932a0b">setAutoTimeStep</a> (bool b)</td></tr>
+<tr class="memdesc:a9ccfc7532af1adf9502ab2451b932a0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set whether automatic time stepping is enabled.  <br /></td></tr>
+<tr class="memitem:a8841486dc944a1d53702d3774427c273" id="r_a8841486dc944a1d53702d3774427c273"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8841486dc944a1d53702d3774427c273">getTimeStepLimitCriterion</a> ()</td></tr>
+<tr class="memdesc:a8841486dc944a1d53702d3774427c273"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the criterion used to limit the time step.  <br /></td></tr>
+<tr class="memitem:af130453fa3994aa76651452a6a7db168" id="r_af130453fa3994aa76651452a6a7db168"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af130453fa3994aa76651452a6a7db168">setTimeStepLimitCriterion</a> (const std::string &amp;s)</td></tr>
+<tr class="memdesc:af130453fa3994aa76651452a6a7db168"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the criterion used to limit the time step.  <br /></td></tr>
+<tr class="memitem:adae77ddc4d08eecaf21d327c509e505b" id="r_adae77ddc4d08eecaf21d327c509e505b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adae77ddc4d08eecaf21d327c509e505b">getCustomMultiplier</a> ()</td></tr>
+<tr class="memdesc:adae77ddc4d08eecaf21d327c509e505b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get whether the custom multiplier is enabled.  <br /></td></tr>
+<tr class="memitem:a0b7154e3c839699917dccbb2dd19b848" id="r_a0b7154e3c839699917dccbb2dd19b848"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b7154e3c839699917dccbb2dd19b848">setCustomMultiplier</a> (bool b)</td></tr>
+<tr class="memdesc:a0b7154e3c839699917dccbb2dd19b848"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set whether the custom multiplier is enabled.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Contain the configuration variables that defines an specific simulation. </p>
@@ -286,21 +307,6 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Defines the type of damping used in the simulation. </p>
-<p>This enumeration specifies the damping scheme applied during the analysis. The damping configuration is defined in the input file.</p>
-<ul>
-<li><b>UNDAMPED</b>: <br  />
- No damping is applied. No need to specify any parameter in the input.</li>
-<li><b>LOCAL</b>: <br  />
- Local damping is activated when <span class="tt">"local"</span> is specified in the input. <br  />
- The damping coefficient is defined through the parameter <span class="tt">"value"</span>. <br  />
- Example: <div class="fragment"><div class="line">&quot;damping&quot;: { &quot;type&quot;: &quot;local&quot;, &quot;value&quot;: 0.02 }</div>
-</div><!-- fragment --></li>
-<li><b>KINETIC_DYNAMIC_RELAXATION</b>: <br  />
- Kinetic dynamic relaxation is activated when <span class="tt">"kinetic"</span> is specified in the input. <br  />
- No additional parameter is required. <br  />
- Example: <div class="fragment"><div class="line">&quot;damping&quot;: { &quot;type&quot;: &quot;kinetic&quot; }</div>
-</div><!-- fragment --> </li>
-</ul>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a00e7195f09f9bd709ef76fce4eb77698a26d01b79aba72ed5718e0346f5a2dfb8" name="a00e7195f09f9bd709ef76fce4eb77698a26d01b79aba72ed5718e0346f5a2dfb8"></a>UNDAMPED&#160;</td><td class="fielddoc"><p>No damping applied. </p>
 </td></tr>
@@ -337,6 +343,7 @@ Functions</h2></td></tr>
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a674a0b34f56c6cdda86026c8b6ba5ab2ab50339a10e1de285ac99d4c3990b8693" name="a674a0b34f56c6cdda86026c8b6ba5ab2ab50339a10e1de285ac99d4c3990b8693"></a>NONE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a674a0b34f56c6cdda86026c8b6ba5ab2aaa30404ca3fb4604d829dacae0444dd1" name="a674a0b34f56c6cdda86026c8b6ba5ab2aaa30404ca3fb4604d829dacae0444dd1"></a>ONE_WAY&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a674a0b34f56c6cdda86026c8b6ba5ab2a5ad4a615a657afb4900cdc8bbdb6ae6e" name="a674a0b34f56c6cdda86026c8b6ba5ab2a5ad4a615a657afb4900cdc8bbdb6ae6e"></a>FULL_EXPLICIT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a674a0b34f56c6cdda86026c8b6ba5ab2a6baeef65d1b7994b26d0c217fd45a329" name="a674a0b34f56c6cdda86026c8b6ba5ab2a6baeef65d1b7994b26d0c217fd45a329"></a>SEMI_IMPLICIT&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -403,6 +410,26 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a18dcdab45532df0b758dc8b39984150f" name="a18dcdab45532df0b758dc8b39984150f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18dcdab45532df0b758dc8b39984150f">&#9670;&#160;</a></span>getAutoTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ModelSetup::getAutoTimeStep </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get whether automatic time stepping is enabled. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if automatic time stepping is enabled </dd></dl>
+
+</div>
+</div>
 <a id="a2ab45e397605eae241efa8f575518d0e" name="a2ab45e397605eae241efa8f575518d0e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2ab45e397605eae241efa8f575518d0e">&#9670;&#160;</a></span>getAxisymetricActive()</h2>
 
@@ -483,6 +510,26 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a2b63063b864744b62eedd453c67126a3" name="a2b63063b864744b62eedd453c67126a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b63063b864744b62eedd453c67126a3">&#9670;&#160;</a></span>getCriticalTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ModelSetup::getCriticalTimeStep </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the critical time step. </p>
+<dl class="section return"><dt>Returns</dt><dd>Critical time step </dd></dl>
+
+</div>
+</div>
 <a id="aa7a3d05b9f4cf93cae07629e5d48e8d7" name="aa7a3d05b9f4cf93cae07629e5d48e8d7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa7a3d05b9f4cf93cae07629e5d48e8d7">&#9670;&#160;</a></span>getCriticalTimeStepMultiplier()</h2>
 
@@ -520,6 +567,26 @@ Functions</h2></td></tr>
 
 <p>Get current simulation time. </p>
 <dl class="section return"><dt>Returns</dt><dd>currentTime </dd></dl>
+
+</div>
+</div>
+<a id="adae77ddc4d08eecaf21d327c509e505b" name="adae77ddc4d08eecaf21d327c509e505b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adae77ddc4d08eecaf21d327c509e505b">&#9670;&#160;</a></span>getCustomMultiplier()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ModelSetup::getCustomMultiplier </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get whether the custom multiplier is enabled. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if the custom multiplier is enabled </dd></dl>
 
 </div>
 </div>
@@ -803,6 +870,26 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ae0f17c9c5623949bd23fad0f192cf2c6" name="ae0f17c9c5623949bd23fad0f192cf2c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0f17c9c5623949bd23fad0f192cf2c6">&#9670;&#160;</a></span>getPressureProjectionFactor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ModelSetup::getPressureProjectionFactor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the pressure projection factor. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pressure projection factor </dd></dl>
+
+</div>
+</div>
 <a id="a9f26be4a324df27f6b47375b4d7e1450" name="a9f26be4a324df27f6b47375b4d7e1450"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9f26be4a324df27f6b47375b4d7e1450">&#9670;&#160;</a></span>getRealDistanceActive()</h2>
 
@@ -1021,6 +1108,26 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a8841486dc944a1d53702d3774427c273" name="a8841486dc944a1d53702d3774427c273"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8841486dc944a1d53702d3774427c273">&#9670;&#160;</a></span>getTimeStepLimitCriterion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string ModelSetup::getTimeStepLimitCriterion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the criterion used to limit the time step. </p>
+<dl class="section return"><dt>Returns</dt><dd>Time-step limit criterion </dd></dl>
+
+</div>
+</div>
 <a id="a2f9050bb6d4192b6b1d97359b384c185" name="a2f9050bb6d4192b6b1d97359b384c185"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2f9050bb6d4192b6b1d97359b384c185">&#9670;&#160;</a></span>getTwoPhaseActive()</h2>
 
@@ -1101,6 +1208,31 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a9ccfc7532af1adf9502ab2451b932a0b" name="a9ccfc7532af1adf9502ab2451b932a0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ccfc7532af1adf9502ab2451b932a0b">&#9670;&#160;</a></span>setAutoTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ModelSetup::setAutoTimeStep </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>b</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set whether automatic time stepping is enabled. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>True to enable automatic time stepping </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a0fc0f8e1967942976687e8119a709b03" name="a0fc0f8e1967942976687e8119a709b03"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0fc0f8e1967942976687e8119a709b03">&#9670;&#160;</a></span>setAxisymetricActive()</h2>
 
@@ -1176,6 +1308,31 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a6a9c948ee3d4e1b5302d9995eca987cb" name="a6a9c948ee3d4e1b5302d9995eca987cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a9c948ee3d4e1b5302d9995eca987cb">&#9670;&#160;</a></span>setCriticalTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ModelSetup::setCriticalTimeStep </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the critical time step. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">d</td><td>Critical time step value </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="adabd5f983e4fdf25482d7ffcece28eed" name="adabd5f983e4fdf25482d7ffcece28eed"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adabd5f983e4fdf25482d7ffcece28eed">&#9670;&#160;</a></span>setCriticalTimeStepMultiplier()</h2>
 
@@ -1220,6 +1377,31 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">currentTime</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0b7154e3c839699917dccbb2dd19b848" name="a0b7154e3c839699917dccbb2dd19b848"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b7154e3c839699917dccbb2dd19b848">&#9670;&#160;</a></span>setCustomMultiplier()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ModelSetup::setCustomMultiplier </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>b</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set whether the custom multiplier is enabled. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>True to enable the custom multiplier </td></tr>
   </table>
   </dd>
 </dl>
@@ -1526,6 +1708,31 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="abc8cd2bb1bb27d20d491b567b76652cb" name="abc8cd2bb1bb27d20d491b567b76652cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc8cd2bb1bb27d20d491b567b76652cb">&#9670;&#160;</a></span>setPressureProjectionFactor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ModelSetup::setPressureProjectionFactor </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>factor</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the pressure projection factor. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">factor</td><td>Pressure projection factor </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a9a888aec23ab6b2c2a9c65a16a00a93b" name="a9a888aec23ab6b2c2a9c65a16a00a93b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9a888aec23ab6b2c2a9c65a16a00a93b">&#9670;&#160;</a></span>setRealDistanceActive()</h2>
 
@@ -1739,6 +1946,31 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">time_step</td><td>Time step </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af130453fa3994aa76651452a6a7db168" name="af130453fa3994aa76651452a6a7db168"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af130453fa3994aa76651452a6a7db168">&#9670;&#160;</a></span>setTimeStepLimitCriterion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ModelSetup::setTimeStepLimitCriterion </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the criterion used to limit the time step. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">s</td><td>Time-step limit criterion </td></tr>
   </table>
   </dd>
 </dl>

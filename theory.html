@@ -121,6 +121,8 @@ $(function(){initNavTree('theory.html','',''); });
 <li><a class="el" href="#sec_central_diff_time_integration">Explicit central difference method for time integracion</a></li>
 <li><a class="el" href="#sec_numerical_damping">Numerical damping</a></li>
 <li><a class="el" href="#sec_material_contact">Material contact formulation</a></li>
+<li><a class="el" href="#sec_hydro_mechanical_coupling">Coupled hydro-mechanical formulation</a></li>
+<li><a class="el" href="#sec_prescribed_velocity_condition">Prescribed velocity condition</a></li>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="sec_introduction"></a>
@@ -135,7 +137,7 @@ MPM computational cycle</div></div>
 <h1 class="doxsection"><a class="anchor" id="sec_formulation"></a>
 MPM formulation</h1>
 <p>The <a class="el" href="classMPM.html" title="Components and algorithms of the MPM This class contain the basic objects of a MPM model,...">MPM</a> formulation is based on the weak form of motion equations and hybrid Lagrangian-Eulerian interpolation scheme for solving equations.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Motion Equation and Weak Form</h2>
 <p>The <a class="el" href="classMaterial.html" title="Represents a material.">Material</a> Point Method formulation is based on the 3D continuum mechanics equation of motion:</p>
 <p class="formulaDsp">
@@ -168,7 +170,7 @@ Linear interpolation formulation</h2>
 \]
 </p>
 <p>In 3D, the shape function is the tensor product \(N_I(\mathbf{x}_p) = N_I(x_p) N_I(y_p) N_I(z_p)\).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Discrete Nodal Equations of Motion</h2>
 <p>Substituting the Dirac-delta fields and linear shape functions into the weak form yields the discrete momentum balance at grid node \(I\):</p>
 <p class="formulaDsp">
@@ -181,7 +183,7 @@ Discrete Nodal Equations of Motion</h2>
 <li>Internal nodal force: \(f_{iI}^{int} = -\sum_p \sigma_{ijp} N_{I,j}(\mathbf{x}_p) V_p\)</li>
 <li>External nodal force: \(f_{iI}^{ext} = \sum_p m_p b_{ip} N_I(\mathbf{x}_p) + \int_{\Gamma} t_i N_I(\mathbf{x}) \, dA\)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Grid-to-Particle Kinematics &amp; Strain Rate</h2>
 <p>Once nodal accelerations \(a_{iI} = \dot{p}_{iI} / m_I\) and updated velocities \(v_{iI}^{n+1}\) are computed on the grid, particle kinematics and strain increments are interpolated back using the same linear functions:</p>
 <p class="formulaDsp">
@@ -230,16 +232,17 @@ Explicit central difference method for time integracion</h2>
 <p class="formulaDsp">
 \[ u^{n+1} = u^n + \dot{u}^{n+1/2} \Delta t\]
 </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Stability requirement and CFL condition</h2>
 <p>Because the central difference scheme is conditionally stable, the time step \(\Delta t\) must satisfy the Courant–Friedrichs–Lewy (CFL) condition so that a mechanical wave does not travel across more than one grid cell in a single step:</p>
 <p class="formulaDsp">
-\[ \Delta t_{cr} = \frac{l^e}{\max_p \left( c_p + |v_p| \right)}\]
+\[ \Delta t_{cr} = \frac{l_{\min}^e}{\max_p \left( c_p + |v_p| \right)}\]
 </p>
-<p>where \(l^e\) is the grid cell dimension, \(|v_p|\) is the particle velocity magnitude, and \(c_p\) is the elastic compression (P-wave) speed:</p>
+<p>where \(l_{\min}^e = \min(\Delta x, \Delta y, \Delta z)\) is the minimum grid cell dimension, \(|v_p|\) is the particle velocity magnitude, and \(c_p\) is the elastic compression (P-wave) speed:</p>
 <p class="formulaDsp">
 \[ c = \sqrt{\frac{E(1-\nu)}{(1+\nu)(1-2\nu)\rho}}\]
 </p>
+<p>For saturated two-phase analyses, the critical time step additionally incorporates the undrained mixture acoustic wave speed and, in fully explicit mode, the diffusive Darcy drag limit (see <a class="el" href="#sec_hydro_mechanical_coupling">Coupled hydro-mechanical formulation</a>).</p>
 <h2 class="doxsection"><a class="anchor" id="mpm_explicit_algorithm"></a>
 MPM computational cycle</h2>
 <p>Within each time step \(\Delta t\), the explicit algorithm executes the following sequence (<a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> Stress Last - USL):</p>
@@ -250,6 +253,133 @@ MPM computational cycle</h2>
 <li>Integrate Grid Momentum: <a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> nodal momenta \(\dot{p}_{iI}\) and apply essential boundary conditions and multi-body contact corrections.</li>
 <li>Grid-to-Particle (G2P): Interpolate nodal accelerations and velocities back to update particle velocities \(v_{ip}^{n+1}\) and positions \(x_{ip}^{n+1}\).</li>
 <li>Constitutive <a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a>: Compute strain increments \(\Delta \varepsilon_{ijp}\) at particles and update stresses \(\sigma_{ijp}^{n+1}\) and state variables via the constitutive model.</li>
+</ol>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="sec_hydro_mechanical_coupling"></a>
+Coupled hydro-mechanical formulation</h2>
+<p>To model saturated porous media under dynamic and consolidation regimes, MPM-Geomechanics implements a two-phase velocity–velocity ( \(v\text{-}w\)) formulation in which both the solid skeleton ( \(S\)) and the pore fluid ( \(F\)) are represented by a single set of mixture material points carrying separate phase velocities, masses, and stresses.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+Governing balance equations</h3>
+<p>At each mixture material point \(p\) with porosity \(n_p\), the partial mass densities of the solid and fluid phases are defined as:</p>
+<p class="formulaDsp">
+\[\bar{\rho}_p^S = (1 - n_p)\rho_p^S, \quad \bar{\rho}_p^F = n_p \rho_p^F
+\]
+</p>
+<p>where \(\rho_p^S\) and \(\rho_p^F\) denote the intrinsic densities of the solid grains and pore fluid, respectively. Neglecting convective acceleration terms, the discrete nodal momentum balance equations at grid node \(I\) for the solid and fluid phases read:</p>
+<p class="formulaDsp">
+\[\dot{p}_{iI}^S = f_{iI}^{S,\text{int}} + f_{iI}^{S,\text{ext}} + f_{iI}^{\text{drag}}
+\]
+</p>
+<p class="formulaDsp">
+\[\dot{p}_{iI}^F = f_{iI}^{F,\text{int}} + f_{iI}^{F,\text{ext}} - f_{iI}^{\text{drag}}
+\]
+</p>
+<p>where \(p_{iI}^\alpha = m_I^\alpha v_{iI}^\alpha\) ( \(\alpha \in \{S, F\}\)) is the nodal momentum, \(f_{iI}^{\alpha,\text{int}}\) and \(f_{iI}^{\alpha,\text{ext}}\) are the internal and external nodal forces (incorporating effective stress \(\sigma&#39;_{ijp}\) and pore pressure \(p_p^F\)), and \(f_{iI}^{\text{drag}}\) is the interphase Darcy drag force.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+Interphase Darcy drag force</h3>
+<p>Assuming laminar seepage governed by Darcy's law, the viscous drag force exerted by the fluid on the solid skeleton at particle \(p\) is proportional to the relative velocity between phases:</p>
+<p class="formulaDsp">
+\[f_{ip}^{\text{drag}} = c_{ip} \left( v_{ip}^F - v_{ip}^S \right)
+\]
+</p>
+<p>with the per-direction Darcy drag conductance coefficient \(c_{ip}\) given by:</p>
+<p class="formulaDsp">
+\[c_{ip} = \frac{m_p^F \, g_{\text{ref}} \, n_p}{k_{ip}^F}
+\]
+</p>
+<p>where \(m_p^F = \bar{\rho}_p^F V_p\) is the fluid mass associated with particle \(p\), \(g_{\text{ref}}\) is the reference gravitational acceleration, and \(k_{ip}^F\) is the hydraulic conductivity along Cartesian direction \(i \in \{x, y, z\}\).</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+Local semi-implicit time integration</h3>
+<p>In a fully explicit scheme (<span class="tt">full_explicit</span>), evaluating \(f_{iI}^{\text{drag}}\) at time \(t^n\) imposes a severe diffusive stability restriction on the critical time step ( \(\Delta t \propto k^F\)), making low-permeability or nearly undrained simulations computationally prohibitive.</p>
+<p>To remove this time-step bottleneck while keeping the mechanical and acoustic wave integration explicit, MPM-Geomechanics provides a local Implicit–Explicit (IMEX) operator-splitting scheme (<span class="tt">semi_implicit</span>):</p>
+<ol type="1">
+<li><b>P2G Drag conductance mapping:</b> During the Particle-to-Grid phase, active particle drag conductances are projected onto grid nodes using the shape functions \(S_{Ip}\):   <p class="formulaDsp">
+\[   C_{iI} = \sum_p S_{Ip} \, c_{ip}
+\]
+</p>
+</li>
+<li><b>Explicit trial momentum step (predictor):</b> Nodal momenta are first advanced over \(\Delta t\) using only non-stiff internal and external forces, excluding Darcy drag:    <p class="formulaDsp">
+\[   \hat{p}_{iI}^S = p_{iI}^{S,n-1/2} + \Delta t \, f_{iI}^{S,\text{trial}}, \quad
+   \hat{p}_{iI}^F = p_{iI}^{F,n-1/2} + \Delta t \, f_{iI}^{F,\text{trial}}
+\]
+</p>
+ where \(f_{iI}^{\alpha,\text{trial}} = f_{iI}^{\alpha,\text{int}} + f_{iI}^{\alpha,\text{ext}}\), yielding trial nodal velocities \(\hat{v}_{iI}^S = \hat{p}_{iI}^S / m_I^S\) and \(\hat{v}_{iI}^F = \hat{p}_{iI}^F / m_I^F\).</li>
+<li><b>Local analytical implicit coupling (corrector):</b> At each active mixture node \(I\) and Cartesian direction \(i\), the implicit momentum exchange with dimensionless impulse weight \(D_{iI} = \Delta t \, C_{iI}\) satisfies:     <p class="formulaDsp">
+\[   p_{iI}^{S,n+1/2} = \hat{p}_{iI}^S + \Delta I_{iI}, \quad
+   p_{iI}^{F,n+1/2} = \hat{p}_{iI}^F - \Delta I_{iI}, \quad
+   \Delta I_{iI} = D_{iI} \left( v_{iI}^{F,n+1/2} - v_{iI}^{S,n+1/2} \right)
+\]
+</p>
+ Solving this local \(2 \times 2\) linear system in closed form yields the exact conservative interphase impulse according to nodal boundary conditions:<ul>
+<li><em>Free solid and fluid DOFs:</em>   <p class="formulaDsp">
+\[     \Delta I_{iI} = \frac{D_{iI} \, m_I^S \, m_I^F}{m_I^S m_I^F + D_{iI} \left( m_I^S + m_I^F \right)} \left( \hat{v}_{iI}^F - \hat{v}_{iI}^S \right)
+\]
+</p>
+</li>
+<li>*Fixed solid DOF ( \(m_I^S \to \infty\)):* \(p_{iI}^{S,n+1/2} = 0\) and \(p_{iI}^{F,n+1/2} = \hat{p}_{iI}^F \, \dfrac{m_I^F}{m_I^F + D_{iI}}\).</li>
+<li>*Fixed fluid DOF ( \(m_I^F \to \infty\)):* \(p_{iI}^{S,n+1/2} = \hat{p}_{iI}^S \, \dfrac{m_I^S}{m_I^S + D_{iI}}\) and \(p_{iI}^{F,n+1/2} = 0\).</li>
+<li><em>Prescribed seismic base (<span class="tt"><a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a68f1c42fe9fd2e9eb35894a0fe3742f2">Boundary::EARTHQUAKE</a></span>):</em> The solid nodal velocity is prescribed by the seismic velocity \(v_{iI}^{S,n+1/2} = v_i^{\text{seismic}}\), while the free pore fluid is implicitly dragged toward the moving base via:   <p class="formulaDsp">
+\[     p_{iI}^{F,n+1/2} = \frac{m_I^F \hat{p}_{iI}^F + D_{iI} m_I^F v_i^{\text{seismic}}}{m_I^F + D_{iI}}
+\]
+</p>
+</li>
+</ul>
+</li>
+<li><b>Effective force propagation for FLIP / MUSL kinematics:</b> To ensure that particle velocity updates in FLIP and momentum remapping in MUSL incorporate the implicit Darcy drag acceleration, the effective nodal drag force is added back to the total nodal force vectors on unconstrained degrees of freedom:    <p class="formulaDsp">
+\[   f_{iI}^{S,\text{tot}} = f_{iI}^{S,\text{trial}} + \frac{p_{iI}^{S,n+1/2} - \hat{p}_{iI}^S}{\Delta t}, \quad
+   f_{iI}^{F,\text{tot}} = f_{iI}^{F,\text{trial}} + \frac{p_{iI}^{F,n+1/2} - \hat{p}_{iI}^F}{\Delta t}
+\]
+</p>
+ <a class="el" href="classParticle.html" title="Represents a Lagrangian material point This class contain all Lagrangian variables that represents th...">Particle</a> velocities are then updated consistently via:   <p class="formulaDsp">
+\[   v_{ip}^{\alpha,n+1/2} = v_{ip}^{\alpha,n-1/2} + \Delta t \sum_I S_{Ip} \frac{f_{iI}^{\alpha,\text{tot}}}{m_I^\alpha}
+\]
+</p>
+</li>
+</ol>
+<p>This formulation is unconditionally stable with respect to hydraulic conductivity \(k_{ip}^F\), preserves total nodal momentum ( \(p_{iI}^{S,n+1/2} + p_{iI}^{F,n+1/2} = \hat{p}_{iI}^S + \hat{p}_{iI}^F\)), and smoothly recovers the undrained mixture limit ( \(v_{iI}^{S,n+1/2} = v_{iI}^{F,n+1/2}\)) as \(k_{ip}^F \to 0\).</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+Critical time-step requirement in two-phase media</h3>
+<p>When two-phase hydro-mechanical coupling is active, the critical time step \(\Delta t_{cr}\) is governed by both acoustic wave propagation in the saturated mixture and, in fully explicit integration, the viscous interphase drag stiffness:</p>
+<ol type="1">
+<li>**Acoustic CFL limit ( \(\Delta t_{\text{CFL}}\)):** In a saturated porous medium with drained constrained modulus \(M_s = \rho^S c_s^2 = K_s + \frac{4}{3}G\), fluid bulk modulus \(K^F\), and mixture density \(\rho_{\text{mix}} = (1 - n)\rho^S + n\rho^F\), pressure waves propagate at the undrained mixture P-wave speed \(c_u\) and the pure pore-fluid acoustic speed \(c_f\):    <p class="formulaDsp">
+\[   c_u = \sqrt{\frac{M_s + K^F / n}{\rho_{\text{mix}}}}, \quad
+   c_f = \sqrt{\frac{K^F}{\rho^F}}
+\]
+</p>
+ The acoustic CFL time-step limit is therefore:   <p class="formulaDsp">
+\[   \Delta t_{\text{CFL}} = \frac{l_{\min}^e}{\max \left( c_s, \, c_u, \, c_f \right)}
+\]
+</p>
+ where \(l_{\min}^e = \min(\Delta x, \Delta y, \Delta z)\) is the minimum cell dimension.</li>
+<li>**Diffusive Darcy drag limit ( \(\Delta t_{\text{drag}}\)):** In <span class="tt">full_explicit</span> mode, the explicit drag operator has a stiff relative-velocity eigenvalue \(\lambda_{\text{drag}} = c_p \left( \frac{1}{m_p^S} + \frac{1}{m_p^F} \right)\), requiring \(\Delta t \, \lambda_{\text{drag}} \le 2\):   <p class="formulaDsp">
+\[   \Delta t_{\text{drag}} = \frac{2 \, k_{\min}^F}{n \, g_{\text{ref}} \left( 1 + \dfrac{n \, \rho^F}{(1 - n)\rho^S} \right)}
+\]
+</p>
+ where \(k_{\min}^F = \min(k_x^F, k_y^F, k_z^F)\).</li>
+<li><b>Combined stability criterion:</b>       <p class="formulaDsp">
+\[   \Delta t_{cr} =
+   \begin{cases}
+   \min \left( \Delta t_{\text{CFL}}, \, \Delta t_{\text{drag}} \right), &amp; \text{in } \texttt{full\_explicit} \text{ mode}, \\
+   \Delta t_{\text{CFL}}, &amp; \text{in } \texttt{semi\_implicit} \text{ mode}.
+   \end{cases}
+\]
+</p>
+ When <span class="tt">"time_step": 0</span> is specified in the input file, <b>MPM-Geomechanics</b> automatically assigns \(\Delta t = \alpha_{\text{CFL}} \, \Delta t_{cr}\) using the configured critical time-step multiplier \(\alpha_{\text{CFL}}\).</li>
+</ol>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+Pore-pressure projection smoothing</h3>
+<p>Equal-order low-order interpolations for solid displacement and pore-fluid pressure in weakly compressible two-phase <a class="el" href="classMPM.html" title="Components and algorithms of the MPM This class contain the basic objects of a MPM model,...">MPM</a> can exhibit sub-cell spatial pressure oscillations (<em>checkerboard</em> modes) near the undrained or incompressible limit. To suppress spurious sub-cell pressure modes without solving a global Poisson equation, <b>MPM-Geomechanics</b> provides an optional mass-weighted nodal pore-pressure projection controlled by the blending factor \(\theta \in [0, 1]\) (<span class="tt">pressure_projection_factor</span>):</p>
+<ol type="1">
+<li><b>P2G Fluid mass-weighted pressure mapping:</b> After updating constitutive particle pore pressures \(p_p^{F,n+1}\), nodal pore pressures \(p_I^{F,n+1}\) are computed at grid nodes with positive fluid mass ( \(m_I^F &gt; 0\)):   <p class="formulaDsp">
+\[   p_I^{F,n+1} = \frac{\sum_p S_{Ip} \, m_p^F \, p_p^{F,n+1}}{m_I^F}
+\]
+</p>
+</li>
+<li><b>G2P Filtered pore-pressure update:</b> Each active fluid-bearing particle updates its pore pressure as a convex combination of its constitutive pressure and the smoothed nodal field:   <p class="formulaDsp">
+\[   p_p^{F,n+1} \leftarrow (1 - \theta) \, p_p^{F,n+1} + \theta \sum_I S_{Ip} \, p_I^{F,n+1}
+\]
+</p>
+ Setting \(\theta = 0\) disables pressure projection (recommended when physical numerical diffusion must be strictly avoided), whereas \(\theta \in (0, 1]\) filters sub-cell acoustic checkerboard modes in nearly incompressible undrained problems.</li>
 </ol>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="sec_numerical_damping"></a>
@@ -290,7 +420,7 @@ Kinetic damping with dynamic relaxation</h2>
 \[ \mathbf{v}_p^{n} = \mathbf{0} \quad \forall \, p \in \Omega_{\text{act}}, \qquad E_k^n \leftarrow 0 \]
 </p>
 <p>The simulation then continues from the current deformed configuration and stress state, repeating this peak-detection and velocity-reset cycle until residual kinetic energy peaks become negligible and static equilibrium is achieved.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Numerical Implementation Algorithm</h4>
 <p>Within each time step \(t^n\), the <span class="tt"><a class="el" href="namespaceDynamicRelaxation.html#a31ed910f26a9196fdddf8379c585c324">DynamicRelaxation::setStaticSolution</a></span> routine executes the following steps:</p>
 <ol type="1">
@@ -307,7 +437,7 @@ Numerical Implementation Algorithm</h4>
 <h1 class="doxsection"><a class="anchor" id="sec_material_contact"></a>
 Material contact formulation</h1>
 <p>In the Slave-Master contact approach implemented in MPM-Geomechanics, two separate nodal velocity fields are maintained at grid node \(I\): one for the master body ( \(v_{iI}^{M}\)) and one for the slave body ( \(v_{iI}^{S}\)).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 Contact detection and real distance correction</h2>
 <p><a class="el" href="classContact.html" title="Represents a frictional contact between bodies.">Contact</a> between two bodies occurs at grid node \(I\) when:</p><ol type="1">
 <li>Both bodies map momentum to the same grid node \(I\).</li>
@@ -317,7 +447,7 @@ Contact detection and real distance correction</h2>
 </p>
  where \(d_c\) is the grid cell size and \(\lambda = 0.5\) by default (accounting for two particles per cell direction) to prevent spurious early contact.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 Contact forces</h2>
 <p>The unit normal vector is computed from the nodal mass gradient. To ensure momentum conservation ( \(n^{MS}_{iI} = -n^{SM}_{iI}\)), either an averaged collinear normal or the master body normal (when \(M\) is stiffer or flat/convex) is selected.</p>
 <p>Using a predictor–corrector scheme, each body is first integrated independently. If penetration occurs, sticking contact forces are computed and decomposed into normal ( \(f^{M,nor}_{iI}\)) and tangential components capped by Coulomb friction: </p><p class="formulaDsp">
@@ -326,7 +456,7 @@ Contact forces</h2>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="sec_prescribed_velocity_condition"></a>
 Prescribed velocity condition</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Constant prescribed velocity</h2>
 <p>The single-phase USL and MUSL solvers support a constant velocity on selected material points. For condition \(c\), the particle set \(\mathcal{P}_c\) is selected once in the reference configuration by a body identifier, an axis-aligned box, or their intersection, including particles on the box boundaries. The selected set of material points remains unchanged throughout the simulation.</p>
 <p>Let \(\mathcal{D}_c\) denote the constrained Cartesian components and \(\bar v_{ci}\) their prescribed values. The particle constraint is</p>
@@ -344,7 +474,7 @@ Constant prescribed velocity</h2>
 \]
 </p>
 <p>Prescribed nodal momenta are imposed after the ordinary momentum boundary conditions, after material-contact correction, and after MUSL remapping. Force components are set to zero after the ordinary force boundary conditions and before nodal momentum integration. Prescribed particle velocities and positions are imposed after the dynamic velocity and position updates. The solver stops with an error if two prescribed-velocity conditions impose different values on the same particle or nodal velocity component, if a condition selects no particles, or if a selected particle moves outside the computational mesh. Time-dependent velocities and two-phase problems are not supported by this implementation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Reaction of the prescribed velocity</h2>
 <p>The exported reaction is the force applied by the velocity restriction to the body. Its opposite is the body's reaction on the external constraint. The reaction combines two discrete corrections. First, the grid contribution balances the total nodal force in each prescribed-velocity direction:</p>
 <p class="formulaDsp">
@@ -370,9 +500,8 @@ Reaction of the prescribed velocity</h2>
  R_{ic}^{k}=\sum_I r_{iI,c}^{k}.
 \]
 </p>
-<p>The reaction contributions are reset at the start of each time step. Imposing prescribed nodal momenta, including after MUSL remapping, adds no separate contribution to the reaction. Forces already canceled by other boundary conditions are excluded.</p>
-<hr  />
- </div></div><!-- contents -->
+<p>The reaction contributions are reset at the start of each time step. Imposing prescribed nodal momenta, including after MUSL remapping, adds no separate contribution to the reaction. Forces already canceled by other boundary conditions are excluded. </p>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

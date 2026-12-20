@@ -145,6 +145,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a923d69b9adaeb5739275f80227c3f1dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate deformation gradient of solid at particle.  <br /></td></tr>
 <tr class="memitem:acf4f657fde41c48336f1d5030cd63958" id="r_acf4f657fde41c48336f1d5030cd63958"><td class="memItemLeft" align="right" valign="top">Eigen::Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf4f657fde41c48336f1d5030cd63958">interpolateVector</a> (const std::vector&lt; double &gt; &amp;times, const std::vector&lt; Eigen::Vector3d &gt; &amp;values, double itime)</td></tr>
 <tr class="memdesc:acf4f657fde41c48336f1d5030cd63958"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate a vector3d in time using linear interpolation.  <br /></td></tr>
+<tr class="memitem:ad5acbbc41d0e8467608ac284c2bd01fd" id="r_ad5acbbc41d0e8467608ac284c2bd01fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5acbbc41d0e8467608ac284c2bd01fd">nodalDragCoefficientFluid</a> (<a class="el" href="classMesh.html">Mesh</a> *mesh, const std::vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies)</td></tr>
+<tr class="memdesc:ad5acbbc41d0e8467608ac284c2bd01fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps particle Darcy drag conductance coefficients to background grid nodes.  <br /></td></tr>
+<tr class="memitem:ad0949a7ab1d1efa038a078d727fc1777" id="r_ad0949a7ab1d1efa038a078d727fc1777"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0949a7ab1d1efa038a078d727fc1777">nodalPressureFluid</a> (<a class="el" href="classMesh.html">Mesh</a> *mesh, vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; *bodies)</td></tr>
+<tr class="memdesc:ad0949a7ab1d1efa038a078d727fc1777"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate fluid pressure from particles to mesh nodes.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Represents the interpolation operations in the <a class="el" href="classMPM.html" title="Components and algorithms of the MPM This class contain the basic objects of a MPM model,...">MPM</a>. </p>
@@ -184,6 +188,37 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Interpolated vector3d </dd></dl>
+
+</div>
+</div>
+<a id="ad5acbbc41d0e8467608ac284c2bd01fd" name="ad5acbbc41d0e8467608ac284c2bd01fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5acbbc41d0e8467608ac284c2bd01fd">&#9670;&#160;</a></span>nodalDragCoefficientFluid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Interpolation::nodalDragCoefficientFluid </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMesh.html">Mesh</a> *</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>bodies</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Maps particle Darcy drag conductance coefficients to background grid nodes. </p>
+<p>Assembles \(C_{iI} = \sum_p S_{Ip} c_{ip}\) on active mixture nodes for the semi-implicit hydro-mechanical coupling formulation.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">mesh</td><td>Background computational mesh containing <a class="el" href="classNodeMixture.html" title="Represents a mesh node for calculations using the mixture theory.">NodeMixture</a> instances. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bodies</td><td>List of simulation bodies containing saturated <a class="el" href="classParticleMixture.html" title="A material point for calculations using the mixture theory.">ParticleMixture</a> points. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -466,6 +501,36 @@ Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td><a class="el" href="classMesh.html" title="Class representing a rectangular grid mesh.">Mesh</a> reference </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">bodies</td><td>A list o <a class="el" href="classBody.html" title="Represents a body in the space forming by a group of materials points and identified by a number.">Body</a> pointers </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad0949a7ab1d1efa038a078d727fc1777" name="ad0949a7ab1d1efa038a078d727fc1777"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0949a7ab1d1efa038a078d727fc1777">&#9670;&#160;</a></span>nodalPressureFluid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Interpolation::nodalPressureFluid </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMesh.html">Mesh</a> *</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; *</td>          <td class="paramname"><span class="paramname"><em>bodies</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interpolate fluid pressure from particles to mesh nodes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>Background computational mesh. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bodies</td><td>Bodies containing the fluid particles. </td></tr>
   </table>
   </dd>
 </dl>

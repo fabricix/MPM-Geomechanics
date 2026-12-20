@@ -165,13 +165,40 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9eab2f238d2c67c31771c55944ed4f13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the total nodal force in fluid phase.  <br /></td></tr>
 <tr class="memitem:a2c2d410e8c9dc0366c801a8522bb2a36" id="r_a2c2d410e8c9dc0366c801a8522bb2a36"><td class="memItemLeft" align="right" valign="top">virtual const Vector3d *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c2d410e8c9dc0366c801a8522bb2a36">getTotalForceFluid</a> () const</td></tr>
 <tr class="memdesc:a2c2d410e8c9dc0366c801a8522bb2a36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the nodal total force of fluid phase.  <br /></td></tr>
-<tr class="memitem:a4de17d48bf0c97df29343d847d60fba0" id="r_a4de17d48bf0c97df29343d847d60fba0"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4de17d48bf0c97df29343d847d60fba0">integrateMomentum</a> (double dt)</td></tr>
 <tr class="memitem:af885eeffcec845405e08123b9f1a020f" id="r_af885eeffcec845405e08123b9f1a020f"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af885eeffcec845405e08123b9f1a020f">getMassFluid</a> () const</td></tr>
 <tr class="memdesc:af885eeffcec845405e08123b9f1a020f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the nodal mass of fluid phase.  <br /></td></tr>
 <tr class="memitem:a7f38849d30151ac6d8c1792dafeba000" id="r_a7f38849d30151ac6d8c1792dafeba000"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f38849d30151ac6d8c1792dafeba000">updateVelocity</a> () override</td></tr>
 <tr class="memdesc:a7f38849d30151ac6d8c1792dafeba000"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> nodal velocity of mixture.  <br /></td></tr>
 <tr class="memitem:a9f03d78b443a26e66940622961c14ce8" id="r_a9f03d78b443a26e66940622961c14ce8"><td class="memItemLeft" align="right" valign="top">virtual const Vector3d *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f03d78b443a26e66940622961c14ce8">getVelocityFluid</a> () const</td></tr>
 <tr class="memdesc:a9f03d78b443a26e66940622961c14ce8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the nodal velocity of fluid phase.  <br /></td></tr>
+<tr class="memitem:a1fce564c868189b67c648df3fba4330b" id="r_a1fce564c868189b67c648df3fba4330b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fce564c868189b67c648df3fba4330b">addDragCoefficient</a> (int axis, double value)</td></tr>
+<tr class="memdesc:a1fce564c868189b67c648df3fba4330b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulates particle drag conductance onto a grid node component during P2G mapping.  <br /></td></tr>
+<tr class="memitem:a56d4f703cb6aa60a1f07bc6175a0f943" id="r_a56d4f703cb6aa60a1f07bc6175a0f943"><td class="memItemLeft" align="right" valign="top">const Vector3d &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56d4f703cb6aa60a1f07bc6175a0f943">getDragCoefficient</a> () const</td></tr>
+<tr class="memdesc:a56d4f703cb6aa60a1f07bc6175a0f943"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the accumulated nodal drag conductance vector.  <br /></td></tr>
+<tr class="memitem:a0b3284b85a2351c564e02228df5347b7" id="r_a0b3284b85a2351c564e02228df5347b7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b3284b85a2351c564e02228df5347b7">integrateMomentum</a> (double dt) override</td></tr>
+<tr class="memdesc:a0b3284b85a2351c564e02228df5347b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrates nodal momenta of solid and fluid phases according to the active coupling scheme.  <br /></td></tr>
+<tr class="memitem:a11fc2e4c4f6eda93e1f7dd57690770f3" id="r_a11fc2e4c4f6eda93e1f7dd57690770f3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11fc2e4c4f6eda93e1f7dd57690770f3">integrateMomentumSemiImplicit</a> (double dt)</td></tr>
+<tr class="memdesc:a11fc2e4c4f6eda93e1f7dd57690770f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances solid and fluid momenta using a local analytical implicit Darcy drag scheme. First integrates trial momenta explicitly without drag forces, then solves the local \(2 \times 2\) implicit momentum exchange per Cartesian direction \(i \in \{x,y,z\}\):  <br /></td></tr>
+<tr class="memitem:a3b237a6696d396745181ad06f4f525b1" id="r_a3b237a6696d396745181ad06f4f525b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b237a6696d396745181ad06f4f525b1">addWeightedPressureFluid</a> (double val)</td></tr>
+<tr class="memdesc:a3b237a6696d396745181ad06f4f525b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulates a mass-weighted fluid pressure contribution onto the node.  <br /></td></tr>
+<tr class="memitem:a8b5f2467427235f8e9c0a8c4ed3ce2e5" id="r_a8b5f2467427235f8e9c0a8c4ed3ce2e5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b5f2467427235f8e9c0a8c4ed3ce2e5">getPressureFluid</a> () const</td></tr>
+<tr class="memdesc:a8b5f2467427235f8e9c0a8c4ed3ce2e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the mass-weighted nodal pressure of the fluid phase.  <br /></td></tr>
+<tr class="memitem:a4ce6abcce37d9bdf10ec7c9f821cbd64" id="r_a4ce6abcce37d9bdf10ec7c9f821cbd64"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ce6abcce37d9bdf10ec7c9f821cbd64">resetFluidBoundaryConditions</a> ()</td></tr>
+<tr class="memdesc:a4ce6abcce37d9bdf10ec7c9f821cbd64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets all fluid-phase boundary conditions on the node to FREE.  <br /></td></tr>
+<tr class="memitem:aadeb7b2d98aef051c8e8f3f06a026ffd" id="r_aadeb7b2d98aef051c8e8f3f06a026ffd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadeb7b2d98aef051c8e8f3f06a026ffd">setFluidBoundaryCondition</a> (int axis, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a> type)</td></tr>
+<tr class="memdesc:aadeb7b2d98aef051c8e8f3f06a026ffd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a fluid-phase boundary condition along a Cartesian axis.  <br /></td></tr>
+<tr class="memitem:a91782940febd4b7dd6198e2687aec6aa" id="r_a91782940febd4b7dd6198e2687aec6aa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91782940febd4b7dd6198e2687aec6aa">isFixedFluid</a> (int axis) const</td></tr>
+<tr class="memdesc:a91782940febd4b7dd6198e2687aec6aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the fluid degree of freedom is kinematically constrained along an axis.  <br /></td></tr>
+<tr class="memitem:a639bf8ba788e62b33fcb136b3da2c5bd" id="r_a639bf8ba788e62b33fcb136b3da2c5bd"><td class="memItemLeft" align="right" valign="top">double &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a639bf8ba788e62b33fcb136b3da2c5bd">getWeightedPressureFluidRef</a> ()</td></tr>
+<tr class="memdesc:a639bf8ba788e62b33fcb136b3da2c5bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a reference to the accumulated mass-weighted fluid pressure.  <br /></td></tr>
+<tr class="memitem:a14e6a0cfe43e7b8fce6974bb49007f1b" id="r_a14e6a0cfe43e7b8fce6974bb49007f1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14e6a0cfe43e7b8fce6974bb49007f1b">getFluidBoundaryType</a> (int axis) const</td></tr>
+<tr class="memdesc:a14e6a0cfe43e7b8fce6974bb49007f1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active fluid boundary type along a Cartesian axis.  <br /></td></tr>
+<tr class="memitem:a9f0d1364735e8a4302a2173e4399362d" id="r_a9f0d1364735e8a4302a2173e4399362d"><td class="memItemLeft" align="right" valign="top">double &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f0d1364735e8a4302a2173e4399362d">getDragCoefficientXRef</a> ()</td></tr>
+<tr class="memdesc:a9f0d1364735e8a4302a2173e4399362d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a reference to the x-component of the nodal drag conductance.  <br /></td></tr>
+<tr class="memitem:a06173f252ccd9a041c4b3bdb0c1583c0" id="r_a06173f252ccd9a041c4b3bdb0c1583c0"><td class="memItemLeft" align="right" valign="top">double &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06173f252ccd9a041c4b3bdb0c1583c0">getDragCoefficientYRef</a> ()</td></tr>
+<tr class="memdesc:a06173f252ccd9a041c4b3bdb0c1583c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a reference to the y-component of the nodal drag conductance.  <br /></td></tr>
+<tr class="memitem:a22948a8a23aaa9b45a33db4104fea234" id="r_a22948a8a23aaa9b45a33db4104fea234"><td class="memItemLeft" align="right" valign="top">double &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22948a8a23aaa9b45a33db4104fea234">getDragCoefficientZRef</a> ()</td></tr>
+<tr class="memdesc:a22948a8a23aaa9b45a33db4104fea234"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a reference to the z-component of the nodal drag conductance.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classNode"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classNode')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classNode.html">Node</a></td></tr>
 <tr class="memitem:aa0840c3cb5c7159be6d992adecd2097c inherit pub_methods_classNode" id="r_aa0840c3cb5c7159be6d992adecd2097c"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#aa0840c3cb5c7159be6d992adecd2097c">~Node</a> ()</td></tr>
 <tr class="memdesc:aa0840c3cb5c7159be6d992adecd2097c inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default destructor.  <br /></td></tr>
@@ -237,23 +264,45 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:afb4d9670e7f7810a344e03ff9b5ccb58 inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the nodal volume.  <br /></td></tr>
 <tr class="memitem:aba101a70f30fcb598381bf121aa98e20 inherit pub_methods_classNode" id="r_aba101a70f30fcb598381bf121aa98e20"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#aba101a70f30fcb598381bf121aa98e20">getVolume</a> ()</td></tr>
 <tr class="memdesc:aba101a70f30fcb598381bf121aa98e20 inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the nodal volume.  <br /></td></tr>
+<tr class="memitem:a353b089a3f9ea40af5f36470b5596a1d inherit pub_methods_classNode" id="r_a353b089a3f9ea40af5f36470b5596a1d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#a353b089a3f9ea40af5f36470b5596a1d">resetBoundaryConditions</a> ()</td></tr>
+<tr class="memdesc:a353b089a3f9ea40af5f36470b5596a1d inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets all mechanical boundary conditions on the node to FREE.  <br /></td></tr>
+<tr class="memitem:a6876b9b1f8e25176d6719bd380dd86b2 inherit pub_methods_classNode" id="r_a6876b9b1f8e25176d6719bd380dd86b2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#a6876b9b1f8e25176d6719bd380dd86b2">setBoundaryCondition</a> (int axis, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a> type)</td></tr>
+<tr class="memdesc:a6876b9b1f8e25176d6719bd380dd86b2 inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a mechanical boundary condition along a Cartesian axis.  <br /></td></tr>
+<tr class="memitem:ae0033c62bad3192a139ca817d4fdb616 inherit pub_methods_classNode" id="r_ae0033c62bad3192a139ca817d4fdb616"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#ae0033c62bad3192a139ca817d4fdb616">isFixed</a> (int axis) const</td></tr>
+<tr class="memdesc:ae0033c62bad3192a139ca817d4fdb616 inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the solid degree of freedom is kinematically fixed (FIXED or SLIDING) along an axis.  <br /></td></tr>
+<tr class="memitem:a38e60b5b970d2fb2ddfa307060286c42 inherit pub_methods_classNode" id="r_a38e60b5b970d2fb2ddfa307060286c42"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#a38e60b5b970d2fb2ddfa307060286c42">isAbsorbing</a> (int axis) const</td></tr>
+<tr class="memdesc:a38e60b5b970d2fb2ddfa307060286c42 inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if an absorbing boundary condition is active along an axis.  <br /></td></tr>
+<tr class="memitem:af4add1c4f14575dbc5b9e7f80ddf56cc inherit pub_methods_classNode" id="r_af4add1c4f14575dbc5b9e7f80ddf56cc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#af4add1c4f14575dbc5b9e7f80ddf56cc">isEarthquake</a> (int axis) const</td></tr>
+<tr class="memdesc:af4add1c4f14575dbc5b9e7f80ddf56cc inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if a seismic (earthquake) boundary condition is active along an axis.  <br /></td></tr>
+<tr class="memitem:abf2ce690adc98916a6837f695bbad86d inherit pub_methods_classNode" id="r_abf2ce690adc98916a6837f695bbad86d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#abf2ce690adc98916a6837f695bbad86d">getBoundaryType</a> (int axis) const</td></tr>
+<tr class="memdesc:abf2ce690adc98916a6837f695bbad86d inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active mechanical boundary type along a Cartesian axis.  <br /></td></tr>
+<tr class="memitem:aaa17a886be3d3471918a6d8280042dce inherit pub_methods_classNode" id="r_aaa17a886be3d3471918a6d8280042dce"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#aaa17a886be3d3471918a6d8280042dce">hasBoundaryCondition</a> () const</td></tr>
+<tr class="memdesc:aaa17a886be3d3471918a6d8280042dce inherit pub_methods_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if at least one Cartesian axis has a non-FREE boundary condition.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
-<tr class="memitem:abc6558b0f778ec0c697cf950dd87aef7" id="r_abc6558b0f778ec0c697cf950dd87aef7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc6558b0f778ec0c697cf950dd87aef7">massFluid</a></td></tr>
-<tr class="memdesc:abc6558b0f778ec0c697cf950dd87aef7"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal mass of fluid: \(m_I^{f}\)  <br /></td></tr>
-<tr class="memitem:a5da23c1a3c0b73ce305c9d4e046776fb" id="r_a5da23c1a3c0b73ce305c9d4e046776fb"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5da23c1a3c0b73ce305c9d4e046776fb">momentumFluid</a></td></tr>
-<tr class="memdesc:a5da23c1a3c0b73ce305c9d4e046776fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal momentum of fluid: \(p_{iI}^{f}\)  <br /></td></tr>
-<tr class="memitem:aa6560e3f773520ce6fca08c02b5006b7" id="r_aa6560e3f773520ce6fca08c02b5006b7"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6560e3f773520ce6fca08c02b5006b7">velocityFluid</a></td></tr>
-<tr class="memdesc:aa6560e3f773520ce6fca08c02b5006b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal velocity of fluid: \(v_{iI}^{f}\)  <br /></td></tr>
-<tr class="memitem:a152b0a3f69e5e7a65546100923f3e0c5" id="r_a152b0a3f69e5e7a65546100923f3e0c5"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a152b0a3f69e5e7a65546100923f3e0c5">externalForceFluid</a></td></tr>
-<tr class="memdesc:a152b0a3f69e5e7a65546100923f3e0c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal external force of fluid: \(f_{iI}^{ext,f}\)  <br /></td></tr>
-<tr class="memitem:a52bc800e0625674313bda9d740f9a8a8" id="r_a52bc800e0625674313bda9d740f9a8a8"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52bc800e0625674313bda9d740f9a8a8">internalForceFluid</a></td></tr>
-<tr class="memdesc:a52bc800e0625674313bda9d740f9a8a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal internal force of fluid: \(f_{iI}^{int,f}\)  <br /></td></tr>
-<tr class="memitem:a2ef1c8b7238b49192e4f8a92f70a7358" id="r_a2ef1c8b7238b49192e4f8a92f70a7358"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ef1c8b7238b49192e4f8a92f70a7358">dampingForceFluid</a></td></tr>
-<tr class="memdesc:a2ef1c8b7238b49192e4f8a92f70a7358"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal damping force of fluid: \(f_{iI}^{dmp,f}\)  <br /></td></tr>
-<tr class="memitem:afa2378b4573980b6e24cb205bf6c428a" id="r_afa2378b4573980b6e24cb205bf6c428a"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa2378b4573980b6e24cb205bf6c428a">totalForceFluid</a></td></tr>
-<tr class="memdesc:afa2378b4573980b6e24cb205bf6c428a"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal total force of fluid: \(f_{iI}^{f}\)  <br /></td></tr>
+<tr class="memitem:abf33de2ea3357148e3b1ff761a37f9cb" id="r_abf33de2ea3357148e3b1ff761a37f9cb"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a>, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf33de2ea3357148e3b1ff761a37f9cb">fluidBoundaryType</a> = { <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a>, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a>, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a> }</td></tr>
+<tr class="memdesc:abf33de2ea3357148e3b1ff761a37f9cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-axis fluid boundary type.  <br /></td></tr>
+<tr class="memitem:ad6f6b3365831e5c02bd3cc7d62713812" id="r_ad6f6b3365831e5c02bd3cc7d62713812"><td class="memItemLeft" align="right" valign="top">std::array&lt; bool, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6f6b3365831e5c02bd3cc7d62713812">fixedFluidDof</a> = { false, false, false }</td></tr>
+<tr class="memdesc:ad6f6b3365831e5c02bd3cc7d62713812"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-axis fluid kinematic constraint flag.  <br /></td></tr>
+<tr class="memitem:abc6558b0f778ec0c697cf950dd87aef7" id="r_abc6558b0f778ec0c697cf950dd87aef7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc6558b0f778ec0c697cf950dd87aef7">massFluid</a> {0.0}</td></tr>
+<tr class="memdesc:abc6558b0f778ec0c697cf950dd87aef7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodal mass of fluid: \(m_I^{f}\).  <br /></td></tr>
+<tr class="memitem:a5da23c1a3c0b73ce305c9d4e046776fb" id="r_a5da23c1a3c0b73ce305c9d4e046776fb"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5da23c1a3c0b73ce305c9d4e046776fb">momentumFluid</a> {Vector3d::Zero()}</td></tr>
+<tr class="memdesc:a5da23c1a3c0b73ce305c9d4e046776fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodal momentum of fluid: \(p_{iI}^{f}\).  <br /></td></tr>
+<tr class="memitem:aa6560e3f773520ce6fca08c02b5006b7" id="r_aa6560e3f773520ce6fca08c02b5006b7"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6560e3f773520ce6fca08c02b5006b7">velocityFluid</a> {Vector3d::Zero()}</td></tr>
+<tr class="memdesc:aa6560e3f773520ce6fca08c02b5006b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodal velocity of fluid: \(v_{iI}^{f}\).  <br /></td></tr>
+<tr class="memitem:a152b0a3f69e5e7a65546100923f3e0c5" id="r_a152b0a3f69e5e7a65546100923f3e0c5"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a152b0a3f69e5e7a65546100923f3e0c5">externalForceFluid</a> {Vector3d::Zero()}</td></tr>
+<tr class="memdesc:a152b0a3f69e5e7a65546100923f3e0c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodal external force of fluid: \(f_{iI}^{ext,f}\).  <br /></td></tr>
+<tr class="memitem:a52bc800e0625674313bda9d740f9a8a8" id="r_a52bc800e0625674313bda9d740f9a8a8"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52bc800e0625674313bda9d740f9a8a8">internalForceFluid</a> {Vector3d::Zero()}</td></tr>
+<tr class="memdesc:a52bc800e0625674313bda9d740f9a8a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodal internal force of fluid: \(f_{iI}^{int,f}\).  <br /></td></tr>
+<tr class="memitem:a2ef1c8b7238b49192e4f8a92f70a7358" id="r_a2ef1c8b7238b49192e4f8a92f70a7358"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ef1c8b7238b49192e4f8a92f70a7358">dampingForceFluid</a> {Vector3d::Zero()}</td></tr>
+<tr class="memdesc:a2ef1c8b7238b49192e4f8a92f70a7358"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodal damping force of fluid: \(f_{iI}^{dmp,f}\).  <br /></td></tr>
+<tr class="memitem:afa2378b4573980b6e24cb205bf6c428a" id="r_afa2378b4573980b6e24cb205bf6c428a"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa2378b4573980b6e24cb205bf6c428a">totalForceFluid</a> {Vector3d::Zero()}</td></tr>
+<tr class="memdesc:afa2378b4573980b6e24cb205bf6c428a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodal total force of fluid: \(f_{iI}^{f}\).  <br /></td></tr>
+<tr class="memitem:a8cc76d5425ac0470589eaa549997e016" id="r_a8cc76d5425ac0470589eaa549997e016"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cc76d5425ac0470589eaa549997e016">dragCoefficient</a> {Vector3d::Zero()}</td></tr>
+<tr class="memdesc:a8cc76d5425ac0470589eaa549997e016"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodal Darcy drag conductance: \(C_{iI} = \sum_p S_{Ip} c_{ip}\) in \([\mathrm{kg/s}]\).  <br /></td></tr>
+<tr class="memitem:aed63c242e4f2c3adff23d1a8f939bcb5" id="r_aed63c242e4f2c3adff23d1a8f939bcb5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed63c242e4f2c3adff23d1a8f939bcb5">weightedPressureFluid</a> = 0.0</td></tr>
+<tr class="memdesc:aed63c242e4f2c3adff23d1a8f939bcb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulated weighted fluid pressure at the node.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -284,6 +333,10 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a1beeb10273f0b88112508a2e31a72f77 inherit pro_attribs_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal damping force: \(f_{iI}^{dmp}\), or damping force in solid in two-phase calculations: \(f_{iI}^{dmp,s}\)  <br /></td></tr>
 <tr class="memitem:ab06a209d998e817f6f93590436aece9d inherit pro_attribs_classNode" id="r_ab06a209d998e817f6f93590436aece9d"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#ab06a209d998e817f6f93590436aece9d">totalForce</a></td></tr>
 <tr class="memdesc:ab06a209d998e817f6f93590436aece9d inherit pro_attribs_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal total force: \(f_{iI}\), or total force in solid in two-phase calculations: \(f_{iI}^{s}\)  <br /></td></tr>
+<tr class="memitem:ad338dee44bcf9335118f24427e70810d inherit pro_attribs_classNode" id="r_ad338dee44bcf9335118f24427e70810d"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a>, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#ad338dee44bcf9335118f24427e70810d">boundaryType</a> = { <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a>, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a>, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a> }</td></tr>
+<tr class="memdesc:ad338dee44bcf9335118f24427e70810d inherit pro_attribs_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-axis mechanical boundary type.  <br /></td></tr>
+<tr class="memitem:a4f17b17fa25ddaa74370af388ee391e8 inherit pro_attribs_classNode" id="r_a4f17b17fa25ddaa74370af388ee391e8"><td class="memItemLeft" align="right" valign="top">std::array&lt; bool, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNode.html#a4f17b17fa25ddaa74370af388ee391e8">fixedDof</a> = { false, false, false }</td></tr>
+<tr class="memdesc:a4f17b17fa25ddaa74370af388ee391e8 inherit pro_attribs_classNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-axis kinematic constraint flag.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Represents a mesh node for calculations using the mixture theory. </p>
@@ -306,7 +359,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel default">default</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -343,6 +396,44 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a1fce564c868189b67c648df3fba4330b" name="a1fce564c868189b67c648df3fba4330b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fce564c868189b67c648df3fba4330b">&#9670;&#160;</a></span>addDragCoefficient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NodeMixture::addDragCoefficient </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>axis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accumulates particle drag conductance onto a grid node component during P2G mapping. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">axis</td><td>Cartesian component index to accumulate the drag conductance into. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Weighted particle drag conductance component \(S_{Ip}c_{ip}\). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a1007b744f9386c1d22d8d223eb22b3ba" name="a1007b744f9386c1d22d8d223eb22b3ba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1007b744f9386c1d22d8d223eb22b3ba">&#9670;&#160;</a></span>addExternalForceFluid()</h2>
 
@@ -483,6 +574,184 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a3b237a6696d396745181ad06f4f525b1" name="a3b237a6696d396745181ad06f4f525b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b237a6696d396745181ad06f4f525b1">&#9670;&#160;</a></span>addWeightedPressureFluid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NodeMixture::addWeightedPressureFluid </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>val</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accumulates a mass-weighted fluid pressure contribution onto the node. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Pressure contribution weighted by the corresponding nodal fluid mass. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a56d4f703cb6aa60a1f07bc6175a0f943" name="a56d4f703cb6aa60a1f07bc6175a0f943"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56d4f703cb6aa60a1f07bc6175a0f943">&#9670;&#160;</a></span>getDragCoefficient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const Vector3d &amp; NodeMixture::getDragCoefficient </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the accumulated nodal drag conductance vector. </p>
+<dl class="section return"><dt>Returns</dt><dd>Nodal drag conductance \(\mathbf{C}_I\) in \([\mathrm{kg/s}]\). </dd></dl>
+
+</div>
+</div>
+<a id="a9f0d1364735e8a4302a2173e4399362d" name="a9f0d1364735e8a4302a2173e4399362d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f0d1364735e8a4302a2173e4399362d">&#9670;&#160;</a></span>getDragCoefficientXRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double &amp; NodeMixture::getDragCoefficientXRef </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a reference to the x-component of the nodal drag conductance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to \(C_{xI}\) in \([\mathrm{kg/s}]\). </dd></dl>
+
+</div>
+</div>
+<a id="a06173f252ccd9a041c4b3bdb0c1583c0" name="a06173f252ccd9a041c4b3bdb0c1583c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06173f252ccd9a041c4b3bdb0c1583c0">&#9670;&#160;</a></span>getDragCoefficientYRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double &amp; NodeMixture::getDragCoefficientYRef </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a reference to the y-component of the nodal drag conductance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to \(C_{yI}\) in \([\mathrm{kg/s}]\). </dd></dl>
+
+</div>
+</div>
+<a id="a22948a8a23aaa9b45a33db4104fea234" name="a22948a8a23aaa9b45a33db4104fea234"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22948a8a23aaa9b45a33db4104fea234">&#9670;&#160;</a></span>getDragCoefficientZRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double &amp; NodeMixture::getDragCoefficientZRef </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a reference to the z-component of the nodal drag conductance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to \(C_{zI}\) in \([\mathrm{kg/s}]\). </dd></dl>
+
+</div>
+</div>
+<a id="a14e6a0cfe43e7b8fce6974bb49007f1b" name="a14e6a0cfe43e7b8fce6974bb49007f1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14e6a0cfe43e7b8fce6974bb49007f1b">&#9670;&#160;</a></span>getFluidBoundaryType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a> NodeMixture::getFluidBoundaryType </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>axis</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the active fluid boundary type along a Cartesian axis. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">axis</td><td>Cartesian axis index (0 = x, 1 = y, 2 = z). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="af885eeffcec845405e08123b9f1a020f" name="af885eeffcec845405e08123b9f1a020f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af885eeffcec845405e08123b9f1a020f">&#9670;&#160;</a></span>getMassFluid()</h2>
 
@@ -540,6 +809,34 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Vector containing the nodal momentum of fluid phase </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classNode.html#a21ce3d4ae3b97df7b304cc993a2f28a5">Node</a>.</p>
+
+</div>
+</div>
+<a id="a8b5f2467427235f8e9c0a8c4ed3ce2e5" name="a8b5f2467427235f8e9c0a8c4ed3ce2e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b5f2467427235f8e9c0a8c4ed3ce2e5">&#9670;&#160;</a></span>getPressureFluid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NodeMixture::getPressureFluid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the mass-weighted nodal pressure of the fluid phase. </p>
+<dl class="section return"><dt>Returns</dt><dd>Fluid pressure at the node, or 0.0 when the fluid mass is zero. </dd></dl>
 
 </div>
 </div>
@@ -603,8 +900,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a4de17d48bf0c97df29343d847d60fba0" name="a4de17d48bf0c97df29343d847d60fba0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4de17d48bf0c97df29343d847d60fba0">&#9670;&#160;</a></span>integrateMomentum()</h2>
+<a id="a639bf8ba788e62b33fcb136b3da2c5bd" name="a639bf8ba788e62b33fcb136b3da2c5bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a639bf8ba788e62b33fcb136b3da2c5bd">&#9670;&#160;</a></span>getWeightedPressureFluidRef()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -613,7 +910,35 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual void NodeMixture::integrateMomentum </td>
+          <td class="memname">double &amp; NodeMixture::getWeightedPressureFluidRef </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a reference to the accumulated mass-weighted fluid pressure. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the weighted fluid-pressure accumulator. </dd></dl>
+
+</div>
+</div>
+<a id="a0b3284b85a2351c564e02228df5347b7" name="a0b3284b85a2351c564e02228df5347b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b3284b85a2351c564e02228df5347b7">&#9670;&#160;</a></span>integrateMomentum()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NodeMixture::integrateMomentum </td>
           <td>(</td>
           <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span></td><td>)</td>
           <td></td>
@@ -621,13 +946,100 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>brief Integrate momentum </p>
+
+<p>Integrates nodal momenta of solid and fluid phases according to the active coupling scheme. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>Time-step increment \(\Delta t\) (or \(\Delta t / 2\) on the first step). </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Reimplemented from <a class="el" href="classNode.html#a53ec4cc9f72890708bb0c0f7383723a7">Node</a>.</p>
+
+</div>
+</div>
+<a id="a11fc2e4c4f6eda93e1f7dd57690770f3" name="a11fc2e4c4f6eda93e1f7dd57690770f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11fc2e4c4f6eda93e1f7dd57690770f3">&#9670;&#160;</a></span>integrateMomentumSemiImplicit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NodeMixture::integrateMomentumSemiImplicit </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advances solid and fluid momenta using a local analytical implicit Darcy drag scheme. First integrates trial momenta explicitly without drag forces, then solves the local \(2 \times 2\) implicit momentum exchange per Cartesian direction \(i \in \{x,y,z\}\): </p>
+<p class="formulaDsp">
+\[ \Delta I_{iI} = \frac{D_{iI} m_I^S m_I^F}{m_I^S m_I^F + D_{iI}(m_I^S + m_I^F)} \left(\hat{v}_{iI}^F - \hat{v}_{iI}^S\right), \quad D_{iI} = \Delta t \, C_{iI} \]
+</p>
+<p> removing the explicit time-step stability limit associated with low hydraulic conductivity. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>Time-step increment \(\Delta t\) (or \(\Delta t / 2\) on the first step). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a91782940febd4b7dd6198e2687aec6aa" name="a91782940febd4b7dd6198e2687aec6aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91782940febd4b7dd6198e2687aec6aa">&#9670;&#160;</a></span>isFixedFluid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NodeMixture::isFixedFluid </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>axis</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks if the fluid degree of freedom is kinematically constrained along an axis. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">axis</td><td>Cartesian axis index (0 = x, 1 = y, 2 = z). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4ce6abcce37d9bdf10ec7c9f821cbd64" name="a4ce6abcce37d9bdf10ec7c9f821cbd64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ce6abcce37d9bdf10ec7c9f821cbd64">&#9670;&#160;</a></span>resetFluidBoundaryConditions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NodeMixture::resetFluidBoundaryConditions </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resets all fluid-phase boundary conditions on the node to FREE. </p>
 
 </div>
 </div>
@@ -657,6 +1069,36 @@ Additional Inherited Members</h2></td></tr>
 <p>Delete all values stored in node. </p>
 
 <p>Reimplemented from <a class="el" href="classNode.html#a5b1560f9d7c52bfd84307901f6c35cac">Node</a>.</p>
+
+</div>
+</div>
+<a id="aadeb7b2d98aef051c8e8f3f06a026ffd" name="aadeb7b2d98aef051c8e8f3f06a026ffd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadeb7b2d98aef051c8e8f3f06a026ffd">&#9670;&#160;</a></span>setFluidBoundaryCondition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NodeMixture::setFluidBoundaryCondition </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>axis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers a fluid-phase boundary condition along a Cartesian axis. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">axis</td><td>Cartesian axis index (0 = x, 1 = y, 2 = z). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">type</td><td><a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> condition type for the fluid phase. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -828,7 +1270,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vector3d NodeMixture::dampingForceFluid</td>
+          <td class="memname">Vector3d NodeMixture::dampingForceFluid {Vector3d::Zero()}</td>
         </tr>
       </table>
   </td>
@@ -838,7 +1280,31 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>nodal damping force of fluid: \(f_{iI}^{dmp,f}\) </p>
+<p>Nodal damping force of fluid: \(f_{iI}^{dmp,f}\). </p>
+
+</div>
+</div>
+<a id="a8cc76d5425ac0470589eaa549997e016" name="a8cc76d5425ac0470589eaa549997e016"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cc76d5425ac0470589eaa549997e016">&#9670;&#160;</a></span>dragCoefficient</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector3d NodeMixture::dragCoefficient {Vector3d::Zero()}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Nodal Darcy drag conductance: \(C_{iI} = \sum_p S_{Ip} c_{ip}\) in \([\mathrm{kg/s}]\). </p>
 
 </div>
 </div>
@@ -852,7 +1318,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vector3d NodeMixture::externalForceFluid</td>
+          <td class="memname">Vector3d NodeMixture::externalForceFluid {Vector3d::Zero()}</td>
         </tr>
       </table>
   </td>
@@ -862,7 +1328,55 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>nodal external force of fluid: \(f_{iI}^{ext,f}\) </p>
+<p>Nodal external force of fluid: \(f_{iI}^{ext,f}\). </p>
+
+</div>
+</div>
+<a id="ad6f6b3365831e5c02bd3cc7d62713812" name="ad6f6b3365831e5c02bd3cc7d62713812"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6f6b3365831e5c02bd3cc7d62713812">&#9670;&#160;</a></span>fixedFluidDof</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;bool, 3&gt; NodeMixture::fixedFluidDof = { false, false, false }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Per-axis fluid kinematic constraint flag. </p>
+
+</div>
+</div>
+<a id="abf33de2ea3357148e3b1ff761a37f9cb" name="abf33de2ea3357148e3b1ff761a37f9cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf33de2ea3357148e3b1ff761a37f9cb">&#9670;&#160;</a></span>fluidBoundaryType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;<a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a>, 3&gt; NodeMixture::fluidBoundaryType = { <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a>, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a>, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5a2db868e31ca79040aafb4151a8837274">Boundary::FREE</a> }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Per-axis fluid boundary type. </p>
 
 </div>
 </div>
@@ -876,7 +1390,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vector3d NodeMixture::internalForceFluid</td>
+          <td class="memname">Vector3d NodeMixture::internalForceFluid {Vector3d::Zero()}</td>
         </tr>
       </table>
   </td>
@@ -886,7 +1400,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>nodal internal force of fluid: \(f_{iI}^{int,f}\) </p>
+<p>Nodal internal force of fluid: \(f_{iI}^{int,f}\). </p>
 
 </div>
 </div>
@@ -900,7 +1414,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double NodeMixture::massFluid</td>
+          <td class="memname">double NodeMixture::massFluid {0.0}</td>
         </tr>
       </table>
   </td>
@@ -910,7 +1424,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>nodal mass of fluid: \(m_I^{f}\) </p>
+<p>Nodal mass of fluid: \(m_I^{f}\). </p>
 
 </div>
 </div>
@@ -924,7 +1438,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vector3d NodeMixture::momentumFluid</td>
+          <td class="memname">Vector3d NodeMixture::momentumFluid {Vector3d::Zero()}</td>
         </tr>
       </table>
   </td>
@@ -934,7 +1448,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>nodal momentum of fluid: \(p_{iI}^{f}\) </p>
+<p>Nodal momentum of fluid: \(p_{iI}^{f}\). </p>
 
 </div>
 </div>
@@ -948,7 +1462,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vector3d NodeMixture::totalForceFluid</td>
+          <td class="memname">Vector3d NodeMixture::totalForceFluid {Vector3d::Zero()}</td>
         </tr>
       </table>
   </td>
@@ -958,7 +1472,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>nodal total force of fluid: \(f_{iI}^{f}\) </p>
+<p>Nodal total force of fluid: \(f_{iI}^{f}\). </p>
 
 </div>
 </div>
@@ -972,7 +1486,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vector3d NodeMixture::velocityFluid</td>
+          <td class="memname">Vector3d NodeMixture::velocityFluid {Vector3d::Zero()}</td>
         </tr>
       </table>
   </td>
@@ -982,7 +1496,31 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>nodal velocity of fluid: \(v_{iI}^{f}\) </p>
+<p>Nodal velocity of fluid: \(v_{iI}^{f}\). </p>
+
+</div>
+</div>
+<a id="aed63c242e4f2c3adff23d1a8f939bcb5" name="aed63c242e4f2c3adff23d1a8f939bcb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed63c242e4f2c3adff23d1a8f939bcb5">&#9670;&#160;</a></span>weightedPressureFluid</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NodeMixture::weightedPressureFluid = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accumulated weighted fluid pressure at the node. </p>
 
 </div>
 </div>

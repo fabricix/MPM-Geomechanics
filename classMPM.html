@@ -126,7 +126,7 @@ Collaboration diagram for MPM:</div>
 <area shape="poly" title=" " alt="" coords="99,359,105,404,112,426,123,445,158,478,200,501,243,516,282,528,276,528,242,521,198,506,155,482,119,448,107,428,100,405,97,364"/>
 <area shape="rect" href="classSolver.html" title="Represents the operations to solve the equations in time." alt="" coords="176,419,239,447"/>
 <area shape="poly" title=" " alt="" coords="114,357,143,393,179,418,174,419,139,397,113,362"/>
-<area shape="rect" href="classBoundary.html" title="Mesh boundary nodes." alt="" coords="58,218,141,245"/>
+<area shape="rect" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions." alt="" coords="58,218,141,245"/>
 <area shape="poly" title=" " alt="" coords="100,258,102,318,97,317,99,264"/>
 <area shape="rect" href="structBoundary_1_1planeBoundary.html" title="Represents the nodes and the type of restrictions." alt="" coords="5,5,194,33"/>
 <area shape="poly" title=" " alt="" coords="100,46,102,217,97,217,99,51"/>
@@ -208,7 +208,7 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a3eccc5a6205228f1487de39592553fb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">background grid mesh  <br /></td></tr>
 <tr class="memitem:afca4dd542ad25137b58650b69737b361" id="r_afca4dd542ad25137b58650b69737b361"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classTerrainContact.html">TerrainContact</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afca4dd542ad25137b58650b69737b361">terrainContact</a> = nullptr</td></tr>
 <tr class="memdesc:afca4dd542ad25137b58650b69737b361"><td class="mdescLeft">&#160;</td><td class="mdescRight">terrain contact pointer  <br /></td></tr>
-<tr class="memitem:aea1e269cc3a5e7506475e3a4b21a36da" id="r_aea1e269cc3a5e7506475e3a4b21a36da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classContactManager.html">ContactManager</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea1e269cc3a5e7506475e3a4b21a36da">contactManager</a></td></tr>
+<tr class="memitem:aea1e269cc3a5e7506475e3a4b21a36da" id="r_aea1e269cc3a5e7506475e3a4b21a36da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classContactManager.html">ContactManager</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea1e269cc3a5e7506475e3a4b21a36da">contactManager</a> = nullptr</td></tr>
 <tr class="memdesc:aea1e269cc3a5e7506475e3a4b21a36da"><td class="mdescLeft">&#160;</td><td class="mdescRight">contact pointer  <br /></td></tr>
 <tr class="memitem:aa6a0e2948d663892851627f0cc52f2dd" id="r_aa6a0e2948d663892851627f0cc52f2dd"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="classBody.html">Body</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6a0e2948d663892851627f0cc52f2dd">bodies</a></td></tr>
 <tr class="memdesc:aa6a0e2948d663892851627f0cc52f2dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">bodies discretized by material points  <br /></td></tr>
@@ -942,7 +942,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classContactManager.html">ContactManager</a>* MPM::contactManager</td>
+          <td class="memname"><a class="el" href="classContactManager.html">ContactManager</a>* MPM::contactManager = nullptr</td>
         </tr>
       </table>
   </td>
