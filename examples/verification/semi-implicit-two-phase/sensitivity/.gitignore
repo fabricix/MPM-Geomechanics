@@ -1,0 +1,12 @@
+# Generated sensitivity case folders
+semi_implicit_k_*/
+full_explicit_k_*/
+
+# Generated runner script
+run_all.py
+
+# Generated simulation outputs and logs
+**/particles/
+**/results/
+console.out
+mpm.log

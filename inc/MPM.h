@@ -61,7 +61,7 @@ private:
 
 	TerrainContact* terrainContact = nullptr; //!< terrain contact pointer
 
-	ContactManager* contactManager; //!< contact pointer
+	ContactManager* contactManager = nullptr; //!< contact pointer
 
 	vector<Body*> bodies; //!< bodies discretized by material points
 

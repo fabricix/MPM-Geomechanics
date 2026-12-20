@@ -23,7 +23,11 @@
 using json = nlohmann::json;
 
 #include <chrono>
-
+#include <cmath>
+#include <algorithm>
+#include <limits>
+#include <sstream>
+#include <iomanip>
 #include <iostream>
 using std::cout;
 
@@ -86,46 +90,111 @@ void MPM::setInterpolationFunctions() {
 
 void MPM::setTimeStep() {
 
-	// time step
-	ModelSetup::setTimeStep(Input::getTimeStep());
+	const double userTimeStep = Input::getTimeStep();
+	const double userMultiplier = Input::getCriticalTimeStepMultiplier();
 
-	// critical time step multiplier
-	ModelSetup::setCriticalTimeStepMultiplier(Input::getCriticalTimeStepMultiplier()>0 ? Input::getCriticalTimeStepMultiplier(): ModelSetup::getCriticalTimeStepMultiplier());
+	ModelSetup::setCustomMultiplier(userMultiplier > 0.0);
 
-	// verify the Courant-Friedrichs-Lewy condition
-	
-	// maximum sound speed of materials
-	double maxSoundSpeed = 0.0;
-	for (size_t i = 0; i < materials.size(); ++i){
-
-		double currentSoundSpeed = materials.at(i)->getSoundSpeed();
-		
-		if (currentSoundSpeed>maxSoundSpeed) { maxSoundSpeed=currentSoundSpeed;	}
+	if (userTimeStep < 0.0) {
+		Logger::error("Negative 'time_step' is not allowed.");
+	}
+	if (userMultiplier < 0.0) {
+		Logger::error("Negative 'critical_time_step_multiplier' is not allowed.");
+	}
+	if (userMultiplier > 0.0) {
+		ModelSetup::setCriticalTimeStepMultiplier(userMultiplier);
 	}
 
-	// mean cells dimensions
-	double cellsDimention = mesh.getCellDimension().mean();
+	const bool twoPhaseActive = ModelSetup::getTwoPhaseActive();
+	const bool isFullExplicit =
+		(ModelSetup::getHydroMechanicalCouplingType() ==
+		 ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT);
 
-	// critical time step
-	if (maxSoundSpeed!=0.0)
-	{
-		double criticalTimeStep = cellsDimention/maxSoundSpeed;
+	// Minimum cell dimension for CFL condition
+	const double minCellDim = mesh.getCellDimension().minCoeff();
 
-		if (ModelSetup::getTimeStep()!=0 && ModelSetup::getTimeStep()>criticalTimeStep){
+	double maxWaveSpeed = 0.0;
+	double minDragCriticalDt = std::numeric_limits<double>::max();
 
-			Logger::warning("time step is greater than critical time step: "+to_string(criticalTimeStep));
+	for (size_t i = 0; i < materials.size(); ++i) {
+		Material* mat = materials.at(i);
+		double waveSpeed = mat->getSoundSpeed();
+
+		if (twoPhaseActive) {
+			const double rho_s = mat->getDensity();
+			const double rho_f = mat->getDensityFluid();
+			const double n     = mat->getPorosity();
+			const double Kf    = mat->getBulkModulusFluid();
+
+			// Constrained drained modulus M_s = rho_s * c_s^2 = K_s + 4/3 G
+			const double Ms = rho_s * waveSpeed * waveSpeed;
+			const double rho_mix = (1.0 - n) * rho_s + n * rho_f;
+
+			if (n > 0.0 && rho_mix > 0.0) {
+				// Undrained mixture P-wave speed
+				const double c_undrained = std::sqrt((Ms + Kf / n) / rho_mix);
+				waveSpeed = std::max(waveSpeed, c_undrained);
+			}
+			if (rho_f > 0.0 && Kf > 0.0) {
+				// Pure pore-fluid acoustic wave speed
+				const double c_fluid = std::sqrt(Kf / rho_f);
+				waveSpeed = std::max(waveSpeed, c_fluid);
+			}
+
+			// Diffusive Darcy drag stability limit (only restricts FULL_EXPLICIT)
+			if (isFullExplicit && n > 0.0 && rho_s > 0.0 && (1.0 - n) > 0.0) {
+				const double k_min = mat->getHydraulicConductivity().minCoeff();
+				const double g_ref = mat->getReferenceGravity();
+				if (k_min > 0.0 && g_ref > 0.0) {
+					const double mass_ratio_factor = 1.0 + (n * rho_f) / ((1.0 - n) * rho_s);
+					const double dt_drag = (2.0 * k_min) / (n * g_ref * mass_ratio_factor);
+					minDragCriticalDt = std::min(minDragCriticalDt, dt_drag);
+				}
+			}
 		}
 
-		else if (ModelSetup::getTimeStep()==0)
-		{
-			// set the default time step using critical time step multiplier
-			ModelSetup::setTimeStep(ModelSetup::getCriticalTimeStepMultiplier()*criticalTimeStep);
+		maxWaveSpeed = std::max(maxWaveSpeed, waveSpeed);
+	}
+
+	if (maxWaveSpeed <= 0.0) {
+		Logger::error("Invalid material sound speed (<= 0): verify material properties.");
+	}
+
+	const double cflTimeStep = minCellDim / maxWaveSpeed;
+	const bool dragGoverns = (twoPhaseActive && isFullExplicit && minDragCriticalDt < cflTimeStep);
+	const double criticalTimeStep = dragGoverns ? minDragCriticalDt : cflTimeStep;
+	const std::string criterion = dragGoverns ? "Darcy-drag" : (twoPhaseActive ? "CFL-undrained" : "CFL-acoustic");
+
+	// Always store the critical time step and governing criterion
+	ModelSetup::setCriticalTimeStep(criticalTimeStep);
+	ModelSetup::setTimeStepLimitCriterion(criterion);
+
+	if (userTimeStep > 0.0) {
+		ModelSetup::setAutoTimeStep(false);
+		ModelSetup::setTimeStep(userTimeStep);
+
+		if (userMultiplier > 0.0) {
+			Logger::warning("Both 'time_step' and 'critical_time_step_multiplier' are defined; using manual 'time_step'.");
+		}
+		if (userTimeStep > criticalTimeStep) {
+			std::ostringstream oss;
+			oss << std::scientific << std::setprecision(4)
+			    << "Manual time step " << userTimeStep << " s exceeds critical limit "
+			    << criticalTimeStep << " s (" << criterion << ").";
+			Logger::warning(oss.str());
 		}
 	}
-	else
-	{
-		Logger::warning("verify the material sound speed: "+to_string(maxSoundSpeed));
-		throw (0);
+	else {
+		ModelSetup::setAutoTimeStep(true);
+		ModelSetup::setTimeStep(ModelSetup::getCriticalTimeStepMultiplier() * criticalTimeStep);
+
+		if (dragGoverns && minDragCriticalDt < 0.1 * cflTimeStep) {
+			std::ostringstream oss;
+			oss << std::scientific << std::setprecision(4)
+			    << "Explicit time step is governed by Darcy drag (" << criticalTimeStep
+			    << " s vs. acoustic CFL " << cflTimeStep << " s). Consider 'semi_implicit' coupling.";
+			Logger::warning(oss.str());
+		}
 	}
 }
 
@@ -378,14 +447,8 @@ void MPM::setThreads() {
 }
 
 void MPM::setNumberPhasesInSimulation() {
-
-	// configures the number of phases in the simulation
-	ModelSetup::setTwoPhaseActive(Input::getNumberPhases()>1?true:false);
-
-	if(ModelSetup::getTwoPhaseActive())
-	{
-		ModelSetup::setHydroMechanicalCouplingType(ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT);
-	}
+	
+	ModelSetup::setHydroMechanicalCouplingType(Input::getHydroMechanicalCouplingType());
 }
 
 void MPM::loadState()

@@ -45,30 +45,25 @@ void ParticleMixture::setMaterial(Material* material) {
 ParticleMixture::~ParticleMixture() { }
 
 Vector3d ParticleMixture::getDragForceFluid() const {
-    
-    const double g_ref = this->material->getReferenceGravity();
-
-    Vector3d drag;
-    drag.x()= -this->massFluid*g_ref*this->porosityMixture/this->material->getHydraulicConductivity().x()*(this->velocityFluid.x()-Particle::velocity.x());
-    drag.y()= -this->massFluid*g_ref*this->porosityMixture/this->material->getHydraulicConductivity().y()*(this->velocityFluid.y()-Particle::velocity.y());
-    drag.z()= -this->massFluid*g_ref*this->porosityMixture/this->material->getHydraulicConductivity().z()*(this->velocityFluid.z()-Particle::velocity.z());
-
-    return drag;
+    const Vector3d dragCoeff = this->getDragCoefficient();
+    return -dragCoeff.cwiseProduct(this->velocityFluid - Particle::velocity);
 }
 
 void ParticleMixture::updatePorosity() {
 
-    // only saturated particle can be update
-    if (this->getSaturation()<=0.0) { return; }
+    // only saturated particle can be updated
+    if (this->getSaturation() <= 0.0) { return; }
 
-    // compute the Jacobian of the motion: J = V^{n+1}/V^0 = det (F)
+    // compute the Jacobian of the motion: J = V^{n+1}/V^0 = det(F)
     double J = this->deformationGradient.determinant();
     
-    // update porosity
-    if (J!=0){
-
-        this->porosityMixture = 1.0 - ( 1.0 - this->getInitialPorosity() ) / J;
+    // update porosity only for valid positive Jacobians
+    if (J > 0.0) {
+        this->porosityMixture = 1.0 - (1.0 - this->getInitialPorosity()) / J;
     }
+
+    // keep porosity strictly within physical bounds (0, 1)
+    this->porosityMixture = std::clamp(this->porosityMixture, 1.0e-6, 1.0 - 1.0e-6);
 }
 
 void ParticleMixture::updatePressure(double dt) {
@@ -104,4 +99,20 @@ double ParticleMixture::getCurrentVolume() const {
     double solidDensity = Particle::getDensity();
     double currentVolumeMixture = totalMass / (porosity * fluidDensity + (1 - porosity) * solidDensity);
     return currentVolumeMixture;
+}
+
+Vector3d ParticleMixture::getDragCoefficient() const {
+
+    const double g_ref = this->material->getReferenceGravity();
+    const Vector3d k = this->material->getHydraulicConductivity();
+    const double numerator = this->massFluid * g_ref * this->porosityMixture;
+
+    Vector3d dragCoeff = Vector3d::Zero();
+    for (int i = 0; i < 3; ++i) {
+        // Guard against division by zero in strictly undrained limits;
+        // the nodal analytical solver smoothly converges to the undrained mixture velocity.
+        dragCoeff[i] = (k[i] > 1.0e-30) ? (numerator / k[i]) : 1.0e30;
+    }
+
+    return dragCoeff;
 }

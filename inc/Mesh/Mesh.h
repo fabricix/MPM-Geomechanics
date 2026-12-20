@@ -183,7 +183,12 @@ public:
     /// \brief Contact Nodes
     void clearContactNodes() { contactNodes.clear(); };
 
+    /// \brief Synchronizes solid boundary conditions from Boundary planes onto individual grid nodes.
+    void updateNodeBoundaryRegistry();
 
+    /// \brief Synchronizes fluid boundary conditions from Boundary planes onto NodeMixture nodes.
+    void updateNodeFluidBoundaryRegistry();
+    
 private:
     
     int nGhosts; //!< number of ghost cells
@@ -206,6 +211,14 @@ private:
 
     unordered_map<int, Node::ContactNodeData> contactNodes; //!< nodes in contact
     
+    bool isTwoPhase; //!< True if nodes are instantiated as NodeMixture
+
+    /// \brief Maps a plane boundary condition to its affected Cartesian axes on a set of nodes.
+    void applyPlaneRestrictionToNodes(const vector<int>& nodeIds,
+                                      Boundary::BoundaryPlane plane,
+                                      Boundary::BoundaryType restriction,
+                                      bool isFluid = false);
+
     /// \brief Return the cell id in a position coordinates
     /// \param[in] point A vector containing the 
     /// coordinates of a point

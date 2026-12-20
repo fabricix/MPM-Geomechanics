@@ -65,6 +65,11 @@ void SolverExplicit::Solve()
 		if (twoPhaseActive) {
 			Interpolation::nodalMassFluid(mesh, bodies);
 			Interpolation::nodalMomentumFluid(mesh, bodies);
+
+			if (ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT) {
+				Interpolation::nodalDragCoefficientFluid(mesh, *bodies);
+			}
+
 		}
 
 		// Nodal unit normal for contact
@@ -78,13 +83,16 @@ void SolverExplicit::Solve()
 		Update::prescribedVelocityNodes(mesh);
 
 		// Impose momentum boundary condition in fluid phase
-		if (twoPhaseActive) { Update::boundaryConditionsMomentumFluid(mesh);
+		if (twoPhaseActive) { 
+			Update::boundaryConditionsMomentumFluid(mesh);
 		}
 
 		// Nodal internal forces
 		Interpolation::nodalInternalForce(mesh, particles);
 
-		if (twoPhaseActive) { Interpolation::nodalInternalForceFluid(mesh, particles); }
+		if (twoPhaseActive) {
+			Interpolation::nodalInternalForceFluid(mesh, particles);
+		}
 
 		// Nodal external forces
 		Interpolation::nodalExternalForce(mesh, particles);
@@ -93,8 +101,10 @@ void SolverExplicit::Solve()
 			// nodal external force of fluid phase
 			Interpolation::nodalExternalForceFluid(mesh, bodies);
 
-			// nodal drag force of fluid
-			Interpolation::nodalDragForceFluid(mesh, bodies);
+			// explicit drag force is only assembled in FULL_EXPLICIT mode
+    		if (ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::FULL_EXPLICIT) {
+				Interpolation::nodalDragForceFluid(mesh, bodies);
+			}
 		}
 
 		// Total force nodal force
@@ -104,7 +114,9 @@ void SolverExplicit::Solve()
 		Update::boundaryConditionsForce(mesh);
 		Update::prescribedVelocityNodes(mesh, true);
 
-		if (twoPhaseActive) { Update::boundaryConditionsForceFluid(mesh); }
+		if (twoPhaseActive) { 
+			Update::boundaryConditionsForceFluid(mesh);
+		}
 
 		// Integrate nodal momentum
 		Integration::nodalMomentum(mesh, loopCounter == 1 ? dt / 2.0 : dt);
@@ -143,14 +155,21 @@ void SolverExplicit::Solve()
 		{
 			// Reset nodal momentum
 			Update::resetNodalMomentum(mesh);
-			if (twoPhaseActive) { Update::resetNodalMomentumFluid(mesh); }
+			if (twoPhaseActive) { 
+				Update::resetNodalMomentumFluid(mesh);
+			}
 
 			// update contact momentum
-			if (contactActive) { contactManager->nodalMomentumContactUpdate(mesh, dt); }
+			if (contactActive) { 
+				contactManager->nodalMomentumContactUpdate(mesh, dt);
+			}
 
 			// Recalculate nodal momentum with nodal velocities
 			Interpolation::nodalMomentum(mesh, particles);
-			if(twoPhaseActive){Interpolation::nodalMomentumFluid(mesh, bodies);}
+
+			if(twoPhaseActive){ 
+				Interpolation::nodalMomentumFluid(mesh, bodies);
+			}
 
 			// Reapply BCs on nodal momentum
 			Update::boundaryConditionsMomentum(mesh);
@@ -169,7 +188,9 @@ void SolverExplicit::Solve()
 		// Update strain increments
 		Interpolation::particleStrainIncrement(mesh, particles, dt);
 
-		if (twoPhaseActive) { Interpolation::particleStrainIncrementFluid(mesh, bodies, dt); }
+		if (twoPhaseActive) {
+			Interpolation::particleStrainIncrementFluid(mesh, bodies, dt);
+		}
 
 		// Update vorticity increments
 		Interpolation::particleVorticityIncrement(mesh, particles, dt);
@@ -186,6 +207,13 @@ void SolverExplicit::Solve()
 
 			// update particle pressure
 			Update::particlePressure(bodies, dt);
+
+			// smooth by project pore pressure to suppress sub-cell modes
+			const double projFactor = ModelSetup::getPressureProjectionFactor();
+			if (projFactor > 0.0) {
+				Interpolation::nodalPressureFluid(mesh, bodies);
+				Update::particlePressureProjection(mesh, bodies, projFactor);
+			}
 		}
 
 		// Update stress

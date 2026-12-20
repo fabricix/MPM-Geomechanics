@@ -207,6 +207,8 @@ void Mesh::getContributionNodes(const Vector3d& position, vector<int>& contribut
 
 void Mesh::createGrid(bool is_two_phase_simulation) {
 
+    this->isTwoPhase = is_two_phase_simulation;
+
     // set the rows in each direction
     nRows.x() = nCells.x()+2*nGhosts+1;
     nRows.y() = nCells.y()+2*nGhosts+1;
@@ -285,13 +287,17 @@ void Mesh::createGrid(bool is_two_phase_simulation) {
         }
     }
 
-    // update boundaries
-    configureBoundaries();
-
     // set max limits of the mesh
     maxLimit.x()=nCells.x()*cellDim.x()+minLimit.x();
     maxLimit.y()=nCells.y()*cellDim.y()+minLimit.y();
     maxLimit.z()=nCells.z()*cellDim.z()+minLimit.z();
+
+    // Update boundaries and synchronize node registry
+    configureBoundaries();
+    updateNodeBoundaryRegistry();
+    if (this->isTwoPhase) {
+        updateNodeFluidBoundaryRegistry();
+    }
 }
 
 void Mesh::computeNodeVolumes() {
@@ -331,28 +337,27 @@ void Mesh::setBoundaryRestrictionsSeismic() {
     // setup boundaries
 	this->boundary.setRestrictions(Boundary::ABSORBING);
 	this->boundary.setRestrictions(Boundary::BoundaryPlane::Z0, Boundary::BoundaryType::EARTHQUAKE);
+    updateNodeBoundaryRegistry();
 }
 
 void Mesh::setBoundaryRestrictions(vector<Boundary::BoundaryType> restrictions) {
-
-    // verify if there are restrictions to the six planes
-    if (restrictions.size()==6)
-    {
-    	this->boundary.setRestrictions(Boundary::BoundaryPlane::X0, restrictions.at(0));
-    	this->boundary.setRestrictions(Boundary::BoundaryPlane::Y0, restrictions.at(1));
-    	this->boundary.setRestrictions(Boundary::BoundaryPlane::Z0, restrictions.at(2));
-    	this->boundary.setRestrictions(Boundary::BoundaryPlane::Xn, restrictions.at(3));
-    	this->boundary.setRestrictions(Boundary::BoundaryPlane::Yn, restrictions.at(4));
-    	this->boundary.setRestrictions(Boundary::BoundaryPlane::Zn, restrictions.at(5));
+    if (restrictions.size() == 6) {
+        this->boundary.setRestrictions(Boundary::BoundaryPlane::X0, restrictions.at(0));
+        this->boundary.setRestrictions(Boundary::BoundaryPlane::Y0, restrictions.at(1));
+        this->boundary.setRestrictions(Boundary::BoundaryPlane::Z0, restrictions.at(2));
+        this->boundary.setRestrictions(Boundary::BoundaryPlane::Xn, restrictions.at(3));
+        this->boundary.setRestrictions(Boundary::BoundaryPlane::Yn, restrictions.at(4));
+        this->boundary.setRestrictions(Boundary::BoundaryPlane::Zn, restrictions.at(5));
+        updateNodeBoundaryRegistry();
     }
-    else{
+    else {
         Logger::warning("Error setting the boundary conditions");
     }
 }
 
 void Mesh::setRestriction(Boundary::BoundaryPlane plane, Boundary::BoundaryType restriction) {
-    // setup boundaries;
 	this->boundary.setRestrictions(plane, restriction);
+    updateNodeBoundaryRegistry();
 }
 
 void Mesh::setBoundaryRestrictionsFluid(vector<Boundary::BoundaryType> restrictions) {
@@ -366,10 +371,93 @@ void Mesh::setBoundaryRestrictionsFluid(vector<Boundary::BoundaryType> restricti
         this->boundary.setRestrictionsFluid(Boundary::BoundaryPlane::Xn, restrictions.at(3));
         this->boundary.setRestrictionsFluid(Boundary::BoundaryPlane::Yn, restrictions.at(4));
         this->boundary.setRestrictionsFluid(Boundary::BoundaryPlane::Zn, restrictions.at(5));
+        updateNodeFluidBoundaryRegistry();
     }
     else{
         Logger::warning("Error setting the boundary conditions in fluid");
     }
+}
+
+void Mesh::applyPlaneRestrictionToNodes(const vector<int>& nodeIds,
+                                        Boundary::BoundaryPlane plane,
+                                        Boundary::BoundaryType restriction,
+                                        bool isFluid) {
+    if (restriction == Boundary::FREE) return;
+
+    // Determine normal axis to the boundary plane
+    int normalAxis = 0;
+    if (plane == Boundary::BoundaryPlane::Y0 || plane == Boundary::BoundaryPlane::Yn) {
+        normalAxis = 1;
+    }
+    else if (plane == Boundary::BoundaryPlane::Z0 || plane == Boundary::BoundaryPlane::Zn) {
+        normalAxis = 2;
+    }
+
+    for (int nodeId : nodeIds) {
+        Node* node = gridNodes.at(nodeId);
+
+        if (!isFluid) {
+            if (restriction == Boundary::SLIDING) {
+                // Roller condition: constrain only normal direction
+                node->setBoundaryCondition(normalAxis, Boundary::SLIDING);
+            }
+            else if (restriction == Boundary::FIXED) {
+                // Clamped condition: constrain all 3 Cartesian directions
+                node->setBoundaryCondition(0, Boundary::FIXED);
+                node->setBoundaryCondition(1, Boundary::FIXED);
+                node->setBoundaryCondition(2, Boundary::FIXED);
+            }
+            else if (restriction == Boundary::EARTHQUAKE) {
+                // Seismic base: apply across all 3 Cartesian components
+                node->setBoundaryCondition(0, Boundary::EARTHQUAKE);
+                node->setBoundaryCondition(1, Boundary::EARTHQUAKE);
+                node->setBoundaryCondition(2, Boundary::EARTHQUAKE);
+            }
+            else if (restriction == Boundary::ABSORBING) {
+                // Silent/absorbing boundary along the plane normal
+                node->setBoundaryCondition(normalAxis, Boundary::ABSORBING);
+            }
+        }
+        else if (this->isTwoPhase) {
+            NodeMixture* nm = static_cast<NodeMixture*>(node);
+            if (restriction == Boundary::SLIDING || restriction == Boundary::ABSORBING) {
+                nm->setFluidBoundaryCondition(normalAxis, restriction);
+            }
+            else if (restriction == Boundary::FIXED) {
+                nm->setFluidBoundaryCondition(0, Boundary::FIXED);
+                nm->setFluidBoundaryCondition(1, Boundary::FIXED);
+                nm->setFluidBoundaryCondition(2, Boundary::FIXED);
+            }
+        }
+    }
+}
+
+void Mesh::updateNodeBoundaryRegistry() {
+    for (Node* node : gridNodes) {
+        node->resetBoundaryConditions();
+    }
+
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneX0(), Boundary::BoundaryPlane::X0, boundary.getRestriction(Boundary::BoundaryPlane::X0), false);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneY0(), Boundary::BoundaryPlane::Y0, boundary.getRestriction(Boundary::BoundaryPlane::Y0), false);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneZ0(), Boundary::BoundaryPlane::Z0, boundary.getRestriction(Boundary::BoundaryPlane::Z0), false);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneXn(), Boundary::BoundaryPlane::Xn, boundary.getRestriction(Boundary::BoundaryPlane::Xn), false);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneYn(), Boundary::BoundaryPlane::Yn, boundary.getRestriction(Boundary::BoundaryPlane::Yn), false);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneZn(), Boundary::BoundaryPlane::Zn, boundary.getRestriction(Boundary::BoundaryPlane::Zn), false);
+}
+
+void Mesh::updateNodeFluidBoundaryRegistry() {
+    if (!this->isTwoPhase) return;
+
+    for (Node* node : gridNodes) {
+        static_cast<NodeMixture*>(node)->resetFluidBoundaryConditions();
+    }
+
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneX0(), Boundary::BoundaryPlane::X0, boundary.getRestrictionFluid(Boundary::BoundaryPlane::X0), true);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneY0(), Boundary::BoundaryPlane::Y0, boundary.getRestrictionFluid(Boundary::BoundaryPlane::Y0), true);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneZ0(), Boundary::BoundaryPlane::Z0, boundary.getRestrictionFluid(Boundary::BoundaryPlane::Z0), true);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneXn(), Boundary::BoundaryPlane::Xn, boundary.getRestrictionFluid(Boundary::BoundaryPlane::Xn), true);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneYn(), Boundary::BoundaryPlane::Yn, boundary.getRestrictionFluid(Boundary::BoundaryPlane::Yn), true);
+    applyPlaneRestrictionToNodes(boundary.getNodesPlaneZn(), Boundary::BoundaryPlane::Zn, boundary.getRestrictionFluid(Boundary::BoundaryPlane::Zn), true);
 }
 
 //
@@ -380,7 +468,7 @@ void Mesh::configureBoundaries(){
     
     // model's limits
     Vector3d minLimitsGhosts = minLimit;
-    Vector3d maxLimitsGhosts = Vector3d(nCells.x()*cellDim.x(),nCells.y()*cellDim.y(),nCells.z()*cellDim.z());
+    Vector3d maxLimitsGhosts = minLimit + Vector3d(nCells.x()*cellDim.x(), nCells.y()*cellDim.y(), nCells.z()*cellDim.z());
 
     // node vectors
     vector<int> nodesPlaneX0, nodesPlaneY0, nodesPlaneZ0;

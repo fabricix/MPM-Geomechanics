@@ -9,7 +9,9 @@ This section describes the following topics:
 * @ref sec_central_diff_time_integration
 * @ref sec_numerical_damping
 * @ref sec_material_contact
-  
+* @ref sec_hydro_mechanical_coupling
+* @ref sec_prescribed_velocity_condition
+
 ---
   
 # Introduction to the material point method {#sec_introduction}
@@ -130,11 +132,13 @@ From the equation of motion \f$\ddot{u}^n = f^n / m\f$, the velocity and displac
 ## Stability requirement and CFL condition
 Because the central difference scheme is conditionally stable, the time step \f$\Delta t\f$ must satisfy the Courant–Friedrichs–Lewy (CFL) condition so that a mechanical wave does not travel across more than one grid cell in a single step:
 
-\f[ \Delta t_{cr} = \frac{l^e}{\max_p \left( c_p + |v_p| \right)}\f]
+\f[ \Delta t_{cr} = \frac{l_{\min}^e}{\max_p \left( c_p + |v_p| \right)}\f]
 
-where \f$l^e\f$ is the grid cell dimension, \f$|v_p|\f$ is the particle velocity magnitude, and \f$c_p\f$ is the elastic compression (P-wave) speed:
+where \f$l_{\min}^e = \min(\Delta x, \Delta y, \Delta z)\f$ is the minimum grid cell dimension, \f$|v_p|\f$ is the particle velocity magnitude, and \f$c_p\f$ is the elastic compression (P-wave) speed:
 
 \f[ c = \sqrt{\frac{E(1-\nu)}{(1+\nu)(1-2\nu)\rho}}\f]
+
+For saturated two-phase analyses, the critical time step additionally incorporates the undrained mixture acoustic wave speed and, in fully explicit mode, the diffusive Darcy drag limit (see @ref sec_hydro_mechanical_coupling).
 
 ## MPM computational cycle {#mpm_explicit_algorithm}
 Within each time step \f$\Delta t\f$, the explicit algorithm executes the following sequence (Update Stress Last - USL):
@@ -146,6 +150,150 @@ Within each time step \f$\Delta t\f$, the explicit algorithm executes the follow
 5. Grid-to-Particle (G2P): Interpolate nodal accelerations and velocities back to update particle velocities \f$v_{ip}^{n+1}\f$ and positions \f$x_{ip}^{n+1}\f$.
 6. Constitutive Update: Compute strain increments \f$\Delta \varepsilon_{ijp}\f$ at particles and update stresses \f$\sigma_{ijp}^{n+1}\f$ and state variables via the constitutive model.
 
+---
+
+## Coupled hydro-mechanical formulation {#sec_hydro_mechanical_coupling}
+
+To model saturated porous media under dynamic and consolidation regimes, MPM-Geomechanics implements a two-phase velocity–velocity (\f$v\text{-}w\f$) formulation in which both the solid skeleton (\f$S\f$) and the pore fluid (\f$F\f$) are represented by a single set of mixture material points carrying separate phase velocities, masses, and stresses.
+
+### Governing balance equations
+
+At each mixture material point \f$p\f$ with porosity \f$n_p\f$, the partial mass densities of the solid and fluid phases are defined as:
+
+\f[
+\bar{\rho}_p^S = (1 - n_p)\rho_p^S, \quad \bar{\rho}_p^F = n_p \rho_p^F
+\f]
+
+where \f$\rho_p^S\f$ and \f$\rho_p^F\f$ denote the intrinsic densities of the solid grains and pore fluid, respectively. Neglecting convective acceleration terms, the discrete nodal momentum balance equations at grid node \f$I\f$ for the solid and fluid phases read:
+
+\f[
+\dot{p}_{iI}^S = f_{iI}^{S,\text{int}} + f_{iI}^{S,\text{ext}} + f_{iI}^{\text{drag}}
+\f]
+
+\f[
+\dot{p}_{iI}^F = f_{iI}^{F,\text{int}} + f_{iI}^{F,\text{ext}} - f_{iI}^{\text{drag}}
+\f]
+
+where \f$p_{iI}^\alpha = m_I^\alpha v_{iI}^\alpha\f$ (\f$\alpha \in \{S, F\}\f$) is the nodal momentum, \f$f_{iI}^{\alpha,\text{int}}\f$ and \f$f_{iI}^{\alpha,\text{ext}}\f$ are the internal and external nodal forces (incorporating effective stress \f$\sigma'_{ijp}\f$ and pore pressure \f$p_p^F\f$), and \f$f_{iI}^{\text{drag}}\f$ is the interphase Darcy drag force.
+
+### Interphase Darcy drag force
+
+Assuming laminar seepage governed by Darcy's law, the viscous drag force exerted by the fluid on the solid skeleton at particle \f$p\f$ is proportional to the relative velocity between phases:
+
+\f[
+f_{ip}^{\text{drag}} = c_{ip} \left( v_{ip}^F - v_{ip}^S \right)
+\f]
+
+with the per-direction Darcy drag conductance coefficient \f$c_{ip}\f$ given by:
+
+\f[
+c_{ip} = \frac{m_p^F \, g_{\text{ref}} \, n_p}{k_{ip}^F}
+\f]
+
+where \f$m_p^F = \bar{\rho}_p^F V_p\f$ is the fluid mass associated with particle \f$p\f$, \f$g_{\text{ref}}\f$ is the reference gravitational acceleration, and \f$k_{ip}^F\f$ is the hydraulic conductivity along Cartesian direction \f$i \in \{x, y, z\}\f$.
+
+### Local semi-implicit time integration
+
+In a fully explicit scheme (`full_explicit`), evaluating \f$f_{iI}^{\text{drag}}\f$ at time \f$t^n\f$ imposes a severe diffusive stability restriction on the critical time step (\f$\Delta t \propto k^F\f$), making low-permeability or nearly undrained simulations computationally prohibitive.
+
+To remove this time-step bottleneck while keeping the mechanical and acoustic wave integration explicit, MPM-Geomechanics provides a local Implicit–Explicit (IMEX) operator-splitting scheme (`semi_implicit`):
+
+1. **P2G Drag conductance mapping:**
+   During the Particle-to-Grid phase, active particle drag conductances are projected onto grid nodes using the shape functions \f$S_{Ip}\f$:
+   \f[
+   C_{iI} = \sum_p S_{Ip} \, c_{ip}
+   \f]
+
+2. **Explicit trial momentum step (predictor):**
+   Nodal momenta are first advanced over \f$\Delta t\f$ using only non-stiff internal and external forces, excluding Darcy drag:
+   \f[
+   \hat{p}_{iI}^S = p_{iI}^{S,n-1/2} + \Delta t \, f_{iI}^{S,\text{trial}}, \quad
+   \hat{p}_{iI}^F = p_{iI}^{F,n-1/2} + \Delta t \, f_{iI}^{F,\text{trial}}
+   \f]
+   where \f$f_{iI}^{\alpha,\text{trial}} = f_{iI}^{\alpha,\text{int}} + f_{iI}^{\alpha,\text{ext}}\f$, yielding trial nodal velocities \f$\hat{v}_{iI}^S = \hat{p}_{iI}^S / m_I^S\f$ and \f$\hat{v}_{iI}^F = \hat{p}_{iI}^F / m_I^F\f$.
+
+3. **Local analytical implicit coupling (corrector):**
+   At each active mixture node \f$I\f$ and Cartesian direction \f$i\f$, the implicit momentum exchange with dimensionless impulse weight \f$D_{iI} = \Delta t \, C_{iI}\f$ satisfies:
+   \f[
+   p_{iI}^{S,n+1/2} = \hat{p}_{iI}^S + \Delta I_{iI}, \quad
+   p_{iI}^{F,n+1/2} = \hat{p}_{iI}^F - \Delta I_{iI}, \quad
+   \Delta I_{iI} = D_{iI} \left( v_{iI}^{F,n+1/2} - v_{iI}^{S,n+1/2} \right)
+   \f]
+   Solving this local \f$2 \times 2\f$ linear system in closed form yields the exact conservative interphase impulse according to nodal boundary conditions:
+   * *Free solid and fluid DOFs:*
+     \f[
+     \Delta I_{iI} = \frac{D_{iI} \, m_I^S \, m_I^F}{m_I^S m_I^F + D_{iI} \left( m_I^S + m_I^F \right)} \left( \hat{v}_{iI}^F - \hat{v}_{iI}^S \right)
+     \f]
+   * *Fixed solid DOF (\f$m_I^S \to \infty\f$):* \f$p_{iI}^{S,n+1/2} = 0\f$ and \f$p_{iI}^{F,n+1/2} = \hat{p}_{iI}^F \, \dfrac{m_I^F}{m_I^F + D_{iI}}\f$.
+   * *Fixed fluid DOF (\f$m_I^F \to \infty\f$):* \f$p_{iI}^{S,n+1/2} = \hat{p}_{iI}^S \, \dfrac{m_I^S}{m_I^S + D_{iI}}\f$ and \f$p_{iI}^{F,n+1/2} = 0\f$.
+   * *Prescribed seismic base (`Boundary::EARTHQUAKE`):* The solid nodal velocity is prescribed by the seismic velocity \f$v_{iI}^{S,n+1/2} = v_i^{\text{seismic}}\f$, while the free pore fluid is implicitly dragged toward the moving base via:
+     \f[
+     p_{iI}^{F,n+1/2} = \frac{m_I^F \hat{p}_{iI}^F + D_{iI} m_I^F v_i^{\text{seismic}}}{m_I^F + D_{iI}}
+     \f]
+
+4. **Effective force propagation for FLIP / MUSL kinematics:**
+   To ensure that particle velocity updates in FLIP and momentum remapping in MUSL incorporate the implicit Darcy drag acceleration, the effective nodal drag force is added back to the total nodal force vectors on unconstrained degrees of freedom:
+   \f[
+   f_{iI}^{S,\text{tot}} = f_{iI}^{S,\text{trial}} + \frac{p_{iI}^{S,n+1/2} - \hat{p}_{iI}^S}{\Delta t}, \quad
+   f_{iI}^{F,\text{tot}} = f_{iI}^{F,\text{trial}} + \frac{p_{iI}^{F,n+1/2} - \hat{p}_{iI}^F}{\Delta t}
+   \f]
+   Particle velocities are then updated consistently via:
+   \f[
+   v_{ip}^{\alpha,n+1/2} = v_{ip}^{\alpha,n-1/2} + \Delta t \sum_I S_{Ip} \frac{f_{iI}^{\alpha,\text{tot}}}{m_I^\alpha}
+   \f]
+
+This formulation is unconditionally stable with respect to hydraulic conductivity \f$k_{ip}^F\f$, preserves total nodal momentum (\f$p_{iI}^{S,n+1/2} + p_{iI}^{F,n+1/2} = \hat{p}_{iI}^S + \hat{p}_{iI}^F\f$), and smoothly recovers the undrained mixture limit (\f$v_{iI}^{S,n+1/2} = v_{iI}^{F,n+1/2}\f$) as \f$k_{ip}^F \to 0\f$.
+
+### Critical time-step requirement in two-phase media
+
+When two-phase hydro-mechanical coupling is active, the critical time step \f$\Delta t_{cr}\f$ is governed by both acoustic wave propagation in the saturated mixture and, in fully explicit integration, the viscous interphase drag stiffness:
+
+1. **Acoustic CFL limit (\f$\Delta t_{\text{CFL}}\f$):**
+   In a saturated porous medium with drained constrained modulus \f$M_s = \rho^S c_s^2 = K_s + \frac{4}{3}G\f$, fluid bulk modulus \f$K^F\f$, and mixture density \f$\rho_{\text{mix}} = (1 - n)\rho^S + n\rho^F\f$, pressure waves propagate at the undrained mixture P-wave speed \f$c_u\f$ and the pure pore-fluid acoustic speed \f$c_f\f$:
+   \f[
+   c_u = \sqrt{\frac{M_s + K^F / n}{\rho_{\text{mix}}}}, \quad
+   c_f = \sqrt{\frac{K^F}{\rho^F}}
+   \f]
+   The acoustic CFL time-step limit is therefore:
+   \f[
+   \Delta t_{\text{CFL}} = \frac{l_{\min}^e}{\max \left( c_s, \, c_u, \, c_f \right)}
+   \f]
+   where \f$l_{\min}^e = \min(\Delta x, \Delta y, \Delta z)\f$ is the minimum cell dimension.
+
+2. **Diffusive Darcy drag limit (\f$\Delta t_{\text{drag}}\f$):**
+   In `full_explicit` mode, the explicit drag operator has a stiff relative-velocity eigenvalue \f$\lambda_{\text{drag}} = c_p \left( \frac{1}{m_p^S} + \frac{1}{m_p^F} \right)\f$, requiring \f$\Delta t \, \lambda_{\text{drag}} \le 2\f$:
+   \f[
+   \Delta t_{\text{drag}} = \frac{2 \, k_{\min}^F}{n \, g_{\text{ref}} \left( 1 + \dfrac{n \, \rho^F}{(1 - n)\rho^S} \right)}
+   \f]
+   where \f$k_{\min}^F = \min(k_x^F, k_y^F, k_z^F)\f$.
+
+3. **Combined stability criterion:**
+   \f[
+   \Delta t_{cr} =
+   \begin{cases}
+   \min \left( \Delta t_{\text{CFL}}, \, \Delta t_{\text{drag}} \right), & \text{in } \texttt{full\_explicit} \text{ mode}, \\
+   \Delta t_{\text{CFL}}, & \text{in } \texttt{semi\_implicit} \text{ mode}.
+   \end{cases}
+   \f]
+   When `"time_step": 0` is specified in the input file, **MPM-Geomechanics** automatically assigns \f$\Delta t = \alpha_{\text{CFL}} \, \Delta t_{cr}\f$ using the configured critical time-step multiplier \f$\alpha_{\text{CFL}}\f$.
+
+### Pore-pressure projection smoothing
+
+Equal-order low-order interpolations for solid displacement and pore-fluid pressure in weakly compressible two-phase MPM can exhibit sub-cell spatial pressure oscillations (*checkerboard* modes) near the undrained or incompressible limit. To suppress spurious sub-cell pressure modes without solving a global Poisson equation, **MPM-Geomechanics** provides an optional mass-weighted nodal pore-pressure projection controlled by the blending factor \f$\theta \in [0, 1]\f$ (`pressure_projection_factor`):
+
+1. **P2G Fluid mass-weighted pressure mapping:**
+   After updating constitutive particle pore pressures \f$p_p^{F,n+1}\f$, nodal pore pressures \f$p_I^{F,n+1}\f$ are computed at grid nodes with positive fluid mass (\f$m_I^F > 0\f$):
+   \f[
+   p_I^{F,n+1} = \frac{\sum_p S_{Ip} \, m_p^F \, p_p^{F,n+1}}{m_I^F}
+   \f]
+
+2. **G2P Filtered pore-pressure update:**
+   Each active fluid-bearing particle updates its pore pressure as a convex combination of its constitutive pressure and the smoothed nodal field:
+   \f[
+   p_p^{F,n+1} \leftarrow (1 - \theta) \, p_p^{F,n+1} + \theta \sum_I S_{Ip} \, p_I^{F,n+1}
+   \f]
+   Setting \f$\theta = 0\f$ disables pressure projection (recommended when physical numerical diffusion must be strictly avoided), whereas \f$\theta \in (0, 1]\f$ filters sub-cell acoustic checkerboard modes in nearly incompressible undrained problems.
+   
 ---
 
 # Numerical damping {#sec_numerical_damping}
@@ -281,5 +429,3 @@ The particle correction forces are distributed to the grid nodes using the GIMP 
 \f]
 
 The reaction contributions are reset at the start of each time step. Imposing prescribed nodal momenta, including after MUSL remapping, adds no separate contribution to the reaction. Forces already canceled by other boundary conditions are excluded.
-
----
