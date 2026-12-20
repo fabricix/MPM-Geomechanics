@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent
 BASE_JSON = BASE_DIR / "consolidation_semi_implicit.json"
 OUT_DIR = BASE_DIR
 
-K_VALUES = [5e-3, 5e-4, 1e-4, 1e-5, 1e-6, 1e-7]
+K_VALUES = [5e-3, 5e-4, 1e-4, 1e-5, 1e-6, 1e-7,1e-9]
 FORMULATIONS = ["semi_implicit", "full_explicit"]
 CFL_MULTIPLIER = 0.20
 

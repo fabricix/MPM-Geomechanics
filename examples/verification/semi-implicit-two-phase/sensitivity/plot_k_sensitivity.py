@@ -22,7 +22,7 @@ except ImportError as exc:
 STUDY_DIR = Path(__file__).resolve().parent
 FIG_DIR = STUDY_DIR / "figures"
 
-K_VALUES = [5e-3, 5e-4, 1e-4, 1e-5, 1e-6, 1e-7]
+K_VALUES = [5e-3, 5e-4, 1e-4, 1e-5, 1e-6, 1e-7, 1e-9]
 FORMULATIONS = ["semi_implicit", "full_explicit"]
 TARGET_SIM_TIME = 3.5  # Reference full simulation duration (s)
 
