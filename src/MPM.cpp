@@ -24,6 +24,8 @@ using json = nlohmann::json;
 
 #include <chrono>
 #include <cmath>
+#include <cctype>
+#include <cerrno>
 #include <algorithm>
 #include <limits>
 #include <sstream>
@@ -44,20 +46,76 @@ MPM::MPM() {
 
 MPM::~MPM() { }
 
+namespace {
+	bool parseCliThreadCount(const std::string& raw, unsigned& out) {
+		if (raw.empty() || !std::isdigit(static_cast<unsigned char>(raw[0]))) {
+			return false;
+		}
+		errno = 0;
+		char* end = nullptr;
+		const unsigned long val = std::strtoul(raw.c_str(), &end, 10);
+		if (errno == ERANGE || end == nullptr || *end != '\0' || val == 0 ||
+		    val > static_cast<unsigned long>(std::numeric_limits<unsigned>::max())) {
+			return false;
+		}
+		out = static_cast<unsigned>(val);
+		return true;
+	}
+}
+
 void MPM::readInputFile(int argc, char **argv) {
-	
-	try{
-		if (argc!=2){
 
-			Logger::warning("Bad argument list");
-		}
-		else{
+	const std::string usage = "Usage: MPM-Geomechanics <input.json> [--threads <N> | -t <N>]";
 
-			Input::readInputFile(string(argv[1]));
+	try {
+		Input::setNumThreadsOverride(0);
+		std::string inputPath;
+
+		for (int i = 1; i < argc; ++i) {
+			const std::string arg(argv[i]);
+
+			if (arg == "-h" || arg == "--help") {
+				std::cout << usage << "\n"
+				          << "Thread precedence: CLI (--threads/-t) > OMP_NUM_THREADS > JSON 'n_threads' > SLURM_CPUS_PER_TASK > OpenMP default.\n";
+				exit(EXIT_SUCCESS);
+			}
+			else if (arg == "--threads" || arg == "-t") {
+				if (i + 1 >= argc) {
+					Logger::error("Missing value for '" + arg + "'. " + usage);
+				}
+				unsigned threads = 0;
+				if (!parseCliThreadCount(argv[++i], threads)) {
+					Logger::error("Invalid thread count '" + std::string(argv[i]) + "'. Expected a positive integer.");
+				}
+				Input::setNumThreadsOverride(threads);
+			}
+			else if (arg.rfind("--threads=", 0) == 0) {
+				const std::string value = arg.substr(std::string("--threads=").size());
+				unsigned threads = 0;
+				if (!parseCliThreadCount(value, threads)) {
+					Logger::error("Invalid thread count '" + value + "'. Expected a positive integer.");
+				}
+				Input::setNumThreadsOverride(threads);
+			}
+			else if (!arg.empty() && arg[0] == '-') {
+				Logger::error("Unknown option '" + arg + "'. " + usage);
+			}
+			else {
+				if (!inputPath.empty()) {
+					Logger::error("Multiple input files specified ('" + inputPath + "' and '" + arg + "'). " + usage);
+				}
+				inputPath = arg;
+			}
 		}
+
+		if (inputPath.empty()) {
+			Logger::error("Missing input file. " + usage);
+		}
+
+		Input::readInputFile(inputPath);
 	}
 	catch(...)
-	{	
+	{
 		Logger::error("Bad input file reading.");
 	}
 }
@@ -443,7 +501,9 @@ void MPM::setupResults() {
 void MPM::setThreads() {
 
 	// configures the number of threads
-	ModelSetup::setNumThreads(Input::getNumThreads());
+	const unsigned nThreads = Input::getNumThreads();
+	ModelSetup::setNumThreads(nThreads);
+	std::cout << "    OpenMP : Thread source: " << Input::getNumThreadsSource() << std::endl;
 }
 
 void MPM::setNumberPhasesInSimulation() {

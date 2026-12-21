@@ -21,7 +21,13 @@
 
 #include <limits>
 #include <cmath>
+#include <cctype>
+#include <cstdlib>
+#include <cerrno>
 #include <stdexcept>
+#ifdef _OPENMP
+#include <omp.h>
+#endif
 using std::numeric_limits;
 
 #include <fstream>
@@ -43,6 +49,40 @@ namespace Input {
 
 	json inputFile; //!< data structure containing all the model information
 	string inputFileName; //!< file name to be read
+	unsigned cliNumThreadsOverride = 0; //!< optional CLI override (--threads / -t)
+	string numThreadsSource = "default"; //!< source of resolved thread count
+
+	namespace {
+		const char* skipLeadingWhitespace(const char* s) {
+			while (s != nullptr && std::isspace(static_cast<unsigned char>(*s))) {
+				++s;
+			}
+			return s;
+		}
+
+		bool parsePositiveThreadCount(const char* raw, unsigned& out, bool allowCommaList) {
+			const char* p = skipLeadingWhitespace(raw);
+			if (p == nullptr || *p == '\0' || !std::isdigit(static_cast<unsigned char>(*p))) {
+				return false;
+			}
+
+			errno = 0;
+			char* end = nullptr;
+			const unsigned long val = std::strtoul(p, &end, 10);
+			if (errno == ERANGE || end == p || val == 0 ||
+			    val > static_cast<unsigned long>(std::numeric_limits<unsigned>::max())) {
+				return false;
+			}
+
+			end = const_cast<char*>(skipLeadingWhitespace(end));
+			if (*end != '\0' && !(allowCommaList && *end == ',')) {
+				return false;
+			}
+
+			out = static_cast<unsigned>(val);
+			return true;
+		}
+	}
 
 	using json = nlohmann::json;
 
@@ -1535,22 +1575,87 @@ vector<Boundary::BoundaryType> Input::getMeshBoundaryConditionsFluid() {
 	}
 }
 
+void Input::setNumThreadsOverride(unsigned nThreads) {
+	cliNumThreadsOverride = nThreads;
+}
+
+unsigned Input::getNumThreadsOverride() {
+	return cliNumThreadsOverride;
+}
+
+std::string Input::getNumThreadsSource() {
+	return numThreadsSource;
+}
+
 unsigned Input::getNumThreads() {
 
 	try
 	{
-		if(inputFile["n_threads"].is_null() || !inputFile["n_threads"].is_number()) {
-			
-			#ifdef _OPENMP
-			return omp_get_num_procs();
-			#endif
+		// 1. Explicit command-line override (--threads N / -t N)
+		if (cliNumThreadsOverride > 0) {
+			numThreadsSource = "CLI";
+			return cliNumThreadsOverride;
+		}
 
-			return 	1;
+		// 2. Standard OpenMP terminal environment variable (OMP_NUM_THREADS)
+		if (const char* ompEnv = std::getenv("OMP_NUM_THREADS")) {
+			const char* trimmed = skipLeadingWhitespace(ompEnv);
+			if (*trimmed != '\0') {
+				unsigned envThreads = 0;
+				if (parsePositiveThreadCount(trimmed, envThreads, /*allowCommaList=*/true)) {
+					numThreadsSource = "OMP_NUM_THREADS";
+					return envThreads;
+				}
+				Logger::warning("Invalid OMP_NUM_THREADS value '" + std::string(ompEnv) + "'; ignoring.");
+			}
 		}
-		else
-		{
-			return inputFile["n_threads"];
+
+		// 3. Legacy input JSON "n_threads" field
+		if (inputFile.is_object() && inputFile.contains("n_threads") && !inputFile["n_threads"].is_null()) {
+			const json& nt = inputFile["n_threads"];
+			if (nt.is_number_integer()) {
+				const long long val = nt.get<long long>();
+				if (val > 0 && val <= static_cast<long long>(std::numeric_limits<unsigned>::max())) {
+					numThreadsSource = "input JSON";
+					return static_cast<unsigned>(val);
+				}
+				if (val < 0) {
+					Logger::warning("Invalid negative 'n_threads' in input file (" + std::to_string(val) + "); using default.");
+				}
+			}
+			else if (nt.is_number()) {
+				const double val = nt.get<double>();
+				if (val > 0.0 && std::floor(val) == val &&
+				    val <= static_cast<double>(std::numeric_limits<unsigned>::max())) {
+					numThreadsSource = "input JSON";
+					return static_cast<unsigned>(val);
+				}
+				Logger::warning("Invalid 'n_threads' in input file; expected a positive integer.");
+			}
 		}
+
+		// 4. Slurm allocation fallback (e.g. Santos Dumont #SBATCH --cpus-per-task)
+		if (const char* slurmEnv = std::getenv("SLURM_CPUS_PER_TASK")) {
+			const char* trimmed = skipLeadingWhitespace(slurmEnv);
+			if (*trimmed != '\0') {
+				unsigned slurmThreads = 0;
+				if (parsePositiveThreadCount(trimmed, slurmThreads, /*allowCommaList=*/false)) {
+					numThreadsSource = "SLURM_CPUS_PER_TASK";
+					return slurmThreads;
+				}
+				Logger::warning("Invalid SLURM_CPUS_PER_TASK value '" + std::string(slurmEnv) + "'; ignoring.");
+			}
+		}
+
+		// 5. OpenMP runtime default
+		#ifdef _OPENMP
+		const int maxThreads = omp_get_max_threads();
+		numThreadsSource = "OpenMP default";
+		return (maxThreads > 0) ? static_cast<unsigned>(maxThreads) : 1u;
+		#else
+		numThreadsSource = "single-threaded";
+		return 1u;
+		#endif
 	}
 	catch(...)
 	{

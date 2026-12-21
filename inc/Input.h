@@ -146,9 +146,26 @@ namespace Input {
 	/// the restrictions of each plane: X0, Y0, Z0, Xn, Yn, and Zn.
 	vector<Boundary::BoundaryType> getMeshBoundaryConditionsFluid();
 
-	/// \brief Return number of threads defined in the input file
-	/// \return n_threads Number of threads
+	/// \brief Return number of threads using the following precedence:
+	///        1) CLI override (--threads N / -t N)
+	///        2) OMP_NUM_THREADS environment variable
+	///        3) Input JSON "n_threads" field (legacy)
+	///        4) SLURM_CPUS_PER_TASK environment variable
+	///        5) OpenMP runtime default (omp_get_max_threads()), or 1 without OpenMP
+	/// \return Number of threads
 	unsigned getNumThreads();
+
+	/// \brief Set command-line override for the number of threads (0 clears override)
+	/// \param[in] nThreads Number of threads requested from the terminal
+	void setNumThreadsOverride(unsigned nThreads);
+
+	/// \brief Return command-line thread override (0 if unset)
+	/// \return Command-line thread count override
+	unsigned getNumThreadsOverride();
+
+	/// \brief Return a human-readable label for the source of the resolved thread count
+	/// \return Source label (e.g. "CLI", "OMP_NUM_THREADS", "input JSON")
+	std::string getNumThreadsSource();
 
 	/// \brief Return the number of phases in the simulation
 	/// \return n_phases Number of phases in the simulation
