@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include <cmath>
 
@@ -8,7 +8,7 @@ using namespace Eigen;
 
 #include <Materials/Material.h>
 #include <Materials/MohrCoulomb.h>
-#include "Warning.h"
+#include "Logger.h"
 
 #ifndef PI
 #define PI 3.141592653589793

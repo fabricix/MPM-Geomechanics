@@ -33,10 +33,10 @@ If you use MPM-Geomechanics in your research or engineering projects, please cit
 @software{Fernandez_MPM-Geomechanics_2026,
   author       = {Fernández, Fabricio and Peres, Matheus and Molina Villablanca, Ignacio},
   title        = {{MPM-Geomechanics}},
-  note         = {Open-source 3D Material Point Method Simulator for Geomechanics},
-  version      = {1.4.1},
+  version      = {1.4.0},
   year         = {2026},
   month        = dec,
-  url          = {https://github.com/fabricix/MPM-Geomechanics}
+  url          = {https://github.com/fabricix/MPM-Geomechanics},
+  doi          = {10.5281/zenodo.19613007}
 }
 ```

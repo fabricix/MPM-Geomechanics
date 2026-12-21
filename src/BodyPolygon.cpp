@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "Body/BodyPolygon.h"
 #include "Geometry.h"
 #include "Model.h"
 #include "Particle/ParticleMixture.h"
-#include "Warning.h"
+#include "Logger.h"
 
 #include <math.h>
 
@@ -18,24 +18,24 @@ void BodyPolygon::create(Mesh& mesh, Material* material) {
 
 	if (mesh.isRefined()) {
 		if (distretizationLength > 0.0) {
-			Warning::printMessage("discretization_length is not supported for polygon bodies with mesh refinement");
+			Logger::warning("discretization_length is not supported for polygon bodies with mesh refinement");
 			throw 0;
 		}
 		const int axis = extrudeDirection == "x" ? 0 : (extrudeDirection == "y" ? 1 : (extrudeDirection == "z" ? 2 : -1));
 		if (axis < 0 || polygonPoints.size() < 3 || !std::isfinite(extrudeDisplacement) || extrudeDisplacement <= 0.0) {
-			Warning::printMessage("Invalid polygon body extrusion for refined mesh");
+			Logger::warning("Invalid polygon body extrusion for refined mesh");
 			throw 0;
 		}
 		double start = polygonPoints.front()[axis];
 		for (const Vector3d& point : polygonPoints) {
 			if (!point.allFinite() || point[axis] != start) {
-				Warning::printMessage("Polygon points must be finite and lie in the extrusion plane");
+				Logger::warning("Polygon points must be finite and lie in the extrusion plane");
 				throw 0;
 			}
 		}
 		const double end = start + extrudeDisplacement;
 		if (!std::isfinite(end)) {
-			Warning::printMessage("Invalid polygon body extrusion limit");
+			Logger::warning("Invalid polygon body extrusion limit");
 			throw 0;
 		}
 		const bool twoPhase = ModelSetup::getTwoPhaseActive();

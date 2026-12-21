@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include<string>
 using std::string;
@@ -10,7 +10,7 @@ using std::to_string;
 #include "Shape/ShapeLinearMultiLevel.h"
 #include "Shape/ShapeGimpMultiLevel.h"
 #include <map>
-#include "Warning.h"
+#include "Logger.h"
 
 int Particle::totalParticles=0;
 
@@ -96,12 +96,12 @@ void Particle::updateContributionNodes(Mesh* mesh)
 		}
 		ShapeLinearMultiLevel* multilevel = dynamic_cast<ShapeLinearMultiLevel*>(shape);
 		if (!multilevel) {
-			Warning::printMessage("Refined mesh interpolation currently requires the multilevel linear shape");
+			Logger::warning("Refined mesh interpolation currently requires the multilevel linear shape");
 			throw 0;
 		}
 		Cell* cell = mesh->getContainingCell(position);
 		if (!cell) {
-			Warning::printMessage("Cannot locate particle in the refined mesh");
+			Logger::warning("Cannot locate particle in the refined mesh");
 			throw 0;
 		}
 		const auto nodes = cell->getContributionNodes();
@@ -114,7 +114,7 @@ void Particle::updateContributionNodes(Mesh* mesh)
 			Node* node = entry.second;
 			const int id = node->getId();
 			if (id < 0 || static_cast<size_t>(id) >= gridNodes.size() || gridNodes[id] != node) {
-				Warning::printMessage("Invalid node index in refined mesh");
+				Logger::warning("Invalid node index in refined mesh");
 				throw 0;
 			}
 			multilevel->setCellAndNode(*cell, entry.first);

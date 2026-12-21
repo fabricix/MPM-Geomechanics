@@ -5,6 +5,8 @@ abstract: "Open-source 3D Material Point Method Simulator for Geomechanics"
 version: 1.4.1
 date-released: 2026-12-04
 url: "https://github.com/fabricix/MPM-Geomechanics"
+doi: 10.5281/zenodo.19613007
+license: MIT
 authors:
   - family-names: "Fernández"
     given-names: "Fabricio"

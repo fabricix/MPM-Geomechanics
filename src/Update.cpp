@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "Update.h"
 #include "Loads.h"
-#include "Warning.h"
+#include "Logger.h"
 #include "Interpolation.h"
 #include "Seismic.h"
 #include <array>
@@ -13,6 +13,7 @@
 #include <exception>
 #include <sstream>
 #include <stdexcept>
+#include "Mesh/NodeMixture.h"
 
 void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
 	
@@ -29,7 +30,7 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
             auto& condition = conditions[conditionIndex];
             for (auto* p : condition.particles) {
                 if (!p->getActive()) {
-                    Warning::printMessage("Prescribed velocity particle is inactive; inactive particles skipped");
+                    Logger::warning("Prescribed velocity particle is inactive; inactive particles skipped");
                     continue;
                 }
                 for (const auto& contribution : *p->getContributionNodes()) {
@@ -42,7 +43,7 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
                     for (int axis = 0; axis < 3; ++axis) {
                         if (!condition.constrained[axis]) continue;
                         if (!std::isnan(v[axis]) && v[axis] != condition.velocity[axis]) {
-                            Warning::printMessage("Conflicting prescribed velocities on a shared grid field");
+                            Logger::warning("Conflicting prescribed velocities on a shared grid field");
                             throw(0);
                         }
                         // Attribute a shared component to the first condition, without duplicating its reaction.
@@ -69,7 +70,7 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
                 auto& data = it->second;
                 const bool master = entry.first.second == data.bodyMasterId;
                 if (!master && entry.first.second != data.bodySlaveId) {
-                    Warning::printMessage("Prescribed velocity body is absent from contact field");
+                    Logger::warning("Prescribed velocity body is absent from contact field");
                     throw(0);
                 }
                 Vector3d& value = constrainForce ? (master ? data.totalForceMaster : data.totalForceSlave)
@@ -87,7 +88,7 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
     }
     catch (...)
     {
-        Warning::printMessage("Unable to apply prescribed nodal velocities");
+        Logger::warning("Unable to apply prescribed nodal velocities");
         throw;
     }
 }
@@ -787,6 +788,7 @@ void Update::boundaryConditionsMomentum(Mesh* mesh)
 	if (!ModelSetup::getSeismicAnalysisActive() && mesh->getBoundary()->getPlaneZ0()->restriction == Boundary::BoundaryType::EARTHQUAKE) {
 		// change EARTHQUAKE to FIXED for the mesh boundary
 		mesh->getBoundary()->setRestrictions(Boundary::BoundaryType::FIXED);
+		mesh->updateNodeBoundaryRegistry();
 	}
 
 	// get nodes
@@ -1144,4 +1146,45 @@ void Update::contributionNodes(Mesh* mesh, vector<Particle*>* particles)
 		// update the contribution nodes
 		particles->at(i)->updateContributionNodes(mesh);
 	}
+}
+
+void Update::particlePressureProjection(Mesh* mesh, vector<Body*>* bodies, double theta) {
+    if (!ModelSetup::getTwoPhaseActive() || theta <= 0.0) return;
+
+    vector<Node*>* nodes = mesh->getNodes();
+
+    for (size_t ibody = 0; ibody < bodies->size(); ++ibody) {
+        vector<Particle*>* particles = bodies->at(ibody)->getParticles();
+
+#ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+#endif
+        for (int i = 0; i < static_cast<int>(particles->size()); ++i) {
+            if (!particles->at(i)->getActive()) continue;
+            if (particles->at(i)->getSaturation() <= 0.0) continue;
+
+            const vector<Contribution>* contribution = particles->at(i)->getContributionNodes();
+            double projectedPressure = 0.0;
+			double totalFluidWeight = 0.0;
+
+            for (size_t j = 0; j < contribution->size(); ++j) {
+                const double w = contribution->at(j).getWeight();
+                if (w <= 0.0) continue;
+
+				const NodeMixture* nodeI = static_cast<const NodeMixture*>((*nodes)[contribution->at(j).getNodeId()]);
+				if (nodeI->getMassFluid() > 0.0) {
+					projectedPressure += nodeI->getPressureFluid() * w;
+					totalFluidWeight += w;
+				}
+
+            }
+
+			if (totalFluidWeight > 0.0) {
+				projectedPressure /= totalFluidWeight;
+				const double currentPressure = particles->at(i)->getPressureFluid();
+				const double smoothedPressure = (1.0 - theta) * currentPressure + theta * projectedPressure;
+				particles->at(i)->setPressureFluid(smoothedPressure);
+			}
+        }
+    }
 }

@@ -127,7 +127,6 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions); _CRT_SECURE_NO_WARNINGS; USE_PARALLEL_COMPUTATION</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)../../inc</AdditionalIncludeDirectories>
-      <OpenMPSupport>No</OpenMPSupport>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/openmp:llvm %(AdditionalOptions)</AdditionalOptions>
@@ -179,28 +178,11 @@
     <ClCompile Include="..\..\src\ShapeLinear.cpp" />
     <ClCompile Include="..\..\src\ShapeLinearMultiLevel.cpp" />
     <ClCompile Include="..\..\src\SolverExplicit.cpp" />
-    <ClCompile Include="..\..\src\SolverExplicitTwoPhaseUSL.cpp" />
     <ClCompile Include="..\..\src\States.cpp" />
     <ClCompile Include="..\..\src\STLReader.cpp" />
     <ClCompile Include="..\..\src\TerrainContact.cpp" />
     <ClCompile Include="..\..\src\Update.cpp" />
-    <ClCompile Include="..\..\src\Warning.cpp" />
-    <ClCompile Include="..\..\tests\deformation-gradient\testDeformationGradient.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="..\..\tests\geometry\GeometryTest.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="..\..\tests\inputFile\inputFileTest.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="..\..\tests\stl-mesh-reader\stl-mesh-reader-test.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
+    <ClCompile Include="..\..\src\Logger.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\inc\Body\Body.h" />
@@ -245,11 +227,10 @@
     <ClInclude Include="..\..\inc\Shape\ShapeLinear.h" />
     <ClInclude Include="..\..\inc\Shape\ShapeLinearMultiLevel.h" />
     <ClInclude Include="..\..\inc\Solver\Solver.h" />
-    <ClInclude Include="..\..\inc\Solver\SolverExplicitTwoPhaseUSL.h" />
     <ClInclude Include="..\..\inc\States.h" />
     <ClInclude Include="..\..\inc\TerrainContact.h" />
     <ClInclude Include="..\..\inc\Update.h" />
-    <ClInclude Include="..\..\inc\Warning.h" />
+    <ClInclude Include="..\..\inc\Logger.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

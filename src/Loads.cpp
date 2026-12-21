@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "Loads.h"
 #include "Model.h"
 #include "Geometry.h"
 #include "Input.h"
-#include "Warning.h"
+#include "Logger.h"
 #include <cmath>
 #include <algorithm>
 #include <stdexcept>
@@ -81,7 +81,7 @@ void Loads::setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistr
 	{
 		const auto& load = loads.at(iload);
 		if (refinedMesh && load.surfaceAxis < 0) {
-			Warning::printMessage("A distributed load on a refined mesh requires surface_normal (+x, -x, +y, -y, +z or -z)");
+			Logger::warning("A distributed load on a refined mesh requires surface_normal (+x, -x, +y, -y, +z or -z)");
 			throw 0;
 		}
 		if (load.surfaceAxis >= 0) {
@@ -96,7 +96,7 @@ void Loads::setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistr
 				if (!Geometry::getInsideBox(load.pointP1, load.pointP2, p)) continue;
 				const Vector3d& size = particle->getSize();
 				if (!size.allFinite() || (size.array() <= 0).any() || !p.allFinite()) {
-					Warning::printMessage("Invalid particle dimensions for a surface distributed load");
+					Logger::warning("Invalid particle dimensions for a surface distributed load");
 					throw 0;
 				}
 				const double face = load.surfaceSide * p[axis] + size[axis] / 2.0;
@@ -106,7 +106,7 @@ void Loads::setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistr
 				scale = std::max(scale, p.cwiseAbs().maxCoeff() + size.maxCoeff());
 			}
 			if (selected.empty()) {
-				Warning::printMessage("Surface distributed load selects no particles");
+				Logger::warning("Surface distributed load selects no particles");
 				throw 0;
 			}
 			const double tolerance = 1e-10 * scale;
@@ -131,14 +131,14 @@ void Loads::setLoadDistributedBox(vector<Body*>& bodies, vector<Loads::LoadDistr
 				}
 				const double area = (p.x1-p.x0)*(p.y1-p.y0);
 				if (std::abs(covered-area) > 1e-8*area + tolerance*tolerance) {
-					Warning::printMessage("Surface distributed load requires a planar, nonoverlapping outer particle layer covering the selected particles");
+					Logger::warning("Surface distributed load requires a planar, nonoverlapping outer particle layer covering the selected particles");
 					throw 0;
 				}
 			}
 			double totalArea = 0;
 			for (const Patch& p : surface) totalArea += (p.x1-p.x0)*(p.y1-p.y0);
 			if (!std::isfinite(totalArea) || totalArea <= 0) {
-				Warning::printMessage("Invalid surface area for distributed load");
+				Logger::warning("Invalid surface area for distributed load");
 				throw 0;
 			}
 			for (const Patch& p : surface) {
@@ -276,7 +276,7 @@ void Loads::configureNodalPointLoads(Mesh* mesh)
 			}
 
 			if (node_id==-1)
-				Warning::printMessage("Bad point load node id configuration");
+				Logger::warning("Bad point load node id configuration");
 			else
 				loadlist.nodal_ids.at(ipoint_indx)=node_id;
 		}

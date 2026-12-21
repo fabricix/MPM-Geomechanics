@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #ifndef MESH_H_
 #define MESH_H_
@@ -202,7 +202,12 @@ public:
     /// \brief Contact Nodes
     void clearContactNodes() { contactNodes.clear(); };
 
+    /// \brief Synchronizes solid boundary conditions from Boundary planes onto individual grid nodes.
+    void updateNodeBoundaryRegistry();
 
+    /// \brief Synchronizes fluid boundary conditions from Boundary planes onto NodeMixture nodes.
+    void updateNodeFluidBoundaryRegistry();
+    
 private:
     bool refined = false;
     using RefinementCellKey = std::array<std::int64_t, 4>;
@@ -231,6 +236,14 @@ private:
 
     unordered_map<int, Node::ContactNodeData> contactNodes; //!< nodes in contact
     
+    bool isTwoPhase; //!< True if nodes are instantiated as NodeMixture
+
+    /// \brief Maps a plane boundary condition to its affected Cartesian axes on a set of nodes.
+    void applyPlaneRestrictionToNodes(const vector<int>& nodeIds,
+                                      Boundary::BoundaryPlane plane,
+                                      Boundary::BoundaryType restriction,
+                                      bool isFluid = false);
+
     /// \brief Return the cell id in a position coordinates
     /// \param[in] point A vector containing the 
     /// coordinates of a point

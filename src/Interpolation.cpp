@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "Interpolation.h"
 #include "Contribution.h"
@@ -8,6 +8,8 @@
 #include "Loads.h"
 #include "TerrainContact.h"
 #include "Seismic.h"
+#include "Particle/ParticleMixture.h"
+#include "Mesh/NodeMixture.h"
 
 #ifdef _OPENMP
 #include <omp.h>
@@ -967,4 +969,87 @@ Eigen::Vector3d Interpolation::interpolateVector(const std::vector<double>& time
 	Eigen::Vector3d interpolatedValue = v0 + factor * (v1 - v0);
 
 	return interpolatedValue;
+}
+
+void Interpolation::nodalDragCoefficientFluid(Mesh* mesh, const std::vector<Body*>& bodies) {
+
+    std::vector<Node*>* nodes = mesh->getNodes();
+
+    for (size_t ib = 0; ib < bodies.size(); ++ib) {
+        std::vector<Particle*>* particles = bodies[ib]->getParticles();
+
+        #ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+        #endif
+        for (int ip = 0; ip < static_cast<int>(particles->size()); ++ip) {
+            ParticleMixture* pm = dynamic_cast<ParticleMixture*>((*particles)[ip]);
+            if (!pm || !pm->getActive() || pm->getSaturation() <= 0.0) {
+                continue;
+            }
+
+            const Vector3d dragCoeff = pm->getDragCoefficient();
+            const std::vector<Contribution>* contributions = pm->getContributionNodes();
+
+            for (size_t in = 0; in < contributions->size(); ++in) {
+                const Contribution& contrib = (*contributions)[in];
+                NodeMixture* nm = static_cast<NodeMixture*>((*nodes)[contrib.getNodeId()]);
+                const double shapeValue = contrib.getWeight();
+
+				double& cdX = nm->getDragCoefficientXRef();
+				double& cdY = nm->getDragCoefficientYRef();
+				double& cdZ = nm->getDragCoefficientZRef();
+
+				#ifdef _OPENMP
+				#pragma omp atomic update
+				#endif
+				cdX += dragCoeff.x() * shapeValue;
+
+				#ifdef _OPENMP
+				#pragma omp atomic update
+				#endif
+				cdY += dragCoeff.y() * shapeValue;
+
+				#ifdef _OPENMP
+				#pragma omp atomic update
+				#endif
+				cdZ += dragCoeff.z() * shapeValue;
+
+            }
+        }
+    }
+}
+
+void Interpolation::nodalPressureFluid(Mesh* mesh, vector<Body*>* bodies) {
+    if (!ModelSetup::getTwoPhaseActive()) return;
+
+    vector<Node*>* nodes = mesh->getNodes();
+
+    for (size_t ibody = 0; ibody < bodies->size(); ++ibody) {
+        vector<Particle*>* particles = bodies->at(ibody)->getParticles();
+
+#ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+#endif
+        for (int i = 0; i < static_cast<int>(particles->size()); ++i) {
+            Particle* p = particles->at(i);
+            if (!p->getActive()) continue;
+            if (p->getSaturation() <= 0.0) continue;
+
+            const vector<Contribution>* contribution = p->getContributionNodes();
+            const double weightedPressure = p->getMassFluid() * p->getPressureFluid();
+
+            for (size_t j = 0; j < contribution->size(); ++j) {
+                const double w = contribution->at(j).getWeight();
+                if (w <= 0.0) continue;
+
+                NodeMixture* nodeI = static_cast<NodeMixture*>((*nodes)[contribution->at(j).getNodeId()]);
+                double& pFluidRef = nodeI->getWeightedPressureFluidRef();
+
+#ifdef _OPENMP
+                #pragma omp atomic update
+#endif
+                pFluidRef += weightedPressure * w;
+            }
+        }
+    }
 }

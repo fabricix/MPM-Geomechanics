@@ -9,17 +9,15 @@
 
 <em>An open-source simulator for large-deformation geomechanics</em>
 
-[![CI](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/c-cpp.yml/badge.svg)](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/c-cpp.yml)
-[![MSBuild](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/msbuild.yml/badge.svg)](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/msbuild.yml)
 [![CMake-Linux](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/cmake-linux.yml/badge.svg)](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/cmake-linux.yml)
 [![CMake-Windows](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/cmake-windows.yml/badge.svg)](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/cmake-windows.yml)
+[![MSBuild](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/msbuild.yml/badge.svg)](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/msbuild.yml)
 [![Documentation](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/doxygen.yml/badge.svg)](https://github.com/fabricix/MPM-Geomechanics/actions/workflows/doxygen.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Motivation
 
-MPM-Geomechanics is a program that allows us to model the behavior of geo-materials, like soil and rock, when these materials are subjected to different initial and boundary conditions. Currently, the geo-materials are present in several areas of the society, like for example in the slopes and excavation process in mining industry activities, or in the study of risk associated to naturals disasters.
-
-The objective of this repository is to provide a platform for developing the MPM for the study of geomechanical problems involving large deformations and distortions.
+MPM-Geomechanics is a program that allows us to model the behavior of geo-materials, like soil and rock, when these materials are subjected to different initial and boundary conditions. Currently, the geo-materials are present in several areas of the society, like for example in the slopes and excavation process in mining industry activities, or in the study of risk associated to naturals disasters. The objective of this repository is to provide a platform for developing the MPM for the study of geomechanical problems involving large deformations and distortions.
 
 ## Program features
 
@@ -35,61 +33,45 @@ The main features of the program in the actuality are:
 * Prescribed velocity in bodies
 * Hydro-mechanical formulation using mixture approach
 
-## Documentation and Compilation
 
-To generate the documentation locally with **Doxygen**, run the following command from the project root:
+## Documentation
 
-```bash
-doxygen Doxyfile
-```
-The documentation will be saved in the `/docs/` folder, with the main entry point at: `/docs/index.html`. You can open this file in any web browser. For the online documentation, visit: [MPM-Geomechanics](https://fabricix.github.io/MPM-Geomechanics/)
+The full user guide—including required dependencies, build instructions, theoretical formulation, and verification benchmarks—is available in the online documentation:
 
-## Compiled binaries
+* **Online Manual:** [MPM-Geomechanics Documentation](https://fabricix.github.io/MPM-Geomechanics/)
 
-1. Go to the [Actions page](https://github.com/fabricix/MPM-Geomechanics/actions).
-2. Select the latest run of the **MSBuild** workflow for Window, or **CI** for Linux.
-3. At the bottom, you will find the available artifacts under the **Artifacts** section.
-4. Download the `compiled-binaries` artifact to get the compiled code.
 
 ## Examples
 
 ### Mine slope failure
 In this example we show the use of an STL mesh for modelling the topography and material points for representing the failed mass.
 
-<img src="/examples/mine-slope/simple-mine-slope.gif" alt="Simple mine slope failure" width="640">
-
-See the input file [mine-slope.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/examples/mine-slope/mine-slope.json) inside to the example folder.
+<img src="/examples/applications/mine-slope/simple-mine-slope.gif" alt="Simple mine slope failure" width="640">
 
 ### Slope failure
 
 In this example an soil slope failure is simulated using an elastoplastic material:
 
-<img src="/examples/slope-failure/slope-failure-test.gif" alt="Slope failure" width="640">
-
-For more details of this simulation see the input file [slope-failure.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/tests/slope-failure/slope-failure.json)
+<img src="/examples/applications/slope-failure/slope-failure-test.gif" alt="Slope failure" width="640">
 
 ### Excavation
 
 In this example a staged excavation sequence is simulated by deactivating excavated bodies at their scheduled excavation times:
 
-<img src="/tests/excavation/excavation-test.gif" alt="Excavation" width="640">
-
-For more details of this simulation see the input file [excavation.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/tests/excavation/excavation.json)
+<img src="/examples/applications/excavation/excavation-test.gif" alt="Excavation" width="640">
 
 ### Exponential softening model to simulate fracturing process in rock
 
 Fracturing induced by exponential softening over the tensile strength. The yellow body is subjected to an initial velocity. The withe body is elastic.
 
-<img src="/examples/exponential-softening/exponential-softening-test.gif" alt="Exponential softening fracture test" width="640">
+<img src="/examples/features/exponential-softening/exponential-softening-test.gif" alt="Exponential softening fracture test" width="640">
 An elasto-plastic body impacts over an elastic body. The exponential softening used over the tensile strength, in order to reproduce the fracturing process in the body.
 
-See [exponential-softening.json](https://github.com/fabricix/MPM-Geomechanics/blob/main/tests/exponential-softening/exponential-softening.json) input file for simulation details.
+### Free boundary conditions
 
 In the next example we tested the refinement mesh behavior. The fixed (left-bottom) and free boundary (right-up) conditions are tested too.
 
-<img src="/examples/exponential-softening/refined%20mesh%20test/exponential-softening-refined.gif" alt="Refined mesh exponential softening test" width="640">
-
-See [exponential-softening-refined.json](/examples/exponential-softening/refined%20mesh%20test/exponential-softening-refined.json) input file for simulation details.
+<img src="/examples/features/exponential-softening/refined%20mesh%20test/exponential-softening-refined.gif" alt="Refined mesh exponential softening test" width="640">
 
 ## Contributing
 
@@ -132,5 +114,6 @@ If you use MPM-Geomechanics in your research or engineering projects, please cit
   version      = {1.4.0},
   year         = {2026},
   month        = dec,
-  url          = {[https://github.com/fabricix/MPM-Geomechanics](https://github.com/fabricix/MPM-Geomechanics)}
+  url          = {https://github.com/fabricix/MPM-Geomechanics},
+  doi          = {10.5281/zenodo.19613007}
 }

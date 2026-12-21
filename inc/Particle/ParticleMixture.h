@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #ifndef INC_PARTICLE_PARTICLEMIXTURE_H_
 #define INC_PARTICLE_PARTICLEMIXTURE_H_
@@ -40,6 +40,15 @@ public:
     /// \brief Returns the drag force of fluid in skeleton
     /// \return Particle drag force of fluid
     virtual Vector3d getDragForceFluid() const;
+
+    /// \brief Computes the diagonal Darcy drag conductance coefficients of the particle.
+    ///
+    /// Evaluates the per-direction drag coefficient \f$c_{ip} = \frac{m_p^F g_{\mathrm{ref}} n_p}{k_{ip}^F}\f$
+    /// used by the local semi-implicit hydro-mechanical coupling scheme to assemble nodal
+    /// drag resistance without time-step restrictions as \f$k_{ip}^F \to 0\f$.
+    ///
+    /// \return Vector3d containing the drag conductance coefficients \f$(c_{xp}, c_{yp}, c_{zp})\f$ in \f$[\mathrm{kg/s}]\f$.
+    Vector3d getDragCoefficient() const;
 
     /// \brief Returns pressure of fluid
     /// \return Current pore pressure of fluid

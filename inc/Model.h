@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2021-2025 MPM-Geomechanics Development Team
+// Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #ifndef MODEL_H_
 #define MODEL_H_
@@ -25,29 +25,6 @@ namespace ModelSetup {
 
 	/// \enum DampingType
 	/// \brief Defines the type of damping used in the simulation.
-	///
-	/// This enumeration specifies the damping scheme applied during the analysis.
-	/// The damping configuration is defined in the input file.
-	///
-	/// - **UNDAMPED**:  
-	///   No damping is applied. No need to specify any parameter in the input.
-	///
-	/// - **LOCAL**:  
-	///   Local damping is activated when `"local"` is specified in the input.  
-	///   The damping coefficient is defined through the parameter `"value"`.  
-	///   Example:
-	///   \code{.json}
-	///   "damping": { "type": "local", "value": 0.02 }
-	///   \endcode
-	///
-	/// - **KINETIC_DYNAMIC_RELAXATION**:  
-	///   Kinetic dynamic relaxation is activated when `"kinetic"` is specified in the input.  
-	///   No additional parameter is required.  
-	///   Example:
-	///   \code{.json}
-	///   "damping": { "type": "kinetic" }
-	///   \endcode
-	///
 	enum DampingType { 
 		UNDAMPED,                  ///< No damping applied
 		LOCAL,                     ///< Local damping (requires "value")
@@ -64,7 +41,7 @@ namespace ModelSetup {
 
 	/// \enum HydroMechanicalCouplingType
 	/// \brief Defines the type of hydro-mechanical coupling
-	enum class HydroMechanicalCouplingType { NONE, ONE_WAY, FULL_EXPLICIT };
+	enum class HydroMechanicalCouplingType { NONE, ONE_WAY, FULL_EXPLICIT, SEMI_IMPLICIT };
 
 	/// \brief Return true is the system is Windows
 	/// \return True if is Windows system
@@ -297,6 +274,14 @@ namespace ModelSetup {
 	/// \param[in] type HydroMechanicalCouplingType
 	void setHydroMechanicalCouplingType(HydroMechanicalCouplingType type);
 
+	/// \brief Get the pressure projection factor
+	/// \return Pressure projection factor
+	double getPressureProjectionFactor();
+
+	/// \brief Set the pressure projection factor
+	/// \param[in] factor Pressure projection factor
+	void setPressureProjectionFactor(double factor);
+
 	/// \brief Return if one way hydro-mechanical coupling is enabled
 	/// \return True if one-way hydro-mechanical coupling is enabled
 	bool getHydroMechOneWayEnabled();
@@ -320,6 +305,38 @@ namespace ModelSetup {
 	/// @brief Get real distance coefficient active
 	/// @return active
 	bool getRealDistanceActive();
+
+	/// \brief Get the critical time step
+	/// \return Critical time step
+	double getCriticalTimeStep();
+
+	/// \brief Set the critical time step
+	/// \param[in] d Critical time step value
+	void setCriticalTimeStep(double d);
+
+	/// \brief Get whether automatic time stepping is enabled
+	/// \return True if automatic time stepping is enabled
+	bool getAutoTimeStep();
+
+	/// \brief Set whether automatic time stepping is enabled
+	/// \param[in] b True to enable automatic time stepping
+	void setAutoTimeStep(bool b);
+
+	/// \brief Get the criterion used to limit the time step
+	/// \return Time-step limit criterion
+	std::string getTimeStepLimitCriterion();
+
+	/// \brief Set the criterion used to limit the time step
+	/// \param[in] s Time-step limit criterion
+	void setTimeStepLimitCriterion(const std::string& s);
+
+	/// \brief Get whether the custom multiplier is enabled
+	/// \return True if the custom multiplier is enabled
+	bool getCustomMultiplier();
+
+	/// \brief Set whether the custom multiplier is enabled
+	/// \param[in] b True to enable the custom multiplier
+	void setCustomMultiplier(bool b);
 };
 
 #endif /* MODEL_H_ */
