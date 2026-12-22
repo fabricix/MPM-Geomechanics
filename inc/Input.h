@@ -25,6 +25,18 @@ using Eigen::Vector3d;
 /// \brief Operations to read the input file.
 namespace Input {
 	
+	struct MeshRefinement {
+		bool enabled = false;
+		bool previewOnly = true;
+		unsigned level = 0;
+		unsigned same_level_layers = 0;
+		vector<Vector3d> points;
+		int extrudeAxis = 0;
+		double extrudeDisplacement = 0.0;
+	};
+
+	MeshRefinement getMeshRefinement();
+
 	/// \brief Read the input file
 	/// \param[in] file_name File name
 	void readInputFile(string file_name);

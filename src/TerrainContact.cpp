@@ -199,14 +199,21 @@ double interpolateDensityLevelSet(const Vector3d& position, const vector<int>& n
     Vector3d p7 = gridNodes->at(nodeIds[7])->getCoordinates();
 
     // density level values of the nodes
-    double d0 = gridNodes->at(nodeIds[0])->getDensityLevelSet();
-    double d1 = gridNodes->at(nodeIds[1])->getDensityLevelSet();
-    double d2 = gridNodes->at(nodeIds[2])->getDensityLevelSet();
-    double d3 = gridNodes->at(nodeIds[3])->getDensityLevelSet();
-    double d4 = gridNodes->at(nodeIds[4])->getDensityLevelSet();
-    double d5 = gridNodes->at(nodeIds[5])->getDensityLevelSet();
-    double d6 = gridNodes->at(nodeIds[6])->getDensityLevelSet();
-    double d7 = gridNodes->at(nodeIds[7])->getDensityLevelSet();
+    auto density = [&](int id) {
+        if (!mesh->isRefined()) return gridNodes->at(id)->getDensityLevelSet();
+        double value = 0.0;
+        for (const auto& master : mesh->getIndependentNodes(id))
+            value += master.second * gridNodes->at(master.first)->getDensityLevelSet();
+        return value;
+    };
+    double d0 = density(nodeIds[0]);
+    double d1 = density(nodeIds[1]);
+    double d2 = density(nodeIds[2]);
+    double d3 = density(nodeIds[3]);
+    double d4 = density(nodeIds[4]);
+    double d5 = density(nodeIds[5]);
+    double d6 = density(nodeIds[6]);
+    double d7 = density(nodeIds[7]);
 
 /* 
        (6)------(7)  <- maxCorner = p7 (x_max, y_max, z_max)
@@ -267,7 +274,13 @@ void TerrainContact::trianglesDensityLevelSet(Mesh* mesh) {
         Vector3d centroid = triangle.getCentroid();
 
         // get the nodes of the cell that contains the centroid
-        vector<int> nodeIds = mesh->getNodesInCell(centroid);
+        vector<int> nodeIds;
+        if (mesh->isRefined()) {
+            const Cell* cell = mesh->getContainingCell(centroid);
+            if (cell) for (const Node* node : cell->getNodes()) nodeIds.push_back(node->getId());
+        } else {
+            nodeIds = mesh->getNodesInCell(centroid);
+        }
 
         // check if the cell is valid
         if (nodeIds.size() == 8) {

@@ -1,0 +1,81 @@
+{
+  "shape_function": "GIMP",
+  "stress_scheme_update": "USL",
+  "time": 0.018,
+  "time_step": 2e-05,
+  "n_threads": 2,
+  "n_phases": 1,
+  "gravity": [0, 0, 0],
+  "damping": {
+    "type": "none"
+  },
+  "results": {
+    "print": 180,
+    "material_point_results": [
+      "id",
+      "body",
+      "active",
+      "mass",
+      "displacement",
+      "velocity",
+      "stress"
+    ],
+    "grid_nodal_results": [
+      "id"
+    ]
+  },
+  "mesh": {
+    "origin": [0, 0, 0],
+    "cells_dimension": [0.125, 0.125, 0.125],
+    "cells_number": [1, 1, 32],
+    "boundary_conditions": {
+      "plane_X0": "sliding",
+      "plane_Xn": "sliding",
+      "plane_Y0": "sliding",
+      "plane_Yn": "sliding",
+      "plane_Z0": "fixed",
+      "plane_Zn": "sliding"
+    },
+    "refinement": {
+      "level": 2,
+      "same_level_layers": 0,
+      "preview_only": false,
+      "surface": {
+        "points": [
+          [0.0625, 0, 1.53125],
+          [0.0625, 0, 2.46875]
+        ],
+        "extrude_direction": "y",
+        "extrude_displacement": 0.125
+      }
+    }
+  },
+  "material": [
+    {
+      "type": "elastic",
+      "id": 1,
+      "young": 100000000.0,
+      "density": 1000,
+      "poisson": 0.25
+    }
+  ],
+  "body": [
+    {
+      "type": "polygon_2d",
+      "material_id": 1,
+      "extrude_direction": "y",
+      "extrude_displacement": 0.125,
+      "points": [
+        [0, 0, 0],
+        [0.125, 0, 0],
+        [0.125, 0, 4],
+        [0, 0, 4]
+      ]
+    }
+  ],
+  "earthquake": {
+    "active": true,
+    "file": "../base-acceleration.csv",
+    "header": true
+  }
+}
