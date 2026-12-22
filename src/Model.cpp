@@ -3,8 +3,10 @@
 
 #include "Model.h"
 #include "Body/Body.h"
+#include "Logger.h"
 #include <algorithm>
 #include <limits>
+#include <string>
 
 #include <cmath>
 using std::floor;
@@ -237,7 +239,19 @@ namespace ModelSetup {
 		// fix the number of threads
 		omp_set_dynamic(0);
 		// set the number of threads of the simulation
-		omp_set_num_threads((nThreads>0&&nThreads<=(unsigned)omp_get_num_procs())?nThreads:omp_get_num_procs());
+		const int procs = omp_get_num_procs();
+		const unsigned maxProcs = (procs > 0) ? static_cast<unsigned>(procs) : 1u;
+		const unsigned activeThreads = (nThreads > 0 && nThreads <= maxProcs) ? nThreads : maxProcs;
+		if (nThreads > maxProcs) {
+			Logger::warning("Requested thread count (" + std::to_string(nThreads) +
+			                ") exceeds available processors (" + std::to_string(maxProcs) +
+			                "); clamping to " + std::to_string(maxProcs) + ".");
+		}
+		omp_set_num_threads(static_cast<int>(activeThreads));
+		setThreads(activeThreads);
+#else
+		(void)nThreads;
+		setThreads(1);
 #endif
 
 		// print the number of active threads

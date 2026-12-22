@@ -6,6 +6,7 @@ This section provides practical instructions for setting up, building, and testi
 * @ref sec_required_programs
 * @ref sec_code_documentation
 * @ref sec_build_commands
+* @ref sec_thread_configuration
 * @ref sec_unit_testing
 
 ## Data structure {#sec_project_data_structure}
@@ -107,8 +108,102 @@ The compiled executable (MPM-Geomechanics.exe) is generated in `build/msbuild/x6
 Simulations are configured via a `.json` input file. To run a simulation from the repository root:
 
 ```bash
-/build/CMake/MPM-Geomechanics path/to/input_model.json
+./build/CMake/MPM-Geomechanics path/to/input_model.json
 ```
+
+To print the command-line usage and thread precedence summary:
+
+```bash
+./build/CMake/MPM-Geomechanics --help
+```
+
+### Configuring the number of threads {#sec_thread_configuration}
+
+For compatibility with HPC clusters (such as Santos Dumont/Slurm) as well as legacy `.json` input files, the simulator resolves the number of OpenMP threads using the following precedence order (highest to lowest):
+
+| Priority | Source | Description |
+| :--- | :--- | :--- |
+| 1 | CLI flag | `--threads <N>`, `--threads=<N>`, or `-t <N>` passed on the terminal |
+| 2 | `OMP_NUM_THREADS` | Standard OpenMP environment variable (overrides legacy JSON `"n_threads"`) |
+| 3 | Input JSON `"n_threads"` | Legacy parameter inside the `.json` input file |
+| 4 | `SLURM_CPUS_PER_TASK` | Automatic Slurm allocation fallback when none of the above are set |
+| 5 | OpenMP default | `omp_get_max_threads()` (or `1` if compiled without OpenMP) |
+
+At startup, the simulator prints both the active thread count and the source used:
+
+```text
+[Model info]
+    OpenMP : Number of active threads: 16
+    OpenMP : Thread source: OMP_NUM_THREADS
+```
+
+If the requested thread count exceeds the processors reported by `omp_get_num_procs()`, it is clamped to the available count and a warning is emitted.
+
+#### Command-line override (Linux & Windows)
+
+The thread flag can be placed before or after the input file path:
+
+```bash
+./build/CMake/MPM-Geomechanics path/to/input_model.json --threads 16
+./build/CMake/MPM-Geomechanics --threads=16 path/to/input_model.json
+./build/CMake/MPM-Geomechanics -t 16 path/to/input_model.json
+```
+
+#### Environment variable (`OMP_NUM_THREADS`)
+
+On Linux/macOS:
+
+```bash
+OMP_NUM_THREADS=16 ./build/CMake/MPM-Geomechanics path/to/input_model.json
+```
+
+Or export it once in the session/job script:
+
+```bash
+export OMP_NUM_THREADS=16
+./build/CMake/MPM-Geomechanics path/to/input_model.json
+```
+
+Comma-separated OpenMP nested lists (for example `OMP_NUM_THREADS=16,2`) are also supported; the leading positive integer is used.
+
+On Windows PowerShell:
+
+```powershell
+$env:OMP_NUM_THREADS = 16
+.\build\msbuild\x64\Release\MPM-Geomechanics.exe path\to\input_model.json
+```
+
+#### Slurm / Santos Dumont HPC example
+
+When submitting jobs on Slurm-managed clusters, you can reuse legacy input files without modifying `"n_threads"`:
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=mpm_sim
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24
+#SBATCH --time=02:00:00
+
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+./build/CMake/MPM-Geomechanics path/to/input_model.json
+```
+
+If `OMP_NUM_THREADS` is not exported and the `.json` file omits `"n_threads"`, the simulator automatically falls back to `SLURM_CPUS_PER_TASK`.
+
+#### Legacy JSON configuration
+
+Existing input files that define `"n_threads"` continue to work unchanged when neither `--threads`/`-t` nor `OMP_NUM_THREADS` is set:
+
+```json
+{
+  "time": 1.0,
+  "n_threads": 8
+}
+```
+
+Setting `n_threads` to `0` or omitting it delegates selection to `SLURM_CPUS_PER_TASK` or the OpenMP runtime default.
 
 ---
 

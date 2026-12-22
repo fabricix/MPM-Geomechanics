@@ -11,10 +11,10 @@ echo ""
 echo "=== Building MPM-Geomechanics ==="
 ./build_sdumont.sh "$1"
 
-if [ -f "./MPM-Tests" ]; then
+if [ -f "./MPM-Geomechanics-Tests" ]; then
     echo ""
     echo "=== Running unit tests ==="
-    ./MPM-Tests
+    ./MPM-Geomechanics-Tests
 fi
 
 echo ""
