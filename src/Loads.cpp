@@ -6,8 +6,10 @@
 #include "Geometry.h"
 #include "Input.h"
 #include "Logger.h"
+#include "Eigen/Dense"
 #include <cmath>
 #include <algorithm>
+#include <limits>
 #include <stdexcept>
 
 namespace Loads 
@@ -240,31 +242,284 @@ void Loads::setInitialPorePressureBox(vector<Body*>& bodies, vector<Loads::Press
 	}
 }
 
+namespace {
+	double tpsKernel(double r) {
+		return (r > 0.0) ? (r * r * std::log(r)) : 0.0;
+	}
+
+	void computeHorizontalNormalization(const std::vector<Vector3d>& pts,
+	                                    Vector3d& originOut,
+	                                    double& scaleOut) {
+		double sumX = 0.0;
+		double sumY = 0.0;
+		for (const auto& p : pts) {
+			sumX += p.x();
+			sumY += p.y();
+		}
+		const double invN = 1.0 / static_cast<double>(pts.size());
+		originOut = Vector3d(sumX * invN, sumY * invN, 0.0);
+
+		double maxExtent = 0.0;
+		for (const auto& p : pts) {
+			maxExtent = std::max(maxExtent, std::abs(p.x() - originOut.x()));
+			maxExtent = std::max(maxExtent, std::abs(p.y() - originOut.y()));
+		}
+		scaleOut = (maxExtent > 1.0e-12) ? maxExtent : 1.0;
+	}
+} // namespace
+
+bool Loads::fitPhreaticSurface(Loads::PhreaticSurface& surface) {
+	surface.fitted = false;
+
+	switch (surface.type) {
+		case PhreaticSurfaceType::NONE:
+			return false;
+
+		case PhreaticSurfaceType::PLANE: {
+			if (surface.controlPoints.empty()) {
+				surface.coordScale = 1.0;
+				surface.fitted = true;
+				return true;
+			}
+			if (surface.controlPoints.size() != 3) {
+				Logger::warning("Phreatic plane requires either 0 points (using point/slopes) or exactly 3 points.");
+				return false;
+			}
+			const Vector3d& p1 = surface.controlPoints[0];
+			const Vector3d& p2 = surface.controlPoints[1];
+			const Vector3d& p3 = surface.controlPoints[2];
+			const Vector3d normal = (p2 - p1).cross(p3 - p1);
+			if (std::abs(normal.z()) <= 1.0e-12) {
+				Logger::warning("Phreatic plane control points are collinear or define a vertical plane.");
+				return false;
+			}
+			surface.referencePoint = p1;
+			surface.slopeX = -normal.x() / normal.z();
+			surface.slopeY = -normal.y() / normal.z();
+			surface.coordScale = 1.0;
+			surface.fitted = true;
+			return true;
+		}
+
+		case PhreaticSurfaceType::QUADRATIC: {
+			if (surface.controlPoints.empty()) {
+				surface.referencePoint = Vector3d::Zero();
+				surface.coordScale = 1.0;
+				surface.fitted = true;
+				return true;
+			}
+			if (surface.controlPoints.size() < 6) {
+				Logger::warning("Phreatic quadratic surface requires at least 6 control points (or 6 direct coefficients).");
+				return false;
+			}
+
+			computeHorizontalNormalization(surface.controlPoints, surface.referencePoint, surface.coordScale);
+			const Eigen::Index n = static_cast<Eigen::Index>(surface.controlPoints.size());
+			Eigen::MatrixXd A(n, 6);
+			Eigen::VectorXd z(n);
+
+			for (Eigen::Index i = 0; i < n; ++i) {
+				const auto& pt = surface.controlPoints[static_cast<size_t>(i)];
+				const double xi = (pt.x() - surface.referencePoint.x()) / surface.coordScale;
+				const double eta = (pt.y() - surface.referencePoint.y()) / surface.coordScale;
+				A(i, 0) = 1.0;
+				A(i, 1) = xi;
+				A(i, 2) = eta;
+				A(i, 3) = xi * xi;
+				A(i, 4) = xi * eta;
+				A(i, 5) = eta * eta;
+				z(i) = pt.z();
+			}
+
+			const auto qr = A.colPivHouseholderQr();
+			if (qr.rank() < 6) {
+				Logger::warning("Phreatic quadratic control points are rank-deficient; cannot fit 3D quadratic surface.");
+				return false;
+			}
+
+			const Eigen::VectorXd coeffs = qr.solve(z);
+			if (!coeffs.allFinite()) {
+				Logger::warning("Phreatic quadratic surface fit produced non-finite coefficients.");
+				return false;
+			}
+			for (int j = 0; j < 6; ++j) {
+				surface.quadraticCoeffs[static_cast<size_t>(j)] = coeffs(j);
+			}
+			surface.fitted = true;
+			return true;
+		}
+
+		case PhreaticSurfaceType::RBF: {
+			if (surface.controlPoints.size() < 3) {
+				Logger::warning("Phreatic RBF (thin-plate spline) surface requires at least 3 control points.");
+				return false;
+			}
+			if (surface.smoothing < 0.0) {
+				Logger::warning("Phreatic RBF smoothing parameter must be non-negative.");
+				return false;
+			}
+
+			computeHorizontalNormalization(surface.controlPoints, surface.referencePoint, surface.coordScale);
+			const Eigen::Index n = static_cast<Eigen::Index>(surface.controlPoints.size());
+			const Eigen::Index m = n + 3;
+
+			Eigen::MatrixXd M = Eigen::MatrixXd::Zero(m, m);
+			Eigen::VectorXd rhs = Eigen::VectorXd::Zero(m);
+
+			for (Eigen::Index i = 0; i < n; ++i) {
+				const auto& pi = surface.controlPoints[static_cast<size_t>(i)];
+				const double xi = (pi.x() - surface.referencePoint.x()) / surface.coordScale;
+				const double eta_i = (pi.y() - surface.referencePoint.y()) / surface.coordScale;
+
+				rhs(i) = pi.z();
+				M(i, n + 0) = 1.0;
+				M(i, n + 1) = xi;
+				M(i, n + 2) = eta_i;
+				M(n + 0, i) = 1.0;
+				M(n + 1, i) = xi;
+				M(n + 2, i) = eta_i;
+
+				M(i, i) = surface.smoothing;
+				for (Eigen::Index j = i + 1; j < n; ++j) {
+					const auto& pj = surface.controlPoints[static_cast<size_t>(j)];
+					const double xj = (pj.x() - surface.referencePoint.x()) / surface.coordScale;
+					const double eta_j = (pj.y() - surface.referencePoint.y()) / surface.coordScale;
+					const double r = std::hypot(xi - xj, eta_i - eta_j);
+					const double phi = tpsKernel(r);
+					M(i, j) = phi;
+					M(j, i) = phi;
+				}
+			}
+
+			const auto lu = M.fullPivLu();
+			if (!lu.isInvertible()) {
+				Logger::warning("Phreatic RBF (thin-plate spline) system is singular (check for duplicate or collinear points).");
+				return false;
+			}
+
+			const Eigen::VectorXd sol = lu.solve(rhs);
+			if (!sol.allFinite()) {
+				Logger::warning("Phreatic RBF (thin-plate spline) fit produced non-finite weights.");
+				return false;
+			}
+
+			surface.rbfWeights.resize(static_cast<size_t>(n));
+			for (Eigen::Index i = 0; i < n; ++i) {
+				surface.rbfWeights[static_cast<size_t>(i)] = sol(i);
+			}
+			surface.rbfPoly[0] = sol(n + 0);
+			surface.rbfPoly[1] = sol(n + 1);
+			surface.rbfPoly[2] = sol(n + 2);
+			surface.fitted = true;
+			return true;
+		}
+	}
+
+	return false;
+}
+
+double Loads::evaluatePhreaticElevation(const Loads::PhreaticSurface& surface, double x, double y) {
+	if (!surface.fitted) {
+		return 0.0;
+	}
+
+	switch (surface.type) {
+		case PhreaticSurfaceType::PLANE:
+			return surface.referencePoint.z()
+			     + surface.slopeX * (x - surface.referencePoint.x())
+			     + surface.slopeY * (y - surface.referencePoint.y());
+
+		case PhreaticSurfaceType::QUADRATIC: {
+			const double xi = (x - surface.referencePoint.x()) / surface.coordScale;
+			const double eta = (y - surface.referencePoint.y()) / surface.coordScale;
+			const auto& c = surface.quadraticCoeffs;
+			return c[0] + c[1] * xi + c[2] * eta + c[3] * xi * xi + c[4] * xi * eta + c[5] * eta * eta;
+		}
+
+		case PhreaticSurfaceType::RBF: {
+			const double xi = (x - surface.referencePoint.x()) / surface.coordScale;
+			const double eta = (y - surface.referencePoint.y()) / surface.coordScale;
+			double zw = surface.rbfPoly[0] + surface.rbfPoly[1] * xi + surface.rbfPoly[2] * eta;
+			for (size_t i = 0; i < surface.controlPoints.size(); ++i) {
+				const auto& pt = surface.controlPoints[i];
+				const double xj = (pt.x() - surface.referencePoint.x()) / surface.coordScale;
+				const double eta_j = (pt.y() - surface.referencePoint.y()) / surface.coordScale;
+				zw += surface.rbfWeights[i] * tpsKernel(std::hypot(xi - xj, eta - eta_j));
+			}
+			return zw;
+		}
+
+		case PhreaticSurfaceType::NONE:
+		default:
+			return 0.0;
+	}
+}
+
+double Loads::computeHydrostaticPressure(const Loads::PhreaticSurface& surface,
+                                         const Vector3d& position,
+                                         double fluidDensity,
+                                         double gravityMagnitude) {
+	const double zw = evaluatePhreaticElevation(surface, position.x(), position.y());
+	const double depth = zw - position.z();
+	return (depth > 0.0 && fluidDensity > 0.0 && gravityMagnitude > 0.0)
+	     ? (fluidDensity * gravityMagnitude * depth)
+	     : 0.0;
+}
+
 void Loads::setInitialPorePressureMaterial(vector<Body*>& bodies, vector<Loads::PressureMaterial> loads) {
 
-	// for each load box
+	const bool isOneWay =
+		(ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::ONE_WAY);
+
+	// for each initial pressure entry
 	for (size_t iload = 0; iload < loads.size(); ++iload)
 	{
-		// get material
-		int materialId = loads.at(iload).materialId;
-		
-		// get pressure
-		double pressure = loads.at(iload).pressure;
+		Loads::PressureMaterial& load = loads.at(iload);
+		const int materialId = load.materialId;
 
-		// for each material 
+		if (load.usePhreaticSurface) {
+			if (!load.phreaticSurface.fitted && !fitPhreaticSurface(load.phreaticSurface)) {
+				Logger::error("Failed to fit 3D phreatic surface for material_id " + std::to_string(materialId) + ".");
+				continue;
+			}
+		}
+
+		// for each body
 		for (size_t ibody = 0; ibody < bodies.size(); ++ibody){
 
 			// get particles
 			vector<Particle*>* particles = bodies.at(ibody)->getParticles();
 
-			// verify the material of each particle and setup the pressure 
+			// verify the material of each particle and setup the pressure
 			for (size_t i = 0; i < particles->size(); ++i) {
 
-				if (particles->at(i)->getMaterialId()==materialId){
-
-					particles->at(i)->setPressureFluid(pressure);
+				Particle* particle = particles->at(i);
+				if (particle->getMaterialId() != materialId) {
+					continue;
 				}
-				
+
+				double pressure = load.pressure;
+				if (load.usePhreaticSurface) {
+					const double rhoF = (load.fluidDensity >= 0.0)
+					                  ? load.fluidDensity
+					                  : particle->getDensityFluid();
+					double g = load.gravity;
+					if (g < 0.0) {
+						if (ModelSetup::getGravityActive() && ModelSetup::getGravity().z() != 0.0) {
+							g = std::abs(ModelSetup::getGravity().z());
+						} else if (particle->getMaterial() != nullptr) {
+							g = particle->getMaterial()->getReferenceGravity();
+						} else {
+							g = 9.81;
+						}
+					}
+					pressure = computeHydrostaticPressure(load.phreaticSurface, particle->getPosition(), rhoF, g);
+				}
+
+				particle->setPressureFluid(pressure);
+				if (isOneWay) {
+					particle->setPorePressure(pressure);
+				}
 			}
 		}
 	}
