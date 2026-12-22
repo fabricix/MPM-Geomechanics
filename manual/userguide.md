@@ -45,7 +45,7 @@ sudo apt update
 sudo sudo apt install -y git cmake build-essential python3
 ```
 
-### Documentation Tools (Optional)
+### Documentation Tools
 
 To build the HTML and PDF documentation locally, install Doxygen and Graphviz:
 
@@ -98,12 +98,13 @@ A preconfigured Visual Studio solution is provided under `build/msbuild/`.
 From the repository root in the Developer Command Prompt for VS, or Developer PowerShell, run:
 
 ```powershell
-msbuild /m /p:Configuration=Release /p:Platform=x64 /p:Configuration=Release MPM-Geomechanics.sln
+cd build/msbuild/
+.\build_msbuild.ps1
 ```
 
 The compiled executable (MPM-Geomechanics.exe) is generated in `build/msbuild/x64/Release/`.
 
-### Program execution {#sec_program_execution}
+## Program execution {#sec_program_execution}
 
 Simulations are configured via a `.json` input file. To run a simulation from the repository root:
 
