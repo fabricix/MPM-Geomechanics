@@ -121,7 +121,7 @@ $(function(){initNavTree('verification.html','',''); });
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="material_contact_test"></a>
 Material contact</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 Block sliding on an inclined plane</h2>
 <p><b>Setup</b></p>
 <p>A cuboid block ( \(10 \times 10 \times 10\text{ m}\)) slides down a \(45^\circ\) inclined plane simulated by tilting gravity to \( (7.07, 0.0, -7.07)\text{ m/s}^2 \). The material parameters are \(E = 100\text{ MPa} \), \(\rho = 2500\text{ kg/m}^3\), \(\nu = 0.3\), cell size \(1\text{ m}\), and friction coefficients \(\mu \in \{0.0, 0.1, 0.3, 0.5\}\).</p>
@@ -143,7 +143,7 @@ Material contact model</div></div>
 <img src="results-contact-verification.png" alt="" width="350px"/>
 <div class="caption">
 Material contact verification</div></div>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
 Multi block sliding</h2>
 <p><b>Setup</b></p>
 <p>Two blocks ( \(5 \times 10 \times 5\text{ m}\)) slide simultaneously on the same \(45^\circ\) inclined plane with different friction coefficients ( \(\mu = 0.2\) for <a class="el" href="classBody.html" title="Represents a body in the space forming by a group of materials points and identified by a number.">Body</a> 2 and \(\mu = 0.0\) for <a class="el" href="classBody.html" title="Represents a body in the space forming by a group of materials points and identified by a number.">Body</a> 3).</p>
@@ -152,7 +152,7 @@ Multi block sliding</h2>
 <img src="results-multi-material-contact-verification.png" alt="" width="350px"/>
 <div class="caption">
 Multi contact verification</div></div>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 Contact detection and distance correction</h2>
 <p><b>Setup</b></p>
 <p>Two blocks positioned \(6\text{ m}\) and \(2\text{ m}\) above a fixed base fall without gravity at constant initial velocities of \(4\text{ m/s}\) and \(2\text{ m/s}\), yielding exact analytical impact times of \(t = 1.5\text{ s}\) and \(t = 1.0\text{ s}\).</p>
@@ -165,10 +165,10 @@ Displacement comparison for interpenetration using real distance correction.</di
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="base_acceleration_test"></a>
 Base acceleration verification</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Problem Description</h2>
 <p>This verification test evaluates the implementation of dynamic seismic boundary conditions in <b>MPM-Geomechanics</b> by subjecting a 1D/3D elastic soil column to a prescribed base acceleration time history.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 Governing Equations</h2>
 <p>Under a basal horizontal acceleration \( \ddot{u}_g(t) \), the dynamic response of an elastic layer of height \(H\), shear modulus \(G\), and density \( \rho\) is governed by the 1D shear wave propagation equation:</p>
 <p class="formulaDsp">
@@ -183,7 +183,7 @@ Seismic base acceleration verification</div></div>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="poroelastic_column_test"></a>
 1D Poroelastic consolidation column</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Problem Description and Analytical Solution</h2>
 <p>This benchmark validates the two-phase hydro-mechanical coupling ( \(v_S\text{--}v_F\)) and compares the <span class="tt">full_explicit</span> and <span class="tt">semi_implicit</span> time-integration schemes against the analytical Terzaghi&ndash;Verruijt solution for one-dimensional poroelastic consolidation (see <a class="el" href="theory.html#sec_hydro_mechanical_coupling">Coupled hydro-mechanical formulation</a>).</p>
 <p>A fully saturated soil column of height \(H = 10.0\text{ m}\) and unit cross-section ( \(1.0\text{ m} \times 1.0\text{ m}\)) is subjected to a sudden uniform compressive surface load \(q_0 = 1.0\text{ kPa}\) at the top boundary ( \(z = H\)) under zero gravity. Lateral boundaries and the impervious base ( \(z = 0\)) are constrained with frictionless roller conditions ( \(v_n^S = v_n^F = 0\)), while free drainage is permitted at the top surface ( \(p_w(H,t) = 0\) for \(t &gt; 0\)).</p>
@@ -201,7 +201,7 @@ Problem Description and Analytical Solution</h2>
 \[    c_v = \frac{k^F}{\rho_f g} \left( \frac{1}{E_c} + \frac{n}{K_f} \right)^{-1}
 \]
 </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Setup</h2>
 <p>The domain is discretized using regular cubic cells of size \(h = 0.25\text{ m}\) ( \(4 \times 4 \times 50\) cells) with \(2 \times 2 \times 2\) material points per occupied cell ( \(5{,}120\) particles), <span class="tt">cpGIMP</span> shape functions, <span class="tt">MUSL</span> stress update, and time step \(\Delta t = 1.0 \times 10^{-4}\text{ s}\). The material parameters are:</p>
 <ul>
@@ -214,7 +214,7 @@ Setup</h2>
 <li>**High-permeability consolidation ( \(k^F = 5.0 \times 10^{-3}\text{ m/s}\), \(t_{\max} = 3.5\text{ s}\)):** Both <span class="tt">full_explicit</span> and <span class="tt">semi_implicit</span> schemes satisfy the diffusive drag stability limit.</li>
 <li>**Low-permeability stability test ( \(k^F = 1.0 \times 10^{-8}\text{ m/s}\), \(t_{\max} = 0.5\text{ s}\)):** The chosen time step violates the explicit Darcy drag stability threshold ( \(\Delta t_{\text{drag}} \sim \mathcal{O}(10^{-9}\text{ s})\)), testing unconditional stability in the nearly undrained limit.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Results</h2>
 <p>In the high-permeability regime, both <span class="tt">full_explicit</span> and <span class="tt">semi_implicit</span> formulations reproduce the analytical Terzaghi&ndash;Verruijt pore-pressure isochrones and top-surface settlement evolution with virtually identical accuracy.</p>
 <div class="image">

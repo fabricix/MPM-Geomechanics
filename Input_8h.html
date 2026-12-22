@@ -226,9 +226,11 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="Input_8h__dep__incl.png" border="0" usemap="#aInput_8hdep" loading="lazy" alt=""/></div>
 <map name="aInput_8hdep" id="aInput_8hdep">
-<area shape="rect" title=" " alt="" coords="5,5,72,33"/>
-<area shape="rect" href="MPM_8h.html" title=" " alt="" coords="6,81,71,109"/>
-<area shape="poly" title=" " alt="" coords="40,47,41,81,36,80,37,51"/>
+<area shape="rect" title=" " alt="" coords="76,5,142,33"/>
+<area shape="rect" href="MPM_8h.html" title=" " alt="" coords="5,81,71,109"/>
+<area shape="poly" title=" " alt="" coords="88,44,52,82,49,79,83,44"/>
+<area shape="rect" href="test__thread__config_8cpp.html" title=" " alt="" coords="95,81,264,109"/>
+<area shape="poly" title=" " alt="" coords="133,42,169,81,164,81,131,47"/>
 </map>
 </div>
 </div>
@@ -304,7 +306,13 @@ Functions</h2></td></tr>
 <tr class="memitem:a2dc625a2ff564000e4e61b47263ae01f" id="r_a2dc625a2ff564000e4e61b47263ae01f"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a2dc625a2ff564000e4e61b47263ae01f">Input::getMeshBoundaryConditionsFluid</a> ()</td></tr>
 <tr class="memdesc:a2dc625a2ff564000e4e61b47263ae01f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the mesh boundary conditions of fluid.  <br /></td></tr>
 <tr class="memitem:a68ff2de4fd7b8ed532c8e6c2d95c29d9" id="r_a68ff2de4fd7b8ed532c8e6c2d95c29d9"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a68ff2de4fd7b8ed532c8e6c2d95c29d9">Input::getNumThreads</a> ()</td></tr>
-<tr class="memdesc:a68ff2de4fd7b8ed532c8e6c2d95c29d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return number of threads defined in the input file.  <br /></td></tr>
+<tr class="memdesc:a68ff2de4fd7b8ed532c8e6c2d95c29d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return number of threads using the following precedence: 1) CLI override (&ndash;threads N / -t N) 2) OMP_NUM_THREADS environment variable 3) <a class="el" href="namespaceInput.html" title="Operations to read the input file.">Input</a> JSON "n_threads" field (legacy) 4) SLURM_CPUS_PER_TASK environment variable 5) OpenMP runtime default (omp_get_max_threads()), or 1 without OpenMP.  <br /></td></tr>
+<tr class="memitem:a0a64dcb89ef942e4e0cec61c589fc9c4" id="r_a0a64dcb89ef942e4e0cec61c589fc9c4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a0a64dcb89ef942e4e0cec61c589fc9c4">Input::setNumThreadsOverride</a> (unsigned nThreads)</td></tr>
+<tr class="memdesc:a0a64dcb89ef942e4e0cec61c589fc9c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set command-line override for the number of threads (0 clears override).  <br /></td></tr>
+<tr class="memitem:a0cb7d46913fea51ab5c96391ca18b476" id="r_a0cb7d46913fea51ab5c96391ca18b476"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a0cb7d46913fea51ab5c96391ca18b476">Input::getNumThreadsOverride</a> ()</td></tr>
+<tr class="memdesc:a0cb7d46913fea51ab5c96391ca18b476"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return command-line thread override (0 if unset).  <br /></td></tr>
+<tr class="memitem:ab8d4460689bc968667a0b98157254bb8" id="r_ab8d4460689bc968667a0b98157254bb8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#ab8d4460689bc968667a0b98157254bb8">Input::getNumThreadsSource</a> ()</td></tr>
+<tr class="memdesc:ab8d4460689bc968667a0b98157254bb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a human-readable label for the source of the resolved thread count.  <br /></td></tr>
 <tr class="memitem:a07964090a615a8b6ded303e5142dcad0" id="r_a07964090a615a8b6ded303e5142dcad0"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a07964090a615a8b6ded303e5142dcad0">Input::getNumberPhases</a> ()</td></tr>
 <tr class="memdesc:a07964090a615a8b6ded303e5142dcad0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of phases in the simulation.  <br /></td></tr>
 <tr class="memitem:a38dd844d4e499c46c0e7530a83939fb4" id="r_a38dd844d4e499c46c0e7530a83939fb4"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="structLoads_1_1LoadDistributedBox.html">Loads::LoadDistributedBox</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a38dd844d4e499c46c0e7530a83939fb4">Input::getLoadDistributedBox</a> ()</td></tr>

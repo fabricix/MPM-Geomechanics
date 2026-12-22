@@ -176,7 +176,13 @@ Functions</h2></td></tr>
 <tr class="memitem:a2dc625a2ff564000e4e61b47263ae01f" id="r_a2dc625a2ff564000e4e61b47263ae01f"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2dc625a2ff564000e4e61b47263ae01f">getMeshBoundaryConditionsFluid</a> ()</td></tr>
 <tr class="memdesc:a2dc625a2ff564000e4e61b47263ae01f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the mesh boundary conditions of fluid.  <br /></td></tr>
 <tr class="memitem:a68ff2de4fd7b8ed532c8e6c2d95c29d9" id="r_a68ff2de4fd7b8ed532c8e6c2d95c29d9"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68ff2de4fd7b8ed532c8e6c2d95c29d9">getNumThreads</a> ()</td></tr>
-<tr class="memdesc:a68ff2de4fd7b8ed532c8e6c2d95c29d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return number of threads defined in the input file.  <br /></td></tr>
+<tr class="memdesc:a68ff2de4fd7b8ed532c8e6c2d95c29d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return number of threads using the following precedence: 1) CLI override (&ndash;threads N / -t N) 2) OMP_NUM_THREADS environment variable 3) <a class="el" href="namespaceInput.html" title="Operations to read the input file.">Input</a> JSON "n_threads" field (legacy) 4) SLURM_CPUS_PER_TASK environment variable 5) OpenMP runtime default (omp_get_max_threads()), or 1 without OpenMP.  <br /></td></tr>
+<tr class="memitem:a0a64dcb89ef942e4e0cec61c589fc9c4" id="r_a0a64dcb89ef942e4e0cec61c589fc9c4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a64dcb89ef942e4e0cec61c589fc9c4">setNumThreadsOverride</a> (unsigned nThreads)</td></tr>
+<tr class="memdesc:a0a64dcb89ef942e4e0cec61c589fc9c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set command-line override for the number of threads (0 clears override).  <br /></td></tr>
+<tr class="memitem:a0cb7d46913fea51ab5c96391ca18b476" id="r_a0cb7d46913fea51ab5c96391ca18b476"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cb7d46913fea51ab5c96391ca18b476">getNumThreadsOverride</a> ()</td></tr>
+<tr class="memdesc:a0cb7d46913fea51ab5c96391ca18b476"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return command-line thread override (0 if unset).  <br /></td></tr>
+<tr class="memitem:ab8d4460689bc968667a0b98157254bb8" id="r_ab8d4460689bc968667a0b98157254bb8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8d4460689bc968667a0b98157254bb8">getNumThreadsSource</a> ()</td></tr>
+<tr class="memdesc:ab8d4460689bc968667a0b98157254bb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a human-readable label for the source of the resolved thread count.  <br /></td></tr>
 <tr class="memitem:a07964090a615a8b6ded303e5142dcad0" id="r_a07964090a615a8b6ded303e5142dcad0"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07964090a615a8b6ded303e5142dcad0">getNumberPhases</a> ()</td></tr>
 <tr class="memdesc:a07964090a615a8b6ded303e5142dcad0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of phases in the simulation.  <br /></td></tr>
 <tr class="memitem:a38dd844d4e499c46c0e7530a83939fb4" id="r_a38dd844d4e499c46c0e7530a83939fb4"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="structLoads_1_1LoadDistributedBox.html">Loads::LoadDistributedBox</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38dd844d4e499c46c0e7530a83939fb4">getLoadDistributedBox</a> ()</td></tr>
@@ -817,8 +823,48 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Return number of threads defined in the input file. </p>
-<dl class="section return"><dt>Returns</dt><dd>n_threads Number of threads </dd></dl>
+<p>Return number of threads using the following precedence: 1) CLI override (&ndash;threads N / -t N) 2) OMP_NUM_THREADS environment variable 3) <a class="el" href="namespaceInput.html" title="Operations to read the input file.">Input</a> JSON "n_threads" field (legacy) 4) SLURM_CPUS_PER_TASK environment variable 5) OpenMP runtime default (omp_get_max_threads()), or 1 without OpenMP. </p>
+<dl class="section return"><dt>Returns</dt><dd>Number of threads </dd></dl>
+
+</div>
+</div>
+<a id="a0cb7d46913fea51ab5c96391ca18b476" name="a0cb7d46913fea51ab5c96391ca18b476"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cb7d46913fea51ab5c96391ca18b476">&#9670;&#160;</a></span>getNumThreadsOverride()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned Input::getNumThreadsOverride </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return command-line thread override (0 if unset). </p>
+<dl class="section return"><dt>Returns</dt><dd>Command-line thread count override </dd></dl>
+
+</div>
+</div>
+<a id="ab8d4460689bc968667a0b98157254bb8" name="ab8d4460689bc968667a0b98157254bb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8d4460689bc968667a0b98157254bb8">&#9670;&#160;</a></span>getNumThreadsSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string Input::getNumThreadsSource </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return a human-readable label for the source of the resolved thread count. </p>
+<dl class="section return"><dt>Returns</dt><dd>Source label (e.g. "CLI", "OMP_NUM_THREADS", "input JSON") </dd></dl>
 
 </div>
 </div>
@@ -1273,6 +1319,31 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Return the distance threshold for contact detection. </p>
+
+</div>
+</div>
+<a id="a0a64dcb89ef942e4e0cec61c589fc9c4" name="a0a64dcb89ef942e4e0cec61c589fc9c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a64dcb89ef942e4e0cec61c589fc9c4">&#9670;&#160;</a></span>setNumThreadsOverride()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Input::setNumThreadsOverride </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>nThreads</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set command-line override for the number of threads (0 clears override). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nThreads</td><td>Number of threads requested from the terminal </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

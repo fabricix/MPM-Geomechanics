@@ -61,6 +61,8 @@ var namespaces_dup =
       [ "getMeshBoundaryConditionsFluid", "namespaceInput.html#a2dc625a2ff564000e4e61b47263ae01f", null ],
       [ "getNumberPhases", "namespaceInput.html#a07964090a615a8b6ded303e5142dcad0", null ],
       [ "getNumThreads", "namespaceInput.html#a68ff2de4fd7b8ed532c8e6c2d95c29d9", null ],
+      [ "getNumThreadsOverride", "namespaceInput.html#a0cb7d46913fea51ab5c96391ca18b476", null ],
+      [ "getNumThreadsSource", "namespaceInput.html#ab8d4460689bc968667a0b98157254bb8", null ],
       [ "getOrigin", "namespaceInput.html#a6552e832fbea32d95b180b34437c53db", null ],
       [ "getPenaltyContactActive", "namespaceInput.html#a9394b9c8be44c0fef8a9a7dfd727a70c", null ],
       [ "getPenaltyStiffness", "namespaceInput.html#aa9b4ba500aecc81fd80cac4ce3dc09b7", null ],
@@ -82,7 +84,8 @@ var namespaces_dup =
       [ "readInputFile", "namespaceInput.html#abb1fa3d31849a7acf80a9796da0242b0", null ],
       [ "readNodalPointLoads", "namespaceInput.html#a4af9571f7842a96471572cd550d598a9", null ],
       [ "readSeismicData", "namespaceInput.html#aec95c042d839e3ae12de0b73ee08279d", null ],
-      [ "RealDistanceCorrectionCoefficient", "namespaceInput.html#a47d79e6b87470a35e04f904a14dd62b5", null ]
+      [ "RealDistanceCorrectionCoefficient", "namespaceInput.html#a47d79e6b87470a35e04f904a14dd62b5", null ],
+      [ "setNumThreadsOverride", "namespaceInput.html#a0a64dcb89ef942e4e0cec61c589fc9c4", null ]
     ] ],
     [ "Integration", "namespaceIntegration.html", [
       [ "nodalMomentum", "namespaceIntegration.html#aafb00ee10cc8471da1bbbc1b05e481e9", null ]

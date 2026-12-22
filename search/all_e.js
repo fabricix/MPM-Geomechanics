@@ -42,6 +42,7 @@ var searchData=
   ['normaltype_39',['NormalType',['../classContact.html#aa92c688ff4db690e51788eb19f3cedba',1,'Contact']]],
   ['normaltype_40',['normalType',['../classContact.html#a16b6a4a9def811980e18fadc1f6f8907',1,'Contact']]],
   ['nrows_41',['nRows',['../classMesh.html#a92cada479e59250c2411dc220c72822d',1,'Mesh']]],
-  ['numerical_20damping_42',['Numerical damping',['../theory.html#sec_numerical_damping',1,'']]],
-  ['numerical_20implementation_20algorithm_43',['Numerical Implementation Algorithm',['../theory.html#autotoc_md25',1,'']]]
+  ['number_20of_20threads_42',['Configuring the number of threads',['../user_guide.html#sec_thread_configuration',1,'']]],
+  ['numerical_20damping_43',['Numerical damping',['../theory.html#sec_numerical_damping',1,'']]],
+  ['numerical_20implementation_20algorithm_44',['Numerical Implementation Algorithm',['../theory.html#autotoc_md25',1,'']]]
 ];

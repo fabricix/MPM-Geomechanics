@@ -75,30 +75,36 @@ var NAVTREE =
           [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md38", null ],
           [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md39", null ]
         ] ],
-        [ "Program execution", "user_guide.html#sec_program_execution", null ]
+        [ "Program execution", "user_guide.html#sec_program_execution", null ],
+        [ "Configuring the number of threads", "user_guide.html#sec_thread_configuration", [
+          [ "Command-line override (Linux &amp; Windows)", "user_guide.html#autotoc_md40", null ],
+          [ "Environment variable (<span class=\"tt\">OMP_NUM_THREADS</span>)", "user_guide.html#autotoc_md41", null ],
+          [ "Slurm / Santos Dumont HPC example", "user_guide.html#autotoc_md42", null ],
+          [ "Legacy JSON configuration", "user_guide.html#autotoc_md43", null ]
+        ] ]
       ] ],
-      [ "Compiled binaries", "user_guide.html#autotoc_md41", null ],
+      [ "Compiled binaries", "user_guide.html#autotoc_md45", null ],
       [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
-        [ "Writing a unit test", "user_guide.html#autotoc_md43", null ],
-        [ "Minimal example", "user_guide.html#autotoc_md44", null ],
-        [ "Building and running tests", "user_guide.html#autotoc_md45", null ],
-        [ "Running via CTest", "user_guide.html#autotoc_md46", null ]
+        [ "Writing a unit test", "user_guide.html#autotoc_md47", null ],
+        [ "Minimal example", "user_guide.html#autotoc_md48", null ],
+        [ "Building and running tests", "user_guide.html#autotoc_md49", null ],
+        [ "Running via CTest", "user_guide.html#autotoc_md50", null ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md48", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md49", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md50", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md52", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md53", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md54", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md52", null ],
-        [ "Governing Equations", "verification.html#autotoc_md53", null ]
+        [ "Problem Description", "verification.html#autotoc_md56", null ],
+        [ "Governing Equations", "verification.html#autotoc_md57", null ]
       ] ],
       [ "1D Poroelastic consolidation column", "verification.html#poroelastic_column_test", [
-        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md55", null ],
-        [ "Setup", "verification.html#autotoc_md56", null ],
-        [ "Results", "verification.html#autotoc_md57", null ]
+        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md59", null ],
+        [ "Setup", "verification.html#autotoc_md60", null ],
+        [ "Results", "verification.html#autotoc_md61", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],
@@ -141,8 +147,8 @@ var NAVTREEINDEX =
 "classContact.html#a943305c1862ca8e586556fc5c237a41c",
 "classNode.html#a53ec4cc9f72890708bb0c0f7383723a7",
 "classShapeLinear.html",
-"namespaceLoads.html#ad1bdf63efb9003ccfe1f0a7f60d31edc",
-"structGMSH_1_1Entity.html#a78a2ecb645ca1535c73426b810fbf1d5"
+"namespaceLoads.html#ab43ba822ff0a2657155f8819db1a36b8",
+"structGMSH_1_1Entity.html#a5a51437c20eaec0b5e260431038fe6d6"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

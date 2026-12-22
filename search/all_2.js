@@ -2,9 +2,9 @@ var searchData=
 [
   ['balance_20equations_0',['Governing balance equations',['../theory.html#autotoc_md19',1,'']]],
   ['base_20acceleration_20verification_1',['Base acceleration verification',['../verification.html#base_acceleration_test',1,'']]],
-  ['binaries_2',['Compiled binaries',['../user_guide.html#autotoc_md41',1,'']]],
-  ['block_20sliding_3',['Multi block sliding',['../verification.html#autotoc_md49',1,'']]],
-  ['block_20sliding_20on_20an_20inclined_20plane_4',['Block sliding on an inclined plane',['../verification.html#autotoc_md48',1,'']]],
+  ['binaries_2',['Compiled binaries',['../user_guide.html#autotoc_md45',1,'']]],
+  ['block_20sliding_3',['Multi block sliding',['../verification.html#autotoc_md53',1,'']]],
+  ['block_20sliding_20on_20an_20inclined_20plane_4',['Block sliding on an inclined plane',['../verification.html#autotoc_md52',1,'']]],
   ['bodies_5',['bodies',['../classMPM.html#aa6a0e2948d663892851627f0cc52f2dd',1,'MPM::bodies'],['../classSolver.html#ae69d529fe554b2ca852ce3dfeb79315b',1,'Solver::bodies']]],
   ['body_6',['Body',['../classBody.html',1,'Body'],['../classBody.html#a7727b0d8c998bbc2942e4c802e31e2eb',1,'Body::Body()']]],
   ['body_7',['How the material points are placed in the body',['../classBodyPolygon.html#autotoc_md6',1,'']]],
@@ -35,7 +35,7 @@ var searchData=
   ['boundarytype_32',['BoundaryType',['../classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5',1,'Boundary']]],
   ['boundarytype_33',['boundaryType',['../classNode.html#ad338dee44bcf9335118f24427e70810d',1,'Node']]],
   ['build_20commands_34',['Build commands',['../user_guide.html#sec_build_commands',1,'']]],
-  ['building_20and_20running_20tests_35',['Building and running tests',['../user_guide.html#autotoc_md45',1,'']]],
+  ['building_20and_20running_20tests_35',['Building and running tests',['../user_guide.html#autotoc_md49',1,'']]],
   ['bulk_36',['Bulk',['../classNewtonian.html#ad12b730269f0df771f8125724a2077a0',1,'Newtonian']]],
   ['bulkmodulusfluid_37',['bulkModulusFluid',['../classMaterial.html#af273c3103e5a1ff733b77edd3da8a5ff',1,'Material']]]
 ];
