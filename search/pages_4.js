@@ -18,7 +18,7 @@ var searchData=
   ['displacement_15',['Extrusion displacement',['../classBodyPolygon.html#autotoc_md4',1,'']]],
   ['distance_20correction_16',['distance correction',['../verification.html#autotoc_md54',1,'Contact detection and distance correction'],['../theory.html#autotoc_md27',1,'Contact detection and real distance correction']]],
   ['documentation_17',['Documentation',['../user_guide.html#sec_code_documentation',1,'']]],
-  ['documentation_20tools_20optional_18',['Documentation Tools (Optional)',['../user_guide.html#autotoc_md35',1,'']]],
+  ['documentation_20tools_18',['Documentation Tools',['../user_guide.html#autotoc_md35',1,'']]],
   ['drag_20force_19',['Interphase Darcy drag force',['../theory.html#autotoc_md20',1,'']]],
   ['dumont_20hpc_20example_20',['Slurm / Santos Dumont HPC example',['../user_guide.html#autotoc_md42',1,'']]],
   ['dynamic_20relaxation_21',['Kinetic damping with dynamic relaxation',['../theory.html#kinetic_damping',1,'']]]

@@ -150,7 +150,7 @@ Linux (Debian/Ubuntu via <span class="tt">apt</span>)</h2>
 <div class="fragment"><div class="line">sudo apt update</div>
 <div class="line">sudo sudo apt install -y git cmake build-essential python3</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
-Documentation Tools (Optional)</h2>
+Documentation Tools</h2>
 <p>To build the HTML and PDF documentation locally, install Doxygen and Graphviz:</p>
 <ul>
 <li>Windows (via Winget) <div class="fragment"><div class="line">winget install --id DimitriVanHeesch.Doxygen -e --source winget</div>
@@ -187,10 +187,11 @@ Using the Visual Studio IDE</h3>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Using the Developer Command Prompt {sec_build_MSBuild}</h3>
 <p>From the repository root in the Developer Command Prompt for VS, or Developer PowerShell, run:</p>
-<div class="fragment"><div class="line">msbuild /m /p:Configuration=Release /p:Platform=x64 /p:Configuration=Release MPM-Geomechanics.sln</div>
+<div class="fragment"><div class="line">cd build/msbuild/</div>
+<div class="line">.\build_msbuild.ps1</div>
 </div><!-- fragment --><p>The compiled executable (MPM-Geomechanics.exe) is generated in <span class="tt">build/msbuild/x64/Release/</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="sec_program_execution"></a>
-Program execution</h2>
+<h1 class="doxsection"><a class="anchor" id="sec_program_execution"></a>
+Program execution</h1>
 <p>Simulations are configured via a <span class="tt">.<a class="el" href="Input_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a></span> input file. To run a simulation from the repository root:</p>
 <div class="fragment"><div class="line">./build/CMake/MPM-Geomechanics path/to/input_model.json</div>
 </div><!-- fragment --><p>To print the command-line usage and thread precedence summary:</p>

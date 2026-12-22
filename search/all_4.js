@@ -40,7 +40,7 @@ var searchData=
   ['distancelevelset_37',['distanceLevelSet',['../classNode.html#a2cb95712bded1fcb53e046c23d1e0e6d',1,'Node::distanceLevelSet'],['../classParticle.html#ac154826414667897c157989be6c64a34',1,'Particle::distanceLevelSet']]],
   ['distretizationlength_38',['distretizationLength',['../classBodyPolygon.html#a115e3d227f3e53a599eafd8e3508f098',1,'BodyPolygon']]],
   ['documentation_39',['Documentation',['../user_guide.html#sec_code_documentation',1,'']]],
-  ['documentation_20tools_20optional_40',['Documentation Tools (Optional)',['../user_guide.html#autotoc_md35',1,'']]],
+  ['documentation_20tools_40',['Documentation Tools',['../user_guide.html#autotoc_md35',1,'']]],
   ['drag_20force_41',['Interphase Darcy drag force',['../theory.html#autotoc_md20',1,'']]],
   ['dragcoefficient_42',['dragCoefficient',['../classNodeMixture.html#a8cc76d5425ac0470589eaa549997e016',1,'NodeMixture']]],
   ['dumont_20hpc_20example_43',['Slurm / Santos Dumont HPC example',['../user_guide.html#autotoc_md42',1,'']]],

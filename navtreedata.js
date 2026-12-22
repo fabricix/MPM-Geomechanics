@@ -66,7 +66,7 @@ var NAVTREE =
       [ "Required programs", "user_guide.html#sec_required_programs", [
         [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md33", null ],
         [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md34", null ],
-        [ "Documentation Tools (Optional)", "user_guide.html#autotoc_md35", null ]
+        [ "Documentation Tools", "user_guide.html#autotoc_md35", null ]
       ] ],
       [ "Documentation", "user_guide.html#sec_code_documentation", null ],
       [ "Build commands", "user_guide.html#sec_build_commands", [
@@ -74,8 +74,9 @@ var NAVTREE =
         [ "Visual Studio (Windows)", "user_guide.html#build_visualstudio", [
           [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md38", null ],
           [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md39", null ]
-        ] ],
-        [ "Program execution", "user_guide.html#sec_program_execution", null ],
+        ] ]
+      ] ],
+      [ "Program execution", "user_guide.html#sec_program_execution", [
         [ "Configuring the number of threads", "user_guide.html#sec_thread_configuration", [
           [ "Command-line override (Linux &amp; Windows)", "user_guide.html#autotoc_md40", null ],
           [ "Environment variable (<span class=\"tt\">OMP_NUM_THREADS</span>)", "user_guide.html#autotoc_md41", null ],

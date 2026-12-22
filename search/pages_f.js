@@ -5,6 +5,5 @@ var searchData=
   ['of_20threads_2',['Configuring the number of threads',['../user_guide.html#sec_thread_configuration',1,'']]],
   ['omp_5fnum_5fthreads_3',['Environment variable (&lt;span class=&quot;tt&quot;&gt;OMP_NUM_THREADS&lt;/span&gt;)',['../user_guide.html#autotoc_md41',1,'']]],
   ['on_20an_20inclined_20plane_4',['Block sliding on an inclined plane',['../verification.html#autotoc_md52',1,'']]],
-  ['optional_5',['Documentation Tools (Optional)',['../user_guide.html#autotoc_md35',1,'']]],
-  ['override_20linux_20windows_6',['Command-line override (Linux &amp;amp; Windows)',['../user_guide.html#autotoc_md40',1,'']]]
+  ['override_20linux_20windows_5',['Command-line override (Linux &amp;amp; Windows)',['../user_guide.html#autotoc_md40',1,'']]]
 ];

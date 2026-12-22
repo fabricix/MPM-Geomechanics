@@ -19,6 +19,6 @@ var searchData=
   ['time_20step_20requirement_20in_20two_20phase_20media_16',['Critical time-step requirement in two-phase media',['../theory.html#autotoc_md22',1,'']]],
   ['to_20particle_20kinematics_20strain_20rate_17',['Grid-to-Particle Kinematics &amp;amp; Strain Rate',['../theory.html#autotoc_md16',1,'']]],
   ['to_20the_20material_20point_20method_18',['Introduction to the material point method',['../theory.html#sec_introduction',1,'']]],
-  ['tools_20optional_19',['Documentation Tools (Optional)',['../user_guide.html#autotoc_md35',1,'']]],
+  ['tools_19',['Documentation Tools',['../user_guide.html#autotoc_md35',1,'']]],
   ['two_20phase_20media_20',['Critical time-step requirement in two-phase media',['../theory.html#autotoc_md22',1,'']]]
 ];
