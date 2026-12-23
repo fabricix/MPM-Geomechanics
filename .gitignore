@@ -12,6 +12,7 @@ sublime/
 *.ods
 *.pvsm
 *.o
+*.pyc
 *.exe
 *.ogv
 *.log

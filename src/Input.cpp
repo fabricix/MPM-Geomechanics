@@ -1906,24 +1906,104 @@ vector<Loads::PressureMaterial> Input::getInitialPressureMaterial() {
 
 		string key = "initial_pressure_material";
 
-		if (!inputFile[key].is_null()){
-		
-			json::iterator it;
-			for(it = inputFile[key].begin(); it!=inputFile[key].end();it++) {
+		if (inputFile.is_object() && inputFile.contains(key) && !inputFile[key].is_null()) {
 
-				Loads::PressureMaterial ipressure_material;
-				
-				if ((*it)["material"].is_number()) { 
+			auto toLower = [](std::string s) {
+				std::transform(s.begin(), s.end(), s.begin(),
+				               [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+				return s;
+			};
 
-					ipressure_material.materialId = ((*it)["material_id"]);
+			for (auto it = inputFile[key].begin(); it != inputFile[key].end(); ++it) {
+
+				const json& entry = *it;
+				if (!entry.is_object()) {
+					Logger::error("Each entry in 'initial_pressure_material' must be a JSON object.");
+					continue;
 				}
 
-				if ((*it)["pressure"].is_number()) { 
+				Loads::PressureMaterial pm;
 
-					ipressure_material.pressure = ((*it)["pressure"]); 
+				if (entry.contains("material_id") && entry["material_id"].is_number_integer()) {
+					pm.materialId = entry["material_id"].get<int>();
+				} else {
+					Logger::error("Missing or invalid integer 'material_id' in 'initial_pressure_material'.");
+					continue;
 				}
 
-				pressure_material_list.push_back(ipressure_material);
+				if (entry.contains("phreatic_surface") && !entry["phreatic_surface"].is_null()) {
+					const json& surfJson = entry["phreatic_surface"];
+					if (!surfJson.is_object()) {
+						Logger::error("'phreatic_surface' must be a JSON object.");
+						continue;
+					}
+
+					pm.usePhreaticSurface = true;
+					pm.fluidDensity = get_number<double>(entry, "fluid_density", -1.0);
+					pm.gravity = get_number<double>(entry, "gravity", -1.0);
+
+					std::string surfType = toLower(get_string(surfJson, "type", ""));
+					Loads::PhreaticSurface& surf = pm.phreaticSurface;
+
+					if (surfType == "plane") {
+						surf.type = Loads::PhreaticSurfaceType::PLANE;
+						if (surfJson.contains("point") && surfJson["point"].is_array() && surfJson["point"].size() == 3) {
+							surf.referencePoint = Vector3d(
+								surfJson["point"][0].get<double>(),
+								surfJson["point"][1].get<double>(),
+								surfJson["point"][2].get<double>());
+						} else if (surfJson.contains("z0") && surfJson["z0"].is_number()) {
+							surf.referencePoint = Vector3d(0.0, 0.0, surfJson["z0"].get<double>());
+						}
+						surf.slopeX = get_number<double>(surfJson, "slope_x", 0.0);
+						surf.slopeY = get_number<double>(surfJson, "slope_y", 0.0);
+					}
+					else if (surfType == "quadratic" || surfType == "parabolic") {
+						surf.type = Loads::PhreaticSurfaceType::QUADRATIC;
+						if (surfJson.contains("coefficients") && surfJson["coefficients"].is_array()) {
+							const auto& c = surfJson["coefficients"];
+							if (c.size() != 6) {
+								Logger::error("Quadratic phreatic surface 'coefficients' must contain exactly 6 numbers [c0, cx, cy, cxx, cxy, cyy].");
+								continue;
+							}
+							for (size_t k = 0; k < 6; ++k) {
+								surf.quadraticCoeffs[k] = c[k].get<double>();
+							}
+						}
+					}
+					else if (surfType == "rbf" || surfType == "tps" || surfType == "thin_plate_spline") {
+						surf.type = Loads::PhreaticSurfaceType::RBF;
+						surf.smoothing = get_number<double>(surfJson, "smoothing", 0.0);
+					}
+					else {
+						Logger::error("Unknown 'phreatic_surface.type': '" + surfType +
+						              "'. Supported types: 'plane', 'quadratic' ('parabolic'), 'rbf' ('tps'/'thin_plate_spline').");
+						continue;
+					}
+
+					if (surfJson.contains("points") && surfJson["points"].is_array()) {
+						for (const auto& pt : surfJson["points"]) {
+							if (!pt.is_array() || pt.size() != 3) {
+								Logger::error("Each entry in 'phreatic_surface.points' must be a 3-element array [x, y, z].");
+								return {};
+							}
+							surf.controlPoints.emplace_back(
+								pt[0].get<double>(),
+								pt[1].get<double>(),
+								pt[2].get<double>());
+						}
+					}
+
+					if (!Loads::fitPhreaticSurface(surf)) {
+						Logger::error("Invalid 'phreatic_surface' configuration for material_id " + std::to_string(pm.materialId) + ".");
+						continue;
+					}
+				}
+				else if (entry.contains("pressure") && entry["pressure"].is_number()) {
+					pm.pressure = entry["pressure"].get<double>();
+				}
+
+				pressure_material_list.push_back(pm);
 			}
 		}
 

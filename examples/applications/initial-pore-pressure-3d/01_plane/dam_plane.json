@@ -1,0 +1,89 @@
+{
+	"stress_scheme_update": "USL",
+	"shape_function": "GIMP",
+	"time": 0.01,
+	"time_step": 0.001,
+	"gravity": [0.0, 0.0, -9.81],
+
+	"hydro_mechanical_coupling": {
+		"enabled": true,
+		"type": "semi_implicit"
+	},
+
+	"results": {
+		"print": 1,
+		"material_point_results": ["id", "displacement", "material", "pressure", "porosity"],
+		"grid_nodal_results": ["none"]
+	},
+
+	"mesh": {
+		"cells_dimension": [2.0, 2.0, 2.0],
+		"cells_number": [24, 10, 10],
+		"origin": [0.0, 0.0, 0.0],
+
+		"boundary_conditions": {
+			"plane_X0": "sliding",
+			"plane_Y0": "sliding",
+			"plane_Z0": "fixed",
+			"plane_Xn": "sliding",
+			"plane_Yn": "sliding",
+			"plane_Zn": "free"
+		},
+
+		"boundary_conditions_fluid": {
+			"plane_X0": "sliding",
+			"plane_Y0": "sliding",
+			"plane_Z0": "fixed",
+			"plane_Xn": "sliding",
+			"plane_Yn": "sliding",
+			"plane_Zn": "free"
+		}
+	},
+
+	"material": {
+		"tailings": {
+			"type": "elastic",
+			"id": 1,
+			"young": 50e6,
+			"density": 2600,
+			"poisson": 0.3,
+			"density_fluid": 1000,
+			"porosity": 0.35,
+			"bulk_fluid": 500e6,
+			"hydraulic_conductivity": [1e-6, 1e-6, 1e-6]
+		}
+	},
+
+	"body": {
+		"dam": {
+			"type": "polygon_2d",
+			"extrude_direction": "y",
+			"extrude_displacement": 20.0,
+			"discretization_length": 1.0,
+			"id": 1,
+			"points": [
+				[0.0,  0.0,  0.0],
+				[44.0, 0.0,  0.0],
+				[44.0, 0.0,  4.0],
+				[36.0, 0.0,  4.0],
+				[16.0, 0.0, 16.0],
+				[0.0,  0.0, 16.0]
+			],
+			"material_id": 1
+		}
+	},
+
+	"initial_pressure_material": [
+		{
+			"material_id": 1,
+			"phreatic_surface": {
+				"type": "plane",
+				"points": [
+					[0.0,   0.0, 14.0],
+					[36.0,  0.0,  4.0],
+					[0.0,  20.0, 12.5]
+				]
+			}
+		}
+	]
+}
