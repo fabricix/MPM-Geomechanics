@@ -14,6 +14,7 @@ var annotated_dup =
       [ "NodalPointLoadData", "structLoads_1_1NodalPointLoadData.html", "structLoads_1_1NodalPointLoadData" ],
       [ "PressureBox", "structLoads_1_1PressureBox.html", "structLoads_1_1PressureBox" ],
       [ "PressureBoundaryForceBox", "structLoads_1_1PressureBoundaryForceBox.html", "structLoads_1_1PressureBoundaryForceBox" ],
+      [ "PhreaticSurface", "structLoads_1_1PhreaticSurface.html", "structLoads_1_1PhreaticSurface" ],
       [ "PressureMaterial", "structLoads_1_1PressureMaterial.html", "structLoads_1_1PressureMaterial" ],
       [ "PrescribedPorePressure", "structLoads_1_1PrescribedPorePressure.html", "structLoads_1_1PrescribedPorePressure" ]
     ] ],

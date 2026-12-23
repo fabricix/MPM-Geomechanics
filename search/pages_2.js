@@ -1,11 +1,23 @@
 var searchData=
 [
-  ['balance_20equations_0',['Governing balance equations',['../theory.html#autotoc_md19',1,'']]],
-  ['base_20acceleration_20verification_1',['Base acceleration verification',['../verification.html#base_acceleration_test',1,'']]],
-  ['binaries_2',['Compiled binaries',['../user_guide.html#autotoc_md45',1,'']]],
-  ['block_20sliding_3',['Multi block sliding',['../verification.html#autotoc_md53',1,'']]],
-  ['block_20sliding_20on_20an_20inclined_20plane_4',['Block sliding on an inclined plane',['../verification.html#autotoc_md52',1,'']]],
-  ['body_5',['How the material points are placed in the body',['../classBodyPolygon.html#autotoc_md6',1,'']]],
-  ['build_20commands_6',['Build commands',['../user_guide.html#sec_build_commands',1,'']]],
-  ['building_20and_20running_20tests_7',['Building and running tests',['../user_guide.html#autotoc_md49',1,'']]]
+  ['a_203d_20dam_20break_20simulation_0',['Extending to a 3D Dam Break Simulation',['../verification.html#autotoc_md68',1,'']]],
+  ['a_20unit_20test_1',['Writing a unit test',['../user_guide.html#autotoc_md47',1,'']]],
+  ['acceleration_20verification_2',['Base acceleration verification',['../verification.html#base_acceleration_test',1,'']]],
+  ['algorithm_3',['Numerical Implementation Algorithm',['../theory.html#autotoc_md25',1,'']]],
+  ['alternative_20phreatic_5fsurface_20definitions_4',['Alternative &lt;span class=&quot;tt&quot;&gt;phreatic_surface&lt;/span&gt; Definitions',['../verification.html#autotoc_md66',1,'']]],
+  ['an_20inclined_20plane_5',['Block sliding on an inclined plane',['../verification.html#autotoc_md52',1,'']]],
+  ['analytical_20solution_6',['Problem Description and Analytical Solution',['../verification.html#autotoc_md59',1,'']]],
+  ['and_20analytical_20solution_7',['Problem Description and Analytical Solution',['../verification.html#autotoc_md59',1,'']]],
+  ['and_20cfl_20condition_8',['Stability requirement and CFL condition',['../theory.html#autotoc_md17',1,'']]],
+  ['and_20contributors_9',['Authors and contributors',['../index.html#authors',1,'']]],
+  ['and_20distance_20correction_10',['Contact detection and distance correction',['../verification.html#autotoc_md54',1,'']]],
+  ['and_20formulation_11',['Problem Description and Formulation',['../verification.html#autotoc_md63',1,'']]],
+  ['and_20formulation_12',['Theory and formulation',['../theory.html',1,'index']]],
+  ['and_20real_20distance_20correction_13',['Contact detection and real distance correction',['../theory.html#autotoc_md27',1,'']]],
+  ['and_20running_20tests_14',['Building and running tests',['../user_guide.html#autotoc_md49',1,'']]],
+  ['and_20visualization_15',['Results and Visualization',['../verification.html#autotoc_md67',1,'']]],
+  ['and_20weak_20form_16',['Motion Equation and Weak Form',['../theory.html#autotoc_md14',1,'']]],
+  ['apt_17',['Linux (Debian/Ubuntu via &lt;span class=&quot;tt&quot;&gt;apt&lt;/span&gt;)',['../user_guide.html#autotoc_md34',1,'']]],
+  ['are_20placed_20in_20the_20body_18',['How the material points are placed in the body',['../classBodyPolygon.html#autotoc_md6',1,'']]],
+  ['authors_20and_20contributors_19',['Authors and contributors',['../index.html#authors',1,'']]]
 ];

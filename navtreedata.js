@@ -106,6 +106,14 @@ var NAVTREE =
         [ "Problem Description and Analytical Solution", "verification.html#autotoc_md59", null ],
         [ "Setup", "verification.html#autotoc_md60", null ],
         [ "Results", "verification.html#autotoc_md61", null ]
+      ] ],
+      [ "3D initial pore pressure from phreatic surfaces", "verification.html#initial_pore_pressure_3d_test", [
+        [ "Problem Description and Formulation", "verification.html#autotoc_md63", null ],
+        [ "Setup", "verification.html#autotoc_md64", null ],
+        [ "Running the Cases", "verification.html#autotoc_md65", null ],
+        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md66", null ],
+        [ "Results and Visualization", "verification.html#autotoc_md67", null ],
+        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md68", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],
@@ -148,8 +156,9 @@ var NAVTREEINDEX =
 "classContact.html#a943305c1862ca8e586556fc5c237a41c",
 "classNode.html#a53ec4cc9f72890708bb0c0f7383723a7",
 "classShapeLinear.html",
-"namespaceLoads.html#ab43ba822ff0a2657155f8819db1a36b8",
-"structGMSH_1_1Entity.html#a5a51437c20eaec0b5e260431038fe6d6"
+"namespaceLoads.html#a283f42699ef578ea8e571eb8bf76180eaa6ef2e8b7424bfa9d56315aca733861c",
+"structGMSH_1_1Element.html#a6d63fddff813bde573ad3b420cdeeeb6",
+"user_guide.html#autotoc_md40"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

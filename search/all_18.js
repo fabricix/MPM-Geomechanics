@@ -1,8 +1,28 @@
 var searchData=
 [
-  ['y_0',['Y',['../namespaceUpdate.html#a2cd2a66c096a164b7e316cb94eedf1aeaf586a43bc9aa05ba6e646db80890a10a',1,'Update']]],
-  ['y_1',['y',['../structGMSH_1_1Node.html#aeaf89a30cd6f87bd1b0b3d269de2508b',1,'GMSH::Node']]],
-  ['y0_2',['Y0',['../classBoundary.html#af26eedc4e6bdfcc2b12815b0afd0ca70a362aef5e1dd916dbe1cf4b7b640bc83a',1,'Boundary']]],
-  ['yn_3',['Yn',['../classBoundary.html#af26eedc4e6bdfcc2b12815b0afd0ca70aea393263acceb14f7b3b2ff5f1a5ec92',1,'Boundary']]],
-  ['young_4',['Young',['../classElastic.html#a68fd6e866a2dec082c4dbe107de0d15b',1,'Elastic']]]
+  ['warning_0',['WARNING',['../namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fa059e9861e0400dfbe05c98a841f3f96b',1,'Logger']]],
+  ['warning_1',['warning',['../namespaceLogger.html#a5164af2f632902fa3c477d5c0cb463f7',1,'Logger']]],
+  ['weak_20form_2',['Motion Equation and Weak Form',['../theory.html#autotoc_md14',1,'']]],
+  ['weight_3',['weight',['../classContribution.html#a1b51bfbf5103349bf1890fbef503ca43',1,'Contribution']]],
+  ['weightedpressurefluid_4',['weightedPressureFluid',['../classNodeMixture.html#aed63c242e4f2c3adff23d1a8f939bcb5',1,'NodeMixture']]],
+  ['welcomescreen_5',['welcomeScreen',['../namespaceOutput.html#add7bb39c03192d2c4f8f887402f75ef4',1,'Output']]],
+  ['windows_6',['WINDOWS',['../namespaceModelSetup.html#a840758c49dbf1762422cf753e2da09cbacb5bab293b2e292d8dc4a13d79e08fb3',1,'ModelSetup']]],
+  ['windows_7',['Windows',['../user_guide.html#autotoc_md40',1,'Command-line override (Linux &amp;amp; Windows)'],['../user_guide.html#build_visualstudio',1,'Visual Studio (Windows)']]],
+  ['windows_20msys2_8',['CMake (Linux &amp;amp; Windows MSYS2)',['../user_guide.html#build_linux',1,'']]],
+  ['windows_20via_20winget_20msys2_9',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md33',1,'']]],
+  ['winget_20msys2_10',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md33',1,'']]],
+  ['with_20dynamic_20relaxation_11',['Kinetic damping with dynamic relaxation',['../theory.html#kinetic_damping',1,'']]],
+  ['write_5fstl_5fresults_12',['write_stl_results',['../classSTLReader.html#abac2957fa2b384e3ee18e5481688ca47',1,'STLReader']]],
+  ['writebodies_13',['writeBodies',['../namespaceOutput.html#ad655a53d67a6ef825633d31329cff727',1,'Output']]],
+  ['writebody_14',['writeBody',['../namespaceOutput.html#a0105765d71a194fa7b37c102184df47d',1,'Output']]],
+  ['writegrid_15',['writeGrid',['../namespaceOutput.html#aa77b7373bace33c4609fbf496cff05fb',1,'Output']]],
+  ['writegridinstep_16',['writeGridInStep',['../namespaceOutput.html#ab0fe49d1f2fd614ecb2c1eab5421845e',1,'Output']]],
+  ['writeinitialstate_17',['writeInitialState',['../namespaceOutput.html#a61eed870a8dfe28e32cd04a31faa2cbf',1,'Output']]],
+  ['writeparticles_18',['writeParticles',['../namespaceOutput.html#ac55623efce54f379b6357f973ec20736',1,'Output']]],
+  ['writeresultinstep_19',['writeResultInStep',['../namespaceOutput.html#a36983e00c0d61d77b07ffc2390a54ddd',1,'Output']]],
+  ['writeresultsseries_20',['writeResultsSeries',['../namespaceOutput.html#ad5461f5ab587538f96486f9c49194b89',1,'Output']]],
+  ['writestl_21',['writeSTL',['../classSTLReader.html#a191deaeb194a838a3401816a688dc21f',1,'STLReader']]],
+  ['writestlcontact_22',['writeSTLContact',['../namespaceOutput.html#a29231684f963477b950d84a4fb63b836',1,'Output']]],
+  ['writestlcontactinstep_23',['writeSTLContactInStep',['../namespaceOutput.html#a43cb382fafdfa725055eba4e04765683',1,'Output']]],
+  ['writing_20a_20unit_20test_24',['Writing a unit test',['../user_guide.html#autotoc_md47',1,'']]]
 ];

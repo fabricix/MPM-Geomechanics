@@ -37,6 +37,7 @@ var hierarchy =
     [ "Particle", "classParticle.html", [
       [ "ParticleMixture", "classParticleMixture.html", null ]
     ] ],
+    [ "Loads::PhreaticSurface", "structLoads_1_1PhreaticSurface.html", null ],
     [ "GMSH::PhysicalGroup", "structGMSH_1_1PhysicalGroup.html", null ],
     [ "Boundary::planeBoundary", "structBoundary_1_1planeBoundary.html", null ],
     [ "Loads::PrescribedPorePressure", "structLoads_1_1PrescribedPorePressure.html", null ],

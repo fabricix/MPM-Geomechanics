@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['softeningtype_0',['SofteningType',['../classMohrCoulomb_1_1Softening.html#ab0a9e1e505a3458ccccc6c0979f0eb50',1,'MohrCoulomb::Softening']]],
-  ['stressupdatescheme_1',['StressUpdateScheme',['../namespaceModelSetup.html#a95c5a2eb8b98cbf15989237803593b6c',1,'ModelSetup']]]
+  ['phreaticsurfacetype_0',['PhreaticSurfaceType',['../namespaceLoads.html#a283f42699ef578ea8e571eb8bf76180e',1,'Loads']]]
 ];

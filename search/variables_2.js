@@ -18,5 +18,7 @@ var searchData=
   ['contactpairs_15',['contactPairs',['../classTerrainContact.html#ab9810c6c61d1e1238f4576d10f87caf9',1,'TerrainContact']]],
   ['contacttangentialforce_16',['contactTangentialForce',['../classParticle.html#a85bce87de4896e4c0c2e0d68e4026a30',1,'Particle']]],
   ['contributionnodes_17',['contributionNodes',['../classParticle.html#ab31cc3425ed0782e5962a8f75f7b0264',1,'Particle']]],
-  ['coordinates_18',['coordinates',['../classNode.html#a924e2f81d6f9788fd5a3e35dfe8c6ae6',1,'Node']]]
+  ['controlpoints_18',['controlPoints',['../structLoads_1_1PhreaticSurface.html#ad11adb99e476bcc180b2d46a47e5c8a8',1,'Loads::PhreaticSurface']]],
+  ['coordinates_19',['coordinates',['../classNode.html#a924e2f81d6f9788fd5a3e35dfe8c6ae6',1,'Node']]],
+  ['coordscale_20',['coordScale',['../structLoads_1_1PhreaticSurface.html#ae7ab1df04b862d948a4bf8df730985b3',1,'Loads::PhreaticSurface']]]
 ];

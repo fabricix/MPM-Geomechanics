@@ -112,21 +112,71 @@ $(function(){initNavTree('structLoads_1_1PressureMaterial.html','','structLoads_
 </div><!--header-->
 <div class="contents">
 
-<p>Structure to represent a material with a pressure. Pressure is applied to particles with the specified material id.  
+<p>Structure to represent initial pore pressure applied to a material id. Supports both legacy uniform pressure and hydrostatic pressure from a 3D phreatic surface.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Loads_8h_source.html">Loads.h</a>&gt;</code></p>
+<div class="dynheader">
+Collaboration diagram for Loads::PressureMaterial:</div>
+<div class="dyncontent">
+<div class="center"><img src="structLoads_1_1PressureMaterial__coll__graph.png" border="0" usemap="#aLoads_1_1PressureMaterial_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="aLoads_1_1PressureMaterial_coll__map" id="aLoads_1_1PressureMaterial_coll__map">
+<area shape="rect" title="Structure to represent initial pore pressure applied to a material id. Supports both legacy uniform p..." alt="" coords="5,106,183,134"/>
+<area shape="rect" href="structLoads_1_1PhreaticSurface.html" title="Stores parameters and fitted weights for a 3D phreatic surface z_w(x, y)." alt="" coords="9,5,179,33"/>
+<area shape="poly" title=" " alt="" coords="96,47,97,106,91,105,92,50"/>
+</map>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a049b4bc25fe21610649f3ffb6f447692" id="r_a049b4bc25fe21610649f3ffb6f447692"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a049b4bc25fe21610649f3ffb6f447692">materialId</a> = 0</td></tr>
 <tr class="memdesc:a049b4bc25fe21610649f3ffb6f447692"><td class="mdescLeft">&#160;</td><td class="mdescRight">material id  <br /></td></tr>
 <tr class="memitem:a5ef74a16e12a0605381953242c0847eb" id="r_a5ef74a16e12a0605381953242c0847eb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ef74a16e12a0605381953242c0847eb">pressure</a> = 0.0</td></tr>
-<tr class="memdesc:a5ef74a16e12a0605381953242c0847eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">pressure in particles inside the box  <br /></td></tr>
+<tr class="memdesc:a5ef74a16e12a0605381953242c0847eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">uniform pressure (legacy mode)  <br /></td></tr>
+<tr class="memitem:ad6a30a0f65e854a13ac9fa1d320e5e92" id="r_ad6a30a0f65e854a13ac9fa1d320e5e92"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6a30a0f65e854a13ac9fa1d320e5e92">usePhreaticSurface</a> = false</td></tr>
+<tr class="memdesc:ad6a30a0f65e854a13ac9fa1d320e5e92"><td class="mdescLeft">&#160;</td><td class="mdescRight">true to compute hydrostatic pressure from phreaticSurface  <br /></td></tr>
+<tr class="memitem:a06e91ad921658da80322f3aa3a0da7ae" id="r_a06e91ad921658da80322f3aa3a0da7ae"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06e91ad921658da80322f3aa3a0da7ae">fluidDensity</a> = -1.0</td></tr>
+<tr class="memdesc:a06e91ad921658da80322f3aa3a0da7ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional fluid density override (kg/m^3); &lt; 0 uses material density.  <br /></td></tr>
+<tr class="memitem:acd093db63f3066b62198ff199fd63105" id="r_acd093db63f3066b62198ff199fd63105"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd093db63f3066b62198ff199fd63105">gravity</a> = -1.0</td></tr>
+<tr class="memdesc:acd093db63f3066b62198ff199fd63105"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional gravity magnitude override (m/s^2); &lt; 0 uses model gravity.  <br /></td></tr>
+<tr class="memitem:a2a496c7b9801e16f5d7489516b5d234f" id="r_a2a496c7b9801e16f5d7489516b5d234f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a496c7b9801e16f5d7489516b5d234f">phreaticSurface</a></td></tr>
+<tr class="memdesc:a2a496c7b9801e16f5d7489516b5d234f"><td class="mdescLeft">&#160;</td><td class="mdescRight">3D phreatic surface definition  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Structure to represent a material with a pressure. Pressure is applied to particles with the specified material id. </p>
+<div class="textblock"><p>Structure to represent initial pore pressure applied to a material id. Supports both legacy uniform pressure and hydrostatic pressure from a 3D phreatic surface. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a06e91ad921658da80322f3aa3a0da7ae" name="a06e91ad921658da80322f3aa3a0da7ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06e91ad921658da80322f3aa3a0da7ae">&#9670;&#160;</a></span>fluidDensity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Loads::PressureMaterial::fluidDensity = -1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional fluid density override (kg/m^3); &lt; 0 uses material density. </p>
+
+</div>
+</div>
+<a id="acd093db63f3066b62198ff199fd63105" name="acd093db63f3066b62198ff199fd63105"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd093db63f3066b62198ff199fd63105">&#9670;&#160;</a></span>gravity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Loads::PressureMaterial::gravity = -1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional gravity magnitude override (m/s^2); &lt; 0 uses model gravity. </p>
+
+</div>
+</div>
 <a id="a049b4bc25fe21610649f3ffb6f447692" name="a049b4bc25fe21610649f3ffb6f447692"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a049b4bc25fe21610649f3ffb6f447692">&#9670;&#160;</a></span>materialId</h2>
 
@@ -143,6 +193,22 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a2a496c7b9801e16f5d7489516b5d234f" name="a2a496c7b9801e16f5d7489516b5d234f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a496c7b9801e16f5d7489516b5d234f">&#9670;&#160;</a></span>phreaticSurface</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a> Loads::PressureMaterial::phreaticSurface</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>3D phreatic surface definition </p>
+
+</div>
+</div>
 <a id="a5ef74a16e12a0605381953242c0847eb" name="a5ef74a16e12a0605381953242c0847eb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ef74a16e12a0605381953242c0847eb">&#9670;&#160;</a></span>pressure</h2>
 
@@ -155,7 +221,23 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>pressure in particles inside the box </p>
+<p>uniform pressure (legacy mode) </p>
+
+</div>
+</div>
+<a id="ad6a30a0f65e854a13ac9fa1d320e5e92" name="ad6a30a0f65e854a13ac9fa1d320e5e92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6a30a0f65e854a13ac9fa1d320e5e92">&#9670;&#160;</a></span>usePhreaticSurface</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Loads::PressureMaterial::usePhreaticSurface = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true to compute hydrostatic pressure from phreaticSurface </p>
 
 </div>
 </div>

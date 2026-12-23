@@ -126,10 +126,21 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure to represent a box with a pressure. Pressure in applied to particles inside the cuboid defined by point p1 and p2.  <a href="structLoads_1_1PressureBox.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PressureBoundaryForceBox" id="r_PressureBoundaryForceBox"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLoads_1_1PressureBoundaryForceBox.html">PressureBoundaryForceBox</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure to represent a boundary force in fluid due the action of the pressure.  <a href="structLoads_1_1PressureBoundaryForceBox.html#details">More...</a><br /></td></tr>
+<tr class="memitem:PhreaticSurface" id="r_PhreaticSurface"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores parameters and fitted weights for a 3D phreatic surface z_w(x, y).  <a href="structLoads_1_1PhreaticSurface.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PressureMaterial" id="r_PressureMaterial"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLoads_1_1PressureMaterial.html">PressureMaterial</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure to represent a material with a pressure. Pressure is applied to particles with the specified material id.  <a href="structLoads_1_1PressureMaterial.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure to represent initial pore pressure applied to a material id. Supports both legacy uniform pressure and hydrostatic pressure from a 3D phreatic surface.  <a href="structLoads_1_1PressureMaterial.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PrescribedPorePressure" id="r_PrescribedPorePressure"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLoads_1_1PrescribedPorePressure.html">PrescribedPorePressure</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure to represent a particle with a pressure. Pressure is applied to particles with the specified index.  <a href="structLoads_1_1PrescribedPorePressure.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a283f42699ef578ea8e571eb8bf76180e" id="r_a283f42699ef578ea8e571eb8bf76180e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a283f42699ef578ea8e571eb8bf76180e">PhreaticSurfaceType</a> { <a class="el" href="#a283f42699ef578ea8e571eb8bf76180eab50339a10e1de285ac99d4c3990b8693">NONE</a>
+, <a class="el" href="#a283f42699ef578ea8e571eb8bf76180eaad6990fc23cd957328515fde2db852a3">PLANE</a>
+, <a class="el" href="#a283f42699ef578ea8e571eb8bf76180eaa6ef2e8b7424bfa9d56315aca733861c">QUADRATIC</a>
+, <a class="el" href="#a283f42699ef578ea8e571eb8bf76180ea745b490764f14c1bbcb73987f0885a37">RBF</a>
+ }</td></tr>
+<tr class="memdesc:a283f42699ef578ea8e571eb8bf76180e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supported 3D phreatic surface approximations for hydrostatic initial pore pressure.  <a href="#a283f42699ef578ea8e571eb8bf76180e">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -139,6 +150,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ad1bdf63efb9003ccfe1f0a7f60d31edc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the configured prescribed velocity constraints.  <br /></td></tr>
 <tr class="memitem:ac7952e0eed9efcda0cb50209137ed02d" id="r_ac7952e0eed9efcda0cb50209137ed02d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7952e0eed9efcda0cb50209137ed02d">resetPrescribedVelocityReactions</a> ()</td></tr>
 <tr class="memdesc:ac7952e0eed9efcda0cb50209137ed02d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the nodal reaction forces accumulated for all prescribed velocity constraints.  <br /></td></tr>
+<tr class="memitem:ab5def2f4a7af0b7751cbf4587a0e9c20" id="r_ab5def2f4a7af0b7751cbf4587a0e9c20"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5def2f4a7af0b7751cbf4587a0e9c20">fitPhreaticSurface</a> (<a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a> &amp;surface)</td></tr>
+<tr class="memdesc:ab5def2f4a7af0b7751cbf4587a0e9c20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fits/validates the parameters of a 3D phreatic surface definition.  <br /></td></tr>
+<tr class="memitem:a1dccaf1be430476dbe59d6efb66b5228" id="r_a1dccaf1be430476dbe59d6efb66b5228"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1dccaf1be430476dbe59d6efb66b5228">evaluatePhreaticElevation</a> (const <a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a> &amp;surface, double x, double y)</td></tr>
+<tr class="memdesc:a1dccaf1be430476dbe59d6efb66b5228"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates the phreatic surface elevation z_w(x, y).  <br /></td></tr>
+<tr class="memitem:a1889de4a1f8f86710de41e504d47b4e8" id="r_a1889de4a1f8f86710de41e504d47b4e8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1889de4a1f8f86710de41e504d47b4e8">computeHydrostaticPressure</a> (const <a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a> &amp;surface, const Vector3d &amp;position, double fluidDensity, double gravityMagnitude)</td></tr>
+<tr class="memdesc:a1889de4a1f8f86710de41e504d47b4e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes hydrostatic pore pressure (compression positive, clamped &gt;= 0 above water table).  <br /></td></tr>
 <tr class="memitem:a1a2299651bd04336c8233e10785aca1b" id="r_a1a2299651bd04336c8233e10785aca1b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a2299651bd04336c8233e10785aca1b">setGravity</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies)</td></tr>
 <tr class="memdesc:a1a2299651bd04336c8233e10785aca1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures the gravity load in particles.  <br /></td></tr>
 <tr class="memitem:a2f4cbf0274418e75675e0f07616538d4" id="r_a2f4cbf0274418e75675e0f07616538d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f4cbf0274418e75675e0f07616538d4">setLoadDistributedBox</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies, vector&lt; <a class="el" href="structLoads_1_1LoadDistributedBox.html">Loads::LoadDistributedBox</a> &gt; loads)</td></tr>
@@ -162,7 +179,85 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Operations to manage loads in the <a class="el" href="classMPM.html" title="Components and algorithms of the MPM This class contain the basic objects of a MPM model,...">MPM</a> model. </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="a283f42699ef578ea8e571eb8bf76180e" name="a283f42699ef578ea8e571eb8bf76180e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a283f42699ef578ea8e571eb8bf76180e">&#9670;&#160;</a></span>PhreaticSurfaceType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a283f42699ef578ea8e571eb8bf76180e">Loads::PhreaticSurfaceType</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Supported 3D phreatic surface approximations for hydrostatic initial pore pressure. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a283f42699ef578ea8e571eb8bf76180eab50339a10e1de285ac99d4c3990b8693" name="a283f42699ef578ea8e571eb8bf76180eab50339a10e1de285ac99d4c3990b8693"></a>NONE&#160;</td><td class="fielddoc"><p>Uniform pressure (legacy behavior). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a283f42699ef578ea8e571eb8bf76180eaad6990fc23cd957328515fde2db852a3" name="a283f42699ef578ea8e571eb8bf76180eaad6990fc23cd957328515fde2db852a3"></a>PLANE&#160;</td><td class="fielddoc"><p>3D plane: z_w(x,y) = z0 + a*(x-x0) + b*(y-y0) (or defined by 3 points) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a283f42699ef578ea8e571eb8bf76180eaa6ef2e8b7424bfa9d56315aca733861c" name="a283f42699ef578ea8e571eb8bf76180eaa6ef2e8b7424bfa9d56315aca733861c"></a>QUADRATIC&#160;</td><td class="fielddoc"><p>3D quadratic/parabolic surface: c0 + cx*x + cy*y + cxx*x^2 + cxy*x*y + cyy*y^2 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a283f42699ef578ea8e571eb8bf76180ea745b490764f14c1bbcb73987f0885a37" name="a283f42699ef578ea8e571eb8bf76180ea745b490764f14c1bbcb73987f0885a37"></a>RBF&#160;</td><td class="fielddoc"><p>3D Thin-Plate Spline (RBF) interpolation over scattered control points </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a1889de4a1f8f86710de41e504d47b4e8" name="a1889de4a1f8f86710de41e504d47b4e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1889de4a1f8f86710de41e504d47b4e8">&#9670;&#160;</a></span>computeHydrostaticPressure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Loads::computeHydrostaticPressure </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Vector3d &amp;</td>          <td class="paramname"><span class="paramname"><em>position</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>fluidDensity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>gravityMagnitude</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes hydrostatic pore pressure (compression positive, clamped &gt;= 0 above water table). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">surface</td><td>Fitted phreatic surface. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">position</td><td>3D particle position (x, y, z). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">fluidDensity</td><td>Fluid density rho_f (kg/m^3). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">gravityMagnitude</td><td>Gravity magnitude g (m/s^2). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Hydrostatic pore pressure p = max(0, rho_f * g * (z_w(x,y) - z)). </dd></dl>
+
+</div>
+</div>
 <a id="a17a7cd5461a3f485a589936ab71da9da" name="a17a7cd5461a3f485a589936ab71da9da"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a17a7cd5461a3f485a589936ab71da9da">&#9670;&#160;</a></span>configureNodalPointLoads()</h2>
 
@@ -185,6 +280,69 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a1dccaf1be430476dbe59d6efb66b5228" name="a1dccaf1be430476dbe59d6efb66b5228"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1dccaf1be430476dbe59d6efb66b5228">&#9670;&#160;</a></span>evaluatePhreaticElevation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Loads::evaluatePhreaticElevation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Evaluates the phreatic surface elevation z_w(x, y). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">surface</td><td>Fitted phreatic surface. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>X-coordinate. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>Y-coordinate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Phreatic water table elevation z_w(x, y). </dd></dl>
+
+</div>
+</div>
+<a id="ab5def2f4a7af0b7751cbf4587a0e9c20" name="ab5def2f4a7af0b7751cbf4587a0e9c20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5def2f4a7af0b7751cbf4587a0e9c20">&#9670;&#160;</a></span>fitPhreaticSurface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Loads::fitPhreaticSurface </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structLoads_1_1PhreaticSurface.html">PhreaticSurface</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>surface</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fits/validates the parameters of a 3D phreatic surface definition. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">surface</td><td>Phreatic surface configuration to validate and fit. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the surface was successfully prepared for evaluation. </dd></dl>
 
 </div>
 </div>

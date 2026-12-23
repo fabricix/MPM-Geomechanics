@@ -1,18 +1,11 @@
 var searchData=
 [
-  ['scalingfactor_0',['scalingFactor',['../classTerrainContact.html#ab98ab5fbe0e54dee6dc00215a6e223e9',1,'TerrainContact']]],
-  ['shape_1',['shape',['../classParticle.html#a96f2113c3c415106dac25a83a8d77d2f',1,'Particle::shape'],['../classShape.html#ae9eb272ab1a2afec7d26bbe905c18f70',1,'Shape::shape']]],
-  ['size_2',['size',['../classParticle.html#ac91045f938c0a55a031415b01f02ae5d',1,'Particle']]],
-  ['slaveid_3',['slaveId',['../classContact.html#ae075c1f9b0c1bccb6b4d28bcf99155fb',1,'Contact']]],
-  ['softening_4',['softening',['../classMohrCoulomb.html#a4a2521dcfb9581a0582e964a1ed02969',1,'MohrCoulomb']]],
-  ['softening_5ftype_5',['softening_type',['../classMohrCoulomb_1_1Softening.html#ad4ee561e3ff9a65f09bb58881443b752',1,'MohrCoulomb::Softening']]],
-  ['solver_6',['solver',['../classMPM.html#a1cc099fec2f55ef6182fa80ff72c4138',1,'MPM']]],
-  ['stl_5fcontact_7',['stl_contact',['../classParticle.html#a9db4a6959d11267fc8c9111f3453ddf9',1,'Particle']]],
-  ['stlmesh_8',['stlMesh',['../classTerrainContact.html#a6e36bb091c4a42ae078fd24dc43d2360',1,'TerrainContact']]],
-  ['strain_9',['strain',['../classParticle.html#af14ff528876e9d128baf6bc16eb92947',1,'Particle']]],
-  ['strainincrement_10',['strainIncrement',['../classParticle.html#a03b4af101a14e8c5a6bf67619c986fc8',1,'Particle']]],
-  ['strainincrementfluid_11',['strainIncrementFluid',['../classParticleMixture.html#a340869f830ea205ef01c6dcebc1a5a8b',1,'ParticleMixture']]],
-  ['stress_12',['stress',['../classParticle.html#a04d1aea466feff57336a438cfae71231',1,'Particle']]],
-  ['su_5ffactor_13',['su_factor',['../classMohrCoulomb.html#ae8a8d82ec3d82ac469a857956a71438a',1,'MohrCoulomb']]],
-  ['suite_14',['suite',['../structMPMTest_1_1TestCase.html#ab2fad7e501b815108aeb8887c7cfeea4',1,'MPMTest::TestCase']]]
+  ['rbfpoly_0',['rbfPoly',['../structLoads_1_1PhreaticSurface.html#a81babf8c134aa2cb91b29b6b01e53bff',1,'Loads::PhreaticSurface']]],
+  ['rbfweights_1',['rbfWeights',['../structLoads_1_1PhreaticSurface.html#ad3fe4d44f7064537252d6c8f21252cf4',1,'Loads::PhreaticSurface']]],
+  ['realdistancecorrectionactive_2',['realDistanceCorrectionActive',['../classContactManager.html#ad45d871299bce7c42255c511e1a10be6',1,'ContactManager']]],
+  ['realdistancecorrectioncoefficient_3',['realDistanceCorrectionCoefficient',['../classContactManager.html#a33336170eac8189e7f2e7d95aa9f3e1c',1,'ContactManager']]],
+  ['referencegravity_4',['referenceGravity',['../classMaterial.html#aab41f4e44febdd9117a7b7ba72522d7b',1,'Material']]],
+  ['referencepoint_5',['referencePoint',['../structLoads_1_1PhreaticSurface.html#a8ed56777f4bb9031244f8ed6afe76c94',1,'Loads::PhreaticSurface']]],
+  ['restriction_6',['restriction',['../structBoundary_1_1planeBoundary.html#af080470dddc2a34c98b3b9bf200219ed',1,'Boundary::planeBoundary']]],
+  ['restrictionfluid_7',['restrictionFluid',['../structBoundary_1_1planeBoundary.html#ad49b9bca323f684e1495797d0ca79673',1,'Boundary::planeBoundary']]]
 ];
