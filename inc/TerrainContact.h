@@ -26,6 +26,8 @@ private:
 
     double penaltyStiffness = 0.0; //!< Penalty stiffness for contact forces
 
+    bool useFixedContact = false; //!< Enforce fixed (no-slip, no-separation) terrain contact
+
 public:
 
     inline std::vector<std::pair<Particle*, Triangle*>> getContactPairs() const { return contactPairs; }
@@ -86,6 +88,12 @@ public:
     
     /// @brief Set the penalty stiffness for contact forces
     void setPenaltyStiffness(double k);
+
+    /// @brief Enable fixed (no-slip, no-separation) contact condition on the terrain surface
+    void enableFixedContact(bool enable);
+
+    /// @brief Return whether fixed terrain contact mode is enabled
+    bool isFixedContactEnabled() const { return useFixedContact; }
 };
 
 #endif // TERRAINCONTACT_H

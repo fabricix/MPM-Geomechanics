@@ -2267,6 +2267,29 @@ double Input::getPenaltyStiffness()
     }
 }
 
+bool Input::getTerrainContactFixed()
+{
+    try
+    {
+        if (!inputFile.is_object() || !inputFile.contains("terrain_contact") || inputFile["terrain_contact"].is_null()) {
+            return false;
+        }
+        const json& tc = inputFile["terrain_contact"];
+        if (!tc.contains("fixed") || tc["fixed"].is_null()) {
+            return false;
+        }
+        if (tc["fixed"].is_boolean()) {
+            return tc["fixed"].get<bool>();
+        }
+        throw(0);
+    }
+    catch (...)
+    {
+        Logger::error("Bad terrain contact 'fixed' definition.");
+        return false;
+    }
+}
+
 std::string Input::getSTLMeshFile()
 {
 	try

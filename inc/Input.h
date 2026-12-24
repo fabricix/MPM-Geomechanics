@@ -226,7 +226,11 @@ namespace Input {
 
 	/// \brief Return the penalty stiffness
 	/// \return penalty_stiffness Penalty stiffness
-    double getPenaltyStiffness();	
+    double getPenaltyStiffness();
+
+	/// \brief Return whether fixed (no-slip, no-separation) terrain contact is active
+	/// \return True if "terrain_contact.fixed" is enabled
+	bool getTerrainContactFixed();
 
 	/// \brief Return the distance threshold for contact detection
 	double getDistanceThreshold();

@@ -386,6 +386,21 @@ void TerrainContact::computeContactForces(double dt) {
         // calculate the normal velocity v_n = (v_p . e_n) e_n
         double vn_magnitude = velocityPredictor.dot(normal);
 
+        // fixed (no-slip, no-separation) terrain contact: arrest full relative velocity
+        // regardless of friction coefficient or normal approach/rebound sign
+        if (useFixedContact) {
+            Vector3d vn = vn_magnitude * normal;
+            Vector3d fn = -(mass * vn_magnitude / dt) * normal;
+            Vector3d ft = -(mass / dt) * (velocityPredictor - vn);
+
+            particle->setContactNormalForce(fn);
+            particle->setContactTangentialForce(ft);
+
+            Vector3d velocityCorrected = isSeismic ? v_surface : Vector3d::Zero();
+            particle->setVelocity(velocityCorrected);
+            continue;
+        }
+
         // prevent non-penetrating contact correction
         if (vn_magnitude >= 0.0) continue;
         
@@ -484,4 +499,8 @@ void TerrainContact::enablePenaltyContact(bool enable) {
 
 void TerrainContact::setPenaltyStiffness(double k) {
     penaltyStiffness = k;
+}
+
+void TerrainContact::enableFixedContact(bool enable) {
+    useFixedContact = enable;
 }

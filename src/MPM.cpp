@@ -360,7 +360,10 @@ void MPM::setupTerrainContact()
 		}
 		else {
 			terrainContact->enablePenaltyContact(false);
-		}	
+		}
+
+		// configure fixed (no-slip, no-separation) contact condition
+		terrainContact->enableFixedContact(Input::getTerrainContactFixed());
 	}
 }
 
