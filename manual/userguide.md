@@ -257,7 +257,7 @@ During initial stress (gravity settlement / dynamic relaxation) stages on an STL
 
 * **`"distance_threshold_factor"`** (dimensionless multiplier, default `2.0`): Defines the physical contact detection distance relative to the mean background cell dimension:
   \f[
-      d_{\text{threshold}} = \text{distance\_threshold\_factor} \times \frac{\Delta x + \Delta y + \Delta z}{3}
+      d_{\text{threshold}} = \text{distance_threshold_factor} \times \frac{\Delta x + \Delta y + \Delta z}{3}
   \f]
   For example, on a \f$15 \times 15 \times 15\text{ m}\f$ grid, `"distance_threshold_factor": 1.0` corresponds to a \f$15\text{ m}\f$ detection band around the STL surface.
 * **Legacy compatibility:** The older keyword `"distance_threshold"` is still accepted with the exact same meaning when `"distance_threshold_factor"` is omitted. If both are defined, `"distance_threshold_factor"` takes precedence and a warning is logged.
