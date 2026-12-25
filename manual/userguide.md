@@ -9,6 +9,7 @@ This section provides practical instructions for setting up, building, and testi
 * @ref sec_thread_configuration
 * @ref sec_initial_pore_pressure
 * @ref sec_terrain_contact_fixed
+* @ref sec_seismic_input
 * @ref sec_unit_testing
 
 ## Data structure {#sec_project_data_structure}
@@ -270,6 +271,73 @@ During initial stress (gravity settlement / dynamic relaxation) stages on an STL
   2. Run the failure / dam-break stage loading the saved state with `"fixed": false` (or omitting `"fixed"`) so normal frictional sliding governs runout.
 
 Automated unit tests for this option are located in `qa/test_terrain_contact_fixed.cpp`.
+
+---
+
+## Seismic input data configuration {#sec_seismic_input}
+
+The `"earthquake"` block supports automatic detection and parsing of multiple accelerogram formats, unit conversion to \f$\mathrm{m/s^2}\f$, direction projection for 1D records, and scaling factors.
+
+### Supported formats
+
+* **`"csv"` / `"time_3d"` (legacy):** 4+ column `(t, ax, ay, az)` comma-, tab-, semicolon-, or space-delimited files (e.g., `base_acceleration.csv`). Defaults to \f$\mathrm{m/s^2}\f$ under `"units": "auto"`.
+* **`"txt"` / `"time_1d"`:** 2-column `(t, a)` records with optional `#`, `!`, `%`, or `//` comment headers (e.g., `NL_Virgini1_PGA_0p150g.txt`).
+* **`"acc"` / `"flac_acc"`:** Multi-column Itasca/FLAC `.acc` records with metadata line `<N> <dt> <ncols> <units>` (e.g., `8192  0.005  8  G` in `NL_Virgini1_PGA_0p150g.acc`). Time is generated automatically as \f$t_i = i\,\Delta t\f$.
+* **`"single_column"`:** Single-series acceleration values without a time column (requires `"dt"`).
+
+### Optional JSON keys
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `"active"` | `false` | Enables seismic base loading |
+| `"file"` | — | Path to the accelerogram file |
+| `"format"` | `"auto"` | `"auto"`, `"csv"`/`"time_3d"`, `"txt"`/`"time_1d"`, `"acc"`/`"flac_acc"`, or `"single_column"` |
+| `"header"` | `true` | Skips a single non-comment header line for text/CSV records |
+| `"skip_lines"` | `0` | Explicit number of header lines to skip (`> 0` overrides automatic skipping) |
+| `"dt"` | `0.0` | Sampling interval override in seconds (required for `"single_column"`, optional for `.acc`) |
+| `"units"` | `"auto"` | `"auto"` (detects `[g]`/`(g)`/`UNITS: G` or `[cm/s2]`/`gal`), `"m/s2"`, `"g"` (`× 9.81`), or `"cm/s2"` (`× 0.01`) |
+| `"direction"` | `[1, 0, 0]` | Non-zero 3D vector (normalized automatically) onto which scalar 1D records are projected |
+| `"scale_factor"` | `1.0` | Optional multiplier applied to acceleration (e.g., PGA scaling or sign inversion) |
+
+### Examples
+
+```json
+"earthquake": {
+  "active": true,
+  "file": "NL_Virgini1_PGA_0p150g.acc",
+  "direction": [1.0, 0.0, 0.0],
+  "scale_factor": 1.0
+}
+```
+
+```json
+"earthquake": {
+  "active": true,
+  "file": "NL_Virgini1_PGA_0p150g.txt",
+  "units": "auto",
+  "direction": [1.0, 0.0, 0.0]
+}
+```
+
+```json
+"earthquake": {
+  "active": true,
+  "file": "base_acceleration.csv",
+  "header": true
+}
+```
+
+### Velocity integration (trapezoidal rule)
+
+After the initial half-step startup (`loopCounter == 1`), `Seismic::updateSeismicVectors()` integrates the base velocity using the second-order trapezoidal rule:
+
+\f[
+    \mathbf{v}_g^{n+1} = \mathbf{v}_g^n + \frac{1}{2}\left(\mathbf{a}_g^n + \mathbf{a}_g^{n+1}\right)\Delta t
+\f]
+
+reducing numerical drift over long earthquake records compared to forward Euler integration.
+
+Sample files are provided in `examples/verification/read-earthquake/` and automated unit tests are located in `qa/test_seismic_reader.cpp`.
 
 ---
 

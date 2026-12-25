@@ -202,9 +202,14 @@ namespace Input {
 	/// \param[out] prescribed_velocity Prescribed-velocity loads.
 	void getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::PrescribedVelocity>& prescribed_velocity);
 
-	/// \brief Return the seismic data
+	/// \brief Return seismic data using legacy CSV reader (auto-detects supported formats)
 	/// \return seismic_data Seismic data
-	SeismicData readSeismicData(const std::string& filename, bool hasHeader);
+	SeismicData readSeismicData(const std::string& filename, bool hasHeader = false);
+
+	/// \brief Return seismic data using full SeismicAnalysis options (CSV, commented TXT, FLAC .acc)
+	/// \param[in] info Seismic format, header, unit, direction, and scaling configuration
+	/// \return seismic_data Seismic data with acceleration converted to m/s^2
+	SeismicData readSeismicData(const SeismicAnalysis& info);
 
     /// \brief Return the seismic analysis information
 	/// \return seismic_analisys_info Seismic analysis information
