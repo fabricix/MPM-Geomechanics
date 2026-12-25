@@ -327,6 +327,20 @@ The `"earthquake"` block supports automatic detection and parsing of multiple ac
 }
 ```
 
+### Direction projection and 3D workflows
+
+For scalar 1D records (`"txt"`/`"time_1d"`, `"acc"`/`"flac_acc"`, and `"single_column"`), the acceleration vector is projected along the normalized `"direction"` vector:
+
+\f[
+    \mathbf{a}(t) = \left(a(t) \cdot s_{\mathrm{unit}} \cdot s_{\mathrm{scale}}\right)\frac{\mathbf{d}}{\|\mathbf{d}\|}
+\f]
+
+* Along X, Y, or Z: `[1, 0, 0]` (default), `[0, 1, 0]`, or `[0, 0, 1]`.
+* Arbitrary azimuth \f$\theta\f$ from \f$+X\f$: `[cos(theta), sin(theta), 0]` (for example, `[1, 1, 0]` is normalized to `[0.7071, 0.7071, 0]`).
+* For 4-column `"csv"` / `"time_3d"` records (`t, ax, ay, az`), `"direction"` is ignored because all three components are already specified.
+* **3D triaxial loading (`H1 + H2 + V`):** Combine the rotated horizontal and vertical records into a single 4-column `(t, ax, ay, az)` CSV file and load it with `"format": "csv"` (with `"units": "g"` or `"m/s2"`).
+* **Common 3D workflow:** Typically, initialize stresses under gravity first (e.g., with `"terrain_contact.fixed": true` and `"save_state": true`), then restart with `"fixed": false` and apply shaking either uniaxially along the critical slope/crest-normal direction (testing both `"scale_factor": 1.0` and `-1.0`) or as a full triaxial CSV. Use baseline-corrected records so residual velocity near the end of shaking remains close to zero.
+
 ### Velocity integration (trapezoidal rule)
 
 After the initial half-step startup (`loopCounter == 1`), `Seismic::updateSeismicVectors()` integrates the base velocity using the second-order trapezoidal rule:
