@@ -3,6 +3,8 @@
 
 #include <filesystem>
 #include <fstream>
+#include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -31,6 +33,15 @@ struct TempFile {
         std::error_code ec;
         std::filesystem::remove(path, ec);
     }
+};
+
+struct ScopedCerrCapture {
+    std::ostringstream buffer;
+    std::streambuf* prevBuf;
+
+    ScopedCerrCapture() : prevBuf(std::cerr.rdbuf(buffer.rdbuf())) {}
+    ~ScopedCerrCapture() { std::cerr.rdbuf(prevBuf); }
+    std::string str() const { return buffer.str(); }
 };
 
 struct ScopedSeismicFlag {
@@ -192,4 +203,42 @@ TEST_CASE(TerrainContactFixed, DisabledFixedPreservesCoulombBehavior) {
 
     delete pApproach;
     delete pRebound;
+}
+
+TEST_CASE(TerrainContactFixed, DistanceThresholdFactorAndLegacyCompatibility) {
+    {
+        TempFile json("mpm_tc_dt_unset.json", R"({
+            "terrain_contact": { "active": true, "stl_mesh": "topo.stl" }
+        })");
+        Input::readInputFile(json.path.string());
+        EXPECT_NEAR(Input::getDistanceThreshold(), 0.0, 1e-12);
+    }
+    {
+        TempFile json("mpm_tc_dt_factor.json", R"({
+            "terrain_contact": { "active": true, "stl_mesh": "topo.stl", "distance_threshold_factor": 1.5 }
+        })");
+        Input::readInputFile(json.path.string());
+        EXPECT_NEAR(Input::getDistanceThreshold(), 1.5, 1e-12);
+    }
+    {
+        TempFile json("mpm_tc_dt_legacy.json", R"({
+            "terrain_contact": { "active": true, "stl_mesh": "topo.stl", "distance_threshold": 0.75 }
+        })");
+        Input::readInputFile(json.path.string());
+        EXPECT_NEAR(Input::getDistanceThreshold(), 0.75, 1e-12);
+    }
+    {
+        TempFile json("mpm_tc_dt_both.json", R"({
+            "terrain_contact": {
+                "active": true,
+                "stl_mesh": "topo.stl",
+                "distance_threshold_factor": 1.25,
+                "distance_threshold": 0.5
+            }
+        })");
+        Input::readInputFile(json.path.string());
+        ScopedCerrCapture cerrCapture;
+        EXPECT_NEAR(Input::getDistanceThreshold(), 1.25, 1e-12);
+        EXPECT_TRUE(cerrCapture.str().find("distance_threshold_factor") != std::string::npos);
+    }
 }

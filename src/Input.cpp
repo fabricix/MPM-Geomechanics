@@ -2073,26 +2073,42 @@ double Input::getDistanceThreshold(){
 
 	try
 	{
-		if (inputFile["terrain_contact"].is_null()){
+		if (!inputFile.is_object() || !inputFile.contains("terrain_contact") || inputFile["terrain_contact"].is_null()){
 
 			return 0.0;
 		}
 
-		if (inputFile["terrain_contact"]["distance_threshold"].is_null()){
+		const json& tc = inputFile["terrain_contact"];
+		const bool hasFactor = tc.contains("distance_threshold_factor") && !tc["distance_threshold_factor"].is_null();
+		const bool hasLegacy = tc.contains("distance_threshold") && !tc["distance_threshold"].is_null();
 
-			return 0.0;
-		}
-
-		if (inputFile["terrain_contact"]["distance_threshold"].is_number())
+		if (hasFactor)
 		{
-			return inputFile["terrain_contact"]["distance_threshold"];
+			if (!tc["distance_threshold_factor"].is_number())
+			{
+				throw(0);
+			}
+			if (hasLegacy)
+			{
+				Logger::warning("Both 'distance_threshold_factor' and legacy 'distance_threshold' are defined in 'terrain_contact'; using 'distance_threshold_factor'.");
+			}
+			return tc["distance_threshold_factor"].get<double>();
 		}
 
-		throw(0);
+		if (hasLegacy)
+		{
+			if (!tc["distance_threshold"].is_number())
+			{
+				throw(0);
+			}
+			return tc["distance_threshold"].get<double>();
+		}
+
+		return 0.0;
 	}
 	catch(...)
 	{
-		Logger::error("Bad distance threshold definition.");
+		Logger::error("Bad distance threshold factor definition.");
 		return 0.0;
 	}
 }

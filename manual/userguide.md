@@ -245,17 +245,26 @@ During initial stress (gravity settlement / dynamic relaxation) stages on an STL
   "active": true,
   "stl_mesh": "topo-local.stl",
   "friction": 0.15,
-  "distance_threshold": 1.0,
+  "distance_threshold_factor": 1.0,
   "penalty_contact_active": false,
   "penalty_stiffness": 0.0,
   "fixed": true
 }
 ```
 
-### Behavior and workflow
+### Detection distance factor
+
+* **`"distance_threshold_factor"`** (dimensionless multiplier, default `2.0`): Defines the physical contact detection distance relative to the mean background cell dimension:
+  \f[
+      d_{\text{threshold}} = \text{distance\_threshold\_factor} \times \frac{\Delta x + \Delta y + \Delta z}{3}
+  \f]
+  For example, on a \f$15 \times 15 \times 15\text{ m}\f$ grid, `"distance_threshold_factor": 1.0` corresponds to a \f$15\text{ m}\f$ detection band around the STL surface.
+* **Legacy compatibility:** The older keyword `"distance_threshold"` is still accepted with the exact same meaning when `"distance_threshold_factor"` is omitted. If both are defined, `"distance_threshold_factor"` takes precedence and a warning is logged.
+
+### Fixed condition behavior and workflow
 
 * **Default (`"fixed": false` or omitted):** Standard Coulomb frictional terrain contact (full backward compatibility).
-* **Enabled (`"fixed": true`):** Every particle within `distance_threshold * h` of the STL terrain has its full relative velocity arrested (`0`, or `v_surface` during seismic loading), bypassing both the Coulomb friction limit and the `vn >= 0` rebound guard (and skipping penalty bouncing). Exact normal and tangential reaction forces (`fn`, `ft`) are still recorded on each particle.
+* **Enabled (`"fixed": true`):** Every particle within `distance_threshold_factor * h_mean` of the STL terrain has its full relative velocity arrested (`0`, or `v_surface` during seismic loading), bypassing both the Coulomb friction limit and the `vn >= 0` rebound guard (and skipping penalty bouncing). Exact normal and tangential reaction forces (`fn`, `ft`) are still recorded on each particle.
 * **Two-stage workflow (initial stress → runout):**
   1. Run the initial stress / gravity initialization stage with `"fixed": true` (keeping your physical `"friction"` value) and save the particle state (`"save_state": true`).
   2. Run the failure / dam-break stage loading the saved state with `"fixed": false` (or omitting `"fixed"`) so normal frictional sliding governs runout.
