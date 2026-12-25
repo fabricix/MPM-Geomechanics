@@ -6,9 +6,9 @@ var searchData=
   ['verification_3',['Base acceleration verification',['../verification.html#base_acceleration_test',1,'']]],
   ['verification_20problems_4',['Verification problems',['../verification.html',1,'index']]],
   ['via_20apt_5',['Linux (Debian/Ubuntu via &lt;span class=&quot;tt&quot;&gt;apt&lt;/span&gt;)',['../user_guide.html#autotoc_md34',1,'']]],
-  ['via_20ctest_6',['Running via CTest',['../user_guide.html#autotoc_md50',1,'']]],
+  ['via_20ctest_6',['Running via CTest',['../user_guide.html#autotoc_md54',1,'']]],
   ['via_20winget_20msys2_7',['Windows (via Winget &amp;amp; MSYS2)',['../user_guide.html#autotoc_md33',1,'']]],
   ['visual_20studio_20ide_8',['Using the Visual Studio IDE',['../user_guide.html#autotoc_md38',1,'']]],
   ['visual_20studio_20windows_9',['Visual Studio (Windows)',['../user_guide.html#build_visualstudio',1,'']]],
-  ['visualization_10',['Results and Visualization',['../verification.html#autotoc_md67',1,'']]]
+  ['visualization_10',['Results and Visualization',['../verification.html#autotoc_md71',1,'']]]
 ];

@@ -1,31 +1,35 @@
 <map id="STLReader.h" name="STLReader.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="144,5,245,33"/>
-<area shape="rect" id="Node000002" href="$TerrainContact_8h.html" title=" " alt="" coords="131,81,258,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,46,197,81,192,80,194,51"/>
-<area shape="rect" id="Node000003" href="$Interpolation_8h.html" title=" " alt="" coords="624,157,741,184"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,105,626,158,622,162,274,111"/>
-<area shape="rect" id="Node000007" href="$MPM_8h.html" title=" " alt="" coords="113,325,178,353"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="190,122,167,233,150,326,145,323,161,232,186,126"/>
-<area shape="rect" id="Node000008" href="$Output_8h.html" title=" " alt="" coords="5,157,83,184"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="153,118,72,158,69,154,156,113"/>
-<area shape="rect" id="Node000009" href="$Solver_8h.html" title=" " alt="" coords="233,157,306,184"/>
-<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="219,117,259,156,253,157,219,123"/>
-<area shape="rect" id="Node000004" href="$test__initial__pore__pressure_8cpp.html" title=" " alt="" coords="521,325,738,353"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="671,197,657,233,643,284,633,327,630,323,638,283,652,231,667,200"/>
-<area shape="rect" id="Node000005" href="$test__semi__implicit__coupling_8cpp.html" title=" " alt="" coords="667,232,808,277"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="701,195,725,233,720,231,699,200"/>
-<area shape="rect" id="Node000006" href="$test__shape__interpolation_8cpp.html" title=" " alt="" coords="833,241,1042,268"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="738,187,899,240,894,240,737,192"/>
-<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="58,196,104,276,138,324,132,325,99,278,56,200"/>
-<area shape="poly" id="edge14_Node000009_Node000007" title=" " alt="" coords="239,192,218,213,198,234,169,283,151,327,147,323,164,281,194,231,214,209,235,195"/>
-<area shape="rect" id="Node000010" href="$Input_8h.html" title=" " alt="" coords="526,241,592,268"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="321,179,412,200,514,230,535,240,530,240,512,235,411,205,321,184"/>
-<area shape="rect" id="Node000012" href="$SolverExplicit_8h.html" title=" " alt="" coords="208,241,330,268"/>
-<area shape="poly" id="edge15_Node000009_Node000012" title=" " alt="" coords="271,198,272,242,267,239,268,202"/>
-<area shape="rect" id="Node000013" href="$SolverExplicitUSL_8h.html" title=" " alt="" coords="354,241,502,268"/>
-<area shape="poly" id="edge16_Node000009_Node000013" title=" " alt="" coords="309,189,405,240,400,241,308,194"/>
-<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="581,278,621,326,616,324,579,283"/>
-<area shape="poly" id="edge11_Node000010_Node000007" title=" " alt="" coords="522,274,514,280,420,303,326,320,179,338,178,332,325,315,419,298,513,274,517,275"/>
-<area shape="rect" id="Node000011" href="$test__thread__config_8cpp.html" title=" " alt="" coords="329,325,498,353"/>
-<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="525,276,438,327,436,322,520,277"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="542,5,643,33"/>
+<area shape="rect" id="Node000002" href="$TerrainContact_8h.html" title=" " alt="" coords="350,81,478,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="545,40,447,83,444,78,549,38"/>
+<area shape="rect" id="Node000011" href="$test__terrain__contact__fixed_8cpp.html" title=" " alt="" coords="922,325,1074,370"/>
+<area shape="poly" id="edge19_Node000001_Node000011" title=" " alt="" coords="658,30,742,53,790,70,839,92,887,118,932,150,972,187,1004,231,1013,255,1015,280,1007,326,1003,323,1010,280,1008,256,1000,234,968,191,928,154,884,123,837,97,788,75,741,58,658,35"/>
+<area shape="rect" id="Node000003" href="$Interpolation_8h.html" title=" " alt="" coords="561,157,678,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="465,112,585,156,580,157,465,117"/>
+<area shape="rect" id="Node000007" href="$MPM_8h.html" title=" " alt="" coords="5,334,71,361"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="333,102,262,110,184,121,116,137,90,147,72,159,56,177,45,200,34,249,34,297,38,333,33,333,28,297,28,249,39,198,51,174,68,155,88,142,114,132,183,116,261,105,337,99"/>
+<area shape="rect" id="Node000008" href="$Output_8h.html" title=" " alt="" coords="82,157,159,184"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="345,115,161,162,159,157,348,111"/>
+<area shape="rect" id="Node000009" href="$Solver_8h.html" title=" " alt="" coords="241,157,315,184"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="374,118,303,159,301,154,378,115"/>
+<area shape="poly" id="edge18_Node000002_Node000011" title=" " alt="" coords="493,102,617,120,760,147,829,164,890,183,940,206,975,230,989,252,998,278,1001,326,997,323,992,279,985,255,971,234,938,210,888,188,828,169,759,152,616,125,493,108"/>
+<area shape="rect" id="Node000004" href="$test__initial__pore__pressure_8cpp.html" title=" " alt="" coords="363,334,580,361"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="601,196,484,335,481,331,596,197"/>
+<area shape="rect" id="Node000005" href="$test__semi__implicit__coupling_8cpp.html" title=" " alt="" coords="819,232,961,277"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="678,187,822,232,817,232,677,192"/>
+<area shape="rect" id="Node000006" href="$test__shape__interpolation_8cpp.html" title=" " alt="" coords="585,241,795,268"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="641,194,681,241,676,240,639,199"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="95,198,72,234,52,288,42,334,37,332,47,286,68,231,98,193"/>
+<area shape="poly" id="edge15_Node000009_Node000007" title=" " alt="" coords="224,184,170,203,142,217,116,234,91,258,71,286,46,335,41,332,67,283,87,255,112,230,139,213,168,198,228,181"/>
+<area shape="rect" id="Node000010" href="$Input_8h.html" title=" " alt="" coords="126,241,192,268"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="244,195,180,242,177,238,249,192"/>
+<area shape="rect" id="Node000013" href="$SolverExplicit_8h.html" title=" " alt="" coords="217,241,339,268"/>
+<area shape="poly" id="edge16_Node000009_Node000013" title=" " alt="" coords="280,198,280,242,276,239,276,202"/>
+<area shape="rect" id="Node000014" href="$SolverExplicitUSL_8h.html" title=" " alt="" coords="363,241,510,268"/>
+<area shape="poly" id="edge17_Node000009_Node000014" title=" " alt="" coords="317,189,414,240,409,241,317,195"/>
+<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="199,272,206,274,312,307,410,333,405,333,310,312,204,280,199,278"/>
+<area shape="poly" id="edge11_Node000010_Node000007" title=" " alt="" coords="132,280,57,335,54,331,128,276"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="198,272,205,274,267,287,349,299,549,318,924,342,919,343,549,323,349,304,266,292,204,280,198,278"/>
+<area shape="rect" id="Node000012" href="$test__thread__config_8cpp.html" title=" " alt="" coords="95,334,264,361"/>
+<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="167,282,179,334,174,332,164,286"/>
 </map>

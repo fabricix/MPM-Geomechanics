@@ -10,12 +10,12 @@ var searchData=
   ['media_7',['Critical time-step requirement in two-phase media',['../theory.html#autotoc_md22',1,'']]],
   ['method_8',['Introduction to the material point method',['../theory.html#sec_introduction',1,'']]],
   ['method_20for_20time_20integracion_9',['Explicit central difference method for time integracion',['../theory.html#sec_central_diff_time_integration',1,'']]],
-  ['minimal_20example_10',['Minimal example',['../user_guide.html#autotoc_md48',1,'']]],
+  ['minimal_20example_10',['Minimal example',['../user_guide.html#autotoc_md52',1,'']]],
   ['motion_11',['Discrete Nodal Equations of Motion',['../theory.html#autotoc_md15',1,'']]],
   ['motion_20equation_20and_20weak_20form_12',['Motion Equation and Weak Form',['../theory.html#autotoc_md14',1,'']]],
   ['mpm_20computational_20cycle_13',['MPM computational cycle',['../theory.html#mpm_explicit_algorithm',1,'']]],
   ['mpm_20formulation_14',['MPM formulation',['../theory.html#sec_formulation',1,'']]],
   ['mpm_20geomechanics_15',['MPM-Geomechanics',['../index.html',1,'']]],
   ['msys2_16',['MSYS2',['../user_guide.html#build_linux',1,'CMake (Linux &amp;amp; Windows MSYS2)'],['../user_guide.html#autotoc_md33',1,'Windows (via Winget &amp;amp; MSYS2)']]],
-  ['multi_20block_20sliding_17',['Multi block sliding',['../verification.html#autotoc_md53',1,'']]]
+  ['multi_20block_20sliding_17',['Multi block sliding',['../verification.html#autotoc_md57',1,'']]]
 ];

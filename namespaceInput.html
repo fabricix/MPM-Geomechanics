@@ -213,8 +213,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a9394b9c8be44c0fef8a9a7dfd727a70c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return if the penalty contact is active.  <br /></td></tr>
 <tr class="memitem:aa9b4ba500aecc81fd80cac4ce3dc09b7" id="r_aa9b4ba500aecc81fd80cac4ce3dc09b7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9b4ba500aecc81fd80cac4ce3dc09b7">getPenaltyStiffness</a> ()</td></tr>
 <tr class="memdesc:aa9b4ba500aecc81fd80cac4ce3dc09b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the penalty stiffness.  <br /></td></tr>
+<tr class="memitem:a129829acc52eecc46703566bd0f0fb0e" id="r_a129829acc52eecc46703566bd0f0fb0e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a129829acc52eecc46703566bd0f0fb0e">getTerrainContactFixed</a> ()</td></tr>
+<tr class="memdesc:a129829acc52eecc46703566bd0f0fb0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether fixed (no-slip, no-separation) terrain contact is active.  <br /></td></tr>
 <tr class="memitem:adb493f4d784c0a0d1a735b6b067272af" id="r_adb493f4d784c0a0d1a735b6b067272af"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb493f4d784c0a0d1a735b6b067272af">getDistanceThreshold</a> ()</td></tr>
-<tr class="memdesc:adb493f4d784c0a0d1a735b6b067272af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the distance threshold for contact detection.  <br /></td></tr>
+<tr class="memdesc:adb493f4d784c0a0d1a735b6b067272af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the contact detection distance threshold factor (multiplier of mean cell size). Reads "terrain_contact.distance_threshold_factor" (preferred) or legacy "terrain_contact.distance_threshold". Returns 0.0 when unset (solver default: 2.0).  <br /></td></tr>
 <tr class="memitem:a7d01cf5b64a589467b383470ba814281" id="r_a7d01cf5b64a589467b383470ba814281"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d01cf5b64a589467b383470ba814281">getFrictionCoefficientContact</a> ()</td></tr>
 <tr class="memdesc:a7d01cf5b64a589467b383470ba814281"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the friction coefficient for contact analysis.  <br /></td></tr>
 <tr class="memitem:a47d79e6b87470a35e04f904a14dd62b5" id="r_a47d79e6b87470a35e04f904a14dd62b5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47d79e6b87470a35e04f904a14dd62b5">RealDistanceCorrectionCoefficient</a> ()</td></tr>
@@ -405,7 +407,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Return the distance threshold for contact detection. </p>
+<p>Return the contact detection distance threshold factor (multiplier of mean cell size). Reads "terrain_contact.distance_threshold_factor" (preferred) or legacy "terrain_contact.distance_threshold". Returns 0.0 when unset (solver default: 2.0). </p>
 
 </div>
 </div>
@@ -1192,6 +1194,26 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Return the terrain contact active. </p>
+
+</div>
+</div>
+<a id="a129829acc52eecc46703566bd0f0fb0e" name="a129829acc52eecc46703566bd0f0fb0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a129829acc52eecc46703566bd0f0fb0e">&#9670;&#160;</a></span>getTerrainContactFixed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Input::getTerrainContactFixed </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return whether fixed (no-slip, no-separation) terrain contact is active. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if "terrain_contact.fixed" is enabled </dd></dl>
 
 </div>
 </div>

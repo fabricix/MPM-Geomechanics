@@ -148,13 +148,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9437ff0e8e57e990b2ab72b5cd7d496e" id="r_a9437ff0e8e57e990b2ab72b5cd7d496e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9437ff0e8e57e990b2ab72b5cd7d496e">computeContactForces</a> (double dt)</td></tr>
 <tr class="memitem:afa87e8d9cdbad0c6525f791f98065e1d" id="r_afa87e8d9cdbad0c6525f791f98065e1d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa87e8d9cdbad0c6525f791f98065e1d">projectParticles</a> (<a class="el" href="classMesh.html">Mesh</a> *mesh, std::vector&lt; <a class="el" href="classParticle.html">Particle</a> * &gt; *particles)</td></tr>
 <tr class="memitem:a1c1d6e460075c91a21e08806da17b8a5" id="r_a1c1d6e460075c91a21e08806da17b8a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c1d6e460075c91a21e08806da17b8a5">setDistanceThreshold</a> (double threshold)</td></tr>
-<tr class="memdesc:a1c1d6e460075c91a21e08806da17b8a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the distance threshold for contact detection.  <br /></td></tr>
+<tr class="memdesc:a1c1d6e460075c91a21e08806da17b8a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the dimensionless contact detection distance threshold factor (multiplied by the mean cell dimension; defaults to 2.0 if &lt;= 0).  <br /></td></tr>
 <tr class="memitem:a2e453e1e74221e486103e8df6aa66ef3" id="r_a2e453e1e74221e486103e8df6aa66ef3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e453e1e74221e486103e8df6aa66ef3">apply</a> (<a class="el" href="classMesh.html">Mesh</a> *mesh, std::vector&lt; <a class="el" href="classParticle.html">Particle</a> * &gt; *particles, double dt)</td></tr>
 <tr class="memdesc:a2e453e1e74221e486103e8df6aa66ef3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the terrain contact algorithm.  <br /></td></tr>
 <tr class="memitem:a0eca447fa28df2d702abe5b09c1a1bfb" id="r_a0eca447fa28df2d702abe5b09c1a1bfb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0eca447fa28df2d702abe5b09c1a1bfb">enablePenaltyContact</a> (bool enable)</td></tr>
 <tr class="memdesc:a0eca447fa28df2d702abe5b09c1a1bfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable the penalty contact method.  <br /></td></tr>
 <tr class="memitem:af70c6edf60f61a873441c672a2c76b5a" id="r_af70c6edf60f61a873441c672a2c76b5a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af70c6edf60f61a873441c672a2c76b5a">setPenaltyStiffness</a> (double k)</td></tr>
 <tr class="memdesc:af70c6edf60f61a873441c672a2c76b5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the penalty stiffness for contact forces.  <br /></td></tr>
+<tr class="memitem:a3c6624b8c4fc00e446733b375e5864cc" id="r_a3c6624b8c4fc00e446733b375e5864cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c6624b8c4fc00e446733b375e5864cc">enableFixedContact</a> (bool enable)</td></tr>
+<tr class="memdesc:a3c6624b8c4fc00e446733b375e5864cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable fixed (no-slip, no-separation) contact condition on the terrain surface.  <br /></td></tr>
+<tr class="memitem:ab23dcec29902307fafdbc4d5c24d4009" id="r_ab23dcec29902307fafdbc4d5c24d4009"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab23dcec29902307fafdbc4d5c24d4009">isFixedContactEnabled</a> () const</td></tr>
+<tr class="memdesc:ab23dcec29902307fafdbc4d5c24d4009"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether fixed terrain contact mode is enabled.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -172,6 +176,8 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a1b039395662fded4a9202ce39b14f41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use penalty contact method.  <br /></td></tr>
 <tr class="memitem:a395d86cdd6648b52df59fd9966eff02b" id="r_a395d86cdd6648b52df59fd9966eff02b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a395d86cdd6648b52df59fd9966eff02b">penaltyStiffness</a> = 0.0</td></tr>
 <tr class="memdesc:a395d86cdd6648b52df59fd9966eff02b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Penalty stiffness for contact forces.  <br /></td></tr>
+<tr class="memitem:a9abe7fa2f5274bf5b865b03465863dfd" id="r_a9abe7fa2f5274bf5b865b03465863dfd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9abe7fa2f5274bf5b865b03465863dfd">useFixedContact</a> = false</td></tr>
+<tr class="memdesc:a9abe7fa2f5274bf5b865b03465863dfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enforce fixed (no-slip, no-separation) terrain contact.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Class to compute terrain contact. </p>
@@ -293,6 +299,25 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a3c6624b8c4fc00e446733b375e5864cc" name="a3c6624b8c4fc00e446733b375e5864cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c6624b8c4fc00e446733b375e5864cc">&#9670;&#160;</a></span>enableFixedContact()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TerrainContact::enableFixedContact </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable fixed (no-slip, no-separation) contact condition on the terrain surface. </p>
+
+</div>
+</div>
 <a id="a0eca447fa28df2d702abe5b09c1a1bfb" name="a0eca447fa28df2d702abe5b09c1a1bfb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0eca447fa28df2d702abe5b09c1a1bfb">&#9670;&#160;</a></span>enablePenaltyContact()</h2>
 
@@ -391,6 +416,33 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ab23dcec29902307fafdbc4d5c24d4009" name="ab23dcec29902307fafdbc4d5c24d4009"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab23dcec29902307fafdbc4d5c24d4009">&#9670;&#160;</a></span>isFixedContactEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TerrainContact::isFixedContactEnabled </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return whether fixed terrain contact mode is enabled. </p>
+
+</div>
+</div>
 <a id="a1446c9bda2d73e9ecd4208358bbd9a35" name="a1446c9bda2d73e9ecd4208358bbd9a35"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1446c9bda2d73e9ecd4208358bbd9a35">&#9670;&#160;</a></span>nodalDensityLevelSet()</h2>
 
@@ -481,10 +533,10 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Set the distance threshold for contact detection. </p>
+<p>Set the dimensionless contact detection distance threshold factor (multiplied by the mean cell dimension; defaults to 2.0 if &lt;= 0). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">threshold</td><td></td></tr>
+    <tr><td class="paramname">threshold</td><td>Scaling factor \(\alpha\) such that \(d_{\mathrm{threshold}} = \alpha\,\bar{h}\). </td></tr>
   </table>
   </dd>
 </dl>
@@ -671,6 +723,30 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>triangular mesh for terrain contact </p>
+
+</div>
+</div>
+<a id="a9abe7fa2f5274bf5b865b03465863dfd" name="a9abe7fa2f5274bf5b865b03465863dfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9abe7fa2f5274bf5b865b03465863dfd">&#9670;&#160;</a></span>useFixedContact</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TerrainContact::useFixedContact = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Enforce fixed (no-slip, no-separation) terrain contact. </p>
 
 </div>
 </div>

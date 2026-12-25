@@ -227,13 +227,15 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="Input_8h__dep__incl.png" border="0" usemap="#aInput_8hdep" loading="lazy" alt=""/></div>
 <map name="aInput_8hdep" id="aInput_8hdep">
-<area shape="rect" title=" " alt="" coords="170,5,236,33"/>
-<area shape="rect" href="MPM_8h.html" title=" " alt="" coords="5,81,71,109"/>
-<area shape="poly" title=" " alt="" coords="161,42,68,83,66,78,159,37"/>
-<area shape="rect" href="test__initial__pore__pressure_8cpp.html" title=" " alt="" coords="95,81,312,109"/>
-<area shape="poly" title=" " alt="" coords="205,47,206,82,201,79,201,51"/>
-<area shape="rect" href="test__thread__config_8cpp.html" title=" " alt="" coords="335,81,504,109"/>
-<area shape="poly" title=" " alt="" coords="252,34,383,80,378,81,251,39"/>
+<area shape="rect" title=" " alt="" coords="274,5,340,33"/>
+<area shape="rect" href="MPM_8h.html" title=" " alt="" coords="5,90,71,117"/>
+<area shape="poly" title=" " alt="" coords="257,32,177,54,84,84,65,91,63,87,82,78,176,49,262,30"/>
+<area shape="rect" href="test__initial__pore__pressure_8cpp.html" title=" " alt="" coords="95,90,312,117"/>
+<area shape="poly" title=" " alt="" coords="281,42,221,91,219,87,276,44"/>
+<area shape="rect" href="test__terrain__contact__fixed_8cpp.html" title=" " alt="" coords="336,81,487,126"/>
+<area shape="poly" title=" " alt="" coords="337,41,386,81,381,80,335,46"/>
+<area shape="rect" href="test__thread__config_8cpp.html" title=" " alt="" coords="511,90,680,117"/>
+<area shape="poly" title=" " alt="" coords="356,32,552,88,547,90,355,37"/>
 </map>
 </div>
 </div>
@@ -346,8 +348,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a9394b9c8be44c0fef8a9a7dfd727a70c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return if the penalty contact is active.  <br /></td></tr>
 <tr class="memitem:aa9b4ba500aecc81fd80cac4ce3dc09b7" id="r_aa9b4ba500aecc81fd80cac4ce3dc09b7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#aa9b4ba500aecc81fd80cac4ce3dc09b7">Input::getPenaltyStiffness</a> ()</td></tr>
 <tr class="memdesc:aa9b4ba500aecc81fd80cac4ce3dc09b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the penalty stiffness.  <br /></td></tr>
+<tr class="memitem:a129829acc52eecc46703566bd0f0fb0e" id="r_a129829acc52eecc46703566bd0f0fb0e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a129829acc52eecc46703566bd0f0fb0e">Input::getTerrainContactFixed</a> ()</td></tr>
+<tr class="memdesc:a129829acc52eecc46703566bd0f0fb0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether fixed (no-slip, no-separation) terrain contact is active.  <br /></td></tr>
 <tr class="memitem:adb493f4d784c0a0d1a735b6b067272af" id="r_adb493f4d784c0a0d1a735b6b067272af"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#adb493f4d784c0a0d1a735b6b067272af">Input::getDistanceThreshold</a> ()</td></tr>
-<tr class="memdesc:adb493f4d784c0a0d1a735b6b067272af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the distance threshold for contact detection.  <br /></td></tr>
+<tr class="memdesc:adb493f4d784c0a0d1a735b6b067272af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the contact detection distance threshold factor (multiplier of mean cell size). Reads "terrain_contact.distance_threshold_factor" (preferred) or legacy "terrain_contact.distance_threshold". Returns 0.0 when unset (solver default: 2.0).  <br /></td></tr>
 <tr class="memitem:a7d01cf5b64a589467b383470ba814281" id="r_a7d01cf5b64a589467b383470ba814281"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a7d01cf5b64a589467b383470ba814281">Input::getFrictionCoefficientContact</a> ()</td></tr>
 <tr class="memdesc:a7d01cf5b64a589467b383470ba814281"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the friction coefficient for contact analysis.  <br /></td></tr>
 <tr class="memitem:a47d79e6b87470a35e04f904a14dd62b5" id="r_a47d79e6b87470a35e04f904a14dd62b5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a47d79e6b87470a35e04f904a14dd62b5">Input::RealDistanceCorrectionCoefficient</a> ()</td></tr>

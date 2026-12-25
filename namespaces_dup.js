@@ -79,6 +79,7 @@ var namespaces_dup =
       [ "getSolver", "namespaceInput.html#a0aaddb07cda3d6c988f2c5db52bb488e", null ],
       [ "getSTLMeshFile", "namespaceInput.html#a8207d83ed286e00540c9618987e89d7d", null ],
       [ "getTerrainContactActive", "namespaceInput.html#a3bca44ba8d9b5497b0403694dd7ea6a6", null ],
+      [ "getTerrainContactFixed", "namespaceInput.html#a129829acc52eecc46703566bd0f0fb0e", null ],
       [ "getTimeStep", "namespaceInput.html#a62b6f277358d9dd6b95f39001e12bae4", null ],
       [ "getWriteSTLMeshFields", "namespaceInput.html#aac71eb15d5c2c5ef168a7d4022568d77", null ],
       [ "readInputFile", "namespaceInput.html#abb1fa3d31849a7acf80a9796da0242b0", null ],

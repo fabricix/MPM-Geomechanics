@@ -5,10 +5,12 @@ var classTerrainContact =
     [ "computeContactForces", "classTerrainContact.html#a9437ff0e8e57e990b2ab72b5cd7d496e", null ],
     [ "computeDistanceLevelSetFunction", "classTerrainContact.html#a1629583d8c75c02c2e9864deb59960ca", null ],
     [ "determineContactPotentialPairs", "classTerrainContact.html#ad28e97c774a0c053d101392878ec13bb", null ],
+    [ "enableFixedContact", "classTerrainContact.html#a3c6624b8c4fc00e446733b375e5864cc", null ],
     [ "enablePenaltyContact", "classTerrainContact.html#a0eca447fa28df2d702abe5b09c1a1bfb", null ],
     [ "getContactPairs", "classTerrainContact.html#abc39d270de13345d19ee1faa80bbea5f", null ],
     [ "getSTLMesh", "classTerrainContact.html#a5e2023696040cddd054d4c52f6000cee", null ],
     [ "getTriangleDensityLevelSet", "classTerrainContact.html#a5653c6a91a4f0447b2bfbd7e6d8d2e46", null ],
+    [ "isFixedContactEnabled", "classTerrainContact.html#ab23dcec29902307fafdbc4d5c24d4009", null ],
     [ "nodalDensityLevelSet", "classTerrainContact.html#a1446c9bda2d73e9ecd4208358bbd9a35", null ],
     [ "particleDistanceLevelSet", "classTerrainContact.html#ae13949fd5ca7cba086dc2c35272e555e", null ],
     [ "projectParticles", "classTerrainContact.html#afa87e8d9cdbad0c6525f791f98065e1d", null ],
@@ -21,5 +23,6 @@ var classTerrainContact =
     [ "penaltyStiffness", "classTerrainContact.html#a395d86cdd6648b52df59fd9966eff02b", null ],
     [ "scalingFactor", "classTerrainContact.html#ab98ab5fbe0e54dee6dc00215a6e223e9", null ],
     [ "stlMesh", "classTerrainContact.html#a6e36bb091c4a42ae078fd24dc43d2360", null ],
+    [ "useFixedContact", "classTerrainContact.html#a9abe7fa2f5274bf5b865b03465863dfd", null ],
     [ "usePenaltyContact", "classTerrainContact.html#a1b039395662fded4a9202ce39b14f41b", null ]
 ];

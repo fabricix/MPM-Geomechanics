@@ -119,6 +119,8 @@ $(function(){initNavTree('user_guide.html','',''); });
 <li><a class="el" href="#sec_code_documentation">Documentation</a></li>
 <li><a class="el" href="#sec_build_commands">Build commands</a></li>
 <li><a class="el" href="#sec_thread_configuration">Configuring the number of threads</a></li>
+<li><a class="el" href="#sec_initial_pore_pressure">Initial pore pressure configuration</a></li>
+<li><a class="el" href="#sec_terrain_contact_fixed">Terrain contact fixed condition</a></li>
 <li><a class="el" href="#sec_unit_testing">Unit testing framework</a></li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="sec_project_data_structure"></a>
@@ -258,7 +260,65 @@ Legacy JSON configuration</h3>
 <div class="line">}</div>
 </div><!-- fragment --><p>Setting <span class="tt">n_threads</span> to <span class="tt">0</span> or omitting it delegates selection to <span class="tt">SLURM_CPUS_PER_TASK</span> or the OpenMP runtime default.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+<h1 class="doxsection"><a class="anchor" id="sec_initial_pore_pressure"></a>
+Initial pore pressure configuration</h1>
+<p>For two-phase (<span class="tt">"semi_implicit"</span> / <span class="tt">"full_explicit"</span>) and one-way hydro-mechanical simulations, initial hydrostatic pore pressure inside a body or tailings dam can be defined using <span class="tt">"phreatic_surface"</span> inside <span class="tt">"initial_pressure_material"</span>:</p>
+<p class="formulaDsp">
+\[    p(x, y, z) = \max\!\left(0,\; \rho_f \, g \, \left(z_w(x, y) - z\right)\right)
+\]
+</p>
+<p>Three 3D phreatic surface approximations are supported:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft"><span class="tt">"type"</span>  </th><th class="markdownTableHeadLeft">Aliases  </th><th class="markdownTableHeadLeft">Definition  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">"plane"</span>  </td><td class="markdownTableBodyLeft">—  </td><td class="markdownTableBodyLeft"><span class="tt">z0</span> or <span class="tt">point</span> + <span class="tt">slope_x</span>/<span class="tt">slope_y</span>, or 3 non-collinear 3D <span class="tt">points</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">"quadratic"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">"parabolic"</span>  </td><td class="markdownTableBodyLeft">6 direct <span class="tt">coefficients</span> <span class="tt">[c0, cx, cy, cxx, cxy, cyy]</span> or ≥ 6 3D <span class="tt">points</span> (least-squares fit)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">"rbf"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">"tps"</span>, <span class="tt">"thin_plate_spline"</span>  </td><td class="markdownTableBodyLeft">≥ 3 scattered 3D <span class="tt">points</span> (optional <span class="tt">"smoothing"</span> ≥ 0)  </td></tr>
+</table>
+<p>Optional <span class="tt">"fluid_density"</span> and <span class="tt">"gravity"</span> keys override the material and model defaults. Legacy entries omitting <span class="tt">"phreatic_surface"</span> and specifying <span class="tt">"pressure"</span> continue to assign a uniform pressure.</p>
+<p><b>Required for two-phase runs:</b> Ensure <span class="tt">"hydro_mechanical_coupling"</span> (<span class="tt">"enabled": true</span>, <span class="tt">"type": "semi_implicit"</span> or <span class="tt">"full_explicit"</span>), <span class="tt">"boundary_conditions_fluid"</span> in <span class="tt">"mesh"</span>, and material fluid properties (<span class="tt">density_fluid</span>, <span class="tt">porosity</span>, <span class="tt">bulk_fluid</span>, <span class="tt">hydraulic_conductivity</span>) are defined.</p>
+<p><b>Unified VTU output:</b> <a class="el" href="classParticle.html" title="Represents a Lagrangian material point This class contain all Lagrangian variables that represents th...">Particle</a> <span class="tt">.vtu</span> files now export a single <span class="tt">"Pressure"</span> array (triggered by either <span class="tt">"pressure"</span> or <span class="tt">"pore_pressure"</span> in <span class="tt">material_point_results</span>, including <span class="tt">"all"</span>). It contains fluid pore pressure (<span class="tt">getPressureFluid()</span>) for two-phase runs and <span class="tt">getPorePressure()</span> for <span class="tt">one_way</span> runs.</p>
+<p>See <a class="el" href="verification.html#initial_pore_pressure_3d_test">3D initial pore pressure from phreatic surfaces</a> and <span class="tt">examples/applications/initial-pore-pressure-3d/</span> for complete examples and verification results.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="sec_terrain_contact_fixed"></a>
+Terrain contact fixed condition</h1>
+<p>During initial stress (gravity settlement / dynamic relaxation) stages on an STL terrain surface, basal particles may slide or lift off unless an artificially high friction coefficient is prescribed. The optional boolean <span class="tt">"fixed"</span> flag inside <span class="tt">"terrain_contact"</span> enforces a <b>no-slip, no-separation</b> boundary condition directly on terrain-contact particles:</p>
+<div class="fragment"><div class="line">&quot;terrain_contact&quot;: {</div>
+<div class="line">  &quot;active&quot;: true,</div>
+<div class="line">  &quot;stl_mesh&quot;: &quot;topo-local.stl&quot;,</div>
+<div class="line">  &quot;friction&quot;: 0.15,</div>
+<div class="line">  &quot;distance_threshold_factor&quot;: 1.0,</div>
+<div class="line">  &quot;penalty_contact_active&quot;: false,</div>
+<div class="line">  &quot;penalty_stiffness&quot;: 0.0,</div>
+<div class="line">  &quot;fixed&quot;: true</div>
+<div class="line">}</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+Detection distance factor</h2>
+<ul>
+<li><b><span class="tt">"distance_threshold_factor"</span></b> (dimensionless multiplier, default <span class="tt">2.0</span>): Defines the physical contact detection distance relative to the mean background cell dimension:   <p class="formulaDsp">
+\[      d_{\text{threshold}} = \text{distance\_threshold\_factor} \times \frac{\Delta x + \Delta y + \Delta z}{3}
+\]
+</p>
+ For example, on a \(15 \times 15 \times 15\text{ m}\) grid, <span class="tt">"distance_threshold_factor": 1.0</span> corresponds to a \(15\text{ m}\) detection band around the STL surface.</li>
+<li><b>Legacy compatibility:</b> The older keyword <span class="tt">"distance_threshold"</span> is still accepted with the exact same meaning when <span class="tt">"distance_threshold_factor"</span> is omitted. If both are defined, <span class="tt">"distance_threshold_factor"</span> takes precedence and a warning is logged.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+Fixed condition behavior and workflow</h2>
+<ul>
+<li><b>Default (<span class="tt">"fixed": false</span> or omitted):</b> Standard Coulomb frictional terrain contact (full backward compatibility).</li>
+<li><b>Enabled (<span class="tt">"fixed": true</span>):</b> Every particle within <span class="tt">distance_threshold_factor * h_mean</span> of the STL terrain has its full relative velocity arrested (<span class="tt">0</span>, or <span class="tt">v_surface</span> during seismic loading), bypassing both the Coulomb friction limit and the <span class="tt">vn &gt;= 0</span> rebound guard (and skipping penalty bouncing). Exact normal and tangential reaction forces (<span class="tt">fn</span>, <span class="tt">ft</span>) are still recorded on each particle.</li>
+<li><b>Two-stage workflow (initial stress → runout):</b><ol type="1">
+<li>Run the initial stress / gravity initialization stage with <span class="tt">"fixed": true</span> (keeping your physical <span class="tt">"friction"</span> value) and save the particle state (<span class="tt">"save_state": true</span>).</li>
+<li>Run the failure / dam-break stage loading the saved state with <span class="tt">"fixed": false</span> (or omitting <span class="tt">"fixed"</span>) so normal frictional sliding governs runout.</li>
+</ol>
+</li>
+</ul>
+<p>Automated unit tests for this option are located in <span class="tt"><a class="el" href="test__terrain__contact__fixed_8cpp.html">qa/test_terrain_contact_fixed.cpp</a></span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 Compiled binaries</h1>
 <ol type="1">
 <li>Go to the <a href="https://github.com/fabricix/MPM-Geomechanics/actions">Actions page</a>.</li>
@@ -270,7 +330,7 @@ Compiled binaries</h1>
  <h1 class="doxsection"><a class="anchor" id="sec_unit_testing"></a>
 Unit testing framework</h1>
 <p>MPM-Geomechanics includes a lightweight C++17 unit testing framework located in <span class="tt">qa/TestRunner.h</span>. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
 Writing a unit test</h2>
 <ol type="1">
 <li>Create a <span class="tt">.cpp</span> file inside the <span class="tt">qa/</span> directory.</li>
@@ -282,7 +342,7 @@ Writing a unit test</h2>
 </ul>
 </li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 Minimal example</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="TestRunner_8h.html">TestRunner.h</a>&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="Interpolation_8h.html">Interpolation.h</a>&quot;</span></div>
@@ -304,13 +364,13 @@ Minimal example</h2>
 <div class="ttc" id="aTestRunner_8h_html_a3dc5cee0e6414eaf17d3727017f3886d"><div class="ttname"><a href="TestRunner_8h.html#a3dc5cee0e6414eaf17d3727017f3886d">TEST_CASE</a></div><div class="ttdeci">#define TEST_CASE(suite, name)</div><div class="ttdoc">Defines and auto-registers a unit test function.</div><div class="ttdef"><b>Definition</b> TestRunner.h:122</div></div>
 <div class="ttc" id="aTestRunner_8h_html_ae05d699b903119494ccbda586a28648a"><div class="ttname"><a href="TestRunner_8h.html#ae05d699b903119494ccbda586a28648a">EXPECT_NEAR</a></div><div class="ttdeci">#define EXPECT_NEAR(actual, expected, tol)</div><div class="ttdoc">Asserts floating-point proximity .</div><div class="ttdef"><b>Definition</b> TestRunner.h:139</div></div>
 <div class="ttc" id="anamespaceInterpolation_html_acf4f657fde41c48336f1d5030cd63958"><div class="ttname"><a href="namespaceInterpolation.html#acf4f657fde41c48336f1d5030cd63958">Interpolation::interpolateVector</a></div><div class="ttdeci">Eigen::Vector3d interpolateVector(const std::vector&lt; double &gt; &amp;times, const std::vector&lt; Eigen::Vector3d &gt; &amp;values, double itime)</div><div class="ttdoc">Interpolate a vector3d in time using linear interpolation.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
 Building and running tests</h2>
 <p>From the <span class="tt">build/CMake/</span> directory, compile the test binary (MPM-Geomechanics-Tests) and execute it directly or via ctest:</p>
 <div class="fragment"><div class="line">./cmake_build.bash</div>
 <div class="line">./MPM-Geomechanics-Tests</div>
 </div><!-- fragment --><p>If all assertions succeed, MPM-Geomechanics-Tests exits with status 0; if any test fails, it prints the file, line number, and numerical discrepancy and exits with status 1.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 Running via CTest</h2>
 <p>Because <span class="tt">enable_testing()</span> is configured in <span class="tt">build/CMake/CMakeLists.txt</span>, you can also execute the test suite through CMake's built-in CTest runner from the internal <span class="tt">build/CMake/build/</span> directory:</p>
 <div class="fragment"><div class="line">cd build</div>
