@@ -7,6 +7,8 @@ This section provides practical instructions for setting up, building, and testi
 * @ref sec_code_documentation
 * @ref sec_build_commands
 * @ref sec_thread_configuration
+* @ref sec_initial_pore_pressure
+* @ref sec_terrain_contact_fixed
 * @ref sec_unit_testing
 
 ## Data structure {#sec_project_data_structure}
@@ -205,6 +207,69 @@ Existing input files that define `"n_threads"` continue to work unchanged when n
 ```
 
 Setting `n_threads` to `0` or omitting it delegates selection to `SLURM_CPUS_PER_TASK` or the OpenMP runtime default.
+
+---
+
+## Initial pore pressure configuration {#sec_initial_pore_pressure}
+
+For two-phase (`"semi_implicit"` / `"full_explicit"`) and one-way hydro-mechanical simulations, initial hydrostatic pore pressure inside a body or tailings dam can be defined using `"phreatic_surface"` inside `"initial_pressure_material"`:
+
+\f[
+    p(x, y, z) = \max\!\left(0,\; \rho_f \, g \, \left(z_w(x, y) - z\right)\right)
+\f]
+
+Three 3D phreatic surface approximations are supported:
+
+| `"type"` | Aliases | Definition |
+| :--- | :--- | :--- |
+| `"plane"` | — | `z0` or `point` + `slope_x`/`slope_y`, or 3 non-collinear 3D `points` |
+| `"quadratic"` | `"parabolic"` | 6 direct `coefficients` `[c0, cx, cy, cxx, cxy, cyy]` or ≥ 6 3D `points` (least-squares fit) |
+| `"rbf"` | `"tps"`, `"thin_plate_spline"` | ≥ 3 scattered 3D `points` (optional `"smoothing"` ≥ 0) |
+
+Optional `"fluid_density"` and `"gravity"` keys override the material and model defaults. Legacy entries omitting `"phreatic_surface"` and specifying `"pressure"` continue to assign a uniform pressure.
+
+**Required for two-phase runs:** Ensure `"hydro_mechanical_coupling"` (`"enabled": true`, `"type": "semi_implicit"` or `"full_explicit"`), `"boundary_conditions_fluid"` in `"mesh"`, and material fluid properties (`density_fluid`, `porosity`, `bulk_fluid`, `hydraulic_conductivity`) are defined.
+
+**Unified VTU output:** Particle `.vtu` files now export a single `"Pressure"` array (triggered by either `"pressure"` or `"pore_pressure"` in `material_point_results`, including `"all"`). It contains fluid pore pressure (`getPressureFluid()`) for two-phase runs and `getPorePressure()` for `one_way` runs.
+
+See @ref initial_pore_pressure_3d_test and `examples/applications/initial-pore-pressure-3d/` for complete examples and verification results.
+
+---
+
+## Terrain contact fixed condition {#sec_terrain_contact_fixed}
+
+During initial stress (gravity settlement / dynamic relaxation) stages on an STL terrain surface, basal particles may slide or lift off unless an artificially high friction coefficient is prescribed. The optional boolean `"fixed"` flag inside `"terrain_contact"` enforces a **no-slip, no-separation** boundary condition directly on terrain-contact particles:
+
+```json
+"terrain_contact": {
+  "active": true,
+  "stl_mesh": "topo-local.stl",
+  "friction": 0.15,
+  "distance_threshold_factor": 1.0,
+  "penalty_contact_active": false,
+  "penalty_stiffness": 0.0,
+  "fixed": true
+}
+```
+
+### Detection distance factor
+
+* **`"distance_threshold_factor"`** (dimensionless multiplier, default `2.0`): Defines the physical contact detection distance relative to the mean background cell dimension:
+  \f[
+      d_{\text{threshold}} = \text{distance\_threshold\_factor} \times \frac{\Delta x + \Delta y + \Delta z}{3}
+  \f]
+  For example, on a \f$15 \times 15 \times 15\text{ m}\f$ grid, `"distance_threshold_factor": 1.0` corresponds to a \f$15\text{ m}\f$ detection band around the STL surface.
+* **Legacy compatibility:** The older keyword `"distance_threshold"` is still accepted with the exact same meaning when `"distance_threshold_factor"` is omitted. If both are defined, `"distance_threshold_factor"` takes precedence and a warning is logged.
+
+### Fixed condition behavior and workflow
+
+* **Default (`"fixed": false` or omitted):** Standard Coulomb frictional terrain contact (full backward compatibility).
+* **Enabled (`"fixed": true`):** Every particle within `distance_threshold_factor * h_mean` of the STL terrain has its full relative velocity arrested (`0`, or `v_surface` during seismic loading), bypassing both the Coulomb friction limit and the `vn >= 0` rebound guard (and skipping penalty bouncing). Exact normal and tangential reaction forces (`fn`, `ft`) are still recorded on each particle.
+* **Two-stage workflow (initial stress → runout):**
+  1. Run the initial stress / gravity initialization stage with `"fixed": true` (keeping your physical `"friction"` value) and save the particle state (`"save_state": true`).
+  2. Run the failure / dam-break stage loading the saved state with `"fixed": false` (or omitting `"fixed"`) so normal frictional sliding governs runout.
+
+Automated unit tests for this option are located in `qa/test_terrain_contact_fixed.cpp`.
 
 ---
 

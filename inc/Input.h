@@ -226,9 +226,15 @@ namespace Input {
 
 	/// \brief Return the penalty stiffness
 	/// \return penalty_stiffness Penalty stiffness
-    double getPenaltyStiffness();	
+    double getPenaltyStiffness();
 
-	/// \brief Return the distance threshold for contact detection
+	/// \brief Return whether fixed (no-slip, no-separation) terrain contact is active
+	/// \return True if "terrain_contact.fixed" is enabled
+	bool getTerrainContactFixed();
+
+	/// \brief Return the contact detection distance threshold factor (multiplier of mean cell size).
+	///        Reads "terrain_contact.distance_threshold_factor" (preferred) or legacy
+	///        "terrain_contact.distance_threshold". Returns 0.0 when unset (solver default: 2.0).
 	double getDistanceThreshold();
 
 	/// \brief Return the friction coefficient for contact analysis

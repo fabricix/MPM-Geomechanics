@@ -26,6 +26,8 @@ private:
 
     double penaltyStiffness = 0.0; //!< Penalty stiffness for contact forces
 
+    bool useFixedContact = false; //!< Enforce fixed (no-slip, no-separation) terrain contact
+
 public:
 
     inline std::vector<std::pair<Particle*, Triangle*>> getContactPairs() const { return contactPairs; }
@@ -74,8 +76,9 @@ public:
     // \f$ x_projected = x_p - d * e_n \f$
     void projectParticles(Mesh *mesh, std::vector<Particle *> *particles);
 
-    /// @brief  Set  the distance threshold for contact detection
-    /// @param threshold 
+    /// @brief Set the dimensionless contact detection distance threshold factor
+    ///        (multiplied by the mean cell dimension; defaults to 2.0 if <= 0).
+    /// @param threshold Scaling factor \f$\alpha\f$ such that \f$d_{\mathrm{threshold}} = \alpha\,\bar{h}\f$.
     void setDistanceThreshold(double threshold) { scalingFactor = threshold > 0.0 ? threshold : 2.0; };
 
     /// @brief Apply the terrain contact algorithm
@@ -86,6 +89,12 @@ public:
     
     /// @brief Set the penalty stiffness for contact forces
     void setPenaltyStiffness(double k);
+
+    /// @brief Enable fixed (no-slip, no-separation) contact condition on the terrain surface
+    void enableFixedContact(bool enable);
+
+    /// @brief Return whether fixed terrain contact mode is enabled
+    bool isFixedContactEnabled() const { return useFixedContact; }
 };
 
 #endif // TERRAINCONTACT_H
