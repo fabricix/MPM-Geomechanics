@@ -84,7 +84,8 @@ var namespaces_dup =
       [ "getWriteSTLMeshFields", "namespaceInput.html#aac71eb15d5c2c5ef168a7d4022568d77", null ],
       [ "readInputFile", "namespaceInput.html#abb1fa3d31849a7acf80a9796da0242b0", null ],
       [ "readNodalPointLoads", "namespaceInput.html#a4af9571f7842a96471572cd550d598a9", null ],
-      [ "readSeismicData", "namespaceInput.html#aec95c042d839e3ae12de0b73ee08279d", null ],
+      [ "readSeismicData", "namespaceInput.html#ada51969d6c19f995289909a049733d05", null ],
+      [ "readSeismicData", "namespaceInput.html#a26418b5bc3b7653610eb91faa8d85cd6", null ],
       [ "RealDistanceCorrectionCoefficient", "namespaceInput.html#a47d79e6b87470a35e04f904a14dd62b5", null ],
       [ "setNumThreadsOverride", "namespaceInput.html#a0a64dcb89ef942e4e0cec61c589fc9c4", null ]
     ] ],

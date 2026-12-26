@@ -122,7 +122,7 @@ $(function(){initNavTree('verification.html','',''); });
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="material_contact_test"></a>
 Material contact</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 Block sliding on an inclined plane</h2>
 <p><b>Setup</b></p>
 <p>A cuboid block ( \(10 \times 10 \times 10\text{ m}\)) slides down a \(45^\circ\) inclined plane simulated by tilting gravity to \( (7.07, 0.0, -7.07)\text{ m/s}^2 \). The material parameters are \(E = 100\text{ MPa} \), \(\rho = 2500\text{ kg/m}^3\), \(\nu = 0.3\), cell size \(1\text{ m}\), and friction coefficients \(\mu \in \{0.0, 0.1, 0.3, 0.5\}\).</p>
@@ -144,7 +144,7 @@ Material contact model</div></div>
 <img src="results-contact-verification.png" alt="" width="350px"/>
 <div class="caption">
 Material contact verification</div></div>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
 Multi block sliding</h2>
 <p><b>Setup</b></p>
 <p>Two blocks ( \(5 \times 10 \times 5\text{ m}\)) slide simultaneously on the same \(45^\circ\) inclined plane with different friction coefficients ( \(\mu = 0.2\) for <a class="el" href="classBody.html" title="Represents a body in the space forming by a group of materials points and identified by a number.">Body</a> 2 and \(\mu = 0.0\) for <a class="el" href="classBody.html" title="Represents a body in the space forming by a group of materials points and identified by a number.">Body</a> 3).</p>
@@ -153,7 +153,7 @@ Multi block sliding</h2>
 <img src="results-multi-material-contact-verification.png" alt="" width="350px"/>
 <div class="caption">
 Multi contact verification</div></div>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
 Contact detection and distance correction</h2>
 <p><b>Setup</b></p>
 <p>Two blocks positioned \(6\text{ m}\) and \(2\text{ m}\) above a fixed base fall without gravity at constant initial velocities of \(4\text{ m/s}\) and \(2\text{ m/s}\), yielding exact analytical impact times of \(t = 1.5\text{ s}\) and \(t = 1.0\text{ s}\).</p>
@@ -166,10 +166,10 @@ Displacement comparison for interpenetration using real distance correction.</di
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="base_acceleration_test"></a>
 Base acceleration verification</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
 Problem Description</h2>
 <p>This verification test evaluates the implementation of dynamic seismic boundary conditions in <b>MPM-Geomechanics</b> by subjecting a 1D/3D elastic soil column to a prescribed base acceleration time history.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
 Governing Equations</h2>
 <p>Under a basal horizontal acceleration \( \ddot{u}_g(t) \), the dynamic response of an elastic layer of height \(H\), shear modulus \(G\), and density \( \rho\) is governed by the 1D shear wave propagation equation:</p>
 <p class="formulaDsp">
@@ -184,7 +184,7 @@ Seismic base acceleration verification</div></div>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="poroelastic_column_test"></a>
 1D Poroelastic consolidation column</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
 Problem Description and Analytical Solution</h2>
 <p>This benchmark validates the two-phase hydro-mechanical coupling ( \(v_S\text{--}v_F\)) and compares the <span class="tt">full_explicit</span> and <span class="tt">semi_implicit</span> time-integration schemes against the analytical Terzaghi&ndash;Verruijt solution for one-dimensional poroelastic consolidation (see <a class="el" href="theory.html#sec_hydro_mechanical_coupling">Coupled hydro-mechanical formulation</a>).</p>
 <p>A fully saturated soil column of height \(H = 10.0\text{ m}\) and unit cross-section ( \(1.0\text{ m} \times 1.0\text{ m}\)) is subjected to a sudden uniform compressive surface load \(q_0 = 1.0\text{ kPa}\) at the top boundary ( \(z = H\)) under zero gravity. Lateral boundaries and the impervious base ( \(z = 0\)) are constrained with frictionless roller conditions ( \(v_n^S = v_n^F = 0\)), while free drainage is permitted at the top surface ( \(p_w(H,t) = 0\) for \(t &gt; 0\)).</p>
@@ -202,7 +202,7 @@ Problem Description and Analytical Solution</h2>
 \[    c_v = \frac{k^F}{\rho_f g} \left( \frac{1}{E_c} + \frac{n}{K_f} \right)^{-1}
 \]
 </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 Setup</h2>
 <p>The domain is discretized using regular cubic cells of size \(h = 0.25\text{ m}\) ( \(4 \times 4 \times 50\) cells) with \(2 \times 2 \times 2\) material points per occupied cell ( \(5{,}120\) particles), <span class="tt">cpGIMP</span> shape functions, <span class="tt">MUSL</span> stress update, and time step \(\Delta t = 1.0 \times 10^{-4}\text{ s}\). The material parameters are:</p>
 <ul>
@@ -215,7 +215,7 @@ Setup</h2>
 <li>**High-permeability consolidation ( \(k^F = 5.0 \times 10^{-3}\text{ m/s}\), \(t_{\max} = 3.5\text{ s}\)):** Both <span class="tt">full_explicit</span> and <span class="tt">semi_implicit</span> schemes satisfy the diffusive drag stability limit.</li>
 <li>**Low-permeability stability test ( \(k^F = 1.0 \times 10^{-8}\text{ m/s}\), \(t_{\max} = 0.5\text{ s}\)):** The chosen time step violates the explicit Darcy drag stability threshold ( \(\Delta t_{\text{drag}} \sim \mathcal{O}(10^{-9}\text{ s})\)), testing unconditional stability in the nearly undrained limit.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 Results</h2>
 <p>In the high-permeability regime, both <span class="tt">full_explicit</span> and <span class="tt">semi_implicit</span> formulations reproduce the analytical Terzaghi&ndash;Verruijt pore-pressure isochrones and top-surface settlement evolution with virtually identical accuracy.</p>
 <div class="image">
@@ -234,7 +234,7 @@ Total kinetic energy evolution in the low-permeability stability test (k = 1e-8 
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="initial_pore_pressure_3d_test"></a>
 3D initial pore pressure from phreatic surfaces</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 Problem Description and Formulation</h2>
 <p>This verification and application example demonstrates how to initialize a hydrostatic 3D pore pressure field inside a tailings dam using the <span class="tt">phreatic_surface</span> option inside <span class="tt">initial_pressure_material</span>. Following the simulator's compression-positive pore pressure convention, each material point \((x, y, z)\) belonging to the target <span class="tt">material_id</span> is assigned:</p>
 <p class="formulaDsp">
@@ -247,7 +247,7 @@ Problem Description and Formulation</h2>
 <li><b>Quadratic / Parabolic (<span class="tt">"quadratic"</span> or <span class="tt">"parabolic"</span>):</b> \(z_w(x, y) = c_0 + c_x x + c_y y + c_{xx} x^2 + c_{xy} x y + c_{yy} y^2\), defined either by 6 direct <span class="tt">coefficients</span> or least-squares fitted from at least 6 control <span class="tt">points</span> (with horizontal centering/scaling for numerical conditioning at UTM-scale coordinates).</li>
 <li><b>Thin-Plate Spline RBF (<span class="tt">"rbf"</span>, <span class="tt">"tps"</span>, or <span class="tt">"thin_plate_spline"</span>):</b> \(z_w(x, y) = \sum_{i=1}^{N} w_i r_i^2 \ln r_i + a_0 + a_1 x + a_2 y\), fitted to at least 3 scattered 3D control <span class="tt">points</span> with optional non-negative <span class="tt">smoothing</span> regularization.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Setup</h2>
 <p>The example cases are located in <span class="tt">examples/applications/initial-pore-pressure-3d/</span> and share the same 3D extruded tailings dam geometry ( \(44\text{ m} \times 20\text{ m} \times 16\text{ m}\), \(77{,}920\) material points, regular \(2\text{ m}\) grid cells with <span class="tt">cpGIMP</span> shape functions, <span class="tt">USL</span> stress update, and <span class="tt">semi_implicit</span> hydro-mechanical coupling). Each case runs for a short duration ( \(t = 0.01\text{ s}\), \(\Delta t = 1.0 \times 10^{-3}\text{ s}\)) so the initial pore pressure field can be inspected rapidly:</p>
 <table class="markdownTable">
@@ -260,7 +260,7 @@ Setup</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><span class="tt">03_rbf_tps/</span>  </td><td class="markdownTableBodyLeft"><span class="tt">dam_rbf.json</span>  </td><td class="markdownTableBodyLeft"><span class="tt">"rbf"</span> (<span class="tt">"tps"</span> / <span class="tt">"thin_plate_spline"</span>)  </td><td class="markdownTableBodyLeft">Smooth 3D Thin-Plate Spline interpolating 12 scattered points  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 Running the Cases</h2>
 <p>Run each case from its own folder so outputs (<span class="tt">particles/</span>, <span class="tt">time-energy.csv</span>, <span class="tt">mpm.log</span>) stay separated.</p>
 <p><b>Linux / MSYS2 (CMake build):</b></p>
@@ -277,7 +277,7 @@ Running the Cases</h2>
 <div class="line">    &amp; $exe $full</div>
 <div class="line">    Pop-Location</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
 Alternative <span class="tt">phreatic_surface</span> Definitions</h2>
 <ul>
 <li><b>Horizontal hydrostatic plane</b> (e.g., water table at \(z_w = 12\text{ m}\)): <div class="fragment"><div class="line">&quot;phreatic_surface&quot;: {</div>
@@ -295,7 +295,7 @@ Alternative <span class="tt">phreatic_surface</span> Definitions</h2>
 <li><b>Optional density / gravity overrides:</b> Add <span class="tt">"fluid_density"</span> and/or <span class="tt">"gravity"</span> alongside <span class="tt">"material_id"</span> to override the material and model defaults.</li>
 <li><b>Legacy uniform pore pressure:</b> Omit <span class="tt">"phreatic_surface"</span> and provide <span class="tt">"pressure": &lt;value&gt;</span> to apply a constant pore pressure to the material.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 Results and Visualization</h2>
 <p>All three surface definitions accurately reproduce the expected zero-pressure phreatic boundary and linear hydrostatic gradient \(\rho_f g (z_w(x,y) - z)\) below it, clamping pore pressure to zero above the surface. Automated verification in <span class="tt"><a class="el" href="test__initial__pore__pressure_8cpp.html">qa/test_initial_pore_pressure.cpp</a></span> confirms exact evaluation across all three surface models, UTM-scale quadratic conditioning, JSON parsing and legacy compatibility, and <b>3D hydrostatic equilibrium</b> ( \(\mathbf{f}^{\text{int},f}_I + \mathbf{f}^{\text{ext},f}_I = \mathbf{0}\)) at all interior nodes of a saturated \(3 \times 3 \times 3\) column.</p>
 <table class="markdownTable">
@@ -317,7 +317,7 @@ Initial hydrostatic pore pressure field (y ≈ 10 m cross-section) comparing pla
 <li><b>Matplotlib comparison plot:</b> Run the post-processing script after executing all three cases: <div class="fragment"><div class="line">python examples/applications/initial-pore-pressure-3d/plot_pore_pressure.py</div>
 </div><!-- fragment --></li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
 Extending to a 3D Dam Break Simulation</h2>
 <p>To continue from these initial conditions into a full tailings dam break simulation:</p><ol type="1">
 <li>Replace the elastic material with a strength model (e.g., <span class="tt">"mohr-coulomb"</span>).</li>

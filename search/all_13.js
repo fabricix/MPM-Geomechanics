@@ -14,7 +14,7 @@ var searchData=
   ['readnodalpointloads_11',['readNodalPointLoads',['../namespaceInput.html#a4af9571f7842a96471572cd550d598a9',1,'Input']]],
   ['readnodes_12',['readNodes',['../classGMSH_1_1GmshMeshReader.html#a9cb35509822302327b246a90b445b9a6',1,'GMSH::GmshMeshReader']]],
   ['readphysicalnames_13',['readPhysicalNames',['../classGMSH_1_1GmshMeshReader.html#a9ba5bd2cec18b5cf3b89e1a00f25cb5d',1,'GMSH::GmshMeshReader']]],
-  ['readseismicdata_14',['readSeismicData',['../namespaceInput.html#aec95c042d839e3ae12de0b73ee08279d',1,'Input']]],
+  ['readseismicdata_14',['readSeismicData',['../namespaceInput.html#a26418b5bc3b7653610eb91faa8d85cd6',1,'Input::readSeismicData(const std::string &amp;filename, bool hasHeader=false)'],['../namespaceInput.html#ada51969d6c19f995289909a049733d05',1,'Input::readSeismicData(const SeismicAnalysis &amp;info)']]],
   ['real_20distance_20correction_15',['Contact detection and real distance correction',['../theory.html#autotoc_md27',1,'']]],
   ['realdistancecorrection_16',['realDistanceCorrection',['../classContactManager.html#aad108a71b3d4ab1cc9690b125679b117',1,'ContactManager']]],
   ['realdistancecorrectionactive_17',['realDistanceCorrectionActive',['../classContactManager.html#ad45d871299bce7c42255c511e1a10be6',1,'ContactManager']]],
@@ -45,10 +45,11 @@ var searchData=
   ['resetvalues_42',['resetValues',['../classNode.html#a5b1560f9d7c52bfd84307901f6c35cac',1,'Node::resetValues()'],['../classNodeMixture.html#a695d28aac00c06ef2f45784a928ba44b',1,'NodeMixture::resetValues()']]],
   ['restriction_43',['restriction',['../structBoundary_1_1planeBoundary.html#af080470dddc2a34c98b3b9bf200219ed',1,'Boundary::planeBoundary']]],
   ['restrictionfluid_44',['restrictionFluid',['../structBoundary_1_1planeBoundary.html#ad49b9bca323f684e1495797d0ca79673',1,'Boundary::planeBoundary']]],
-  ['results_45',['Results',['../verification.html#autotoc_md65',1,'']]],
-  ['results_20and_20visualization_46',['Results and Visualization',['../verification.html#autotoc_md71',1,'']]],
-  ['runall_47',['runAll',['../namespaceMPMTest.html#adc48ebccda9fcc939a03053ef7e0425b',1,'MPMTest']]],
-  ['running_20tests_48',['Building and running tests',['../user_guide.html#autotoc_md53',1,'']]],
-  ['running_20the_20cases_49',['Running the Cases',['../verification.html#autotoc_md69',1,'']]],
-  ['running_20via_20ctest_50',['Running via CTest',['../user_guide.html#autotoc_md54',1,'']]]
+  ['results_45',['Results',['../verification.html#autotoc_md71',1,'']]],
+  ['results_20and_20visualization_46',['Results and Visualization',['../verification.html#autotoc_md77',1,'']]],
+  ['rule_47',['Velocity integration (trapezoidal rule)',['../user_guide.html#autotoc_md53',1,'']]],
+  ['runall_48',['runAll',['../namespaceMPMTest.html#adc48ebccda9fcc939a03053ef7e0425b',1,'MPMTest']]],
+  ['running_20tests_49',['Building and running tests',['../user_guide.html#autotoc_md59',1,'']]],
+  ['running_20the_20cases_50',['Running the Cases',['../verification.html#autotoc_md75',1,'']]],
+  ['running_20via_20ctest_51',['Running via CTest',['../user_guide.html#autotoc_md60',1,'']]]
 ];

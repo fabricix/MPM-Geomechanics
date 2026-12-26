@@ -122,11 +122,55 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a22bc762cb36796d6533bd7d22b2bd2ed" id="r_a22bc762cb36796d6533bd7d22b2bd2ed"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22bc762cb36796d6533bd7d22b2bd2ed">isActive</a> = false</td></tr>
 <tr class="memitem:a00b3924d919c55a5f69463717fe08384" id="r_a00b3924d919c55a5f69463717fe08384"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00b3924d919c55a5f69463717fe08384">hasHeader</a> = true</td></tr>
 <tr class="memitem:a583d1cde8334322c280fc43319fd23d5" id="r_a583d1cde8334322c280fc43319fd23d5"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a583d1cde8334322c280fc43319fd23d5">filename</a> = &quot;&quot;</td></tr>
+<tr class="memitem:ad530185f8115539207fcd726a4721fb1" id="r_ad530185f8115539207fcd726a4721fb1"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad530185f8115539207fcd726a4721fb1">format</a> = &quot;auto&quot;</td></tr>
+<tr class="memdesc:ad530185f8115539207fcd726a4721fb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">"auto", "csv"/"time_3d", "txt"/"time_1d", "acc"/"flac_acc"  <br /></td></tr>
+<tr class="memitem:a5cefbfd21f483cc214aa0d70df402338" id="r_a5cefbfd21f483cc214aa0d70df402338"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cefbfd21f483cc214aa0d70df402338">skipLines</a> = 0</td></tr>
+<tr class="memdesc:a5cefbfd21f483cc214aa0d70df402338"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional explicit header lines to skip.  <br /></td></tr>
+<tr class="memitem:af97bb58dcc15093f6c5504b8f2a00e8c" id="r_af97bb58dcc15093f6c5504b8f2a00e8c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af97bb58dcc15093f6c5504b8f2a00e8c">dt</a> = 0.0</td></tr>
+<tr class="memdesc:af97bb58dcc15093f6c5504b8f2a00e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sampling interval override (s) for single-series records.  <br /></td></tr>
+<tr class="memitem:acd9e959b0ee5b717781f1e082b0c3441" id="r_acd9e959b0ee5b717781f1e082b0c3441"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd9e959b0ee5b717781f1e082b0c3441">units</a> = &quot;auto&quot;</td></tr>
+<tr class="memdesc:acd9e959b0ee5b717781f1e082b0c3441"><td class="mdescLeft">&#160;</td><td class="mdescRight">"auto", "m/s2", or "g"  <br /></td></tr>
+<tr class="memitem:a9fef079ca4f2a033815fe4b57de5ce4f" id="r_a9fef079ca4f2a033815fe4b57de5ce4f"><td class="memItemLeft" align="right" valign="top">Eigen::Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fef079ca4f2a033815fe4b57de5ce4f">direction</a> = Eigen::Vector3d(1.0, 0.0, 0.0)</td></tr>
+<tr class="memdesc:a9fef079ca4f2a033815fe4b57de5ce4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direction vector for 1D scalar records.  <br /></td></tr>
+<tr class="memitem:aa7c094490d6341e877079b8033d222b6" id="r_aa7c094490d6341e877079b8033d222b6"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7c094490d6341e877079b8033d222b6">scaleFactor</a> = 1.0</td></tr>
+<tr class="memdesc:aa7c094490d6341e877079b8033d222b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional scaling multiplier (e.g. PGA scaling or sign flip).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Structure to hold seismic analysis information. </p>
 <p>This structure contains information about whether seismic analysis is active, whether the seismic data file has a header, and the filename of the seismic data. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a9fef079ca4f2a033815fe4b57de5ce4f" name="a9fef079ca4f2a033815fe4b57de5ce4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fef079ca4f2a033815fe4b57de5ce4f">&#9670;&#160;</a></span>direction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Vector3d SeismicAnalysis::direction = Eigen::Vector3d(1.0, 0.0, 0.0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Direction vector for 1D scalar records. </p>
+
+</div>
+</div>
+<a id="af97bb58dcc15093f6c5504b8f2a00e8c" name="af97bb58dcc15093f6c5504b8f2a00e8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af97bb58dcc15093f6c5504b8f2a00e8c">&#9670;&#160;</a></span>dt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SeismicAnalysis::dt = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sampling interval override (s) for single-series records. </p>
+
+</div>
+</div>
 <a id="a583d1cde8334322c280fc43319fd23d5" name="a583d1cde8334322c280fc43319fd23d5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a583d1cde8334322c280fc43319fd23d5">&#9670;&#160;</a></span>filename</h2>
 
@@ -138,6 +182,22 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad530185f8115539207fcd726a4721fb1" name="ad530185f8115539207fcd726a4721fb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad530185f8115539207fcd726a4721fb1">&#9670;&#160;</a></span>format</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string SeismicAnalysis::format = &quot;auto&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>"auto", "csv"/"time_3d", "txt"/"time_1d", "acc"/"flac_acc" </p>
 
 </div>
 </div>
@@ -168,6 +228,54 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Boolean indicating if seismic analysis is active. </p>
+
+</div>
+</div>
+<a id="aa7c094490d6341e877079b8033d222b6" name="aa7c094490d6341e877079b8033d222b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7c094490d6341e877079b8033d222b6">&#9670;&#160;</a></span>scaleFactor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SeismicAnalysis::scaleFactor = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional scaling multiplier (e.g. PGA scaling or sign flip). </p>
+
+</div>
+</div>
+<a id="a5cefbfd21f483cc214aa0d70df402338" name="a5cefbfd21f483cc214aa0d70df402338"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cefbfd21f483cc214aa0d70df402338">&#9670;&#160;</a></span>skipLines</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int SeismicAnalysis::skipLines = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional explicit header lines to skip. </p>
+
+</div>
+</div>
+<a id="acd9e959b0ee5b717781f1e082b0c3441" name="acd9e959b0ee5b717781f1e082b0c3441"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd9e959b0ee5b717781f1e082b0c3441">&#9670;&#160;</a></span>units</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string SeismicAnalysis::units = &quot;auto&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>"auto", "m/s2", or "g" </p>
 
 </div>
 </div>

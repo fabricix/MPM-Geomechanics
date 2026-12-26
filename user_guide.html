@@ -121,6 +121,7 @@ $(function(){initNavTree('user_guide.html','',''); });
 <li><a class="el" href="#sec_thread_configuration">Configuring the number of threads</a></li>
 <li><a class="el" href="#sec_initial_pore_pressure">Initial pore pressure configuration</a></li>
 <li><a class="el" href="#sec_terrain_contact_fixed">Terrain contact fixed condition</a></li>
+<li><a class="el" href="#sec_seismic_input">Seismic input data configuration</a></li>
 <li><a class="el" href="#sec_unit_testing">Unit testing framework</a></li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="sec_project_data_structure"></a>
@@ -299,7 +300,7 @@ Terrain contact fixed condition</h1>
 Detection distance factor</h2>
 <ul>
 <li><b><span class="tt">"distance_threshold_factor"</span></b> (dimensionless multiplier, default <span class="tt">2.0</span>): Defines the physical contact detection distance relative to the mean background cell dimension:   <p class="formulaDsp">
-\[      d_{\text{threshold}} = \text{distance\_threshold\_factor} \times \frac{\Delta x + \Delta y + \Delta z}{3}
+\[      d_{\text{threshold}} = \text{distance_threshold_factor} \times \frac{\Delta x + \Delta y + \Delta z}{3}
 \]
 </p>
  For example, on a \(15 \times 15 \times 15\text{ m}\) grid, <span class="tt">"distance_threshold_factor": 1.0</span> corresponds to a \(15\text{ m}\) detection band around the STL surface.</li>
@@ -318,7 +319,85 @@ Fixed condition behavior and workflow</h2>
 </ul>
 <p>Automated unit tests for this option are located in <span class="tt"><a class="el" href="test__terrain__contact__fixed_8cpp.html">qa/test_terrain_contact_fixed.cpp</a></span>.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+<h1 class="doxsection"><a class="anchor" id="sec_seismic_input"></a>
+Seismic input data configuration</h1>
+<p>The <span class="tt">"earthquake"</span> block supports automatic detection and parsing of multiple accelerogram formats, unit conversion to \(\mathrm{m/s^2}\), direction projection for 1D records, and scaling factors.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+Supported formats</h2>
+<ul>
+<li><b><span class="tt">"csv"</span> / <span class="tt">"time_3d"</span> (legacy):</b> 4+ column <span class="tt">(t, ax, ay, az)</span> comma-, tab-, semicolon-, or space-delimited files (e.g., <span class="tt">base_acceleration.csv</span>). Defaults to \(\mathrm{m/s^2}\) under <span class="tt">"units": "auto"</span>.</li>
+<li><b><span class="tt">"txt"</span> / <span class="tt">"time_1d"</span>:</b> 2-column <span class="tt">(t, a)</span> records with optional <span class="tt">#</span>, <span class="tt">!</span>, <span class="tt">%</span>, or <span class="tt">//</span> comment headers (e.g., <span class="tt">NL_Virgini1_PGA_0p150g.txt</span>).</li>
+<li><b><span class="tt">"acc"</span> / <span class="tt">"flac_acc"</span>:</b> Multi-column Itasca/FLAC <span class="tt">.acc</span> records with metadata line <span class="tt">&lt;N&gt; &lt;dt&gt; &lt;ncols&gt; &lt;units&gt;</span> (e.g., <span class="tt">8192  0.005  8  G</span> in <span class="tt">NL_Virgini1_PGA_0p150g.acc</span>). Time is generated automatically as \(t_i = i\,\Delta t\).</li>
+<li><b><span class="tt">"single_column"</span>:</b> Single-series acceleration values without a time column (requires <span class="tt">"dt"</span>).</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+Optional JSON keys</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Key  </th><th class="markdownTableHeadLeft">Default  </th><th class="markdownTableHeadLeft">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">"active"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">false</span>  </td><td class="markdownTableBodyLeft">Enables seismic base loading  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">"file"</span>  </td><td class="markdownTableBodyLeft">—  </td><td class="markdownTableBodyLeft">Path to the accelerogram file  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">"format"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">"auto"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">"auto"</span>, <span class="tt">"csv"</span>/<span class="tt">"time_3d"</span>, <span class="tt">"txt"</span>/<span class="tt">"time_1d"</span>, <span class="tt">"acc"</span>/<span class="tt">"flac_acc"</span>, or <span class="tt">"single_column"</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">"header"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">true</span>  </td><td class="markdownTableBodyLeft">Skips a single non-comment header line for text/CSV records  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">"skip_lines"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">0</span>  </td><td class="markdownTableBodyLeft">Explicit number of header lines to skip (<span class="tt">&gt; 0</span> overrides automatic skipping)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">"dt"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">0.0</span>  </td><td class="markdownTableBodyLeft">Sampling interval override in seconds (required for <span class="tt">"single_column"</span>, optional for <span class="tt">.acc</span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">"units"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">"auto"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">"auto"</span> (detects <span class="tt">[g]</span>/<span class="tt">(g)</span>/<span class="tt">UNITS: G</span> or <span class="tt">[cm/s2]</span>/<span class="tt">gal</span>), <span class="tt">"m/s2"</span>, <span class="tt">"g"</span> (<span class="tt">× 9.81</span>), or <span class="tt">"cm/s2"</span> (<span class="tt">× 0.01</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">"direction"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">[1, 0, 0]</span>  </td><td class="markdownTableBodyLeft">Non-zero 3D vector (normalized automatically) onto which scalar 1D records are projected  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">"scale_factor"</span>  </td><td class="markdownTableBodyLeft"><span class="tt">1.0</span>  </td><td class="markdownTableBodyLeft">Optional multiplier applied to acceleration (e.g., PGA scaling or sign inversion)  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+Examples</h2>
+<div class="fragment"><div class="line">&quot;earthquake&quot;: {</div>
+<div class="line">  &quot;active&quot;: true,</div>
+<div class="line">  &quot;file&quot;: &quot;NL_Virgini1_PGA_0p150g.acc&quot;,</div>
+<div class="line">  &quot;direction&quot;: [1.0, 0.0, 0.0],</div>
+<div class="line">  &quot;scale_factor&quot;: 1.0</div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="fragment"><div class="line">&quot;earthquake&quot;: {</div>
+<div class="line">  &quot;active&quot;: true,</div>
+<div class="line">  &quot;file&quot;: &quot;NL_Virgini1_PGA_0p150g.txt&quot;,</div>
+<div class="line">  &quot;units&quot;: &quot;auto&quot;,</div>
+<div class="line">  &quot;direction&quot;: [1.0, 0.0, 0.0]</div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="fragment"><div class="line">&quot;earthquake&quot;: {</div>
+<div class="line">  &quot;active&quot;: true,</div>
+<div class="line">  &quot;file&quot;: &quot;base_acceleration.csv&quot;,</div>
+<div class="line">  &quot;header&quot;: true</div>
+<div class="line">}</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+Direction projection and 3D workflows</h2>
+<p>For scalar 1D records (<span class="tt">"txt"</span>/<span class="tt">"time_1d"</span>, <span class="tt">"acc"</span>/<span class="tt">"flac_acc"</span>, and <span class="tt">"single_column"</span>), the acceleration vector is projected along the normalized <span class="tt">"direction"</span> vector:</p>
+<p class="formulaDsp">
+\[    \mathbf{a}(t) = \left(a(t) \cdot s_{\mathrm{unit}} \cdot s_{\mathrm{scale}}\right)\frac{\mathbf{d}}{\|\mathbf{d}\|}
+\]
+</p>
+<ul>
+<li>Along X, Y, or Z: <span class="tt">[1, 0, 0]</span> (default), <span class="tt">[0, 1, 0]</span>, or <span class="tt">[0, 0, 1]</span>.</li>
+<li>Arbitrary azimuth \(\theta\) from \(+X\): <span class="tt">[cos(theta), sin(theta), 0]</span> (for example, <span class="tt">[1, 1, 0]</span> is normalized to <span class="tt">[0.7071, 0.7071, 0]</span>).</li>
+<li>For 4-column <span class="tt">"csv"</span> / <span class="tt">"time_3d"</span> records (<span class="tt">t, ax, ay, az</span>), <span class="tt">"direction"</span> is ignored because all three components are already specified.</li>
+<li><b>3D triaxial loading (<span class="tt">H1 + H2 + V</span>):</b> Combine the rotated horizontal and vertical records into a single 4-column <span class="tt">(t, ax, ay, az)</span> CSV file and load it with <span class="tt">"format": "csv"</span> (with <span class="tt">"units": "g"</span> or <span class="tt">"m/s2"</span>).</li>
+<li><b>Common 3D workflow:</b> Typically, initialize stresses under gravity first (e.g., with <span class="tt">"terrain_contact.fixed": true</span> and <span class="tt">"save_state": true</span>), then restart with <span class="tt">"fixed": false</span> and apply shaking either uniaxially along the critical slope/crest-normal direction (testing both <span class="tt">"scale_factor": 1.0</span> and <span class="tt">-1.0</span>) or as a full triaxial CSV. Use baseline-corrected records so residual velocity near the end of shaking remains close to zero.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+Velocity integration (trapezoidal rule)</h2>
+<p>After the initial half-step startup (<span class="tt">loopCounter == 1</span>), <span class="tt"><a class="el" href="namespaceSeismic.html#ab8278518f75e24ff576ece1a27978b92" title="Updates the accumulated seismic velocity and acceleration based on the current time and time step.">Seismic::updateSeismicVectors()</a></span> integrates the base velocity using the second-order trapezoidal rule:</p>
+<p class="formulaDsp">
+\[    \mathbf{v}_g^{n+1} = \mathbf{v}_g^n + \frac{1}{2}\left(\mathbf{a}_g^n + \mathbf{a}_g^{n+1}\right)\Delta t
+\]
+</p>
+<p>reducing numerical drift over long earthquake records compared to forward Euler integration.</p>
+<p>Sample files are provided in <span class="tt">examples/verification/read-earthquake/</span> and automated unit tests are located in <span class="tt"><a class="el" href="test__seismic__reader_8cpp.html">qa/test_seismic_reader.cpp</a></span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 Compiled binaries</h1>
 <ol type="1">
 <li>Go to the <a href="https://github.com/fabricix/MPM-Geomechanics/actions">Actions page</a>.</li>
@@ -330,7 +409,7 @@ Compiled binaries</h1>
  <h1 class="doxsection"><a class="anchor" id="sec_unit_testing"></a>
 Unit testing framework</h1>
 <p>MPM-Geomechanics includes a lightweight C++17 unit testing framework located in <span class="tt">qa/TestRunner.h</span>. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 Writing a unit test</h2>
 <ol type="1">
 <li>Create a <span class="tt">.cpp</span> file inside the <span class="tt">qa/</span> directory.</li>
@@ -342,7 +421,7 @@ Writing a unit test</h2>
 </ul>
 </li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Minimal example</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="TestRunner_8h.html">TestRunner.h</a>&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="Interpolation_8h.html">Interpolation.h</a>&quot;</span></div>
@@ -364,13 +443,13 @@ Minimal example</h2>
 <div class="ttc" id="aTestRunner_8h_html_a3dc5cee0e6414eaf17d3727017f3886d"><div class="ttname"><a href="TestRunner_8h.html#a3dc5cee0e6414eaf17d3727017f3886d">TEST_CASE</a></div><div class="ttdeci">#define TEST_CASE(suite, name)</div><div class="ttdoc">Defines and auto-registers a unit test function.</div><div class="ttdef"><b>Definition</b> TestRunner.h:122</div></div>
 <div class="ttc" id="aTestRunner_8h_html_ae05d699b903119494ccbda586a28648a"><div class="ttname"><a href="TestRunner_8h.html#ae05d699b903119494ccbda586a28648a">EXPECT_NEAR</a></div><div class="ttdeci">#define EXPECT_NEAR(actual, expected, tol)</div><div class="ttdoc">Asserts floating-point proximity .</div><div class="ttdef"><b>Definition</b> TestRunner.h:139</div></div>
 <div class="ttc" id="anamespaceInterpolation_html_acf4f657fde41c48336f1d5030cd63958"><div class="ttname"><a href="namespaceInterpolation.html#acf4f657fde41c48336f1d5030cd63958">Interpolation::interpolateVector</a></div><div class="ttdeci">Eigen::Vector3d interpolateVector(const std::vector&lt; double &gt; &amp;times, const std::vector&lt; Eigen::Vector3d &gt; &amp;values, double itime)</div><div class="ttdoc">Interpolate a vector3d in time using linear interpolation.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Building and running tests</h2>
 <p>From the <span class="tt">build/CMake/</span> directory, compile the test binary (MPM-Geomechanics-Tests) and execute it directly or via ctest:</p>
 <div class="fragment"><div class="line">./cmake_build.bash</div>
 <div class="line">./MPM-Geomechanics-Tests</div>
 </div><!-- fragment --><p>If all assertions succeed, MPM-Geomechanics-Tests exits with status 0; if any test fails, it prints the file, line number, and numerical discrepancy and exits with status 1.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Running via CTest</h2>
 <p>Because <span class="tt">enable_testing()</span> is configured in <span class="tt">build/CMake/CMakeLists.txt</span>, you can also execute the test suite through CMake's built-in CTest runner from the internal <span class="tt">build/CMake/build/</span> directory:</p>
 <div class="fragment"><div class="line">cd build</div>

@@ -1,12 +1,12 @@
 var searchData=
 [
   ['terrain_20contact_20fixed_20condition_0',['Terrain contact fixed condition',['../user_guide.html#sec_terrain_contact_fixed',1,'']]],
-  ['test_1',['Writing a unit test',['../user_guide.html#autotoc_md51',1,'']]],
+  ['test_1',['Writing a unit test',['../user_guide.html#autotoc_md57',1,'']]],
   ['test_20list_2',['Test List',['../test.html',1,'']]],
   ['testing_20framework_3',['Unit testing framework',['../user_guide.html#sec_unit_testing',1,'']]],
-  ['tests_4',['Building and running tests',['../user_guide.html#autotoc_md53',1,'']]],
+  ['tests_4',['Building and running tests',['../user_guide.html#autotoc_md59',1,'']]],
   ['the_20body_5',['How the material points are placed in the body',['../classBodyPolygon.html#autotoc_md6',1,'']]],
-  ['the_20cases_6',['Running the Cases',['../verification.html#autotoc_md69',1,'']]],
+  ['the_20cases_6',['Running the Cases',['../verification.html#autotoc_md75',1,'']]],
   ['the_20developer_20command_20prompt_20sec_5fbuild_5fmsbuild_7',['Using the Developer Command Prompt {sec_build_MSBuild}',['../user_guide.html#autotoc_md39',1,'']]],
   ['the_20discretization_20length_8',['The Discretization Length',['../classBodyPolygon.html#autotoc_md5',1,'']]],
   ['the_20material_20point_20method_9',['Introduction to the material point method',['../theory.html#sec_introduction',1,'']]],
@@ -19,9 +19,10 @@ var searchData=
   ['time_20integracion_16',['Explicit central difference method for time integracion',['../theory.html#sec_central_diff_time_integration',1,'']]],
   ['time_20integration_17',['Local semi-implicit time integration',['../theory.html#autotoc_md21',1,'']]],
   ['time_20step_20requirement_20in_20two_20phase_20media_18',['Critical time-step requirement in two-phase media',['../theory.html#autotoc_md22',1,'']]],
-  ['to_20a_203d_20dam_20break_20simulation_19',['Extending to a 3D Dam Break Simulation',['../verification.html#autotoc_md72',1,'']]],
+  ['to_20a_203d_20dam_20break_20simulation_19',['Extending to a 3D Dam Break Simulation',['../verification.html#autotoc_md78',1,'']]],
   ['to_20particle_20kinematics_20strain_20rate_20',['Grid-to-Particle Kinematics &amp;amp; Strain Rate',['../theory.html#autotoc_md16',1,'']]],
   ['to_20the_20material_20point_20method_21',['Introduction to the material point method',['../theory.html#sec_introduction',1,'']]],
   ['tools_22',['Documentation Tools',['../user_guide.html#autotoc_md35',1,'']]],
-  ['two_20phase_20media_23',['Critical time-step requirement in two-phase media',['../theory.html#autotoc_md22',1,'']]]
+  ['trapezoidal_20rule_23',['Velocity integration (trapezoidal rule)',['../user_guide.html#autotoc_md53',1,'']]],
+  ['two_20phase_20media_24',['Critical time-step requirement in two-phase media',['../theory.html#autotoc_md22',1,'']]]
 ];

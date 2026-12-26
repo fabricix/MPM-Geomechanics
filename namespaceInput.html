@@ -199,8 +199,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a938199e6c47c007f37b518b559e2ee43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return pore pressure force in particles inside a box.  <br /></td></tr>
 <tr class="memitem:a316406289b870d20c418e98a81375c45" id="r_a316406289b870d20c418e98a81375c45"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a316406289b870d20c418e98a81375c45">getPrescribedVelocity</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies, vector&lt; <a class="el" href="structLoads_1_1PrescribedVelocity.html">Loads::PrescribedVelocity</a> &gt; &amp;prescribed_velocity)</td></tr>
 <tr class="memdesc:a316406289b870d20c418e98a81375c45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the prescribed-velocity loads for the model bodies.  <br /></td></tr>
-<tr class="memitem:aec95c042d839e3ae12de0b73ee08279d" id="r_aec95c042d839e3ae12de0b73ee08279d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSeismicData.html">SeismicData</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec95c042d839e3ae12de0b73ee08279d">readSeismicData</a> (const std::string &amp;filename, bool hasHeader)</td></tr>
-<tr class="memdesc:aec95c042d839e3ae12de0b73ee08279d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the seismic data.  <br /></td></tr>
+<tr class="memitem:a26418b5bc3b7653610eb91faa8d85cd6" id="r_a26418b5bc3b7653610eb91faa8d85cd6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSeismicData.html">SeismicData</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26418b5bc3b7653610eb91faa8d85cd6">readSeismicData</a> (const std::string &amp;filename, bool hasHeader=false)</td></tr>
+<tr class="memdesc:a26418b5bc3b7653610eb91faa8d85cd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return seismic data using legacy CSV reader (auto-detects supported formats).  <br /></td></tr>
+<tr class="memitem:ada51969d6c19f995289909a049733d05" id="r_ada51969d6c19f995289909a049733d05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSeismicData.html">SeismicData</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada51969d6c19f995289909a049733d05">readSeismicData</a> (const <a class="el" href="structSeismicAnalysis.html">SeismicAnalysis</a> &amp;info)</td></tr>
+<tr class="memdesc:ada51969d6c19f995289909a049733d05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return seismic data using full <a class="el" href="structSeismicAnalysis.html" title="Structure to hold seismic analysis information.">SeismicAnalysis</a> options (CSV, commented TXT, FLAC .acc).  <br /></td></tr>
 <tr class="memitem:a562ec03ef4e0d6561a9de59f31ac20db" id="r_a562ec03ef4e0d6561a9de59f31ac20db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSeismicAnalysis.html">SeismicAnalysis</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a562ec03ef4e0d6561a9de59f31ac20db">getSeismicAnalysisInfo</a> ()</td></tr>
 <tr class="memdesc:a562ec03ef4e0d6561a9de59f31ac20db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the seismic analysis information.  <br /></td></tr>
 <tr class="memitem:a6c495fb683811cf52a764085eb335b7f" id="r_a6c495fb683811cf52a764085eb335b7f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c495fb683811cf52a764085eb335b7f">getContactActive</a> ()</td></tr>
@@ -1301,8 +1303,34 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="aec95c042d839e3ae12de0b73ee08279d" name="aec95c042d839e3ae12de0b73ee08279d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aec95c042d839e3ae12de0b73ee08279d">&#9670;&#160;</a></span>readSeismicData()</h2>
+<a id="ada51969d6c19f995289909a049733d05" name="ada51969d6c19f995289909a049733d05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada51969d6c19f995289909a049733d05">&#9670;&#160;</a></span>readSeismicData() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structSeismicData.html">SeismicData</a> Input::readSeismicData </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSeismicAnalysis.html">SeismicAnalysis</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>info</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return seismic data using full <a class="el" href="structSeismicAnalysis.html" title="Structure to hold seismic analysis information.">SeismicAnalysis</a> options (CSV, commented TXT, FLAC .acc). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">info</td><td><a class="el" href="namespaceSeismic.html">Seismic</a> format, header, unit, direction, and scaling configuration </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>seismic_data <a class="el" href="namespaceSeismic.html">Seismic</a> data with acceleration converted to m/s^2 </dd></dl>
+
+</div>
+</div>
+<a id="a26418b5bc3b7653610eb91faa8d85cd6" name="a26418b5bc3b7653610eb91faa8d85cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26418b5bc3b7653610eb91faa8d85cd6">&#9670;&#160;</a></span>readSeismicData() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1315,12 +1343,12 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hasHeader</em></span>&#160;)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hasHeader</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Return the seismic data. </p>
+<p>Return seismic data using legacy CSV reader (auto-detects supported formats). </p>
 <dl class="section return"><dt>Returns</dt><dd>seismic_data <a class="el" href="namespaceSeismic.html">Seismic</a> data </dd></dl>
 
 </div>

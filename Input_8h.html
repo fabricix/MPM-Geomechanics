@@ -227,15 +227,17 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="Input_8h__dep__incl.png" border="0" usemap="#aInput_8hdep" loading="lazy" alt=""/></div>
 <map name="aInput_8hdep" id="aInput_8hdep">
-<area shape="rect" title=" " alt="" coords="274,5,340,33"/>
+<area shape="rect" title=" " alt="" coords="392,5,458,33"/>
 <area shape="rect" href="MPM_8h.html" title=" " alt="" coords="5,90,71,117"/>
-<area shape="poly" title=" " alt="" coords="257,32,177,54,84,84,65,91,63,87,82,78,176,49,262,30"/>
+<area shape="poly" title=" " alt="" coords="374,26,243,46,163,62,84,84,64,91,62,87,82,78,162,57,242,41,379,24"/>
 <area shape="rect" href="test__initial__pore__pressure_8cpp.html" title=" " alt="" coords="95,90,312,117"/>
-<area shape="poly" title=" " alt="" coords="281,42,221,91,219,87,276,44"/>
-<area shape="rect" href="test__terrain__contact__fixed_8cpp.html" title=" " alt="" coords="336,81,487,126"/>
-<area shape="poly" title=" " alt="" coords="337,41,386,81,381,80,335,46"/>
-<area shape="rect" href="test__thread__config_8cpp.html" title=" " alt="" coords="511,90,680,117"/>
-<area shape="poly" title=" " alt="" coords="356,32,552,88,547,90,355,37"/>
+<area shape="poly" title=" " alt="" coords="380,38,240,92,238,86,375,38"/>
+<area shape="rect" href="test__seismic__reader_8cpp.html" title=" " alt="" coords="336,90,514,117"/>
+<area shape="poly" title=" " alt="" coords="427,47,427,91,423,88,423,51"/>
+<area shape="rect" href="test__terrain__contact__fixed_8cpp.html" title=" " alt="" coords="538,81,690,126"/>
+<area shape="poly" title=" " alt="" coords="470,37,566,80,561,80,469,42"/>
+<area shape="rect" href="test__thread__config_8cpp.html" title=" " alt="" coords="714,90,882,117"/>
+<area shape="poly" title=" " alt="" coords="474,28,703,78,741,89,735,89,701,84,473,34"/>
 </map>
 </div>
 </div>
@@ -334,8 +336,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a938199e6c47c007f37b518b559e2ee43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return pore pressure force in particles inside a box.  <br /></td></tr>
 <tr class="memitem:a316406289b870d20c418e98a81375c45" id="r_a316406289b870d20c418e98a81375c45"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a316406289b870d20c418e98a81375c45">Input::getPrescribedVelocity</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies, vector&lt; <a class="el" href="structLoads_1_1PrescribedVelocity.html">Loads::PrescribedVelocity</a> &gt; &amp;prescribed_velocity)</td></tr>
 <tr class="memdesc:a316406289b870d20c418e98a81375c45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the prescribed-velocity loads for the model bodies.  <br /></td></tr>
-<tr class="memitem:aec95c042d839e3ae12de0b73ee08279d" id="r_aec95c042d839e3ae12de0b73ee08279d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSeismicData.html">SeismicData</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#aec95c042d839e3ae12de0b73ee08279d">Input::readSeismicData</a> (const std::string &amp;filename, bool hasHeader)</td></tr>
-<tr class="memdesc:aec95c042d839e3ae12de0b73ee08279d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the seismic data.  <br /></td></tr>
+<tr class="memitem:a26418b5bc3b7653610eb91faa8d85cd6" id="r_a26418b5bc3b7653610eb91faa8d85cd6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSeismicData.html">SeismicData</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a26418b5bc3b7653610eb91faa8d85cd6">Input::readSeismicData</a> (const std::string &amp;filename, bool hasHeader=false)</td></tr>
+<tr class="memdesc:a26418b5bc3b7653610eb91faa8d85cd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return seismic data using legacy CSV reader (auto-detects supported formats).  <br /></td></tr>
+<tr class="memitem:ada51969d6c19f995289909a049733d05" id="r_ada51969d6c19f995289909a049733d05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSeismicData.html">SeismicData</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#ada51969d6c19f995289909a049733d05">Input::readSeismicData</a> (const <a class="el" href="structSeismicAnalysis.html">SeismicAnalysis</a> &amp;info)</td></tr>
+<tr class="memdesc:ada51969d6c19f995289909a049733d05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return seismic data using full <a class="el" href="structSeismicAnalysis.html" title="Structure to hold seismic analysis information.">SeismicAnalysis</a> options (CSV, commented TXT, FLAC .acc).  <br /></td></tr>
 <tr class="memitem:a562ec03ef4e0d6561a9de59f31ac20db" id="r_a562ec03ef4e0d6561a9de59f31ac20db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSeismicAnalysis.html">SeismicAnalysis</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a562ec03ef4e0d6561a9de59f31ac20db">Input::getSeismicAnalysisInfo</a> ()</td></tr>
 <tr class="memdesc:a562ec03ef4e0d6561a9de59f31ac20db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the seismic analysis information.  <br /></td></tr>
 <tr class="memitem:a6c495fb683811cf52a764085eb335b7f" id="r_a6c495fb683811cf52a764085eb335b7f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceInput.html#a6c495fb683811cf52a764085eb335b7f">Input::getContactActive</a> ()</td></tr>
