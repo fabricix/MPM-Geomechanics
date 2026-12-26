@@ -13,6 +13,8 @@ namespace Seismic
     std::unordered_set<int> seismicNodeSet;
     Eigen::Vector3d accumulatedVelocity = Eigen::Vector3d::Zero();
     Eigen::Vector3d seismicAcceleration = Eigen::Vector3d::Zero();
+    Eigen::Vector3d previousAcceleration = Eigen::Vector3d::Zero();
+    bool hasPreviousAcceleration = false;
 
     // Seismic file information
     SeismicAnalysis seismic_analysis;
@@ -40,6 +42,9 @@ namespace Seismic
         seismicRecord.time.clear();
         seismicRecord.acceleration.clear();
         accumulatedVelocity = Eigen::Vector3d::Zero();
+        seismicAcceleration = Eigen::Vector3d::Zero();
+        previousAcceleration = Eigen::Vector3d::Zero();
+        hasPreviousAcceleration = false;
         seismicNodeIndices.clear();
         seismicNodeSet.clear();
     }
@@ -51,7 +56,11 @@ namespace Seismic
     void setSeismicData()
     {
 	    if(!seismic_analysis.isActive) return;
-	    seismicRecord = Input::readSeismicData(seismic_analysis.filename, seismic_analysis.hasHeader);
+	    accumulatedVelocity = Eigen::Vector3d::Zero();
+	    seismicAcceleration = Eigen::Vector3d::Zero();
+	    previousAcceleration = Eigen::Vector3d::Zero();
+	    hasPreviousAcceleration = false;
+	    seismicRecord = Input::readSeismicData(seismic_analysis);
     }
 
     // mark seismic nodes based on distance from level set
@@ -98,8 +107,14 @@ namespace Seismic
             currentTime
         );
 
-        // Update seismic acceleration and accumulated velocity
-        accumulatedVelocity += a_sismo * dt; // integrate acceleration to get velocity
+        // Trapezoidal integration after the initial step (preserves half-step leapfrog startup at t = 0)
+        if (!hasPreviousAcceleration) {
+            accumulatedVelocity += a_sismo * dt;
+            hasPreviousAcceleration = true;
+        } else {
+            accumulatedVelocity += 0.5 * (previousAcceleration + a_sismo) * dt;
+        }
+        previousAcceleration = a_sismo;
         seismicAcceleration = a_sismo; // Update the seismic acceleration
     }
 

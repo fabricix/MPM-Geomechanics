@@ -2330,13 +2330,157 @@ std::string Input::getSTLMeshFile()
 	}
 }
 
+namespace {
+	constexpr double kStandardGravity = 9.81;
+
+	std::string toLowerCopy(std::string s) {
+		std::transform(s.begin(), s.end(), s.begin(),
+		               [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+		return s;
+	}
+
+	std::string trimWhitespace(const std::string& s) {
+		size_t start = 0;
+		while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start]))) {
+			++start;
+		}
+		size_t end = s.size();
+		while (end > start && std::isspace(static_cast<unsigned char>(s[end - 1]))) {
+			--end;
+		}
+		return s.substr(start, end - start);
+	}
+
+	std::string replaceDelimiters(std::string line) {
+		std::replace(line.begin(), line.end(), ',', ' ');
+		std::replace(line.begin(), line.end(), '\t', ' ');
+		std::replace(line.begin(), line.end(), ';', ' ');
+		return line;
+	}
+
+	bool isCommentLine(const std::string& trimmed) {
+		if (trimmed.empty()) return false;
+		const char c = trimmed[0];
+		if (c == '#' || c == '!' || c == '%') return true;
+		return (trimmed.size() >= 2 && c == '/' && trimmed[1] == '/');
+	}
+
+	bool parseDoubleLineTokens(const std::string& line, std::vector<double>& values) {
+		values.clear();
+		std::istringstream ss(replaceDelimiters(line));
+		std::string token;
+		while (ss >> token) {
+			errno = 0;
+			char* end = nullptr;
+			const double v = std::strtod(token.c_str(), &end);
+			if (errno == ERANGE || end == token.c_str() || *end != '\0') {
+				values.clear();
+				return false;
+			}
+			values.push_back(v);
+		}
+		return !values.empty();
+	}
+
+	bool parseFlacHeaderLine(const std::string& line,
+	                         size_t& nPts,
+	                         double& dt,
+	                         int& nCols,
+	                         std::string& unitToken) {
+		std::istringstream ss(line);
+		double nRaw = 0.0;
+		double dtRaw = 0.0;
+		int colsRaw = 0;
+		std::string unit;
+		std::string extra;
+		if (!(ss >> nRaw >> dtRaw >> colsRaw >> unit)) {
+			return false;
+		}
+		if (ss >> extra) {
+			return false;
+		}
+		if (nRaw <= 0.0 || std::floor(nRaw) != nRaw || dtRaw <= 0.0 || colsRaw <= 0) {
+			return false;
+		}
+		const std::string u = toLowerCopy(unit);
+		if (u != "g" && u != "m/s2" && u != "m/s^2" && u != "m/s**2" && u != "mps2" &&
+		    u != "cm/s2" && u != "cm/s^2" && u != "gal") {
+			return false;
+		}
+		nPts = static_cast<size_t>(nRaw);
+		dt = dtRaw;
+		nCols = colsRaw;
+		unitToken = u;
+		return true;
+	}
+
+	double unitScaleFromString(const std::string& unitRaw, bool& recognized) {
+		const std::string u = toLowerCopy(trimWhitespace(unitRaw));
+		recognized = true;
+		if (u == "g") {
+			return kStandardGravity;
+		}
+		if (u == "m/s2" || u == "m/s^2" || u == "m/s**2" || u == "mps2") {
+			return 1.0;
+		}
+		if (u == "cm/s2" || u == "cm/s^2" || u == "gal") {
+			return 0.01;
+		}
+		recognized = false;
+		return 1.0;
+	}
+
+	std::string detectUnitsFromHeader(const std::vector<std::string>& headerLines) {
+		for (const auto& raw : headerLines) {
+			const std::string lower = toLowerCopy(raw);
+			if (lower.find("[g]") != std::string::npos ||
+			    lower.find("(g)") != std::string::npos ||
+			    lower.find("units: g") != std::string::npos ||
+			    lower.find("unit: g") != std::string::npos ||
+			    lower.find("units:g") != std::string::npos) {
+				return "g";
+			}
+			if (lower.find("[m/s2]") != std::string::npos ||
+			    lower.find("[m/s^2]") != std::string::npos ||
+			    lower.find("(m/s2)") != std::string::npos ||
+			    lower.find("(m/s^2)") != std::string::npos ||
+			    lower.find("units: m/s2") != std::string::npos ||
+			    lower.find("units: m/s^2") != std::string::npos) {
+				return "m/s2";
+			}
+			if (lower.find("[cm/s2]") != std::string::npos ||
+			    lower.find("[gal]") != std::string::npos ||
+			    lower.find("units: gal") != std::string::npos) {
+				return "cm/s2";
+			}
+		}
+		return "";
+	}
+
+	std::string fileExtensionLower(const std::string& filename) {
+		const size_t dot = filename.find_last_of('.');
+		if (dot == std::string::npos) return "";
+		return toLowerCopy(filename.substr(dot));
+	}
+
+	std::string normalizeSeismicFormat(const std::string& raw) {
+		const std::string f = toLowerCopy(trimWhitespace(raw));
+		if (f.empty() || f == "auto") return "auto";
+		if (f == "csv" || f == "time_3d" || f == "3d") return "time_3d";
+		if (f == "txt" || f == "time_1d" || f == "1d") return "time_1d";
+		if (f == "acc" || f == "flac_acc" || f == "flac") return "flac_acc";
+		if (f == "single_column" || f == "series") return "single_column";
+		return f;
+	}
+} // namespace
+
 SeismicAnalysis Input::getSeismicAnalysisInfo()
 {
 	SeismicAnalysis info;
 
 	try {
 		// Check if "earthquake" block exists
-		if (!inputFile.contains("earthquake") || inputFile["earthquake"].is_null())
+		if (!inputFile.is_object() || !inputFile.contains("earthquake") || inputFile["earthquake"].is_null())
 			return info;
 
 		const auto& eq = inputFile["earthquake"];
@@ -2362,6 +2506,60 @@ SeismicAnalysis Input::getSeismicAnalysisInfo()
 			info.hasHeader = eq["header"];
 		}
 
+		// Optional format ("auto", "csv"/"time_3d", "txt"/"time_1d", "acc"/"flac_acc", "single_column")
+		if (eq.contains("format") && eq["format"].is_string()) {
+			info.format = normalizeSeismicFormat(eq["format"].get<std::string>());
+		}
+
+		// Optional explicit number of header lines to skip
+		if (eq.contains("skip_lines") && eq["skip_lines"].is_number_integer()) {
+			const int skip = eq["skip_lines"].get<int>();
+			if (skip < 0) {
+				Logger::error("Invalid negative 'earthquake.skip_lines'.");
+				return {};
+			}
+			info.skipLines = skip;
+		}
+
+		// Optional sampling interval override (s)
+		if (eq.contains("dt") && eq["dt"].is_number()) {
+			const double dtVal = eq["dt"].get<double>();
+			if (dtVal < 0.0) {
+				Logger::error("Invalid negative 'earthquake.dt'.");
+				return {};
+			}
+			info.dt = dtVal;
+		}
+
+		// Optional units ("auto", "m/s2", "g", "cm/s2")
+		if (eq.contains("units") && eq["units"].is_string()) {
+			info.units = toLowerCopy(trimWhitespace(eq["units"].get<std::string>()));
+		}
+
+		// Optional direction vector for 1D scalar records
+		if (eq.contains("direction") && eq["direction"].is_array()) {
+			const auto& dirJson = eq["direction"];
+			if (dirJson.size() != 3) {
+				Logger::error("'earthquake.direction' must be a 3-element array [dx, dy, dz].");
+				return {};
+			}
+			Eigen::Vector3d dir(
+				dirJson[0].get<double>(),
+				dirJson[1].get<double>(),
+				dirJson[2].get<double>());
+			const double norm = dir.norm();
+			if (norm <= 1.0e-12) {
+				Logger::error("'earthquake.direction' must be a non-zero vector.");
+				return {};
+			}
+			info.direction = dir / norm;
+		}
+
+		// Optional scaling factor (e.g. PGA scaling or sign inversion)
+		if (eq.contains("scale_factor") && eq["scale_factor"].is_number()) {
+			info.scaleFactor = eq["scale_factor"].get<double>();
+		}
+
 		return info;
 	}
 	catch (...) {
@@ -2370,46 +2568,278 @@ SeismicAnalysis Input::getSeismicAnalysisInfo()
 	}
 }
 
-SeismicData Input::readSeismicData(const std::string& filename, bool hasHeader = false) {
-	
+SeismicData Input::readSeismicData(const std::string& filename, bool hasHeader) {
+	SeismicAnalysis info;
+	info.filename = filename;
+	info.hasHeader = hasHeader;
+	info.isActive = true;
+	return Input::readSeismicData(info);
+}
+
+SeismicData Input::readSeismicData(const SeismicAnalysis& info) {
+
 	SeismicData data;
-	
-	std::ifstream file(filename);
-	
+
+	std::ifstream file(info.filename);
 	if (!file.is_open()) {
-		std::ostringstream oss;
-		oss << "Bad seismic data definition: " << filename << std::endl;
-		Logger::error(oss.str());
+		Logger::error("Bad seismic data definition: cannot open '" + info.filename + "'.");
 		return {};
 	}
 
-	std::string line;
-	// ignore headers if we have ones
-	if (hasHeader && std::getline(file, line)) {
-		// headers manipulations if needed
+	std::vector<std::string> lines;
+	std::string rawLine;
+	while (std::getline(file, rawLine)) {
+		if (!rawLine.empty() && rawLine.back() == '\r') {
+			rawLine.pop_back();
+		}
+		lines.push_back(rawLine);
+	}
+	file.close();
+
+	if (lines.empty()) {
+		Logger::error("Seismic data file is empty: '" + info.filename + "'.");
+		return {};
 	}
 
-    while (std::getline(file, line)) {
-        if (line.empty()) continue;
+	std::string fmt = normalizeSeismicFormat(info.format);
+	const std::string ext = fileExtensionLower(info.filename);
 
-        // replace commas and tabs with spaces
-        std::replace(line.begin(), line.end(), ',', ' ');
-        std::replace(line.begin(), line.end(), '\t', ' ');
-		std::replace(line.begin(), line.end(), ';', ' ');
+	// Detect FLAC/Itasca .acc metadata line (e.g. "8192  0.005  8  G")
+	size_t flacMetaIdx = std::string::npos;
+	size_t flacExpectedPts = 0;
+	double flacDt = 0.0;
+	int flacCols = 0;
+	std::string flacUnitToken;
 
-        // use istringstream to parse the line with spaces
-        std::istringstream ss(line);
-        double t, ax, ay, az;
+	const size_t scanLimit = std::min<size_t>(lines.size(), 15);
+	for (size_t i = 0; i < scanLimit; ++i) {
+		const std::string trimmed = trimWhitespace(lines[i]);
+		if (trimmed.empty() || isCommentLine(trimmed)) continue;
+		if (parseFlacHeaderLine(trimmed, flacExpectedPts, flacDt, flacCols, flacUnitToken)) {
+			flacMetaIdx = i;
+			break;
+		}
+	}
 
-		// if the line does not have almost 4 values, skip it
-        if (!(ss >> t >> ax >> ay >> az)) continue;
+	if (fmt == "auto") {
+		if (ext == ".acc" || flacMetaIdx != std::string::npos) {
+			fmt = "flac_acc";
+		}
+	}
 
-        data.time.push_back(t);
-        data.acceleration.push_back(Eigen::Vector3d(ax, ay, az));
-    }
+	// Normalize direction vector
+	Eigen::Vector3d dir = info.direction;
+	if (dir.norm() <= 1.0e-12) {
+		dir = Eigen::Vector3d(1.0, 0.0, 0.0);
+	} else {
+		dir.normalize();
+	}
 
-    file.close();
-    return data;
+	// Determine unit scale factor
+	std::string resolvedUnit = toLowerCopy(trimWhitespace(info.units));
+	auto resolveUnitScale = [&](const std::string& headerDetected) -> double {
+		std::string chosen = resolvedUnit;
+		if (chosen.empty() || chosen == "auto") {
+			chosen = headerDetected.empty() ? "m/s2" : headerDetected;
+		}
+		bool ok = false;
+		const double scale = unitScaleFromString(chosen, ok);
+		if (!ok) {
+			Logger::error("Unknown seismic acceleration unit '" + chosen +
+			              "'. Supported units: 'auto', 'm/s2', 'g', 'cm/s2'.");
+			return 1.0;
+		}
+		return scale;
+	};
+
+	if (fmt == "flac_acc") {
+		size_t startIdx = 0;
+		std::vector<std::string> headerLines;
+
+		if (info.skipLines > 0) {
+			startIdx = static_cast<size_t>(info.skipLines);
+			for (size_t i = 0; i < std::min(startIdx, lines.size()); ++i) {
+				headerLines.push_back(lines[i]);
+			}
+		} else if (flacMetaIdx != std::string::npos) {
+			// Skip metadata block and any non-numeric description lines after it
+			// (e.g. "0 0 0 G", "8192 POINTS OF SCALED ACCEL DATA ...")
+			startIdx = flacMetaIdx + 1;
+			for (size_t i = 0; i < std::min(startIdx, lines.size()); ++i) {
+				headerLines.push_back(lines[i]);
+			}
+			std::vector<double> probe;
+			while (startIdx < lines.size()) {
+				const std::string trimmed = trimWhitespace(lines[startIdx]);
+				if (trimmed.empty() || isCommentLine(trimmed)) {
+					++startIdx;
+					continue;
+				}
+				const std::string lower = toLowerCopy(trimmed);
+				// Skip lines containing alphabetic/unit tags (e.g. "0 0 0 G", "POINTS OF...")
+				if (lower.find_first_of("abcdefghijklmnopqrstuvwxyz") != std::string::npos) {
+					// Distinguish scientific notation numbers from description text
+					if (!parseDoubleLineTokens(trimmed, probe)) {
+						headerLines.push_back(lines[startIdx]);
+						++startIdx;
+						continue;
+					}
+				}
+				break;
+			}
+		}
+
+		const double dt = (info.dt > 0.0) ? info.dt : flacDt;
+		if (dt <= 0.0) {
+			Logger::error("FLAC .acc seismic file '" + info.filename +
+			              "' requires a valid positive sampling interval 'dt' (in header or JSON 'earthquake.dt').");
+			return {};
+		}
+
+		const std::string detectedUnit = !flacUnitToken.empty() ? flacUnitToken : detectUnitsFromHeader(headerLines);
+		const double factor = resolveUnitScale(detectedUnit) * info.scaleFactor;
+
+		std::vector<double> values;
+		std::vector<double> row;
+		for (size_t i = startIdx; i < lines.size(); ++i) {
+			const std::string trimmed = trimWhitespace(lines[i]);
+			if (trimmed.empty() || isCommentLine(trimmed)) continue;
+			if (!parseDoubleLineTokens(trimmed, row)) continue;
+			for (double v : row) {
+				values.push_back(v);
+			}
+		}
+
+		if (values.empty()) {
+			Logger::error("No numeric acceleration samples found in seismic file: '" + info.filename + "'.");
+			return {};
+		}
+
+		if (flacExpectedPts > 0 && values.size() != flacExpectedPts) {
+			Logger::warning("FLAC .acc header specifies " + std::to_string(flacExpectedPts) +
+			                " samples, but read " + std::to_string(values.size()) + " samples from '" +
+			                info.filename + "'.");
+		}
+
+		data.time.reserve(values.size());
+		data.acceleration.reserve(values.size());
+		for (size_t i = 0; i < values.size(); ++i) {
+			data.time.push_back(static_cast<double>(i) * dt);
+			data.acceleration.push_back((values[i] * factor) * dir);
+		}
+		return data;
+	}
+
+	// Text / CSV formats: collect header lines and find first numeric data line
+	size_t startIdx = 0;
+	std::vector<std::string> headerLines;
+	if (info.skipLines > 0) {
+		startIdx = static_cast<size_t>(info.skipLines);
+		for (size_t i = 0; i < std::min(startIdx, lines.size()); ++i) {
+			headerLines.push_back(lines[i]);
+		}
+	}
+
+	std::vector<double> firstRow;
+	size_t dataStartIdx = startIdx;
+	bool skippedSingleTextHeader = false;
+	while (dataStartIdx < lines.size()) {
+		const std::string trimmed = trimWhitespace(lines[dataStartIdx]);
+		if (trimmed.empty()) {
+			++dataStartIdx;
+			continue;
+		}
+		if (isCommentLine(trimmed)) {
+			headerLines.push_back(lines[dataStartIdx]);
+			++dataStartIdx;
+			continue;
+		}
+		if (parseDoubleLineTokens(trimmed, firstRow)) {
+			break;
+		}
+		if (info.hasHeader && !skippedSingleTextHeader) {
+			headerLines.push_back(lines[dataStartIdx]);
+			skippedSingleTextHeader = true;
+			++dataStartIdx;
+			continue;
+		}
+		++dataStartIdx;
+	}
+
+	if (firstRow.empty()) {
+		Logger::error("No numeric seismic data rows found in '" + info.filename + "'.");
+		return {};
+	}
+
+	if (fmt == "auto") {
+		if (firstRow.size() >= 4) {
+			fmt = "time_3d";
+		} else if (firstRow.size() == 2) {
+			fmt = "time_1d";
+		} else if (firstRow.size() == 1) {
+			fmt = "single_column";
+		} else {
+			Logger::error("Unsupported column count (" + std::to_string(firstRow.size()) +
+			              ") in seismic file '" + info.filename + "'.");
+			return {};
+		}
+	}
+
+	const std::string detectedUnit = detectUnitsFromHeader(headerLines);
+	const double factor = resolveUnitScale(detectedUnit) * info.scaleFactor;
+
+	std::vector<double> row;
+	if (fmt == "time_3d") {
+		for (size_t i = dataStartIdx; i < lines.size(); ++i) {
+			const std::string trimmed = trimWhitespace(lines[i]);
+			if (trimmed.empty() || isCommentLine(trimmed)) continue;
+			if (!parseDoubleLineTokens(trimmed, row) || row.size() < 4) continue;
+			data.time.push_back(row[0]);
+			data.acceleration.emplace_back(row[1] * factor, row[2] * factor, row[3] * factor);
+		}
+	} else if (fmt == "time_1d") {
+		for (size_t i = dataStartIdx; i < lines.size(); ++i) {
+			const std::string trimmed = trimWhitespace(lines[i]);
+			if (trimmed.empty() || isCommentLine(trimmed)) continue;
+			if (!parseDoubleLineTokens(trimmed, row) || row.size() < 2) continue;
+			data.time.push_back(row[0]);
+			data.acceleration.push_back((row[1] * factor) * dir);
+		}
+	} else if (fmt == "single_column") {
+		if (info.dt <= 0.0) {
+			Logger::error("Single-column seismic file '" + info.filename +
+			              "' requires a positive 'earthquake.dt' sampling interval.");
+			return {};
+		}
+		size_t idx = 0;
+		for (size_t i = dataStartIdx; i < lines.size(); ++i) {
+			const std::string trimmed = trimWhitespace(lines[i]);
+			if (trimmed.empty() || isCommentLine(trimmed)) continue;
+			if (!parseDoubleLineTokens(trimmed, row)) continue;
+			for (double v : row) {
+				data.time.push_back(static_cast<double>(idx++) * info.dt);
+				data.acceleration.push_back((v * factor) * dir);
+			}
+		}
+	} else {
+		Logger::error("Unknown seismic format '" + fmt +
+		              "'. Supported formats: 'auto', 'csv'/'time_3d', 'txt'/'time_1d', 'acc'/'flac_acc', 'single_column'.");
+		return {};
+	}
+
+	if (data.time.empty()) {
+		Logger::error("No valid seismic samples parsed from '" + info.filename + "'.");
+		return {};
+	}
+
+	for (size_t i = 1; i < data.time.size(); ++i) {
+		if (data.time[i] <= data.time[i - 1]) {
+			Logger::error("Seismic record time values must be strictly increasing in '" + info.filename + "'.");
+			return {};
+		}
+	}
+
+	return data;
 }
 
 bool Input::getHydroMechCouplingEnabled() {

@@ -46,6 +46,12 @@ struct SeismicAnalysis
 	bool isActive = false;
 	bool hasHeader = true;
 	std::string filename = "";
+	std::string format = "auto";                  //!< "auto", "csv"/"time_3d", "txt"/"time_1d", "acc"/"flac_acc"
+	int skipLines = 0;                            //!< Optional explicit header lines to skip
+	double dt = 0.0;                              //!< Sampling interval override (s) for single-series records
+	std::string units = "auto";                   //!< "auto", "m/s2", or "g"
+	Eigen::Vector3d direction = Eigen::Vector3d(1.0, 0.0, 0.0); //!< Direction vector for 1D scalar records
+	double scaleFactor = 1.0;                     //!< Optional scaling multiplier (e.g. PGA scaling or sign flip)
 };
 
 namespace Seismic
