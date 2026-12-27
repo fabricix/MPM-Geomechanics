@@ -2991,6 +2991,7 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
     ModelSetup::HydroMechanicalCouplingType couplingType = ModelSetup::HydroMechanicalCouplingType::NONE;
     bool twoPhaseActive = false;
     double projFactor = 0.0;
+    bool clampNegPressure = false;
 
     // Unified block hydro_mechanical_coupling
     if (inputFile.contains("hydro_mechanical_coupling") && inputFile["hydro_mechanical_coupling"].is_object()) {
@@ -3063,8 +3064,22 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
             }
         }
 
+        if (hmc.contains("clamp_negative_pressure")) {
+            if (!hmc["clamp_negative_pressure"].is_boolean()) {
+                Logger::error("Invalid 'clamp_negative_pressure': must be a boolean.");
+            }
+            else {
+                clampNegPressure = hmc["clamp_negative_pressure"].get<bool>();
+                if (clampNegPressure && !twoPhaseActive) {
+                    Logger::warning("'clamp_negative_pressure' is ignored when two-phase coupling is inactive.");
+                    clampNegPressure = false;
+                }
+            }
+        }
+
         ModelSetup::setTwoPhaseActive(twoPhaseActive);
         ModelSetup::setPressureProjectionFactor(projFactor);
+        ModelSetup::setClampNegativePressure(clampNegPressure);
         return couplingType;
     }
 

@@ -75,6 +75,10 @@ namespace ModelSetup {
 	double pressureProjectionFactor = 0.0;
     double getPressureProjectionFactor() { return pressureProjectionFactor; }
     void setPressureProjectionFactor(double factor) { pressureProjectionFactor = factor; }
+
+	bool clampNegativePressure = false;
+	bool getClampNegativePressure() { return clampNegativePressure; }
+	void setClampNegativePressure(bool clamp) { clampNegativePressure = clamp; }
 	
 	// time
 	double dt = 0.0; //!< time step

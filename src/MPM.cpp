@@ -436,8 +436,14 @@ void MPM::setupParticles() {
 
 void MPM::setupLoads() {
 
-	// gravity
+	// configure gravity vector first so phreatic pressure can resolve g magnitude
 	ModelSetup::setGravity(Input::getGravity());
+
+	// set initial pore pressure (and saturation from phreatic surface) before applying fluid gravity
+	Loads::setInitialPorePressureBox(bodies, Input::getInitialPressureBox());
+	Loads::setInitialPorePressureMaterial(bodies, Input::getInitialPressureMaterial());
+
+	// apply solid and saturated-fluid gravity body forces
 	Loads::setGravity(bodies);
 
 	// set external forces in particles
@@ -445,10 +451,6 @@ void MPM::setupLoads() {
 
 	// set nodal loads
 	Loads::configureNodalPointLoads(&mesh);
-
-	// set initial pore pressure
-	Loads::setInitialPorePressureBox(bodies, Input::getInitialPressureBox());
-	Loads::setInitialPorePressureMaterial(bodies, Input::getInitialPressureMaterial());
 	
 	// set prescribed pore pressures
 	Loads::setPrescribedPorePressureBox(bodies, Input::getPrescribedPressureBox());

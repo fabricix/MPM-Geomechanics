@@ -282,6 +282,12 @@ namespace ModelSetup {
 	/// \param[in] factor Pressure projection factor
 	void setPressureProjectionFactor(double factor);
 
+	/// \brief Return whether tensile (negative) pore pressure clamping is enabled.
+	bool getClampNegativePressure();
+
+	/// \brief Enable or disable clamping of negative (tensile) pore pressures to zero.
+	void setClampNegativePressure(bool clamp);
+
 	/// \brief Return if one way hydro-mechanical coupling is enabled
 	/// \return True if one-way hydro-mechanical coupling is enabled
 	bool getHydroMechOneWayEnabled();

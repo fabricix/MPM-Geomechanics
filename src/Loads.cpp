@@ -65,11 +65,16 @@ void Loads::setGravity(vector<Body*>& bodies) {
 
 			if (isTwoPhase)
 			{
-				// body force of fluid to solid phase
-				particle->addExternalForce(particle->getMassFluid()*gravity);
+				const double saturation = particle->getSaturation();
+				if (saturation > 0.0) {
+					const Vector3d fluidWeight = (saturation * particle->getMassFluid()) * gravity;
 
-				// body force of fluid in fluid phase
-				particle->addExternalForceFluid(particle->getMassFluid()*gravity);
+					// body force of fluid to solid phase
+					particle->addExternalForce(fluidWeight);
+
+					// body force of fluid in fluid phase
+					particle->addExternalForceFluid(fluidWeight);
+				}
 			}
 		}
 	}
@@ -513,7 +518,17 @@ void Loads::setInitialPorePressureMaterial(vector<Body*>& bodies, vector<Loads::
 							g = 9.81;
 						}
 					}
-					pressure = computeHydrostaticPressure(load.phreaticSurface, particle->getPosition(), rhoF, g);
+					const double zw = evaluatePhreaticElevation(
+						load.phreaticSurface, particle->getPosition().x(), particle->getPosition().y());
+					const double depth = zw - particle->getPosition().z();
+					if (depth > 0.0) {
+						particle->setSaturation(1.0);
+						pressure = (rhoF > 0.0 && g > 0.0) ? (rhoF * g * depth) : 0.0;
+					} else {
+						// Above (or on) the phreatic surface: deactivate fluid phase
+						particle->setSaturation(0.0);
+						pressure = 0.0;
+					}
 				}
 
 				particle->setPressureFluid(pressure);

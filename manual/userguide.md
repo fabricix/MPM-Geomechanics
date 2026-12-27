@@ -231,6 +231,18 @@ Optional `"fluid_density"` and `"gravity"` keys override the material and model 
 
 **Required for two-phase runs:** Ensure `"hydro_mechanical_coupling"` (`"enabled": true`, `"type": "semi_implicit"` or `"full_explicit"`), `"boundary_conditions_fluid"` in `"mesh"`, and material fluid properties (`density_fluid`, `porosity`, `bulk_fluid`, `hydraulic_conductivity`) are defined.
 
+**Saturation and tensile pore pressure cutoff:** When `"phreatic_surface"` is used, particles above (or on) the phreatic surface are automatically assigned `saturation = 0.0` and `pressure = 0.0` so they do not participate in the fluid phase or carry fluid gravity weight. To prevent negative (tensile) pore pressures from transient dilation below the water table, enable the optional cavitation cutoff inside `"hydro_mechanical_coupling"`:
+
+```json
+"hydro_mechanical_coupling": {
+  "enabled": true,
+  "type": "semi_implicit",
+  "clamp_negative_pressure": true
+}
+```
+
+`"clamp_negative_pressure"` defaults to `false` for backward compatibility.
+
 **Unified VTU output:** Particle `.vtu` files now export a single `"Pressure"` array (triggered by either `"pressure"` or `"pore_pressure"` in `material_point_results`, including `"all"`). It contains fluid pore pressure (`getPressureFluid()`) for two-phase runs and `getPorePressure()` for `one_way` runs.
 
 See @ref initial_pore_pressure_3d_test and `examples/applications/initial-pore-pressure-3d/` for complete examples and verification results.

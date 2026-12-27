@@ -2,6 +2,7 @@
 // Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include <Particle/ParticleMixture.h>
+#include "Model.h"
 #include <Eigen/Dense>
 
 ParticleMixture::ParticleMixture(const Vector3d& position, Material* material, const Vector3d& size):
@@ -22,6 +23,8 @@ Particle(position, material, size)
     this->porosityMixture = porosity;
 
     this->initialPorosityMixture = porosity;
+
+    this->saturation = 1.0;
     
     this->velocityFluid.setZero();
     
@@ -88,6 +91,11 @@ void ParticleMixture::updatePressure(double dt) {
 
     // update pressure
     this->pressureFluid+=dp;
+
+    // optional cavitation / zero-tension cutoff
+    if (ModelSetup::getClampNegativePressure() && this->pressureFluid < 0.0) {
+        this->pressureFluid = 0.0;
+    }
 }
 
 double ParticleMixture::getCurrentVolume() const {
