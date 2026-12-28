@@ -391,3 +391,118 @@ TEST_CASE(InitialPorePressure, HydrostaticEquilibriumNodalForceBalance) {
     }
     EXPECT_EQ(interiorCount, 8);
 }
+
+// -----------------------------------------------------------------------------
+// 7. Saturation deactivation (S = 0) & fluid gravity above phreatic surface
+// -----------------------------------------------------------------------------
+TEST_CASE(InitialPorePressure, SaturationSplitAndGravityAbovePhreaticSurface) {
+    ScopedHydroState guard;
+    ModelSetup::setTwoPhaseActive(true);
+    ModelSetup::setHydroMechanicalCouplingType(
+        ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT);
+    ModelSetup::setGravityActive(true);
+    ModelSetup::setGravity(Vector3d(0.0, 0.0, -9.81));
+
+    Elastic mat = makeFluidMaterial(1, 2600.0, 1000.0, 0.35, 9.81);
+    auto* pBelow = new ParticleMixture(Vector3d(0.0, 0.0, 2.0), &mat, Vector3d::Constant(0.5));
+    auto* pOn    = new ParticleMixture(Vector3d(0.0, 0.0, 5.0), &mat, Vector3d::Constant(0.5));
+    auto* pAbove = new ParticleMixture(Vector3d(0.0, 0.0, 8.0), &mat, Vector3d::Constant(0.5));
+
+    BodyParticle body;
+    body.setId(1);
+    body.setMaterialId(1);
+    body.setParticles({pBelow, pOn, pAbove});
+    std::vector<Body*> bodies = {&body};
+
+    Loads::PressureMaterial cfg;
+    cfg.materialId = 1;
+    cfg.usePhreaticSurface = true;
+    cfg.phreaticSurface.type = Loads::PhreaticSurfaceType::PLANE;
+    cfg.phreaticSurface.referencePoint = Vector3d(0.0, 0.0, 5.0);
+    EXPECT_TRUE(Loads::fitPhreaticSurface(cfg.phreaticSurface));
+
+    // Apply phreatic surface before gravity (matching MPM::setupLoads ordering)
+    Loads::setInitialPorePressureMaterial(bodies, {cfg});
+    Loads::setGravity(bodies);
+
+    // Below water table: saturated with hydrostatic pressure + fluid weight
+    EXPECT_NEAR(pBelow->getSaturation(), 1.0, 1e-12);
+    EXPECT_NEAR(pBelow->getPressureFluid(), 1000.0 * 9.81 * 3.0, 1e-8);
+    EXPECT_NEAR(pBelow->getExternalForce().z(), -(pBelow->getMass() + pBelow->getMassFluid()) * 9.81, 1e-8);
+    EXPECT_NEAR((*pBelow->getExternalForceFluid()).z(), -pBelow->getMassFluid() * 9.81, 1e-8);
+
+    // On and above water table: dry/unsaturated (S = 0), zero pressure, no fluid weight
+    for (auto* pDry : {pOn, pAbove}) {
+        EXPECT_NEAR(pDry->getSaturation(), 0.0, 1e-12);
+        EXPECT_NEAR(pDry->getPressureFluid(), 0.0, 1e-12);
+        EXPECT_NEAR(pDry->getExternalForce().z(), -pDry->getMass() * 9.81, 1e-8);
+        EXPECT_NEAR((*pDry->getExternalForceFluid()).z(), 0.0, 1e-12);
+
+        // Dilative strain must not generate negative pore pressure when S = 0
+        pDry->setStrainIncrement(Matrix3d::Identity() * 1.0e-3);
+        pDry->setStrainIncrementFluid(Matrix3d::Identity() * 1.0e-3);
+        pDry->updatePressure(0.01);
+        EXPECT_NEAR(pDry->getPressureFluid(), 0.0, 1e-12);
+    }
+
+    delete pBelow;
+    delete pOn;
+    delete pAbove;
+}
+
+// -----------------------------------------------------------------------------
+// 8. Optional tensile (negative) pore pressure clamp input and updatePressure
+// -----------------------------------------------------------------------------
+TEST_CASE(InitialPorePressure, ClampNegativePressureInputAndCutoff) {
+    ScopedHydroState guard;
+    const bool prevClamp = ModelSetup::getClampNegativePressure();
+
+    // Default is false when omitted
+    {
+        TempJsonFile tmp("mpm_hmc_clamp_default.json", R"({
+            "hydro_mechanical_coupling": {
+                "enabled": true,
+                "type": "semi_implicit"
+            }
+        })");
+        Input::readInputFile(tmp.path.string());
+        Input::getHydroMechanicalCouplingType();
+        EXPECT_TRUE(!ModelSetup::getClampNegativePressure());
+    }
+
+    // Enabled when clamp_negative_pressure is true
+    {
+        TempJsonFile tmp("mpm_hmc_clamp_true.json", R"({
+            "hydro_mechanical_coupling": {
+                "enabled": true,
+                "type": "semi_implicit",
+                "clamp_negative_pressure": true
+            }
+        })");
+        Input::readInputFile(tmp.path.string());
+        Input::getHydroMechanicalCouplingType();
+        EXPECT_TRUE(ModelSetup::getClampNegativePressure());
+    }
+
+    Elastic mat = makeFluidMaterial(1, 2600.0, 1000.0, 0.35, 9.81);
+    auto* p = new ParticleMixture(Vector3d(0.0, 0.0, 1.0), &mat, Vector3d::Constant(0.5));
+    p->setSaturation(1.0);
+    p->setPressureFluid(1000.0);
+    // Volumetric expansion (dilation) => negative dp
+    p->setStrainIncrement(Matrix3d::Identity() * 1.0e-4);
+    p->setStrainIncrementFluid(Matrix3d::Identity() * 1.0e-4);
+
+    // Without clamp: pressure goes negative
+    ModelSetup::setClampNegativePressure(false);
+    p->updatePressure(0.01);
+    EXPECT_TRUE(p->getPressureFluid() < 0.0);
+
+    // With clamp: pressure clamped to 0.0
+    p->setPressureFluid(1000.0);
+    ModelSetup::setClampNegativePressure(true);
+    p->updatePressure(0.01);
+    EXPECT_NEAR(p->getPressureFluid(), 0.0, 1e-12);
+
+    ModelSetup::setClampNegativePressure(prevClamp);
+    delete p;
+}
