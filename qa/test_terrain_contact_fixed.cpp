@@ -16,6 +16,7 @@
 #include "Mesh/Mesh.h"
 #include "Mesh/STLReader.h"
 #include "Particle/Particle.h"
+#include "Particle/ParticleMixture.h"
 #include "Shape/ShapeLinear.h"
 
 namespace {
@@ -46,10 +47,21 @@ struct ScopedCerrCapture {
 
 struct ScopedSeismicFlag {
     bool prev;
-    ScopedSeismicFlag() : prev(ModelSetup::getSeismicAnalysisActive()) {
+    bool prevTwoPhase;
+    ModelSetup::HydroMechanicalCouplingType prevCoupling;
+    ScopedSeismicFlag()
+        : prev(ModelSetup::getSeismicAnalysisActive()),
+          prevTwoPhase(ModelSetup::getTwoPhaseActive()),
+          prevCoupling(ModelSetup::getHydroMechanicalCouplingType()) {
         ModelSetup::setSeismicAnalysisActive(false);
+        ModelSetup::setHydroMechanicalCouplingType(ModelSetup::HydroMechanicalCouplingType::NONE);
+        ModelSetup::setTwoPhaseActive(false);
     }
-    ~ScopedSeismicFlag() { ModelSetup::setSeismicAnalysisActive(prev); }
+    ~ScopedSeismicFlag() {
+        ModelSetup::setSeismicAnalysisActive(prev);
+        ModelSetup::setHydroMechanicalCouplingType(prevCoupling);
+        ModelSetup::setTwoPhaseActive(prevTwoPhase);
+    }
 };
 
 void buildSimpleTerrainSetup(const std::string& stlPath,
@@ -241,4 +253,97 @@ TEST_CASE(TerrainContactFixed, DistanceThresholdFactorAndLegacyCompatibility) {
         EXPECT_NEAR(Input::getDistanceThreshold(), 1.25, 1e-12);
         EXPECT_TRUE(cerrCapture.str().find("distance_threshold_factor") != std::string::npos);
     }
+}
+
+TEST_CASE(TerrainContactFixed, FixedContactArrestsFluidVelocityInTwoPhase) {
+    ScopedSeismicFlag guard;
+    ModelSetup::setHydroMechanicalCouplingType(
+        ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT);
+    TempFile stlFile("mpm_tc_fluid_fixed.stl", kFlatPlaneStl);
+
+    STLReader stl;
+    Mesh mesh;
+    buildSimpleTerrainSetup(stlFile.path.string(), stl, mesh);
+
+    TerrainContact tc(&stl, /*friction=*/0.0);
+    tc.setDistanceThreshold(1.5);
+    tc.enableFixedContact(true);
+    tc.computeDistanceLevelSetFunction(&mesh);
+
+    Elastic mat(1, 2600.0, 1.0e7, 0.3);
+    mat.setDensityFluid(1000.0);
+    mat.setPorosity(0.35);
+
+    auto* pSat = new ParticleMixture(Vector3d(2.0, 2.0, 1.2), &mat, Vector3d::Constant(0.5));
+    auto* pDry = new ParticleMixture(Vector3d(2.0, 2.0, 1.2), &mat, Vector3d::Constant(0.5));
+    pSat->setSaturation(1.0);
+    pDry->setSaturation(0.0);
+
+    const Vector3d vfInit(1.2, -0.4, -2.5);
+    for (auto* p : {pSat, pDry}) {
+        p->setActive(true);
+        p->setShape(new ShapeLinear());
+        p->updateContributionNodes(&mesh);
+        p->setVelocity(Vector3d(0.5, 0.0, -1.0));
+        p->setVelocityFluid(vfInit);
+    }
+
+    std::vector<Particle*> particles = {pSat, pDry};
+    tc.apply(&mesh, &particles, 0.01);
+
+    // Saturated particle: both solid and fluid fully arrested
+    EXPECT_NEAR(pSat->getVelocity().norm(), 0.0, 1e-12);
+    EXPECT_NEAR(pSat->getVelocityFluid()->norm(), 0.0, 1e-12);
+
+    // Dry particle (S = 0): solid arrested, fluid velocity left untouched
+    EXPECT_NEAR(pDry->getVelocity().norm(), 0.0, 1e-12);
+    EXPECT_NEAR((*pDry->getVelocityFluid() - vfInit).norm(), 0.0, 1e-12);
+
+    delete pSat;
+    delete pDry;
+}
+
+TEST_CASE(TerrainContactFixed, SlidingContactImpermeableFluidAllowsTangentialFlow) {
+    ScopedSeismicFlag guard;
+    ModelSetup::setHydroMechanicalCouplingType(
+        ModelSetup::HydroMechanicalCouplingType::SEMI_IMPLICIT);
+    TempFile stlFile("mpm_tc_fluid_slide.stl", kFlatPlaneStl);
+
+    STLReader stl;
+    Mesh mesh;
+    buildSimpleTerrainSetup(stlFile.path.string(), stl, mesh);
+
+    TerrainContact tc(&stl, /*friction=*/0.2);
+    tc.setDistanceThreshold(1.5);
+    tc.enableFixedContact(false);
+    tc.computeDistanceLevelSetFunction(&mesh);
+
+    Elastic mat(1, 2600.0, 1.0e7, 0.3);
+    mat.setDensityFluid(1000.0);
+    mat.setPorosity(0.35);
+
+    auto* p = new ParticleMixture(Vector3d(2.0, 2.0, 1.2), &mat, Vector3d::Constant(0.5));
+    p->setSaturation(1.0);
+    p->setActive(true);
+    p->setShape(new ShapeLinear());
+    p->updateContributionNodes(&mesh);
+
+    // Solid is rebounding upward (v_s.z > 0), while fluid pushes downward into terrain (v_f.z < 0)
+    const Vector3d vsInit(0.3, 0.0, 1.0);
+    const Vector3d vfInit(1.5, -0.5, -2.0);
+    p->setVelocity(vsInit);
+    p->setVelocityFluid(vfInit);
+
+    std::vector<Particle*> particles = {p};
+    tc.apply(&mesh, &particles, 0.01);
+
+    // Solid rebounding untouched
+    EXPECT_NEAR((p->getVelocity() - vsInit).norm(), 0.0, 1e-12);
+
+    // Fluid normal penetration canceled, tangential seepage velocity preserved
+    EXPECT_NEAR(p->getVelocityFluid()->x(), vfInit.x(), 1e-12);
+    EXPECT_NEAR(p->getVelocityFluid()->y(), vfInit.y(), 1e-12);
+    EXPECT_NEAR(p->getVelocityFluid()->z(), 0.0, 1e-12);
+
+    delete p;
 }
