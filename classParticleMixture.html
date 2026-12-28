@@ -179,8 +179,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad618b6c911f06f733ea0eb525da58185"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the strain increment of fluid.  <br /></td></tr>
 <tr class="memitem:ad17fbdee80bd68ba0e40be84cc7e16c6" id="r_ad17fbdee80bd68ba0e40be84cc7e16c6"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad17fbdee80bd68ba0e40be84cc7e16c6">updatePressure</a> (double dt)</td></tr>
 <tr class="memdesc:ad17fbdee80bd68ba0e40be84cc7e16c6"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> the particle pressure.  <br /></td></tr>
-<tr class="memitem:af82045f902557d5e0587eab3f0a3337e" id="r_af82045f902557d5e0587eab3f0a3337e"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af82045f902557d5e0587eab3f0a3337e">getSaturation</a> () const</td></tr>
-<tr class="memdesc:af82045f902557d5e0587eab3f0a3337e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns Saturation of fluid in void in mixture.  <br /></td></tr>
+<tr class="memitem:adcef2aecf6075e16e26e34783b48b793" id="r_adcef2aecf6075e16e26e34783b48b793"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcef2aecf6075e16e26e34783b48b793">getSaturation</a> () const override</td></tr>
+<tr class="memdesc:adcef2aecf6075e16e26e34783b48b793"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns Saturation of fluid in void in mixture.  <br /></td></tr>
+<tr class="memitem:aa6540c306ed13d342529782ca812801f" id="r_aa6540c306ed13d342529782ca812801f"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6540c306ed13d342529782ca812801f">setSaturation</a> (double <a class="el" href="#afabcaa9c205d6509d27201b993d2a806">saturation</a>) override</td></tr>
+<tr class="memdesc:aa6540c306ed13d342529782ca812801f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure saturation of fluid in void in mixture (clamped to [0, 1]).  <br /></td></tr>
 <tr class="memitem:a0aca84b37c315255a1a68a2ae8a7e789" id="r_a0aca84b37c315255a1a68a2ae8a7e789"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0aca84b37c315255a1a68a2ae8a7e789">setPressureFluid</a> (double pressure)</td></tr>
 <tr class="memdesc:a0aca84b37c315255a1a68a2ae8a7e789"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the pressure of fluid.  <br /></td></tr>
 <tr class="memitem:a34d47cad48c4ae77ab065a049d926b35" id="r_a34d47cad48c4ae77ab065a049d926b35"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34d47cad48c4ae77ab065a049d926b35">getCurrentVolume</a> () const</td></tr>
@@ -302,6 +304,8 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a8f722adda4db0481f5a6f1890d75bbd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">current porosity of the mixture: \(n\)  <br /></td></tr>
 <tr class="memitem:ac8ff0b6d45ac55d1229ebaa4f709ba34" id="r_ac8ff0b6d45ac55d1229ebaa4f709ba34"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8ff0b6d45ac55d1229ebaa4f709ba34">initialPorosityMixture</a></td></tr>
 <tr class="memdesc:ac8ff0b6d45ac55d1229ebaa4f709ba34"><td class="mdescLeft">&#160;</td><td class="mdescRight">initial porosity of the mixture: \(n^{0}\)  <br /></td></tr>
+<tr class="memitem:afabcaa9c205d6509d27201b993d2a806" id="r_afabcaa9c205d6509d27201b993d2a806"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afabcaa9c205d6509d27201b993d2a806">saturation</a></td></tr>
+<tr class="memdesc:afabcaa9c205d6509d27201b993d2a806"><td class="mdescLeft">&#160;</td><td class="mdescRight">degree of saturation in [0, 1] (0 = dry/unsaturated, 1 = fully saturated)  <br /></td></tr>
 <tr class="memitem:af480837a21f9ad597c5b69933d328b2c" id="r_af480837a21f9ad597c5b69933d328b2c"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af480837a21f9ad597c5b69933d328b2c">velocityFluid</a></td></tr>
 <tr class="memdesc:af480837a21f9ad597c5b69933d328b2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">current fluid velocity in mixture: \(v_i^{f}\)  <br /></td></tr>
 <tr class="memitem:a89bf8a2a0aa041754e93f3c8a023c5d3" id="r_a89bf8a2a0aa041754e93f3c8a023c5d3"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89bf8a2a0aa041754e93f3c8a023c5d3">externalForceFluid</a></td></tr>
@@ -730,8 +734,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="af82045f902557d5e0587eab3f0a3337e" name="af82045f902557d5e0587eab3f0a3337e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af82045f902557d5e0587eab3f0a3337e">&#9670;&#160;</a></span>getSaturation()</h2>
+<a id="adcef2aecf6075e16e26e34783b48b793" name="adcef2aecf6075e16e26e34783b48b793"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcef2aecf6075e16e26e34783b48b793">&#9670;&#160;</a></span>getSaturation()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -748,7 +752,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -887,6 +891,41 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 
 <p>Reimplemented from <a class="el" href="classParticle.html#a19181317c922b138ed97256a5303db70">Particle</a>.</p>
+
+</div>
+</div>
+<a id="aa6540c306ed13d342529782ca812801f" name="aa6540c306ed13d342529782ca812801f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6540c306ed13d342529782ca812801f">&#9670;&#160;</a></span>setSaturation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void ParticleMixture::setSaturation </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>saturation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Configure saturation of fluid in void in mixture (clamped to [0, 1]). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">saturation</td><td>Saturation value </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented from <a class="el" href="classParticle.html#a7e39361333a93e16eed3344227577076">Particle</a>.</p>
 
 </div>
 </div>
@@ -1184,6 +1223,30 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>current fluid pressure in mixture: \(p^{f}\) </p>
+
+</div>
+</div>
+<a id="afabcaa9c205d6509d27201b993d2a806" name="afabcaa9c205d6509d27201b993d2a806"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afabcaa9c205d6509d27201b993d2a806">&#9670;&#160;</a></span>saturation</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ParticleMixture::saturation</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>degree of saturation in [0, 1] (0 = dry/unsaturated, 1 = fully saturated) </p>
 
 </div>
 </div>

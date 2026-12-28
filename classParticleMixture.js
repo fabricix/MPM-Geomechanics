@@ -12,11 +12,12 @@ var classParticleMixture =
     [ "getMassFluid", "classParticleMixture.html#a5cfe0ee39b37c378bc5576b71507bd74", null ],
     [ "getPorosity", "classParticleMixture.html#aa3a4562ad105e9e87fac52b901087d3c", null ],
     [ "getPressureFluid", "classParticleMixture.html#a850940942bdf74e62cc57187afd0c0f4", null ],
-    [ "getSaturation", "classParticleMixture.html#af82045f902557d5e0587eab3f0a3337e", null ],
+    [ "getSaturation", "classParticleMixture.html#adcef2aecf6075e16e26e34783b48b793", null ],
     [ "getStrainIncrementFluid", "classParticleMixture.html#ad618b6c911f06f733ea0eb525da58185", null ],
     [ "getVelocityFluid", "classParticleMixture.html#a35c1feba3014d4ec9dc4c09989b49385", null ],
     [ "setMaterial", "classParticleMixture.html#a9528f79374f7190ac8df198ebbacb2ad", null ],
     [ "setPressureFluid", "classParticleMixture.html#a0aca84b37c315255a1a68a2ae8a7e789", null ],
+    [ "setSaturation", "classParticleMixture.html#aa6540c306ed13d342529782ca812801f", null ],
     [ "setStrainIncrementFluid", "classParticleMixture.html#a0825b472125de1206c35499f5c0b4cd0", null ],
     [ "setVelocityFluid", "classParticleMixture.html#ae8dabce1a47bbdaa742b2ef606e65722", null ],
     [ "updatePorosity", "classParticleMixture.html#aeddecf86a6b91ff4927548a07d8297b5", null ],
@@ -28,6 +29,7 @@ var classParticleMixture =
     [ "massFluid", "classParticleMixture.html#a74ccc525e1b7d70492fe754902b5830b", null ],
     [ "porosityMixture", "classParticleMixture.html#a8f722adda4db0481f5a6f1890d75bbd6", null ],
     [ "pressureFluid", "classParticleMixture.html#aab86e5a98f13579a7406f34ab690afb0", null ],
+    [ "saturation", "classParticleMixture.html#afabcaa9c205d6509d27201b993d2a806", null ],
     [ "strainIncrementFluid", "classParticleMixture.html#a340869f830ea205ef01c6dcebc1a5a8b", null ],
     [ "velocityFluid", "classParticleMixture.html#af480837a21f9ad597c5b69933d328b2c", null ]
 ];

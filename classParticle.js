@@ -57,6 +57,7 @@ var classParticle =
     [ "setPorePressure", "classParticle.html#a8725dff539b4b24b0a1bfa24c47d4b65", null ],
     [ "setPosition", "classParticle.html#aef6cca2f088e07823c8b093b684f62a3", null ],
     [ "setPressureFluid", "classParticle.html#a19181317c922b138ed97256a5303db70", null ],
+    [ "setSaturation", "classParticle.html#a7e39361333a93e16eed3344227577076", null ],
     [ "setShape", "classParticle.html#aa721746149646b6bd0d58a9a11a3cfae", null ],
     [ "setSize", "classParticle.html#ae6fa15dff7c834648389b1c050327952", null ],
     [ "setStrainIncrement", "classParticle.html#a4f3e0f42d604d20fb03c14b2a7c4d9f2", null ],

@@ -1,5 +1,12 @@
 var NAVTREEINDEX6 =
 {
+"theory.html#autotoc_md16":[4,1,3],
+"theory.html#autotoc_md17":[4,1,6],
+"theory.html#autotoc_md19":[4,1,8,0],
+"theory.html#autotoc_md20":[4,1,8,1],
+"theory.html#autotoc_md21":[4,1,8,2],
+"theory.html#autotoc_md22":[4,1,8,3],
+"theory.html#autotoc_md23":[4,1,8,4],
 "theory.html#autotoc_md27":[4,3,0],
 "theory.html#autotoc_md28":[4,3,1],
 "theory.html#autotoc_md30":[4,4,0],

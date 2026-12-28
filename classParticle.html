@@ -252,6 +252,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3bfe32709cdbfe1ed5f762d6f007c922"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns current porosity.  <br /></td></tr>
 <tr class="memitem:a7743b85e38213e91946ecb1a66abbe67" id="r_a7743b85e38213e91946ecb1a66abbe67"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7743b85e38213e91946ecb1a66abbe67">getSaturation</a> () const</td></tr>
 <tr class="memdesc:a7743b85e38213e91946ecb1a66abbe67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns Saturation of fluid in void in mixture.  <br /></td></tr>
+<tr class="memitem:a7e39361333a93e16eed3344227577076" id="r_a7e39361333a93e16eed3344227577076"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e39361333a93e16eed3344227577076">setSaturation</a> (double saturation)</td></tr>
+<tr class="memdesc:a7e39361333a93e16eed3344227577076"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure saturation of fluid in void in mixture.  <br /></td></tr>
 <tr class="memitem:a3dc609324003b98b25c38c2c5d28ec04" id="r_a3dc609324003b98b25c38c2c5d28ec04"><td class="memItemLeft" align="right" valign="top">virtual Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3dc609324003b98b25c38c2c5d28ec04">getDragForceFluid</a> () const</td></tr>
 <tr class="memdesc:a3dc609324003b98b25c38c2c5d28ec04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the drag force of fluid in particle.  <br /></td></tr>
 <tr class="memitem:ac86c3b07d386fdb7ea01077990e33f35" id="r_ac86c3b07d386fdb7ea01077990e33f35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac86c3b07d386fdb7ea01077990e33f35">setDeformationGradient</a> (const Matrix3d &amp;deformation_gradient)</td></tr>
@@ -1296,7 +1298,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Returns Saturation of fluid in void in mixture. </p>
 <dl class="section return"><dt>Returns</dt><dd>saturation </dd></dl>
 
-<p>Reimplemented in <a class="el" href="classParticleMixture.html#af82045f902557d5e0587eab3f0a3337e">ParticleMixture</a>.</p>
+<p>Reimplemented in <a class="el" href="classParticleMixture.html#adcef2aecf6075e16e26e34783b48b793">ParticleMixture</a>.</p>
 
 </div>
 </div>
@@ -2022,6 +2024,41 @@ Static Protected Attributes</h2></td></tr>
 </dl>
 
 <p>Reimplemented in <a class="el" href="classParticleMixture.html#a0aca84b37c315255a1a68a2ae8a7e789">ParticleMixture</a>.</p>
+
+</div>
+</div>
+<a id="a7e39361333a93e16eed3344227577076" name="a7e39361333a93e16eed3344227577076"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e39361333a93e16eed3344227577076">&#9670;&#160;</a></span>setSaturation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void Particle::setSaturation </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>saturation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Configure saturation of fluid in void in mixture. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">saturation</td><td>Saturation in [0, 1] </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented in <a class="el" href="classParticleMixture.html#aa6540c306ed13d342529782ca812801f">ParticleMixture</a>.</p>
 
 </div>
 </div>
