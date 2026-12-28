@@ -318,6 +318,11 @@ Fixed condition behavior and workflow</h2>
 <ul>
 <li><b>Default (<span class="tt">"fixed": false</span> or omitted):</b> Standard Coulomb frictional terrain contact (full backward compatibility).</li>
 <li><b>Enabled (<span class="tt">"fixed": true</span>):</b> Every particle within <span class="tt">distance_threshold_factor * h_mean</span> of the STL terrain has its full relative velocity arrested (<span class="tt">0</span>, or <span class="tt">v_surface</span> during seismic loading), bypassing both the Coulomb friction limit and the <span class="tt">vn &gt;= 0</span> rebound guard (and skipping penalty bouncing). Exact normal and tangential reaction forces (<span class="tt">fn</span>, <span class="tt">ft</span>) are still recorded on each particle.</li>
+<li><b>Impermeable fluid boundary in two-phase simulations:</b> For saturated particles (<span class="tt">saturation &gt; 0</span>) in contact with the STL terrain, the terrain is treated as impermeable so pore fluid cannot leak through the bedrock and collapse basal pore pressure:<ul>
+<li>With <span class="tt">"fixed": true</span>, full relative fluid velocity is arrested (<span class="tt">0</span>, or <span class="tt">v_surface</span> during seismic loading), preserving hydrostatic equilibrium during initial stress calculation.</li>
+<li>With <span class="tt">"fixed": false</span>, penetrating normal fluid velocity (<span class="tt">v_f · n &lt; 0</span>) is canceled while tangential seepage along the terrain surface remains free (applied independently of the solid approach/rebound state).</li>
+</ul>
+</li>
 <li><b>Two-stage workflow (initial stress → runout):</b><ol type="1">
 <li>Run the initial stress / gravity initialization stage with <span class="tt">"fixed": true</span> (keeping your physical <span class="tt">"friction"</span> value) and save the particle state (<span class="tt">"save_state": true</span>).</li>
 <li>Run the failure / dam-break stage loading the saved state with <span class="tt">"fixed": false</span> (or omitting <span class="tt">"fixed"</span>) so normal frictional sliding governs runout.</li>
