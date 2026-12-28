@@ -362,12 +362,15 @@ void TerrainContact::computeContactForces(double dt) {
     // check if seismic analysis is enabled
     bool isSeismic = ModelSetup::getSeismicAnalysisActive();
 
+    // check if two-phase hydro-mechanical coupling is active
+    bool isTwoPhase = ModelSetup::getTwoPhaseActive();
+
     // get the accumulated velocity from seismic analysis
     Vector3d v_surface = isSeismic ? Seismic::getAccumulatedVelocity() : Vector3d::Zero(); 
 
     // for all contact pairs
 #ifdef _OPENMP
-    #pragma omp parallel for shared(v_surface, isSeismic)
+    #pragma omp parallel for shared(v_surface, isSeismic, isTwoPhase)
 #endif
     for (int i = 0; i < static_cast<int>(contactPairs.size()); ++i) 
     {
@@ -377,6 +380,27 @@ void TerrainContact::computeContactForces(double dt) {
 
         // get the normal of the triangle
         Vector3d normal = triangle->getNormal().normalized();
+
+        // impermeable terrain boundary condition for the fluid phase in two-phase simulations
+        // (applied independently of solid approach/rebound state so fluid cannot leak through bedrock)
+        if (isTwoPhase && particle->getSaturation() > 0.0 && particle->getVelocityFluid() != nullptr) {
+            const Vector3d vfPredictor = isSeismic
+                ? (*particle->getVelocityFluid() - v_surface)
+                : *particle->getVelocityFluid();
+
+            if (useFixedContact) {
+                particle->setVelocityFluid(isSeismic ? v_surface : Vector3d::Zero());
+            } else {
+                const double vf_n = vfPredictor.dot(normal);
+                if (vf_n < 0.0) {
+                    Vector3d vfCorrected = vfPredictor - vf_n * normal;
+                    if (isSeismic) {
+                        vfCorrected += v_surface;
+                    }
+                    particle->setVelocityFluid(vfCorrected);
+                }
+            }
+        }
 
         // get the mass and velocity of the particle
         double mass = particle->getMass();

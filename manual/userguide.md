@@ -278,6 +278,9 @@ During initial stress (gravity settlement / dynamic relaxation) stages on an STL
 
 * **Default (`"fixed": false` or omitted):** Standard Coulomb frictional terrain contact (full backward compatibility).
 * **Enabled (`"fixed": true`):** Every particle within `distance_threshold_factor * h_mean` of the STL terrain has its full relative velocity arrested (`0`, or `v_surface` during seismic loading), bypassing both the Coulomb friction limit and the `vn >= 0` rebound guard (and skipping penalty bouncing). Exact normal and tangential reaction forces (`fn`, `ft`) are still recorded on each particle.
+* **Impermeable fluid boundary in two-phase simulations:** For saturated particles (`saturation > 0`) in contact with the STL terrain, the terrain is treated as impermeable so pore fluid cannot leak through the bedrock and collapse basal pore pressure:
+  * With `"fixed": true`, full relative fluid velocity is arrested (`0`, or `v_surface` during seismic loading), preserving hydrostatic equilibrium during initial stress calculation.
+  * With `"fixed": false`, penetrating normal fluid velocity (`v_f · n < 0`) is canceled while tangential seepage along the terrain surface remains free (applied independently of the solid approach/rebound state).
 * **Two-stage workflow (initial stress → runout):**
   1. Run the initial stress / gravity initialization stage with `"fixed": true` (keeping your physical `"friction"` value) and save the particle state (`"save_state": true`).
   2. Run the failure / dam-break stage loading the saved state with `"fixed": false` (or omitting `"fixed"`) so normal frictional sliding governs runout.
