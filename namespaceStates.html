@@ -118,13 +118,36 @@ $(function(){initNavTree('namespaceStates.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:aaca388edafe42fb7dff9198b3db9bc25" id="r_aaca388edafe42fb7dff9198b3db9bc25"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaca388edafe42fb7dff9198b3db9bc25">saveParticleStress</a> (const std::string &amp;filename, const std::vector&lt; <a class="el" href="classParticle.html">Particle</a> * &gt; &amp;particles)</td></tr>
-<tr class="memdesc:aaca388edafe42fb7dff9198b3db9bc25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save the particles stress into a json file.  <br /></td></tr>
+<tr class="memdesc:aaca388edafe42fb7dff9198b3db9bc25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save particle state (stress, and pressure/saturation for coupled runs) into a JSON file.  <br /></td></tr>
 <tr class="memitem:a4642af2e182f79a07339ec84ac2750df" id="r_a4642af2e182f79a07339ec84ac2750df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4642af2e182f79a07339ec84ac2750df">loadParticleStress</a> (const std::string &amp;filename, std::vector&lt; <a class="el" href="classParticle.html">Particle</a> * &gt; &amp;particles)</td></tr>
-<tr class="memdesc:a4642af2e182f79a07339ec84ac2750df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the particles stress from a json file.  <br /></td></tr>
+<tr class="memdesc:a4642af2e182f79a07339ec84ac2750df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load particle state (stress, and pressure/saturation when present) from a JSON file.  <br /></td></tr>
+<tr class="memitem:ae690fc308ab45cc5c64ba21882d6790c" id="r_ae690fc308ab45cc5c64ba21882d6790c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae690fc308ab45cc5c64ba21882d6790c">hasLoadedFluidState</a> ()</td></tr>
+<tr class="memdesc:ae690fc308ab45cc5c64ba21882d6790c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true if the last <a class="el" href="#a4642af2e182f79a07339ec84ac2750df" title="Load particle state (stress, and pressure/saturation when present) from a JSON file.">loadParticleStress()</a> restored pressure/saturation data.  <br /></td></tr>
+<tr class="memitem:a8e37e79f00ed227edfbf6870062c6925" id="r_a8e37e79f00ed227edfbf6870062c6925"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e37e79f00ed227edfbf6870062c6925">resetLoadedFluidState</a> ()</td></tr>
+<tr class="memdesc:a8e37e79f00ed227edfbf6870062c6925"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the loaded-fluid-state flag.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Functions to save and load states of the simulation. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ae690fc308ab45cc5c64ba21882d6790c" name="ae690fc308ab45cc5c64ba21882d6790c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae690fc308ab45cc5c64ba21882d6790c">&#9670;&#160;</a></span>hasLoadedFluidState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool States::hasLoadedFluidState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return true if the last <a class="el" href="#a4642af2e182f79a07339ec84ac2750df" title="Load particle state (stress, and pressure/saturation when present) from a JSON file.">loadParticleStress()</a> restored pressure/saturation data. </p>
+
+</div>
+</div>
 <a id="a4642af2e182f79a07339ec84ac2750df" name="a4642af2e182f79a07339ec84ac2750df"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4642af2e182f79a07339ec84ac2750df">&#9670;&#160;</a></span>loadParticleStress()</h2>
 
@@ -144,7 +167,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Load the particles stress from a json file. </p>
+<p>Load particle state (stress, and pressure/saturation when present) from a JSON file. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>File name </td></tr>
@@ -152,6 +175,25 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a8e37e79f00ed227edfbf6870062c6925" name="a8e37e79f00ed227edfbf6870062c6925"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e37e79f00ed227edfbf6870062c6925">&#9670;&#160;</a></span>resetLoadedFluidState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void States::resetLoadedFluidState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset the loaded-fluid-state flag. </p>
 
 </div>
 </div>
@@ -174,7 +216,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Save the particles stress into a json file. </p>
+<p>Save particle state (stress, and pressure/saturation for coupled runs) into a JSON file. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>File name </td></tr>

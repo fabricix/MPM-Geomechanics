@@ -172,9 +172,11 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="States_8h__dep__incl.png" border="0" usemap="#aStates_8hdep" loading="lazy" alt=""/></div>
 <map name="aStates_8hdep" id="aStates_8hdep">
-<area shape="rect" title=" " alt="" coords="5,5,80,33"/>
-<area shape="rect" href="MPM_8h.html" title=" " alt="" coords="10,81,75,109"/>
-<area shape="poly" title=" " alt="" coords="44,47,45,81,40,80,41,51"/>
+<area shape="rect" title=" " alt="" coords="80,5,154,33"/>
+<area shape="rect" href="MPM_8h.html" title=" " alt="" coords="5,81,71,109"/>
+<area shape="poly" title=" " alt="" coords="94,44,54,83,50,79,89,44"/>
+<area shape="rect" href="test__states__persistence_8cpp.html" title=" " alt="" coords="94,81,296,109"/>
+<area shape="poly" title=" " alt="" coords="143,41,184,80,179,81,141,46"/>
 </map>
 </div>
 </div>
@@ -188,9 +190,13 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:aaca388edafe42fb7dff9198b3db9bc25" id="r_aaca388edafe42fb7dff9198b3db9bc25"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceStates.html#aaca388edafe42fb7dff9198b3db9bc25">States::saveParticleStress</a> (const std::string &amp;filename, const std::vector&lt; <a class="el" href="classParticle.html">Particle</a> * &gt; &amp;particles)</td></tr>
-<tr class="memdesc:aaca388edafe42fb7dff9198b3db9bc25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save the particles stress into a json file.  <br /></td></tr>
+<tr class="memdesc:aaca388edafe42fb7dff9198b3db9bc25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save particle state (stress, and pressure/saturation for coupled runs) into a JSON file.  <br /></td></tr>
 <tr class="memitem:a4642af2e182f79a07339ec84ac2750df" id="r_a4642af2e182f79a07339ec84ac2750df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceStates.html#a4642af2e182f79a07339ec84ac2750df">States::loadParticleStress</a> (const std::string &amp;filename, std::vector&lt; <a class="el" href="classParticle.html">Particle</a> * &gt; &amp;particles)</td></tr>
-<tr class="memdesc:a4642af2e182f79a07339ec84ac2750df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the particles stress from a json file.  <br /></td></tr>
+<tr class="memdesc:a4642af2e182f79a07339ec84ac2750df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load particle state (stress, and pressure/saturation when present) from a JSON file.  <br /></td></tr>
+<tr class="memitem:ae690fc308ab45cc5c64ba21882d6790c" id="r_ae690fc308ab45cc5c64ba21882d6790c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceStates.html#ae690fc308ab45cc5c64ba21882d6790c">States::hasLoadedFluidState</a> ()</td></tr>
+<tr class="memdesc:ae690fc308ab45cc5c64ba21882d6790c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true if the last <a class="el" href="namespaceStates.html#a4642af2e182f79a07339ec84ac2750df" title="Load particle state (stress, and pressure/saturation when present) from a JSON file.">loadParticleStress()</a> restored pressure/saturation data.  <br /></td></tr>
+<tr class="memitem:a8e37e79f00ed227edfbf6870062c6925" id="r_a8e37e79f00ed227edfbf6870062c6925"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceStates.html#a8e37e79f00ed227edfbf6870062c6925">States::resetLoadedFluidState</a> ()</td></tr>
+<tr class="memdesc:a8e37e79f00ed227edfbf6870062c6925"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the loaded-fluid-state flag.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

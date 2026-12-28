@@ -5,6 +5,7 @@ var dir_62ba24d7ce8eecc59962fe5b590c1065 =
     [ "test_seismic_reader.cpp", "test__seismic__reader_8cpp.html", "test__seismic__reader_8cpp" ],
     [ "test_semi_implicit_coupling.cpp", "test__semi__implicit__coupling_8cpp.html", "test__semi__implicit__coupling_8cpp" ],
     [ "test_shape_interpolation.cpp", "test__shape__interpolation_8cpp.html", "test__shape__interpolation_8cpp" ],
+    [ "test_states_persistence.cpp", "test__states__persistence_8cpp.html", "test__states__persistence_8cpp" ],
     [ "test_terrain_contact_fixed.cpp", "test__terrain__contact__fixed_8cpp.html", "test__terrain__contact__fixed_8cpp" ],
     [ "test_thread_config.cpp", "test__thread__config_8cpp.html", "test__thread__config_8cpp" ]
 ];
