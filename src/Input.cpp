@@ -31,6 +31,9 @@
 using std::numeric_limits;
 
 #include <fstream>
+#include <iomanip>
+#include <sstream>
+#include <algorithm>
 using std::ifstream;
 
 #include<string>
@@ -374,6 +377,54 @@ Vector3d Input::getOrigin() {
 	}
 }
 
+namespace {
+double resolveMaterialDensity(const json& matJson, int id, bool twoPhase) {
+	const bool hasLegacy = matJson.contains("density") && matJson["density"].is_number();
+	const bool hasSolidAlias = matJson.contains("solid_density") && matJson["solid_density"].is_number();
+	const bool hasBulkAlias = matJson.contains("bulk_density") && matJson["bulk_density"].is_number();
+
+	const double legacyVal = hasLegacy ? matJson["density"].get<double>() : 0.0;
+	const double solidVal = hasSolidAlias ? matJson["solid_density"].get<double>() : 0.0;
+	const double bulkVal = hasBulkAlias ? matJson["bulk_density"].get<double>() : 0.0;
+
+	const auto differs = [](double a, double b) {
+		return std::abs(a - b) > 1.0e-9 * std::max(1.0, std::max(std::abs(a), std::abs(b)));
+	};
+
+	if (twoPhase) {
+		if (hasBulkAlias) {
+			Logger::warning("Material id=" + std::to_string(id) +
+				" specifies 'bulk_density' in a two-phase model; ignoring it because two-phase models require solid grain density ('solid_density' or 'density').");
+		}
+		if (hasSolidAlias) {
+			if (hasLegacy && differs(legacyVal, solidVal)) {
+				Logger::warning("Material id=" + std::to_string(id) +
+					" specifies both 'solid_density' and 'density' with different values; using 'solid_density'.");
+			}
+			return solidVal;
+		}
+		return legacyVal;
+	}
+
+	if (hasBulkAlias) {
+		if (hasLegacy && differs(legacyVal, bulkVal)) {
+			Logger::warning("Material id=" + std::to_string(id) +
+				" specifies both 'bulk_density' and 'density' with different values; using 'bulk_density'.");
+		}
+		return bulkVal;
+	}
+	if (hasLegacy) {
+		return legacyVal;
+	}
+	if (hasSolidAlias) {
+		Logger::warning("Material id=" + std::to_string(id) +
+			" specifies 'solid_density' in a single-phase model where bulk density is expected; using its value directly without porosity scaling.");
+		return solidVal;
+	}
+	return 0.0;
+}
+} // namespace
+
 vector<Material*> Input::getMaterialList(){
 
 	try{
@@ -394,6 +445,7 @@ vector<Material*> Input::getMaterialList(){
 				if (!(*it)["type"].is_null() && (*it)["type"].is_string()){
 					
 					Material* material = NULL;
+					const bool twoPhaseMat = ModelSetup::getTwoPhaseActive();
 
 					// elastic material
 					if ((*it)["type"] == "elastic")
@@ -402,7 +454,7 @@ vector<Material*> Input::getMaterialList(){
 						int id=0; if ((*it)["id"].is_number()) { id = ((*it)["id"]); }
 						double young=0.0; if ((*it)["young"].is_number()) { young = ((*it)["young"]); }
 						double poisson=0.0; if ((*it)["poisson"].is_number()) { poisson = ((*it)["poisson"]); }
-						double density=0.0; if ((*it)["density"].is_number()) { density = ((*it)["density"]); }
+						double density = resolveMaterialDensity(*it, id, twoPhaseMat);
 						
 						// create a new elastic material
 						material = new Elastic(id, density, young, poisson);
@@ -421,8 +473,7 @@ vector<Material*> Input::getMaterialList(){
 						double bulk = 0.0; 
 						if ((*it)["bulk"].is_number()) { bulk = ((*it)["bulk"]); }
 
-						double density = 0.0; 
-						if ((*it)["density"].is_number()) { density = ((*it)["density"]); }
+						double density = resolveMaterialDensity(*it, id, twoPhaseMat);
 						
 						// create a new newtonian material
 						material = new Newtonian(id, density, viscosity, bulk);
@@ -435,7 +486,7 @@ vector<Material*> Input::getMaterialList(){
 						int id=0; if ((*it)["id"].is_number()) { id = ((*it)["id"]); }
 						double young=0.0; if ((*it)["young"].is_number()) { young = ((*it)["young"]); }
 						double poisson=0.0; if ((*it)["poisson"].is_number()) { poisson = ((*it)["poisson"]); }
-						double density=0.0; if ((*it)["density"].is_number()) { density = ((*it)["density"]); }
+						double density = resolveMaterialDensity(*it, id, twoPhaseMat);
 						double friction=0.0; if ((*it)["friction"].is_number()) { friction = ((*it)["friction"]); }
 						double cohesion=0.0; if ((*it)["cohesion"].is_number()) { cohesion = ((*it)["cohesion"]); }
 						double dilation=0.0; if ((*it)["dilation"].is_number()) { dilation = ((*it)["dilation"]); }
@@ -495,6 +546,30 @@ vector<Material*> Input::getMaterialList(){
 							} else {
 								Logger::warning("Reference gravity must be positive. Using default (9.81).");
 							}
+						}
+
+						// Emit derived phase/bulk densities so grain-vs-bulk input mistakes are visible immediately
+						const double rhoS = material->getDensity();
+						const double rhoDry = (1.0 - porosity) * rhoS;
+						const double rhoSat = rhoDry + porosity * density_fluid;
+						std::ostringstream oss;
+						oss << std::fixed << std::setprecision(1)
+							<< "Material id=" << material->getId()
+							<< " (two-phase): rho_s=" << rhoS
+							<< ", rho_f=" << density_fluid
+							<< std::setprecision(4) << ", n=" << porosity
+							<< std::setprecision(1)
+							<< ", rho_dry=" << rhoDry
+							<< ", rho_sat=" << rhoSat << " kg/m^3";
+						Logger::info(oss.str());
+
+						if (porosity < 0.0 || porosity >= 1.0) {
+							Logger::warning("Material id=" + std::to_string(material->getId()) +
+								" has porosity outside [0, 1); check 'porosity' input.");
+						}
+						if (porosity > 0.0 && density_fluid > 0.0 && rhoS > 0.0 && rhoS <= density_fluid) {
+							Logger::warning("Material id=" + std::to_string(material->getId()) +
+								" has solid grain density rho_s <= rho_f; verify that 'density'/'solid_density' is the intrinsic grain density and not a bulk or buoyant density.");
 						}
 					}
 

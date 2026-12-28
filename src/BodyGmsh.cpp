@@ -73,10 +73,6 @@ void BodyGmsh::create(Mesh& bg_mesh, Material* material)
     }
 
     const int thisMatId = material->getId();
-    const double rho = material->getDensity();
-
-    Vector3d cellDim = bg_mesh.getCellDimension();
-    Vector3d particleSize(cellDim.x(), cellDim.y(), cellDim.z());
     const bool twoPhase = ModelSetup::getTwoPhaseActive();
 
     // read the Gmsh mesh only once
@@ -120,19 +116,18 @@ void BodyGmsh::create(Mesh& bg_mesh, Material* material)
     for (int i=0;i<(int)gm.nodes.size();++i)
         tag2idx[gm.nodes[i].tag] = i;
 
-    // helper to add a particle
-    auto addParticle = [&](const Vector3d& pos, double mass, double volume){
-        (void)volume;// unused for now
+    // helper to add a particle using the exact integration-point volume Vp
+    // so both solid mass m_s = (1 - n)*rho_s*Vp and fluid mass m_f = n*rho_f*Vp
+    // are initialized consistently with all other body generators.
+    auto addParticle = [&](const Vector3d& pos, double volume){
+        const double eqLen = volume > 0.0 ? std::cbrt(volume) : 0.0;
+        const Vector3d pSize(eqLen, eqLen, eqLen);
         if (twoPhase){
-            ParticleMixture* ipm = new ParticleMixture(pos, material, particleSize);
-            ipm->setMass(mass);
-            Body::particles.push_back(ipm);
+            Body::particles.push_back(new ParticleMixture(pos, material, pSize));
         }
         else
         {
-            Particle* ip = new Particle(pos, material, particleSize);
-            ip->setMass(mass);
-            Body::particles.push_back(ip);
+            Body::particles.push_back(new Particle(pos, material, pSize));
         }
     };
 
@@ -168,12 +163,11 @@ void BodyGmsh::create(Mesh& bg_mesh, Material* material)
             double V = std::fabs((b-a).cross(c-a).dot(d-a)) / 6.0;
             const int nppc = particleDistribution == "barycentric" ? 1 : 4;
             const double Vp = V / nppc;
-            const double Mp = rho * Vp;
 
             if (particleDistribution == "barycentric") {
                 // barycentric
                 Vector3d xc = 0.25*(a+b+c+d);
-                addParticle(xc, Mp, Vp);
+                addParticle(xc, Vp);
                 ++seeds;
             }
             else {
@@ -183,7 +177,7 @@ void BodyGmsh::create(Mesh& bg_mesh, Material* material)
                                       {bG,bG,aG,bG},{bG,bG,bG,aG}};
                 for (int i=0;i<4;++i){
                     Vector3d p = w[i][0]*a + w[i][1]*b + w[i][2]*c + w[i][3]*d;
-                    addParticle(p, Mp, Vp);
+                    addParticle(p, Vp);
                     ++seeds;
                 }
             }
@@ -210,14 +204,13 @@ void BodyGmsh::create(Mesh& bg_mesh, Material* material)
                
             const int nppc = particleDistribution == "barycentric" ? 1 : 8;
             const double Vp = V / nppc;
-            const double Mp = rho * Vp;
 
             if (particleDistribution == "barycentric") {
                 // barycentric point
                 Vector3d xc(0,0,0);
                 for (int i=0;i<8;++i) xc += P[i];
                 xc /= 8.0;
-                addParticle(xc, Mp, Vp);
+                addParticle(xc, Vp);
                 ++seeds;
             } else {
                 // eight Gauss points
@@ -239,7 +232,7 @@ void BodyGmsh::create(Mesh& bg_mesh, Material* material)
                     };
                     Vector3d xp(0,0,0);
                     for (int k=0;k<8;++k) xp += N[k]*P[k];
-                    addParticle(xp, Mp, Vp);
+                    addParticle(xp, Vp);
                     ++seeds;
                 }
             }

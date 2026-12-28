@@ -52,11 +52,17 @@ Vector3d ParticleMixture::getDragForceFluid() const {
     return -dragCoeff.cwiseProduct(this->velocityFluid - Particle::velocity);
 }
 
+void ParticleMixture::updateDensity() {
+    // Intrinsic solid grain density remains constant in two-phase mixture theory;
+    // skeleton volumetric deformation is captured by updatePorosity().
+    return;
+}
+
 void ParticleMixture::updatePorosity() {
 
-    // only saturated particle can be updated
-    if (this->getSaturation() <= 0.0) { return; }
-
+    // Update porosity for all mixture particles (saturated and dry) so
+    // getCurrentVolume() = m_s / ((1 - n) * rho_s) tracks J * V_0 everywhere;
+    // pore-pressure updates still skip dry particles (saturation <= 0.0).
     // compute the Jacobian of the motion: J = V^{n+1}/V^0 = det(F)
     double J = this->deformationGradient.determinant();
     
@@ -100,13 +106,16 @@ void ParticleMixture::updatePressure(double dt) {
 
 double ParticleMixture::getCurrentVolume() const {
 
-    // mixture volume
-    double totalMass = Particle::getMass() + ParticleMixture::getMassFluid();
-    double porosity = ParticleMixture::getPorosity();
-    double fluidDensity = ParticleMixture::getDensityFluid();
-    double solidDensity = Particle::getDensity();
-    double currentVolumeMixture = totalMass / (porosity * fluidDensity + (1 - porosity) * solidDensity);
-    return currentVolumeMixture;
+    // Solid mass m_s = (1 - n_0) * rho_s * V_0 is conserved in the Lagrangian
+    // solid skeleton, so V = m_s / ((1 - n) * rho_s) tracks J * V_0 exactly.
+    const double solidMass = Particle::getMass();
+    const double solidFraction = 1.0 - ParticleMixture::getPorosity();
+    const double solidDensity = Particle::getDensity();
+    const double denom = solidFraction * solidDensity;
+    if (denom > 0.0) {
+        return solidMass / denom;
+    }
+    return Particle::getInitialVolume();
 }
 
 Vector3d ParticleMixture::getDragCoefficient() const {

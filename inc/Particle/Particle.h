@@ -53,7 +53,7 @@ public:
 
 	/// \brief Update the particle density
 	///  
-	void updateDensity();
+	virtual void updateDensity();
 	
 	/// \brief Update the particle porosity
 	///

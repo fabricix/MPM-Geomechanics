@@ -22,6 +22,12 @@ public:
     /// \brief Default virtual destructor
     virtual ~ParticleMixture();
 
+    /// \brief Keep solid grain density constant in two-phase mixture
+    ///
+    /// Skeleton volume changes are tracked through porosity evolution rather than
+    /// scaling intrinsic grain density.
+    virtual void updateDensity() override;
+
     /// \brief Update the porosity of the skeleton
     ///
     virtual void updatePorosity();
