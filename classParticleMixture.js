@@ -20,6 +20,7 @@ var classParticleMixture =
     [ "setSaturation", "classParticleMixture.html#aa6540c306ed13d342529782ca812801f", null ],
     [ "setStrainIncrementFluid", "classParticleMixture.html#a0825b472125de1206c35499f5c0b4cd0", null ],
     [ "setVelocityFluid", "classParticleMixture.html#ae8dabce1a47bbdaa742b2ef606e65722", null ],
+    [ "updateDensity", "classParticleMixture.html#a94240ad99e1f3b3c1e9d0a3467ff6210", null ],
     [ "updatePorosity", "classParticleMixture.html#aeddecf86a6b91ff4927548a07d8297b5", null ],
     [ "updatePressure", "classParticleMixture.html#ad17fbdee80bd68ba0e40be84cc7e16c6", null ],
     [ "densityFluid", "classParticleMixture.html#ae78ffa45e8742c36cc91730792fd708c", null ],

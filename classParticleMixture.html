@@ -147,6 +147,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ae1f39f5cbd84c2fa418b36dc596e3f44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a mixture particle.  <br /></td></tr>
 <tr class="memitem:a13050211cbbcf2e0e22396a0f6de0242" id="r_a13050211cbbcf2e0e22396a0f6de0242"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13050211cbbcf2e0e22396a0f6de0242">~ParticleMixture</a> ()</td></tr>
 <tr class="memdesc:a13050211cbbcf2e0e22396a0f6de0242"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default virtual destructor.  <br /></td></tr>
+<tr class="memitem:a94240ad99e1f3b3c1e9d0a3467ff6210" id="r_a94240ad99e1f3b3c1e9d0a3467ff6210"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94240ad99e1f3b3c1e9d0a3467ff6210">updateDensity</a> () override</td></tr>
+<tr class="memdesc:a94240ad99e1f3b3c1e9d0a3467ff6210"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keep solid grain density constant in two-phase mixture.  <br /></td></tr>
 <tr class="memitem:aeddecf86a6b91ff4927548a07d8297b5" id="r_aeddecf86a6b91ff4927548a07d8297b5"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeddecf86a6b91ff4927548a07d8297b5">updatePorosity</a> ()</td></tr>
 <tr class="memdesc:aeddecf86a6b91ff4927548a07d8297b5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> the porosity of the skeleton.  <br /></td></tr>
 <tr class="memitem:a5cfe0ee39b37c378bc5576b71507bd74" id="r_a5cfe0ee39b37c378bc5576b71507bd74"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cfe0ee39b37c378bc5576b71507bd74">getMassFluid</a> () const</td></tr>
@@ -196,8 +198,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac859ff7588937a807597db15412e2fba inherit pub_methods_classParticle"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> the list of nodes that the particle contributes.  <br /></td></tr>
 <tr class="memitem:a01012a506a0bdaed27556853867f3b21 inherit pub_methods_classParticle" id="r_a01012a506a0bdaed27556853867f3b21"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticle.html#a01012a506a0bdaed27556853867f3b21">updateStress</a> ()</td></tr>
 <tr class="memdesc:a01012a506a0bdaed27556853867f3b21 inherit pub_methods_classParticle"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> the particle stress.  <br /></td></tr>
-<tr class="memitem:a63fae0128b805bfd15c44292c40dcac2 inherit pub_methods_classParticle" id="r_a63fae0128b805bfd15c44292c40dcac2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticle.html#a63fae0128b805bfd15c44292c40dcac2">updateDensity</a> ()</td></tr>
-<tr class="memdesc:a63fae0128b805bfd15c44292c40dcac2 inherit pub_methods_classParticle"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> the particle density.  <br /></td></tr>
 <tr class="memitem:a9fd18507abe7466d48bd16834250090f inherit pub_methods_classParticle" id="r_a9fd18507abe7466d48bd16834250090f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticle.html#a9fd18507abe7466d48bd16834250090f">getActive</a> () const</td></tr>
 <tr class="memdesc:a9fd18507abe7466d48bd16834250090f inherit pub_methods_classParticle"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the particle active status.  <br /></td></tr>
 <tr class="memitem:a4954712615601a01f84567b0768b4c0c inherit pub_methods_classParticle" id="r_a4954712615601a01f84567b0768b4c0c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticle.html#a4954712615601a01f84567b0768b4c0c">getId</a> () const</td></tr>
@@ -996,6 +996,36 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 
 <p>Reimplemented from <a class="el" href="classParticle.html#ab21cccee8497c94ff2b368cd773c6921">Particle</a>.</p>
+
+</div>
+</div>
+<a id="a94240ad99e1f3b3c1e9d0a3467ff6210" name="a94240ad99e1f3b3c1e9d0a3467ff6210"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94240ad99e1f3b3c1e9d0a3467ff6210">&#9670;&#160;</a></span>updateDensity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void ParticleMixture::updateDensity </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Keep solid grain density constant in two-phase mixture. </p>
+<p>Skeleton volume changes are tracked through porosity evolution rather than scaling intrinsic grain density. </p>
+
+<p>Reimplemented from <a class="el" href="classParticle.html#a571f21fd1a7a27f821cc0b85c67c6f49">Particle</a>.</p>
 
 </div>
 </div>

@@ -67,7 +67,7 @@ var classParticle =
     [ "setVelocityFluid", "classParticle.html#ab21cccee8497c94ff2b368cd773c6921", null ],
     [ "setVorticityIncrement", "classParticle.html#a075c8d6a9a88ce318405cd6bd9e0bd43", null ],
     [ "updateContributionNodes", "classParticle.html#ac859ff7588937a807597db15412e2fba", null ],
-    [ "updateDensity", "classParticle.html#a63fae0128b805bfd15c44292c40dcac2", null ],
+    [ "updateDensity", "classParticle.html#a571f21fd1a7a27f821cc0b85c67c6f49", null ],
     [ "updatePorosity", "classParticle.html#a61695ae77c9e8e9743fba4bcf490b492", null ],
     [ "updatePressure", "classParticle.html#abbe1236f82de2d4bf0a2f566fb844303", null ],
     [ "updateStress", "classParticle.html#a01012a506a0bdaed27556853867f3b21", null ],

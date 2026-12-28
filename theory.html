@@ -265,7 +265,7 @@ Governing balance equations</h3>
 \[\bar{\rho}_p^S = (1 - n_p)\rho_p^S, \quad \bar{\rho}_p^F = n_p \rho_p^F
 \]
 </p>
-<p>where \(\rho_p^S\) and \(\rho_p^F\) denote the intrinsic densities of the solid grains and pore fluid, respectively. Neglecting convective acceleration terms, the discrete nodal momentum balance equations at grid node \(I\) for the solid and fluid phases read:</p>
+<p>where \(\rho_p^S\) and \(\rho_p^F\) denote the intrinsic densities of the solid grains and pore fluid, respectively. In this formulation, the intrinsic solid grain density \(\rho_p^S\) is kept constant (incompressible grains); skeleton volumetric deformation \(J = \det(\mathbf{F})\) is tracked exclusively through porosity evolution \(n_p = 1 - (1 - n_{p,0})/J\), yielding the exact current mixture volume \(V_p = m_p^S / \big((1 - n_p)\rho_p^S\big) = J V_{p,0}\). Neglecting convective acceleration terms, the discrete nodal momentum balance equations at grid node \(I\) for the solid and fluid phases read:</p>
 <p class="formulaDsp">
 \[\dot{p}_{iI}^S = f_{iI}^{S,\text{int}} + f_{iI}^{S,\text{ext}} + f_{iI}^{\text{drag}}
 \]
