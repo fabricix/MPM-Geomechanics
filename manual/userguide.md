@@ -243,7 +243,16 @@ Optional `"fluid_density"` and `"gravity"` keys override the material and model 
 
 `"clamp_negative_pressure"` defaults to `false` for backward compatibility.
 
-**Density definition in two-phase models:** Because solid and fluid masses are computed as \f$m_s = (1 - n)\,\rho_s\,V_p\f$ and \f$m_f = n\,\rho_f\,V_p\f$, the material `"density"` keyword must be the **solid grain density** \f$\rho_s\f$ (e.g., `2600–3500 kg/m³` for tailings grains), **not** the saturated or dry bulk density. Dry particles above the phreatic surface (\f$S = 0\f$) automatically carry \f$(1 - n)\rho_s g\f$, while saturated particles below (\f$S = 1\f$) carry \f$(1 - n)\rho_s g + n\rho_f g\f$.
+**Density definition (single-phase vs. two-phase):**
+
+| Analysis mode | Preferred key (legacy alias) | Physical meaning | Solid / particle mass | Fluid mass |
+| :--- | :--- | :--- | :--- | :--- |
+| Two-phase (`semi_implicit`, `full_explicit`) | `"solid_density"` (`"density"`) | Intrinsic **solid grain density** \f$\rho_s\f$ (e.g., `2600–3500 kg/m³`) | \f$m_s = (1 - n)\,\rho_s\,V_p\f$ | \f$m_f = n\,\rho_f\,V_p\f$ |
+| Single-phase (uncoupled) | `"bulk_density"` (`"density"`) | **Bulk density** (\f$\rho_d\f$, \f$\rho_{\text{sat}}\f$, or buoyant \f$\rho'\f$; `porosity` is ignored) | \f$m = \rho\,V_p\f$ | — |
+
+In two-phase models, dry particles above the phreatic surface (\f$S = 0\f$) automatically carry \f$(1 - n)\rho_s g\f$, while saturated particles below (\f$S = 1\f$) carry \f$(1 - n)\rho_s g + n\rho_f g\f$. On startup, the simulator logs `rho_s`, `rho_f`, `n`, `rho_dry`, and `rho_sat` for each two-phase material so grain-vs-bulk input mistakes are caught immediately.
+
+> **Multi-stage pitfall:** Reusing the solid grain density \f$\rho_s\f$ inside a single-phase Stage 1 run overestimates overburden stress by \f$1/(1 - n)\f$ (e.g., ~67% too heavy for \f$n = 0.4\f$). Use bulk density (\f$\rho_d\f$ or \f$\rho_{\text{sat}}\f$) in single-phase Stage 1, or run Stage 1 directly in two-phase mode with `"solid_density"`.
 
 **Multi-stage restart (`save_state` / `load_state`):** In coupled runs, `save_state` persists `stress`, `pressure`, and `saturation` in the state JSON file. When Stage 2 loads that file (`"load_state": true`), the saved pore pressure and saturation are restored automatically — you do **not** need to redefine `"initial_pressure_material"` / `"phreatic_surface"` (if left in Stage 2, a warning is logged and the saved state is preserved). Legacy state files containing only `stress` remain supported.
 
