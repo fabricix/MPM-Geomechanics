@@ -439,9 +439,18 @@ void MPM::setupLoads() {
 	// configure gravity vector first so phreatic pressure can resolve g magnitude
 	ModelSetup::setGravity(Input::getGravity());
 
-	// set initial pore pressure (and saturation from phreatic surface) before applying fluid gravity
-	Loads::setInitialPorePressureBox(bodies, Input::getInitialPressureBox());
-	Loads::setInitialPorePressureMaterial(bodies, Input::getInitialPressureMaterial());
+	// set initial pore pressure (and saturation from phreatic surface) before applying fluid gravity,
+	// unless pressure and saturation were already restored from load_state_file
+	const auto initPressureBox = Input::getInitialPressureBox();
+	const auto initPressureMat = Input::getInitialPressureMaterial();
+	if (ModelSetup::getLoadState() && States::hasLoadedFluidState()) {
+		if (!initPressureBox.empty() || !initPressureMat.empty()) {
+			Logger::warning("Preserving pore pressure and saturation restored from 'load_state_file'; ignoring initial pore pressure entries.");
+		}
+	} else {
+		Loads::setInitialPorePressureBox(bodies, initPressureBox);
+		Loads::setInitialPorePressureMaterial(bodies, initPressureMat);
+	}
 
 	// apply solid and saturated-fluid gravity body forces
 	Loads::setGravity(bodies);
