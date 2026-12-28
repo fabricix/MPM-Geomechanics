@@ -243,6 +243,10 @@ Optional `"fluid_density"` and `"gravity"` keys override the material and model 
 
 `"clamp_negative_pressure"` defaults to `false` for backward compatibility.
 
+**Density definition in two-phase models:** Because solid and fluid masses are computed as \f$m_s = (1 - n)\,\rho_s\,V_p\f$ and \f$m_f = n\,\rho_f\,V_p\f$, the material `"density"` keyword must be the **solid grain density** \f$\rho_s\f$ (e.g., `2600–3500 kg/m³` for tailings grains), **not** the saturated or dry bulk density. Dry particles above the phreatic surface (\f$S = 0\f$) automatically carry \f$(1 - n)\rho_s g\f$, while saturated particles below (\f$S = 1\f$) carry \f$(1 - n)\rho_s g + n\rho_f g\f$.
+
+**Multi-stage restart (`save_state` / `load_state`):** In coupled runs, `save_state` persists `stress`, `pressure`, and `saturation` in the state JSON file. When Stage 2 loads that file (`"load_state": true`), the saved pore pressure and saturation are restored automatically — you do **not** need to redefine `"initial_pressure_material"` / `"phreatic_surface"` (if left in Stage 2, a warning is logged and the saved state is preserved). Legacy state files containing only `stress` remain supported.
+
 **Unified VTU output:** Particle `.vtu` files now export a single `"Pressure"` array (triggered by either `"pressure"` or `"pore_pressure"` in `material_point_results`, including `"all"`). It contains fluid pore pressure (`getPressureFluid()`) for two-phase runs and `getPorePressure()` for `one_way` runs.
 
 See @ref initial_pore_pressure_3d_test and `examples/applications/initial-pore-pressure-3d/` for complete examples and verification results.
