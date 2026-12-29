@@ -6,6 +6,10 @@ This section provides practical instructions for setting up, building, and testi
 * @ref sec_required_programs
 * @ref sec_code_documentation
 * @ref sec_build_commands
+* @ref sec_thread_configuration
+* @ref sec_initial_pore_pressure
+* @ref sec_terrain_contact_fixed
+* @ref sec_seismic_input
 * @ref sec_unit_testing
 
 ## Data structure {#sec_project_data_structure}
@@ -44,7 +48,7 @@ sudo apt update
 sudo sudo apt install -y git cmake build-essential python3
 ```
 
-### Documentation Tools (Optional)
+### Documentation Tools
 
 To build the HTML and PDF documentation locally, install Doxygen and Graphviz:
 
@@ -97,18 +101,287 @@ A preconfigured Visual Studio solution is provided under `build/msbuild/`.
 From the repository root in the Developer Command Prompt for VS, or Developer PowerShell, run:
 
 ```powershell
-msbuild /m /p:Configuration=Release /p:Platform=x64 /p:Configuration=Release MPM-Geomechanics.sln
+cd build/msbuild/
+.\build_msbuild.ps1
 ```
 
 The compiled executable (MPM-Geomechanics.exe) is generated in `build/msbuild/x64/Release/`.
 
-### Program execution {#sec_program_execution}
+## Program execution {#sec_program_execution}
 
 Simulations are configured via a `.json` input file. To run a simulation from the repository root:
 
 ```bash
-/build/CMake/MPM-Geomechanics path/to/input_model.json
+./build/CMake/MPM-Geomechanics path/to/input_model.json
 ```
+
+To print the command-line usage and thread precedence summary:
+
+```bash
+./build/CMake/MPM-Geomechanics --help
+```
+
+### Configuring the number of threads {#sec_thread_configuration}
+
+For compatibility with HPC clusters (such as Santos Dumont/Slurm) as well as legacy `.json` input files, the simulator resolves the number of OpenMP threads using the following precedence order (highest to lowest):
+
+| Priority | Source | Description |
+| :--- | :--- | :--- |
+| 1 | CLI flag | `--threads <N>`, `--threads=<N>`, or `-t <N>` passed on the terminal |
+| 2 | `OMP_NUM_THREADS` | Standard OpenMP environment variable (overrides legacy JSON `"n_threads"`) |
+| 3 | Input JSON `"n_threads"` | Legacy parameter inside the `.json` input file |
+| 4 | `SLURM_CPUS_PER_TASK` | Automatic Slurm allocation fallback when none of the above are set |
+| 5 | OpenMP default | `omp_get_max_threads()` (or `1` if compiled without OpenMP) |
+
+At startup, the simulator prints both the active thread count and the source used:
+
+```text
+[Model info]
+    OpenMP : Number of active threads: 16
+    OpenMP : Thread source: OMP_NUM_THREADS
+```
+
+If the requested thread count exceeds the processors reported by `omp_get_num_procs()`, it is clamped to the available count and a warning is emitted.
+
+#### Command-line override (Linux & Windows)
+
+The thread flag can be placed before or after the input file path:
+
+```bash
+./build/CMake/MPM-Geomechanics path/to/input_model.json --threads 16
+./build/CMake/MPM-Geomechanics --threads=16 path/to/input_model.json
+./build/CMake/MPM-Geomechanics -t 16 path/to/input_model.json
+```
+
+#### Environment variable (`OMP_NUM_THREADS`)
+
+On Linux/macOS:
+
+```bash
+OMP_NUM_THREADS=16 ./build/CMake/MPM-Geomechanics path/to/input_model.json
+```
+
+Or export it once in the session/job script:
+
+```bash
+export OMP_NUM_THREADS=16
+./build/CMake/MPM-Geomechanics path/to/input_model.json
+```
+
+Comma-separated OpenMP nested lists (for example `OMP_NUM_THREADS=16,2`) are also supported; the leading positive integer is used.
+
+On Windows PowerShell:
+
+```powershell
+$env:OMP_NUM_THREADS = 16
+.\build\msbuild\x64\Release\MPM-Geomechanics.exe path\to\input_model.json
+```
+
+#### Slurm / Santos Dumont HPC example
+
+When submitting jobs on Slurm-managed clusters, you can reuse legacy input files without modifying `"n_threads"`:
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=mpm_sim
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24
+#SBATCH --time=02:00:00
+
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+./build/CMake/MPM-Geomechanics path/to/input_model.json
+```
+
+If `OMP_NUM_THREADS` is not exported and the `.json` file omits `"n_threads"`, the simulator automatically falls back to `SLURM_CPUS_PER_TASK`.
+
+#### Legacy JSON configuration
+
+Existing input files that define `"n_threads"` continue to work unchanged when neither `--threads`/`-t` nor `OMP_NUM_THREADS` is set:
+
+```json
+{
+  "time": 1.0,
+  "n_threads": 8
+}
+```
+
+Setting `n_threads` to `0` or omitting it delegates selection to `SLURM_CPUS_PER_TASK` or the OpenMP runtime default.
+
+---
+
+## Initial pore pressure configuration {#sec_initial_pore_pressure}
+
+For two-phase (`"semi_implicit"` / `"full_explicit"`) and one-way hydro-mechanical simulations, initial hydrostatic pore pressure inside a body or tailings dam can be defined using `"phreatic_surface"` inside `"initial_pressure_material"`:
+
+\f[
+    p(x, y, z) = \max\!\left(0,\; \rho_f \, g \, \left(z_w(x, y) - z\right)\right)
+\f]
+
+Three 3D phreatic surface approximations are supported:
+
+| `"type"` | Aliases | Definition |
+| :--- | :--- | :--- |
+| `"plane"` | — | `z0` or `point` + `slope_x`/`slope_y`, or 3 non-collinear 3D `points` |
+| `"quadratic"` | `"parabolic"` | 6 direct `coefficients` `[c0, cx, cy, cxx, cxy, cyy]` or ≥ 6 3D `points` (least-squares fit) |
+| `"rbf"` | `"tps"`, `"thin_plate_spline"` | ≥ 3 scattered 3D `points` (optional `"smoothing"` ≥ 0) |
+
+Optional `"fluid_density"` and `"gravity"` keys override the material and model defaults. Legacy entries omitting `"phreatic_surface"` and specifying `"pressure"` continue to assign a uniform pressure.
+
+**Required for two-phase runs:** Ensure `"hydro_mechanical_coupling"` (`"enabled": true`, `"type": "semi_implicit"` or `"full_explicit"`), `"boundary_conditions_fluid"` in `"mesh"`, and material fluid properties (`density_fluid`, `porosity`, `bulk_fluid`, `hydraulic_conductivity`) are defined.
+
+**Saturation and tensile pore pressure cutoff:** When `"phreatic_surface"` is used, particles above (or on) the phreatic surface are automatically assigned `saturation = 0.0` and `pressure = 0.0` so they do not participate in the fluid phase or carry fluid gravity weight. To prevent negative (tensile) pore pressures from transient dilation below the water table, enable the optional cavitation cutoff inside `"hydro_mechanical_coupling"`:
+
+```json
+"hydro_mechanical_coupling": {
+  "enabled": true,
+  "type": "semi_implicit",
+  "clamp_negative_pressure": true
+}
+```
+
+`"clamp_negative_pressure"` defaults to `false` for backward compatibility.
+
+**Density definition (single-phase vs. two-phase):**
+
+| Analysis mode | Preferred key (legacy alias) | Physical meaning | Solid / particle mass | Fluid mass |
+| :--- | :--- | :--- | :--- | :--- |
+| Two-phase (`semi_implicit`, `full_explicit`) | `"solid_density"` (`"density"`) | Intrinsic **solid grain density** \f$\rho_s\f$ (e.g., `2600–3500 kg/m³`) | \f$m_s = (1 - n)\,\rho_s\,V_p\f$ | \f$m_f = n\,\rho_f\,V_p\f$ |
+| Single-phase (uncoupled) | `"bulk_density"` (`"density"`) | **Bulk density** (\f$\rho_d\f$, \f$\rho_{\text{sat}}\f$, or buoyant \f$\rho'\f$; `porosity` is ignored) | \f$m = \rho\,V_p\f$ | — |
+
+In two-phase models, dry particles above the phreatic surface (\f$S = 0\f$) automatically carry \f$(1 - n)\rho_s g\f$, while saturated particles below (\f$S = 1\f$) carry \f$(1 - n)\rho_s g + n\rho_f g\f$. For each material, the simulator writes its density summary (`rho_s`, `rho_f`, `n`, `rho_dry`, and `rho_sat` for two-phase; `rho_bulk` for single-phase) to `mpm.log` so grain-vs-bulk input mistakes can be verified without cluttering terminal output.
+
+> **Multi-stage pitfall:** Reusing the solid grain density \f$\rho_s\f$ inside a single-phase Stage 1 run overestimates overburden stress by \f$1/(1 - n)\f$ (e.g., ~67% too heavy for \f$n = 0.4\f$). Use bulk density (\f$\rho_d\f$ or \f$\rho_{\text{sat}}\f$) in single-phase Stage 1, or run Stage 1 directly in two-phase mode with `"solid_density"`.
+
+**Multi-stage restart (`save_state` / `load_state`):** In coupled runs, `save_state` persists `stress`, `pressure`, and `saturation` in the state JSON file. When Stage 2 loads that file (`"load_state": true`), the saved pore pressure and saturation are restored automatically — you do **not** need to redefine `"initial_pressure_material"` / `"phreatic_surface"` (if left in Stage 2, a warning is logged and the saved state is preserved). Legacy state files containing only `stress` remain supported.
+
+> **Stage 1 gravity-initialization tip:** When initializing effective stresses from zero in a low-permeability (`k` small) two-phase model, turning on gravity with a stiff `"bulk_fluid"` transfers most of the buoyant weight into **excess pore pressure** instead of effective stress. Set `"bulk_fluid": 0.0` in **Stage 1 only** so pore pressure remains locked at the initial hydrostatic field while the solid skeleton reaches effective-stress equilibrium (also speeding up Stage 1); restore the physical `"bulk_fluid"` in Stages 2 and 3.
+
+**Unified VTU output:** Particle `.vtu` files now export a single `"Pressure"` array (triggered by either `"pressure"` or `"pore_pressure"` in `material_point_results`, including `"all"`). It contains fluid pore pressure (`getPressureFluid()`) for two-phase runs and `getPorePressure()` for `one_way` runs.
+
+See @ref initial_pore_pressure_3d_test and `examples/applications/initial-pore-pressure-3d/` for complete examples and verification results.
+
+---
+
+## Terrain contact fixed condition {#sec_terrain_contact_fixed}
+
+During initial stress (gravity settlement / dynamic relaxation) stages on an STL terrain surface, basal particles may slide or lift off unless an artificially high friction coefficient is prescribed. The optional boolean `"fixed"` flag inside `"terrain_contact"` enforces a **no-slip, no-separation** boundary condition directly on terrain-contact particles:
+
+```json
+"terrain_contact": {
+  "active": true,
+  "stl_mesh": "topo-local.stl",
+  "friction": 0.15,
+  "distance_threshold_factor": 1.0,
+  "penalty_contact_active": false,
+  "penalty_stiffness": 0.0,
+  "fixed": true
+}
+```
+
+### Detection distance factor
+
+* **`"distance_threshold_factor"`** (dimensionless multiplier, default `2.0`): Defines the physical contact detection distance relative to the mean background cell dimension:
+  \f[
+      d_{\text{threshold}} = \text{distance_threshold_factor} \times \frac{\Delta x + \Delta y + \Delta z}{3}
+  \f]
+  For example, on a \f$15 \times 15 \times 15\text{ m}\f$ grid, `"distance_threshold_factor": 1.0` corresponds to a \f$15\text{ m}\f$ detection band around the STL surface.
+* **Legacy compatibility:** The older keyword `"distance_threshold"` is still accepted with the exact same meaning when `"distance_threshold_factor"` is omitted. If both are defined, `"distance_threshold_factor"` takes precedence and a warning is logged.
+
+### Fixed condition behavior and workflow
+
+* **Default (`"fixed": false` or omitted):** Standard Coulomb frictional terrain contact (full backward compatibility).
+* **Enabled (`"fixed": true`):** Every particle within `distance_threshold_factor * h_mean` of the STL terrain has its full relative velocity arrested (`0`, or `v_surface` during seismic loading), bypassing both the Coulomb friction limit and the `vn >= 0` rebound guard (and skipping penalty bouncing). Exact normal and tangential reaction forces (`fn`, `ft`) are still recorded on each particle.
+* **Impermeable fluid boundary in two-phase simulations:** For saturated particles (`saturation > 0`) in contact with the STL terrain, the terrain is treated as impermeable so pore fluid cannot leak through the bedrock and collapse basal pore pressure:
+  * With `"fixed": true`, full relative fluid velocity is arrested (`0`, or `v_surface` during seismic loading), preserving hydrostatic equilibrium during initial stress calculation.
+  * With `"fixed": false`, penetrating normal fluid velocity (`v_f · n < 0`) is canceled while tangential seepage along the terrain surface remains free (applied independently of the solid approach/rebound state).
+* **Two-stage workflow (initial stress → runout):**
+  1. Run the initial stress / gravity initialization stage with `"fixed": true` (keeping your physical `"friction"` value) and save the particle state (`"save_state": true`).
+  2. Run the failure / dam-break stage loading the saved state with `"fixed": false` (or omitting `"fixed"`) so normal frictional sliding governs runout.
+
+Automated unit tests for this option are located in `qa/test_terrain_contact_fixed.cpp`.
+
+---
+
+## Seismic input data configuration {#sec_seismic_input}
+
+The `"earthquake"` block supports automatic detection and parsing of multiple accelerogram formats, unit conversion to \f$\mathrm{m/s^2}\f$, direction projection for 1D records, and scaling factors.
+
+### Supported formats
+
+* **`"csv"` / `"time_3d"` (legacy):** 4+ column `(t, ax, ay, az)` comma-, tab-, semicolon-, or space-delimited files (e.g., `base_acceleration.csv`). Defaults to \f$\mathrm{m/s^2}\f$ under `"units": "auto"`.
+* **`"txt"` / `"time_1d"`:** 2-column `(t, a)` records with optional `#`, `!`, `%`, or `//` comment headers (e.g., `NL_Virgini1_PGA_0p150g.txt`).
+* **`"acc"` / `"flac_acc"`:** Multi-column Itasca/FLAC `.acc` records with metadata line `<N> <dt> <ncols> <units>` (e.g., `8192  0.005  8  G` in `NL_Virgini1_PGA_0p150g.acc`). Time is generated automatically as \f$t_i = i\,\Delta t\f$.
+* **`"single_column"`:** Single-series acceleration values without a time column (requires `"dt"`).
+
+### Optional JSON keys
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `"active"` | `false` | Enables seismic base loading |
+| `"file"` | — | Path to the accelerogram file |
+| `"format"` | `"auto"` | `"auto"`, `"csv"`/`"time_3d"`, `"txt"`/`"time_1d"`, `"acc"`/`"flac_acc"`, or `"single_column"` |
+| `"header"` | `true` | Skips a single non-comment header line for text/CSV records |
+| `"skip_lines"` | `0` | Explicit number of header lines to skip (`> 0` overrides automatic skipping) |
+| `"dt"` | `0.0` | Sampling interval override in seconds (required for `"single_column"`, optional for `.acc`) |
+| `"units"` | `"auto"` | `"auto"` (detects `[g]`/`(g)`/`UNITS: G` or `[cm/s2]`/`gal`), `"m/s2"`, `"g"` (`× 9.81`), or `"cm/s2"` (`× 0.01`) |
+| `"direction"` | `[1, 0, 0]` | Non-zero 3D vector (normalized automatically) onto which scalar 1D records are projected |
+| `"scale_factor"` | `1.0` | Optional multiplier applied to acceleration (e.g., PGA scaling or sign inversion) |
+
+### Examples
+
+```json
+"earthquake": {
+  "active": true,
+  "file": "NL_Virgini1_PGA_0p150g.acc",
+  "direction": [1.0, 0.0, 0.0],
+  "scale_factor": 1.0
+}
+```
+
+```json
+"earthquake": {
+  "active": true,
+  "file": "NL_Virgini1_PGA_0p150g.txt",
+  "units": "auto",
+  "direction": [1.0, 0.0, 0.0]
+}
+```
+
+```json
+"earthquake": {
+  "active": true,
+  "file": "base_acceleration.csv",
+  "header": true
+}
+```
+
+### Direction projection and 3D workflows
+
+For scalar 1D records (`"txt"`/`"time_1d"`, `"acc"`/`"flac_acc"`, and `"single_column"`), the acceleration vector is projected along the normalized `"direction"` vector:
+
+\f[
+    \mathbf{a}(t) = \left(a(t) \cdot s_{\mathrm{unit}} \cdot s_{\mathrm{scale}}\right)\frac{\mathbf{d}}{\|\mathbf{d}\|}
+\f]
+
+* Along X, Y, or Z: `[1, 0, 0]` (default), `[0, 1, 0]`, or `[0, 0, 1]`.
+* Arbitrary azimuth \f$\theta\f$ from \f$+X\f$: `[cos(theta), sin(theta), 0]` (for example, `[1, 1, 0]` is normalized to `[0.7071, 0.7071, 0]`).
+* For 4-column `"csv"` / `"time_3d"` records (`t, ax, ay, az`), `"direction"` is ignored because all three components are already specified.
+* **3D triaxial loading (`H1 + H2 + V`):** Combine the rotated horizontal and vertical records into a single 4-column `(t, ax, ay, az)` CSV file and load it with `"format": "csv"` (with `"units": "g"` or `"m/s2"`).
+* **Common 3D workflow:** Typically, initialize stresses under gravity first (e.g., with `"terrain_contact.fixed": true` and `"save_state": true`), then restart with `"fixed": false` and apply shaking either uniaxially along the critical slope/crest-normal direction (testing both `"scale_factor": 1.0` and `-1.0`) or as a full triaxial CSV. Use baseline-corrected records so residual velocity near the end of shaking remains close to zero.
+
+### Velocity integration (trapezoidal rule)
+
+After the initial half-step startup (`loopCounter == 1`), `Seismic::updateSeismicVectors()` integrates the base velocity using the second-order trapezoidal rule:
+
+\f[
+    \mathbf{v}_g^{n+1} = \mathbf{v}_g^n + \frac{1}{2}\left(\mathbf{a}_g^n + \mathbf{a}_g^{n+1}\right)\Delta t
+\f]
+
+reducing numerical drift over long earthquake records compared to forward Euler integration.
+
+Sample files are provided in `examples/verification/read-earthquake/` and automated unit tests are located in `qa/test_seismic_reader.cpp`.
 
 ---
 

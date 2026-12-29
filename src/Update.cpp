@@ -1182,7 +1182,10 @@ void Update::particlePressureProjection(Mesh* mesh, vector<Body*>* bodies, doubl
 			if (totalFluidWeight > 0.0) {
 				projectedPressure /= totalFluidWeight;
 				const double currentPressure = particles->at(i)->getPressureFluid();
-				const double smoothedPressure = (1.0 - theta) * currentPressure + theta * projectedPressure;
+				double smoothedPressure = (1.0 - theta) * currentPressure + theta * projectedPressure;
+				if (ModelSetup::getClampNegativePressure() && smoothedPressure < 0.0) {
+					smoothedPressure = 0.0;
+				}
 				particles->at(i)->setPressureFluid(smoothedPressure);
 			}
         }

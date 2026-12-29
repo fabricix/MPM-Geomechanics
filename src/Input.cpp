@@ -21,10 +21,19 @@
 
 #include <limits>
 #include <cmath>
+#include <cctype>
+#include <cstdlib>
+#include <cerrno>
 #include <stdexcept>
+#ifdef _OPENMP
+#include <omp.h>
+#endif
 using std::numeric_limits;
 
 #include <fstream>
+#include <iomanip>
+#include <sstream>
+#include <algorithm>
 using std::ifstream;
 
 #include<string>
@@ -43,6 +52,40 @@ namespace Input {
 
 	json inputFile; //!< data structure containing all the model information
 	string inputFileName; //!< file name to be read
+	unsigned cliNumThreadsOverride = 0; //!< optional CLI override (--threads / -t)
+	string numThreadsSource = "default"; //!< source of resolved thread count
+
+	namespace {
+		const char* skipLeadingWhitespace(const char* s) {
+			while (s != nullptr && std::isspace(static_cast<unsigned char>(*s))) {
+				++s;
+			}
+			return s;
+		}
+
+		bool parsePositiveThreadCount(const char* raw, unsigned& out, bool allowCommaList) {
+			const char* p = skipLeadingWhitespace(raw);
+			if (p == nullptr || *p == '\0' || !std::isdigit(static_cast<unsigned char>(*p))) {
+				return false;
+			}
+
+			errno = 0;
+			char* end = nullptr;
+			const unsigned long val = std::strtoul(p, &end, 10);
+			if (errno == ERANGE || end == p || val == 0 ||
+			    val > static_cast<unsigned long>(std::numeric_limits<unsigned>::max())) {
+				return false;
+			}
+
+			end = const_cast<char*>(skipLeadingWhitespace(end));
+			if (*end != '\0' && !(allowCommaList && *end == ',')) {
+				return false;
+			}
+
+			out = static_cast<unsigned>(val);
+			return true;
+		}
+	}
 
 	using json = nlohmann::json;
 
@@ -392,6 +435,54 @@ Vector3d Input::getOrigin() {
 	}
 }
 
+namespace {
+double resolveMaterialDensity(const json& matJson, int id, bool twoPhase) {
+	const bool hasLegacy = matJson.contains("density") && matJson["density"].is_number();
+	const bool hasSolidAlias = matJson.contains("solid_density") && matJson["solid_density"].is_number();
+	const bool hasBulkAlias = matJson.contains("bulk_density") && matJson["bulk_density"].is_number();
+
+	const double legacyVal = hasLegacy ? matJson["density"].get<double>() : 0.0;
+	const double solidVal = hasSolidAlias ? matJson["solid_density"].get<double>() : 0.0;
+	const double bulkVal = hasBulkAlias ? matJson["bulk_density"].get<double>() : 0.0;
+
+	const auto differs = [](double a, double b) {
+		return std::abs(a - b) > 1.0e-9 * std::max(1.0, std::max(std::abs(a), std::abs(b)));
+	};
+
+	if (twoPhase) {
+		if (hasBulkAlias) {
+			Logger::warning("Material id=" + std::to_string(id) +
+				" specifies 'bulk_density' in a two-phase model; ignoring it because two-phase models require solid grain density ('solid_density' or 'density').");
+		}
+		if (hasSolidAlias) {
+			if (hasLegacy && differs(legacyVal, solidVal)) {
+				Logger::warning("Material id=" + std::to_string(id) +
+					" specifies both 'solid_density' and 'density' with different values; using 'solid_density'.");
+			}
+			return solidVal;
+		}
+		return legacyVal;
+	}
+
+	if (hasBulkAlias) {
+		if (hasLegacy && differs(legacyVal, bulkVal)) {
+			Logger::warning("Material id=" + std::to_string(id) +
+				" specifies both 'bulk_density' and 'density' with different values; using 'bulk_density'.");
+		}
+		return bulkVal;
+	}
+	if (hasLegacy) {
+		return legacyVal;
+	}
+	if (hasSolidAlias) {
+		Logger::warning("Material id=" + std::to_string(id) +
+			" specifies 'solid_density' in a single-phase model where bulk density is expected; using its value directly without porosity scaling.");
+		return solidVal;
+	}
+	return 0.0;
+}
+} // namespace
+
 vector<Material*> Input::getMaterialList(){
 
 	try{
@@ -412,6 +503,7 @@ vector<Material*> Input::getMaterialList(){
 				if (!(*it)["type"].is_null() && (*it)["type"].is_string()){
 					
 					Material* material = NULL;
+					const bool twoPhaseMat = ModelSetup::getTwoPhaseActive();
 
 					// elastic material
 					if ((*it)["type"] == "elastic")
@@ -420,7 +512,7 @@ vector<Material*> Input::getMaterialList(){
 						int id=0; if ((*it)["id"].is_number()) { id = ((*it)["id"]); }
 						double young=0.0; if ((*it)["young"].is_number()) { young = ((*it)["young"]); }
 						double poisson=0.0; if ((*it)["poisson"].is_number()) { poisson = ((*it)["poisson"]); }
-						double density=0.0; if ((*it)["density"].is_number()) { density = ((*it)["density"]); }
+						double density = resolveMaterialDensity(*it, id, twoPhaseMat);
 						
 						// create a new elastic material
 						material = new Elastic(id, density, young, poisson);
@@ -439,8 +531,7 @@ vector<Material*> Input::getMaterialList(){
 						double bulk = 0.0; 
 						if ((*it)["bulk"].is_number()) { bulk = ((*it)["bulk"]); }
 
-						double density = 0.0; 
-						if ((*it)["density"].is_number()) { density = ((*it)["density"]); }
+						double density = resolveMaterialDensity(*it, id, twoPhaseMat);
 						
 						// create a new newtonian material
 						material = new Newtonian(id, density, viscosity, bulk);
@@ -453,7 +544,7 @@ vector<Material*> Input::getMaterialList(){
 						int id=0; if ((*it)["id"].is_number()) { id = ((*it)["id"]); }
 						double young=0.0; if ((*it)["young"].is_number()) { young = ((*it)["young"]); }
 						double poisson=0.0; if ((*it)["poisson"].is_number()) { poisson = ((*it)["poisson"]); }
-						double density=0.0; if ((*it)["density"].is_number()) { density = ((*it)["density"]); }
+						double density = resolveMaterialDensity(*it, id, twoPhaseMat);
 						double friction=0.0; if ((*it)["friction"].is_number()) { friction = ((*it)["friction"]); }
 						double cohesion=0.0; if ((*it)["cohesion"].is_number()) { cohesion = ((*it)["cohesion"]); }
 						double dilation=0.0; if ((*it)["dilation"].is_number()) { dilation = ((*it)["dilation"]); }
@@ -514,9 +605,39 @@ vector<Material*> Input::getMaterialList(){
 								Logger::warning("Reference gravity must be positive. Using default (9.81).");
 							}
 						}
+
+						const double rhoS = material->getDensity();
+						if (porosity < 0.0 || porosity >= 1.0) {
+							Logger::warning("Material id=" + std::to_string(material->getId()) +
+								" has porosity outside [0, 1); check 'porosity' input.");
+						}
+						if (porosity > 0.0 && density_fluid > 0.0 && rhoS > 0.0 && rhoS <= density_fluid) {
+							Logger::warning("Material id=" + std::to_string(material->getId()) +
+								" has solid grain density rho_s <= rho_f; verify that 'density'/'solid_density' is the intrinsic grain density and not a bulk or buoyant density.");
+						}
 					}
 
 					if (material!=NULL){
+						// Log per-material density summary to mpm.log only (keeps terminal [Model info] clean)
+						std::ostringstream oss;
+						oss << std::fixed << std::setprecision(1)
+							<< "Material id=" << material->getId();
+						if (ModelSetup::getTwoPhaseActive()) {
+							const double rhoS = material->getDensity();
+							const double rhoF = material->getDensityFluid();
+							const double n = material->getPorosity();
+							const double rhoDry = (1.0 - n) * rhoS;
+							const double rhoSat = rhoDry + n * rhoF;
+							oss << " (two-phase): rho_s=" << rhoS
+								<< ", rho_f=" << rhoF
+								<< std::setprecision(4) << ", n=" << n
+								<< std::setprecision(1)
+								<< ", rho_dry=" << rhoDry
+								<< ", rho_sat=" << rhoSat << " kg/m^3";
+						} else {
+							oss << " (single-phase): rho_bulk=" << material->getDensity() << " kg/m^3";
+						}
+						Logger::log(oss.str());
 
 						// set up the current material
 						materials.push_back(material);
@@ -1593,22 +1714,87 @@ vector<Boundary::BoundaryType> Input::getMeshBoundaryConditionsFluid() {
 	}
 }
 
+void Input::setNumThreadsOverride(unsigned nThreads) {
+	cliNumThreadsOverride = nThreads;
+}
+
+unsigned Input::getNumThreadsOverride() {
+	return cliNumThreadsOverride;
+}
+
+std::string Input::getNumThreadsSource() {
+	return numThreadsSource;
+}
+
 unsigned Input::getNumThreads() {
 
 	try
 	{
-		if(inputFile["n_threads"].is_null() || !inputFile["n_threads"].is_number()) {
-			
-			#ifdef _OPENMP
-			return omp_get_num_procs();
-			#endif
+		// 1. Explicit command-line override (--threads N / -t N)
+		if (cliNumThreadsOverride > 0) {
+			numThreadsSource = "CLI";
+			return cliNumThreadsOverride;
+		}
 
-			return 	1;
+		// 2. Standard OpenMP terminal environment variable (OMP_NUM_THREADS)
+		if (const char* ompEnv = std::getenv("OMP_NUM_THREADS")) {
+			const char* trimmed = skipLeadingWhitespace(ompEnv);
+			if (*trimmed != '\0') {
+				unsigned envThreads = 0;
+				if (parsePositiveThreadCount(trimmed, envThreads, /*allowCommaList=*/true)) {
+					numThreadsSource = "OMP_NUM_THREADS";
+					return envThreads;
+				}
+				Logger::warning("Invalid OMP_NUM_THREADS value '" + std::string(ompEnv) + "'; ignoring.");
+			}
 		}
-		else
-		{
-			return inputFile["n_threads"];
+
+		// 3. Legacy input JSON "n_threads" field
+		if (inputFile.is_object() && inputFile.contains("n_threads") && !inputFile["n_threads"].is_null()) {
+			const json& nt = inputFile["n_threads"];
+			if (nt.is_number_integer()) {
+				const long long val = nt.get<long long>();
+				if (val > 0 && val <= static_cast<long long>(std::numeric_limits<unsigned>::max())) {
+					numThreadsSource = "input JSON";
+					return static_cast<unsigned>(val);
+				}
+				if (val < 0) {
+					Logger::warning("Invalid negative 'n_threads' in input file (" + std::to_string(val) + "); using default.");
+				}
+			}
+			else if (nt.is_number()) {
+				const double val = nt.get<double>();
+				if (val > 0.0 && std::floor(val) == val &&
+				    val <= static_cast<double>(std::numeric_limits<unsigned>::max())) {
+					numThreadsSource = "input JSON";
+					return static_cast<unsigned>(val);
+				}
+				Logger::warning("Invalid 'n_threads' in input file; expected a positive integer.");
+			}
 		}
+
+		// 4. Slurm allocation fallback (e.g. Santos Dumont #SBATCH --cpus-per-task)
+		if (const char* slurmEnv = std::getenv("SLURM_CPUS_PER_TASK")) {
+			const char* trimmed = skipLeadingWhitespace(slurmEnv);
+			if (*trimmed != '\0') {
+				unsigned slurmThreads = 0;
+				if (parsePositiveThreadCount(trimmed, slurmThreads, /*allowCommaList=*/false)) {
+					numThreadsSource = "SLURM_CPUS_PER_TASK";
+					return slurmThreads;
+				}
+				Logger::warning("Invalid SLURM_CPUS_PER_TASK value '" + std::string(slurmEnv) + "'; ignoring.");
+			}
+		}
+
+		// 5. OpenMP runtime default
+		#ifdef _OPENMP
+		const int maxThreads = omp_get_max_threads();
+		numThreadsSource = "OpenMP default";
+		return (maxThreads > 0) ? static_cast<unsigned>(maxThreads) : 1u;
+		#else
+		numThreadsSource = "single-threaded";
+		return 1u;
+		#endif
 	}
 	catch(...)
 	{
@@ -1874,24 +2060,104 @@ vector<Loads::PressureMaterial> Input::getInitialPressureMaterial() {
 
 		string key = "initial_pressure_material";
 
-		if (!inputFile[key].is_null()){
-		
-			json::iterator it;
-			for(it = inputFile[key].begin(); it!=inputFile[key].end();it++) {
+		if (inputFile.is_object() && inputFile.contains(key) && !inputFile[key].is_null()) {
 
-				Loads::PressureMaterial ipressure_material;
-				
-				if ((*it)["material"].is_number()) { 
+			auto toLower = [](std::string s) {
+				std::transform(s.begin(), s.end(), s.begin(),
+				               [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+				return s;
+			};
 
-					ipressure_material.materialId = ((*it)["material_id"]);
+			for (auto it = inputFile[key].begin(); it != inputFile[key].end(); ++it) {
+
+				const json& entry = *it;
+				if (!entry.is_object()) {
+					Logger::error("Each entry in 'initial_pressure_material' must be a JSON object.");
+					continue;
 				}
 
-				if ((*it)["pressure"].is_number()) { 
+				Loads::PressureMaterial pm;
 
-					ipressure_material.pressure = ((*it)["pressure"]); 
+				if (entry.contains("material_id") && entry["material_id"].is_number_integer()) {
+					pm.materialId = entry["material_id"].get<int>();
+				} else {
+					Logger::error("Missing or invalid integer 'material_id' in 'initial_pressure_material'.");
+					continue;
 				}
 
-				pressure_material_list.push_back(ipressure_material);
+				if (entry.contains("phreatic_surface") && !entry["phreatic_surface"].is_null()) {
+					const json& surfJson = entry["phreatic_surface"];
+					if (!surfJson.is_object()) {
+						Logger::error("'phreatic_surface' must be a JSON object.");
+						continue;
+					}
+
+					pm.usePhreaticSurface = true;
+					pm.fluidDensity = get_number<double>(entry, "fluid_density", -1.0);
+					pm.gravity = get_number<double>(entry, "gravity", -1.0);
+
+					std::string surfType = toLower(get_string(surfJson, "type", ""));
+					Loads::PhreaticSurface& surf = pm.phreaticSurface;
+
+					if (surfType == "plane") {
+						surf.type = Loads::PhreaticSurfaceType::PLANE;
+						if (surfJson.contains("point") && surfJson["point"].is_array() && surfJson["point"].size() == 3) {
+							surf.referencePoint = Vector3d(
+								surfJson["point"][0].get<double>(),
+								surfJson["point"][1].get<double>(),
+								surfJson["point"][2].get<double>());
+						} else if (surfJson.contains("z0") && surfJson["z0"].is_number()) {
+							surf.referencePoint = Vector3d(0.0, 0.0, surfJson["z0"].get<double>());
+						}
+						surf.slopeX = get_number<double>(surfJson, "slope_x", 0.0);
+						surf.slopeY = get_number<double>(surfJson, "slope_y", 0.0);
+					}
+					else if (surfType == "quadratic" || surfType == "parabolic") {
+						surf.type = Loads::PhreaticSurfaceType::QUADRATIC;
+						if (surfJson.contains("coefficients") && surfJson["coefficients"].is_array()) {
+							const auto& c = surfJson["coefficients"];
+							if (c.size() != 6) {
+								Logger::error("Quadratic phreatic surface 'coefficients' must contain exactly 6 numbers [c0, cx, cy, cxx, cxy, cyy].");
+								continue;
+							}
+							for (size_t k = 0; k < 6; ++k) {
+								surf.quadraticCoeffs[k] = c[k].get<double>();
+							}
+						}
+					}
+					else if (surfType == "rbf" || surfType == "tps" || surfType == "thin_plate_spline") {
+						surf.type = Loads::PhreaticSurfaceType::RBF;
+						surf.smoothing = get_number<double>(surfJson, "smoothing", 0.0);
+					}
+					else {
+						Logger::error("Unknown 'phreatic_surface.type': '" + surfType +
+						              "'. Supported types: 'plane', 'quadratic' ('parabolic'), 'rbf' ('tps'/'thin_plate_spline').");
+						continue;
+					}
+
+					if (surfJson.contains("points") && surfJson["points"].is_array()) {
+						for (const auto& pt : surfJson["points"]) {
+							if (!pt.is_array() || pt.size() != 3) {
+								Logger::error("Each entry in 'phreatic_surface.points' must be a 3-element array [x, y, z].");
+								return {};
+							}
+							surf.controlPoints.emplace_back(
+								pt[0].get<double>(),
+								pt[1].get<double>(),
+								pt[2].get<double>());
+						}
+					}
+
+					if (!Loads::fitPhreaticSurface(surf)) {
+						Logger::error("Invalid 'phreatic_surface' configuration for material_id " + std::to_string(pm.materialId) + ".");
+						continue;
+					}
+				}
+				else if (entry.contains("pressure") && entry["pressure"].is_number()) {
+					pm.pressure = entry["pressure"].get<double>();
+				}
+
+				pressure_material_list.push_back(pm);
 			}
 		}
 
@@ -1961,26 +2227,42 @@ double Input::getDistanceThreshold(){
 
 	try
 	{
-		if (inputFile["terrain_contact"].is_null()){
+		if (!inputFile.is_object() || !inputFile.contains("terrain_contact") || inputFile["terrain_contact"].is_null()){
 
 			return 0.0;
 		}
 
-		if (inputFile["terrain_contact"]["distance_threshold"].is_null()){
+		const json& tc = inputFile["terrain_contact"];
+		const bool hasFactor = tc.contains("distance_threshold_factor") && !tc["distance_threshold_factor"].is_null();
+		const bool hasLegacy = tc.contains("distance_threshold") && !tc["distance_threshold"].is_null();
 
-			return 0.0;
-		}
-
-		if (inputFile["terrain_contact"]["distance_threshold"].is_number())
+		if (hasFactor)
 		{
-			return inputFile["terrain_contact"]["distance_threshold"];
+			if (!tc["distance_threshold_factor"].is_number())
+			{
+				throw(0);
+			}
+			if (hasLegacy)
+			{
+				Logger::warning("Both 'distance_threshold_factor' and legacy 'distance_threshold' are defined in 'terrain_contact'; using 'distance_threshold_factor'.");
+			}
+			return tc["distance_threshold_factor"].get<double>();
 		}
 
-		throw(0);
+		if (hasLegacy)
+		{
+			if (!tc["distance_threshold"].is_number())
+			{
+				throw(0);
+			}
+			return tc["distance_threshold"].get<double>();
+		}
+
+		return 0.0;
 	}
 	catch(...)
 	{
-		Logger::error("Bad distance threshold definition.");
+		Logger::error("Bad distance threshold factor definition.");
 		return 0.0;
 	}
 }
@@ -2155,6 +2437,29 @@ double Input::getPenaltyStiffness()
     }
 }
 
+bool Input::getTerrainContactFixed()
+{
+    try
+    {
+        if (!inputFile.is_object() || !inputFile.contains("terrain_contact") || inputFile["terrain_contact"].is_null()) {
+            return false;
+        }
+        const json& tc = inputFile["terrain_contact"];
+        if (!tc.contains("fixed") || tc["fixed"].is_null()) {
+            return false;
+        }
+        if (tc["fixed"].is_boolean()) {
+            return tc["fixed"].get<bool>();
+        }
+        throw(0);
+    }
+    catch (...)
+    {
+        Logger::error("Bad terrain contact 'fixed' definition.");
+        return false;
+    }
+}
+
 std::string Input::getSTLMeshFile()
 {
 	try
@@ -2179,13 +2484,157 @@ std::string Input::getSTLMeshFile()
 	}
 }
 
+namespace {
+	constexpr double kStandardGravity = 9.81;
+
+	std::string toLowerCopy(std::string s) {
+		std::transform(s.begin(), s.end(), s.begin(),
+		               [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+		return s;
+	}
+
+	std::string trimWhitespace(const std::string& s) {
+		size_t start = 0;
+		while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start]))) {
+			++start;
+		}
+		size_t end = s.size();
+		while (end > start && std::isspace(static_cast<unsigned char>(s[end - 1]))) {
+			--end;
+		}
+		return s.substr(start, end - start);
+	}
+
+	std::string replaceDelimiters(std::string line) {
+		std::replace(line.begin(), line.end(), ',', ' ');
+		std::replace(line.begin(), line.end(), '\t', ' ');
+		std::replace(line.begin(), line.end(), ';', ' ');
+		return line;
+	}
+
+	bool isCommentLine(const std::string& trimmed) {
+		if (trimmed.empty()) return false;
+		const char c = trimmed[0];
+		if (c == '#' || c == '!' || c == '%') return true;
+		return (trimmed.size() >= 2 && c == '/' && trimmed[1] == '/');
+	}
+
+	bool parseDoubleLineTokens(const std::string& line, std::vector<double>& values) {
+		values.clear();
+		std::istringstream ss(replaceDelimiters(line));
+		std::string token;
+		while (ss >> token) {
+			errno = 0;
+			char* end = nullptr;
+			const double v = std::strtod(token.c_str(), &end);
+			if (errno == ERANGE || end == token.c_str() || *end != '\0') {
+				values.clear();
+				return false;
+			}
+			values.push_back(v);
+		}
+		return !values.empty();
+	}
+
+	bool parseFlacHeaderLine(const std::string& line,
+	                         size_t& nPts,
+	                         double& dt,
+	                         int& nCols,
+	                         std::string& unitToken) {
+		std::istringstream ss(line);
+		double nRaw = 0.0;
+		double dtRaw = 0.0;
+		int colsRaw = 0;
+		std::string unit;
+		std::string extra;
+		if (!(ss >> nRaw >> dtRaw >> colsRaw >> unit)) {
+			return false;
+		}
+		if (ss >> extra) {
+			return false;
+		}
+		if (nRaw <= 0.0 || std::floor(nRaw) != nRaw || dtRaw <= 0.0 || colsRaw <= 0) {
+			return false;
+		}
+		const std::string u = toLowerCopy(unit);
+		if (u != "g" && u != "m/s2" && u != "m/s^2" && u != "m/s**2" && u != "mps2" &&
+		    u != "cm/s2" && u != "cm/s^2" && u != "gal") {
+			return false;
+		}
+		nPts = static_cast<size_t>(nRaw);
+		dt = dtRaw;
+		nCols = colsRaw;
+		unitToken = u;
+		return true;
+	}
+
+	double unitScaleFromString(const std::string& unitRaw, bool& recognized) {
+		const std::string u = toLowerCopy(trimWhitespace(unitRaw));
+		recognized = true;
+		if (u == "g") {
+			return kStandardGravity;
+		}
+		if (u == "m/s2" || u == "m/s^2" || u == "m/s**2" || u == "mps2") {
+			return 1.0;
+		}
+		if (u == "cm/s2" || u == "cm/s^2" || u == "gal") {
+			return 0.01;
+		}
+		recognized = false;
+		return 1.0;
+	}
+
+	std::string detectUnitsFromHeader(const std::vector<std::string>& headerLines) {
+		for (const auto& raw : headerLines) {
+			const std::string lower = toLowerCopy(raw);
+			if (lower.find("[g]") != std::string::npos ||
+			    lower.find("(g)") != std::string::npos ||
+			    lower.find("units: g") != std::string::npos ||
+			    lower.find("unit: g") != std::string::npos ||
+			    lower.find("units:g") != std::string::npos) {
+				return "g";
+			}
+			if (lower.find("[m/s2]") != std::string::npos ||
+			    lower.find("[m/s^2]") != std::string::npos ||
+			    lower.find("(m/s2)") != std::string::npos ||
+			    lower.find("(m/s^2)") != std::string::npos ||
+			    lower.find("units: m/s2") != std::string::npos ||
+			    lower.find("units: m/s^2") != std::string::npos) {
+				return "m/s2";
+			}
+			if (lower.find("[cm/s2]") != std::string::npos ||
+			    lower.find("[gal]") != std::string::npos ||
+			    lower.find("units: gal") != std::string::npos) {
+				return "cm/s2";
+			}
+		}
+		return "";
+	}
+
+	std::string fileExtensionLower(const std::string& filename) {
+		const size_t dot = filename.find_last_of('.');
+		if (dot == std::string::npos) return "";
+		return toLowerCopy(filename.substr(dot));
+	}
+
+	std::string normalizeSeismicFormat(const std::string& raw) {
+		const std::string f = toLowerCopy(trimWhitespace(raw));
+		if (f.empty() || f == "auto") return "auto";
+		if (f == "csv" || f == "time_3d" || f == "3d") return "time_3d";
+		if (f == "txt" || f == "time_1d" || f == "1d") return "time_1d";
+		if (f == "acc" || f == "flac_acc" || f == "flac") return "flac_acc";
+		if (f == "single_column" || f == "series") return "single_column";
+		return f;
+	}
+} // namespace
+
 SeismicAnalysis Input::getSeismicAnalysisInfo()
 {
 	SeismicAnalysis info;
 
 	try {
 		// Check if "earthquake" block exists
-		if (!inputFile.contains("earthquake") || inputFile["earthquake"].is_null())
+		if (!inputFile.is_object() || !inputFile.contains("earthquake") || inputFile["earthquake"].is_null())
 			return info;
 
 		const auto& eq = inputFile["earthquake"];
@@ -2211,6 +2660,60 @@ SeismicAnalysis Input::getSeismicAnalysisInfo()
 			info.hasHeader = eq["header"];
 		}
 
+		// Optional format ("auto", "csv"/"time_3d", "txt"/"time_1d", "acc"/"flac_acc", "single_column")
+		if (eq.contains("format") && eq["format"].is_string()) {
+			info.format = normalizeSeismicFormat(eq["format"].get<std::string>());
+		}
+
+		// Optional explicit number of header lines to skip
+		if (eq.contains("skip_lines") && eq["skip_lines"].is_number_integer()) {
+			const int skip = eq["skip_lines"].get<int>();
+			if (skip < 0) {
+				Logger::error("Invalid negative 'earthquake.skip_lines'.");
+				return {};
+			}
+			info.skipLines = skip;
+		}
+
+		// Optional sampling interval override (s)
+		if (eq.contains("dt") && eq["dt"].is_number()) {
+			const double dtVal = eq["dt"].get<double>();
+			if (dtVal < 0.0) {
+				Logger::error("Invalid negative 'earthquake.dt'.");
+				return {};
+			}
+			info.dt = dtVal;
+		}
+
+		// Optional units ("auto", "m/s2", "g", "cm/s2")
+		if (eq.contains("units") && eq["units"].is_string()) {
+			info.units = toLowerCopy(trimWhitespace(eq["units"].get<std::string>()));
+		}
+
+		// Optional direction vector for 1D scalar records
+		if (eq.contains("direction") && eq["direction"].is_array()) {
+			const auto& dirJson = eq["direction"];
+			if (dirJson.size() != 3) {
+				Logger::error("'earthquake.direction' must be a 3-element array [dx, dy, dz].");
+				return {};
+			}
+			Eigen::Vector3d dir(
+				dirJson[0].get<double>(),
+				dirJson[1].get<double>(),
+				dirJson[2].get<double>());
+			const double norm = dir.norm();
+			if (norm <= 1.0e-12) {
+				Logger::error("'earthquake.direction' must be a non-zero vector.");
+				return {};
+			}
+			info.direction = dir / norm;
+		}
+
+		// Optional scaling factor (e.g. PGA scaling or sign inversion)
+		if (eq.contains("scale_factor") && eq["scale_factor"].is_number()) {
+			info.scaleFactor = eq["scale_factor"].get<double>();
+		}
+
 		return info;
 	}
 	catch (...) {
@@ -2219,46 +2722,278 @@ SeismicAnalysis Input::getSeismicAnalysisInfo()
 	}
 }
 
-SeismicData Input::readSeismicData(const std::string& filename, bool hasHeader = false) {
-	
+SeismicData Input::readSeismicData(const std::string& filename, bool hasHeader) {
+	SeismicAnalysis info;
+	info.filename = filename;
+	info.hasHeader = hasHeader;
+	info.isActive = true;
+	return Input::readSeismicData(info);
+}
+
+SeismicData Input::readSeismicData(const SeismicAnalysis& info) {
+
 	SeismicData data;
-	
-	std::ifstream file(filename);
-	
+
+	std::ifstream file(info.filename);
 	if (!file.is_open()) {
-		std::ostringstream oss;
-		oss << "Bad seismic data definition: " << filename << std::endl;
-		Logger::error(oss.str());
+		Logger::error("Bad seismic data definition: cannot open '" + info.filename + "'.");
 		return {};
 	}
 
-	std::string line;
-	// ignore headers if we have ones
-	if (hasHeader && std::getline(file, line)) {
-		// headers manipulations if needed
+	std::vector<std::string> lines;
+	std::string rawLine;
+	while (std::getline(file, rawLine)) {
+		if (!rawLine.empty() && rawLine.back() == '\r') {
+			rawLine.pop_back();
+		}
+		lines.push_back(rawLine);
+	}
+	file.close();
+
+	if (lines.empty()) {
+		Logger::error("Seismic data file is empty: '" + info.filename + "'.");
+		return {};
 	}
 
-    while (std::getline(file, line)) {
-        if (line.empty()) continue;
+	std::string fmt = normalizeSeismicFormat(info.format);
+	const std::string ext = fileExtensionLower(info.filename);
 
-        // replace commas and tabs with spaces
-        std::replace(line.begin(), line.end(), ',', ' ');
-        std::replace(line.begin(), line.end(), '\t', ' ');
-		std::replace(line.begin(), line.end(), ';', ' ');
+	// Detect FLAC/Itasca .acc metadata line (e.g. "8192  0.005  8  G")
+	size_t flacMetaIdx = std::string::npos;
+	size_t flacExpectedPts = 0;
+	double flacDt = 0.0;
+	int flacCols = 0;
+	std::string flacUnitToken;
 
-        // use istringstream to parse the line with spaces
-        std::istringstream ss(line);
-        double t, ax, ay, az;
+	const size_t scanLimit = std::min<size_t>(lines.size(), 15);
+	for (size_t i = 0; i < scanLimit; ++i) {
+		const std::string trimmed = trimWhitespace(lines[i]);
+		if (trimmed.empty() || isCommentLine(trimmed)) continue;
+		if (parseFlacHeaderLine(trimmed, flacExpectedPts, flacDt, flacCols, flacUnitToken)) {
+			flacMetaIdx = i;
+			break;
+		}
+	}
 
-		// if the line does not have almost 4 values, skip it
-        if (!(ss >> t >> ax >> ay >> az)) continue;
+	if (fmt == "auto") {
+		if (ext == ".acc" || flacMetaIdx != std::string::npos) {
+			fmt = "flac_acc";
+		}
+	}
 
-        data.time.push_back(t);
-        data.acceleration.push_back(Eigen::Vector3d(ax, ay, az));
-    }
+	// Normalize direction vector
+	Eigen::Vector3d dir = info.direction;
+	if (dir.norm() <= 1.0e-12) {
+		dir = Eigen::Vector3d(1.0, 0.0, 0.0);
+	} else {
+		dir.normalize();
+	}
 
-    file.close();
-    return data;
+	// Determine unit scale factor
+	std::string resolvedUnit = toLowerCopy(trimWhitespace(info.units));
+	auto resolveUnitScale = [&](const std::string& headerDetected) -> double {
+		std::string chosen = resolvedUnit;
+		if (chosen.empty() || chosen == "auto") {
+			chosen = headerDetected.empty() ? "m/s2" : headerDetected;
+		}
+		bool ok = false;
+		const double scale = unitScaleFromString(chosen, ok);
+		if (!ok) {
+			Logger::error("Unknown seismic acceleration unit '" + chosen +
+			              "'. Supported units: 'auto', 'm/s2', 'g', 'cm/s2'.");
+			return 1.0;
+		}
+		return scale;
+	};
+
+	if (fmt == "flac_acc") {
+		size_t startIdx = 0;
+		std::vector<std::string> headerLines;
+
+		if (info.skipLines > 0) {
+			startIdx = static_cast<size_t>(info.skipLines);
+			for (size_t i = 0; i < std::min(startIdx, lines.size()); ++i) {
+				headerLines.push_back(lines[i]);
+			}
+		} else if (flacMetaIdx != std::string::npos) {
+			// Skip metadata block and any non-numeric description lines after it
+			// (e.g. "0 0 0 G", "8192 POINTS OF SCALED ACCEL DATA ...")
+			startIdx = flacMetaIdx + 1;
+			for (size_t i = 0; i < std::min(startIdx, lines.size()); ++i) {
+				headerLines.push_back(lines[i]);
+			}
+			std::vector<double> probe;
+			while (startIdx < lines.size()) {
+				const std::string trimmed = trimWhitespace(lines[startIdx]);
+				if (trimmed.empty() || isCommentLine(trimmed)) {
+					++startIdx;
+					continue;
+				}
+				const std::string lower = toLowerCopy(trimmed);
+				// Skip lines containing alphabetic/unit tags (e.g. "0 0 0 G", "POINTS OF...")
+				if (lower.find_first_of("abcdefghijklmnopqrstuvwxyz") != std::string::npos) {
+					// Distinguish scientific notation numbers from description text
+					if (!parseDoubleLineTokens(trimmed, probe)) {
+						headerLines.push_back(lines[startIdx]);
+						++startIdx;
+						continue;
+					}
+				}
+				break;
+			}
+		}
+
+		const double dt = (info.dt > 0.0) ? info.dt : flacDt;
+		if (dt <= 0.0) {
+			Logger::error("FLAC .acc seismic file '" + info.filename +
+			              "' requires a valid positive sampling interval 'dt' (in header or JSON 'earthquake.dt').");
+			return {};
+		}
+
+		const std::string detectedUnit = !flacUnitToken.empty() ? flacUnitToken : detectUnitsFromHeader(headerLines);
+		const double factor = resolveUnitScale(detectedUnit) * info.scaleFactor;
+
+		std::vector<double> values;
+		std::vector<double> row;
+		for (size_t i = startIdx; i < lines.size(); ++i) {
+			const std::string trimmed = trimWhitespace(lines[i]);
+			if (trimmed.empty() || isCommentLine(trimmed)) continue;
+			if (!parseDoubleLineTokens(trimmed, row)) continue;
+			for (double v : row) {
+				values.push_back(v);
+			}
+		}
+
+		if (values.empty()) {
+			Logger::error("No numeric acceleration samples found in seismic file: '" + info.filename + "'.");
+			return {};
+		}
+
+		if (flacExpectedPts > 0 && values.size() != flacExpectedPts) {
+			Logger::warning("FLAC .acc header specifies " + std::to_string(flacExpectedPts) +
+			                " samples, but read " + std::to_string(values.size()) + " samples from '" +
+			                info.filename + "'.");
+		}
+
+		data.time.reserve(values.size());
+		data.acceleration.reserve(values.size());
+		for (size_t i = 0; i < values.size(); ++i) {
+			data.time.push_back(static_cast<double>(i) * dt);
+			data.acceleration.push_back((values[i] * factor) * dir);
+		}
+		return data;
+	}
+
+	// Text / CSV formats: collect header lines and find first numeric data line
+	size_t startIdx = 0;
+	std::vector<std::string> headerLines;
+	if (info.skipLines > 0) {
+		startIdx = static_cast<size_t>(info.skipLines);
+		for (size_t i = 0; i < std::min(startIdx, lines.size()); ++i) {
+			headerLines.push_back(lines[i]);
+		}
+	}
+
+	std::vector<double> firstRow;
+	size_t dataStartIdx = startIdx;
+	bool skippedSingleTextHeader = false;
+	while (dataStartIdx < lines.size()) {
+		const std::string trimmed = trimWhitespace(lines[dataStartIdx]);
+		if (trimmed.empty()) {
+			++dataStartIdx;
+			continue;
+		}
+		if (isCommentLine(trimmed)) {
+			headerLines.push_back(lines[dataStartIdx]);
+			++dataStartIdx;
+			continue;
+		}
+		if (parseDoubleLineTokens(trimmed, firstRow)) {
+			break;
+		}
+		if (info.hasHeader && !skippedSingleTextHeader) {
+			headerLines.push_back(lines[dataStartIdx]);
+			skippedSingleTextHeader = true;
+			++dataStartIdx;
+			continue;
+		}
+		++dataStartIdx;
+	}
+
+	if (firstRow.empty()) {
+		Logger::error("No numeric seismic data rows found in '" + info.filename + "'.");
+		return {};
+	}
+
+	if (fmt == "auto") {
+		if (firstRow.size() >= 4) {
+			fmt = "time_3d";
+		} else if (firstRow.size() == 2) {
+			fmt = "time_1d";
+		} else if (firstRow.size() == 1) {
+			fmt = "single_column";
+		} else {
+			Logger::error("Unsupported column count (" + std::to_string(firstRow.size()) +
+			              ") in seismic file '" + info.filename + "'.");
+			return {};
+		}
+	}
+
+	const std::string detectedUnit = detectUnitsFromHeader(headerLines);
+	const double factor = resolveUnitScale(detectedUnit) * info.scaleFactor;
+
+	std::vector<double> row;
+	if (fmt == "time_3d") {
+		for (size_t i = dataStartIdx; i < lines.size(); ++i) {
+			const std::string trimmed = trimWhitespace(lines[i]);
+			if (trimmed.empty() || isCommentLine(trimmed)) continue;
+			if (!parseDoubleLineTokens(trimmed, row) || row.size() < 4) continue;
+			data.time.push_back(row[0]);
+			data.acceleration.emplace_back(row[1] * factor, row[2] * factor, row[3] * factor);
+		}
+	} else if (fmt == "time_1d") {
+		for (size_t i = dataStartIdx; i < lines.size(); ++i) {
+			const std::string trimmed = trimWhitespace(lines[i]);
+			if (trimmed.empty() || isCommentLine(trimmed)) continue;
+			if (!parseDoubleLineTokens(trimmed, row) || row.size() < 2) continue;
+			data.time.push_back(row[0]);
+			data.acceleration.push_back((row[1] * factor) * dir);
+		}
+	} else if (fmt == "single_column") {
+		if (info.dt <= 0.0) {
+			Logger::error("Single-column seismic file '" + info.filename +
+			              "' requires a positive 'earthquake.dt' sampling interval.");
+			return {};
+		}
+		size_t idx = 0;
+		for (size_t i = dataStartIdx; i < lines.size(); ++i) {
+			const std::string trimmed = trimWhitespace(lines[i]);
+			if (trimmed.empty() || isCommentLine(trimmed)) continue;
+			if (!parseDoubleLineTokens(trimmed, row)) continue;
+			for (double v : row) {
+				data.time.push_back(static_cast<double>(idx++) * info.dt);
+				data.acceleration.push_back((v * factor) * dir);
+			}
+		}
+	} else {
+		Logger::error("Unknown seismic format '" + fmt +
+		              "'. Supported formats: 'auto', 'csv'/'time_3d', 'txt'/'time_1d', 'acc'/'flac_acc', 'single_column'.");
+		return {};
+	}
+
+	if (data.time.empty()) {
+		Logger::error("No valid seismic samples parsed from '" + info.filename + "'.");
+		return {};
+	}
+
+	for (size_t i = 1; i < data.time.size(); ++i) {
+		if (data.time[i] <= data.time[i - 1]) {
+			Logger::error("Seismic record time values must be strictly increasing in '" + info.filename + "'.");
+			return {};
+		}
+	}
+
+	return data;
 }
 
 bool Input::getHydroMechCouplingEnabled() {
@@ -2410,6 +3145,7 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
     ModelSetup::HydroMechanicalCouplingType couplingType = ModelSetup::HydroMechanicalCouplingType::NONE;
     bool twoPhaseActive = false;
     double projFactor = 0.0;
+    bool clampNegPressure = false;
 
     // Unified block hydro_mechanical_coupling
     if (inputFile.contains("hydro_mechanical_coupling") && inputFile["hydro_mechanical_coupling"].is_object()) {
@@ -2482,8 +3218,22 @@ ModelSetup::HydroMechanicalCouplingType Input::getHydroMechanicalCouplingType() 
             }
         }
 
+        if (hmc.contains("clamp_negative_pressure")) {
+            if (!hmc["clamp_negative_pressure"].is_boolean()) {
+                Logger::error("Invalid 'clamp_negative_pressure': must be a boolean.");
+            }
+            else {
+                clampNegPressure = hmc["clamp_negative_pressure"].get<bool>();
+                if (clampNegPressure && !twoPhaseActive) {
+                    Logger::warning("'clamp_negative_pressure' is ignored when two-phase coupling is inactive.");
+                    clampNegPressure = false;
+                }
+            }
+        }
+
         ModelSetup::setTwoPhaseActive(twoPhaseActive);
         ModelSetup::setPressureProjectionFactor(projFactor);
+        ModelSetup::setClampNegativePressure(clampNegPressure);
         return couplingType;
     }
 

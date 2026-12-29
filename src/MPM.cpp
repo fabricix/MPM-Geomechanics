@@ -32,6 +32,8 @@ using json = nlohmann::json;
 #include <typeinfo>
 
 #include <cmath>
+#include <cctype>
+#include <cerrno>
 #include <algorithm>
 #include <limits>
 #include <iostream>
@@ -50,20 +52,76 @@ MPM::MPM() {
 
 MPM::~MPM() { }
 
+namespace {
+	bool parseCliThreadCount(const std::string& raw, unsigned& out) {
+		if (raw.empty() || !std::isdigit(static_cast<unsigned char>(raw[0]))) {
+			return false;
+		}
+		errno = 0;
+		char* end = nullptr;
+		const unsigned long val = std::strtoul(raw.c_str(), &end, 10);
+		if (errno == ERANGE || end == nullptr || *end != '\0' || val == 0 ||
+		    val > static_cast<unsigned long>(std::numeric_limits<unsigned>::max())) {
+			return false;
+		}
+		out = static_cast<unsigned>(val);
+		return true;
+	}
+}
+
 void MPM::readInputFile(int argc, char **argv) {
-	
-	try{
-		if (argc!=2){
 
-			Logger::warning("Bad argument list");
-		}
-		else{
+	const std::string usage = "Usage: MPM-Geomechanics <input.json> [--threads <N> | -t <N>]";
 
-			Input::readInputFile(string(argv[1]));
+	try {
+		Input::setNumThreadsOverride(0);
+		std::string inputPath;
+
+		for (int i = 1; i < argc; ++i) {
+			const std::string arg(argv[i]);
+
+			if (arg == "-h" || arg == "--help") {
+				std::cout << usage << "\n"
+				          << "Thread precedence: CLI (--threads/-t) > OMP_NUM_THREADS > JSON 'n_threads' > SLURM_CPUS_PER_TASK > OpenMP default.\n";
+				exit(EXIT_SUCCESS);
+			}
+			else if (arg == "--threads" || arg == "-t") {
+				if (i + 1 >= argc) {
+					Logger::error("Missing value for '" + arg + "'. " + usage);
+				}
+				unsigned threads = 0;
+				if (!parseCliThreadCount(argv[++i], threads)) {
+					Logger::error("Invalid thread count '" + std::string(argv[i]) + "'. Expected a positive integer.");
+				}
+				Input::setNumThreadsOverride(threads);
+			}
+			else if (arg.rfind("--threads=", 0) == 0) {
+				const std::string value = arg.substr(std::string("--threads=").size());
+				unsigned threads = 0;
+				if (!parseCliThreadCount(value, threads)) {
+					Logger::error("Invalid thread count '" + value + "'. Expected a positive integer.");
+				}
+				Input::setNumThreadsOverride(threads);
+			}
+			else if (!arg.empty() && arg[0] == '-') {
+				Logger::error("Unknown option '" + arg + "'. " + usage);
+			}
+			else {
+				if (!inputPath.empty()) {
+					Logger::error("Multiple input files specified ('" + inputPath + "' and '" + arg + "'). " + usage);
+				}
+				inputPath = arg;
+			}
 		}
+
+		if (inputPath.empty()) {
+			Logger::error("Missing input file. " + usage);
+		}
+
+		Input::readInputFile(inputPath);
 	}
 	catch(...)
-	{	
+	{
 		Logger::error("Bad input file reading.");
 	}
 }
@@ -317,7 +375,10 @@ void MPM::setupTerrainContact()
 		}
 		else {
 			terrainContact->enablePenaltyContact(false);
-		}	
+		}
+
+		// configure fixed (no-slip, no-separation) contact condition
+		terrainContact->enableFixedContact(Input::getTerrainContactFixed());
 	}
 }
 
@@ -390,8 +451,23 @@ void MPM::setupParticles() {
 
 void MPM::setupLoads() {
 
-	// gravity
+	// configure gravity vector first so phreatic pressure can resolve g magnitude
 	ModelSetup::setGravity(Input::getGravity());
+
+	// set initial pore pressure (and saturation from phreatic surface) before applying fluid gravity,
+	// unless pressure and saturation were already restored from load_state_file
+	const auto initPressureBox = Input::getInitialPressureBox();
+	const auto initPressureMat = Input::getInitialPressureMaterial();
+	if (ModelSetup::getLoadState() && States::hasLoadedFluidState()) {
+		if (!initPressureBox.empty() || !initPressureMat.empty()) {
+			Logger::warning("Preserving pore pressure and saturation restored from 'load_state_file'; ignoring initial pore pressure entries.");
+		}
+	} else {
+		Loads::setInitialPorePressureBox(bodies, initPressureBox);
+		Loads::setInitialPorePressureMaterial(bodies, initPressureMat);
+	}
+
+	// apply solid and saturated-fluid gravity body forces
 	Loads::setGravity(bodies);
 
 	// set external forces in particles
@@ -399,10 +475,6 @@ void MPM::setupLoads() {
 
 	// set nodal loads
 	Loads::configureNodalPointLoads(&mesh);
-
-	// set initial pore pressure
-	Loads::setInitialPorePressureBox(bodies, Input::getInitialPressureBox());
-	Loads::setInitialPorePressureMaterial(bodies, Input::getInitialPressureMaterial());
 	
 	// set prescribed pore pressures
 	Loads::setPrescribedPorePressureBox(bodies, Input::getPrescribedPressureBox());
@@ -458,7 +530,9 @@ void MPM::setupResults() {
 void MPM::setThreads() {
 
 	// configures the number of threads
-	ModelSetup::setNumThreads(Input::getNumThreads());
+	const unsigned nThreads = Input::getNumThreads();
+	ModelSetup::setNumThreads(nThreads);
+	std::cout << "    OpenMP : Thread source: " << Input::getNumThreadsSource() << std::endl;
 }
 
 void MPM::setNumberPhasesInSimulation() {

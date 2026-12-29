@@ -35,6 +35,9 @@ file(GLOB EXECUTABLES "../../src/*.cpp")
 
 add_executable(MPM-Geomechanics ${EXECUTABLES})
 target_compile_definitions(MPM-Geomechanics PRIVATE USE_PARALLEL_COMPUTATION)
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(MPM-Geomechanics PRIVATE OpenMP::OpenMP_CXX)
+endif()
 
 # ---------------------------------------------------------
 # Unit Tests Target (MPM-Geomechanics-Tests)

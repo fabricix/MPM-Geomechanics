@@ -346,7 +346,7 @@ At each mixture material point \f$p\f$ with porosity \f$n_p\f$, the partial mass
 \bar{\rho}_p^S = (1 - n_p)\rho_p^S, \quad \bar{\rho}_p^F = n_p \rho_p^F
 \f]
 
-where \f$\rho_p^S\f$ and \f$\rho_p^F\f$ denote the intrinsic densities of the solid grains and pore fluid, respectively. Neglecting convective acceleration terms, the discrete nodal momentum balance equations at grid node \f$I\f$ for the solid and fluid phases read:
+where \f$\rho_p^S\f$ and \f$\rho_p^F\f$ denote the intrinsic densities of the solid grains and pore fluid, respectively. In this formulation, the intrinsic solid grain density \f$\rho_p^S\f$ is kept constant (incompressible grains); skeleton volumetric deformation \f$J = \det(\mathbf{F})\f$ is tracked exclusively through porosity evolution \f$n_p = 1 - (1 - n_{p,0})/J\f$, yielding the exact current mixture volume \f$V_p = m_p^S / \big((1 - n_p)\rho_p^S\big) = J V_{p,0}\f$. Neglecting convective acceleration terms, the discrete nodal momentum balance equations at grid node \f$I\f$ for the solid and fluid phases read:
 
 \f[
 \dot{p}_{iI}^S = f_{iI}^{S,\text{int}} + f_{iI}^{S,\text{ext}} + f_{iI}^{\text{drag}}

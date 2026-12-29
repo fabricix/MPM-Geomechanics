@@ -53,7 +53,7 @@ public:
 
 	/// \brief Update the particle density
 	///  
-	void updateDensity();
+	virtual void updateDensity();
 	
 	/// \brief Update the particle porosity
 	///
@@ -271,6 +271,13 @@ public:
     /// \brief Returns Saturation of fluid in void in mixture
     /// \return saturation
     virtual inline double getSaturation() const { return 0.0; }
+
+    /// \brief Configure saturation of fluid in void in mixture
+    /// \param[in] saturation Saturation in [0, 1]
+    virtual inline void setSaturation(double saturation) {
+        (void)saturation;
+        return;
+    }
 
     /// \brief Returns the drag force of fluid in particle
     /// \return Particle drag force of fluid

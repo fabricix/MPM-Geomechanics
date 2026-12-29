@@ -2,6 +2,7 @@
 // Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "States.h"
+#include "Model.h"
 
 #include <fstream>
 #include <iostream>
@@ -15,7 +16,23 @@ using json = nlohmann::json;
 
 #include "Logger.h"
 
+namespace {
+    bool gLoadedFluidState = false;
+}
+
+bool States::hasLoadedFluidState() {
+    return gLoadedFluidState;
+}
+
+void States::resetLoadedFluidState() {
+    gLoadedFluidState = false;
+}
+
 void States::saveParticleStress(const std::string& filename, const std::vector<Particle*>& particles) {
+
+    const bool isTwoPhase = ModelSetup::getTwoPhaseActive();
+    const bool isOneWay =
+        (ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::ONE_WAY);
 
     // initialize json structure    
     json jsonData;
@@ -32,12 +49,19 @@ void States::saveParticleStress(const std::string& filename, const std::vector<P
         // fill data structure with index (used for find the particle during loading states)
         particleData["index"] = i;
 
-        // fill data structure with the stress of the particleS
+        // fill data structure with the stress of the particle
         particleData["stress"] = {
             { particle->getStress()(0,0), particle->getStress()(0,1), particle->getStress()(0,2)},
             { particle->getStress()(1,0), particle->getStress()(1,1), particle->getStress()(1,2) },
             { particle->getStress()(2,0), particle->getStress()(2,1), particle->getStress()(2,2) }
         };
+
+        if (isTwoPhase) {
+            particleData["pressure"] = particle->getPressureFluid();
+            particleData["saturation"] = particle->getSaturation();
+        } else if (isOneWay) {
+            particleData["pressure"] = particle->getPorePressure();
+        }
 
         // append filled data in to the exportable json structure
         jsonData.push_back(particleData);
@@ -57,6 +81,8 @@ void States::saveParticleStress(const std::string& filename, const std::vector<P
 
 void States::loadParticleStress(const std::string& filename, std::vector<Particle*>& particles) {
 
+    gLoadedFluidState = false;
+
     // open state file and check if is it open
     std::ifstream inFile(filename);
     if (!inFile.is_open()) {
@@ -69,6 +95,12 @@ void States::loadParticleStress(const std::string& filename, std::vector<Particl
 
     // read the file
     inFile >> jsonData;
+
+    const bool isTwoPhase = ModelSetup::getTwoPhaseActive();
+    const bool isOneWay =
+        (ModelSetup::getHydroMechanicalCouplingType() == ModelSetup::HydroMechanicalCouplingType::ONE_WAY);
+    bool restoredPressure = false;
+    bool restoredSaturation = false;
     
     // get each particle data
     for (const auto& particleData : jsonData) {
@@ -89,7 +121,25 @@ void States::loadParticleStress(const std::string& filename, std::vector<Particl
         }
         // set stress in particle
         particle->setStress(sigma);
+
+        if (particleData.contains("pressure") && particleData["pressure"].is_number()) {
+            const double p = particleData["pressure"].get<double>();
+            if (isTwoPhase) {
+                particle->setPressureFluid(p);
+                restoredPressure = true;
+            } else if (isOneWay) {
+                particle->setPorePressure(p);
+                restoredPressure = true;
+            }
+        }
+
+        if (isTwoPhase && particleData.contains("saturation") && particleData["saturation"].is_number()) {
+            particle->setSaturation(particleData["saturation"].get<double>());
+            restoredSaturation = true;
+        }
     }
+
+    gLoadedFluidState = isTwoPhase ? (restoredPressure && restoredSaturation) : restoredPressure;
 
     // close file and print information
     inFile.close();

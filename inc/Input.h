@@ -158,9 +158,26 @@ namespace Input {
 	/// the restrictions of each plane: X0, Y0, Z0, Xn, Yn, and Zn.
 	vector<Boundary::BoundaryType> getMeshBoundaryConditionsFluid();
 
-	/// \brief Return number of threads defined in the input file
-	/// \return n_threads Number of threads
+	/// \brief Return number of threads using the following precedence:
+	///        1) CLI override (--threads N / -t N)
+	///        2) OMP_NUM_THREADS environment variable
+	///        3) Input JSON "n_threads" field (legacy)
+	///        4) SLURM_CPUS_PER_TASK environment variable
+	///        5) OpenMP runtime default (omp_get_max_threads()), or 1 without OpenMP
+	/// \return Number of threads
 	unsigned getNumThreads();
+
+	/// \brief Set command-line override for the number of threads (0 clears override)
+	/// \param[in] nThreads Number of threads requested from the terminal
+	void setNumThreadsOverride(unsigned nThreads);
+
+	/// \brief Return command-line thread override (0 if unset)
+	/// \return Command-line thread count override
+	unsigned getNumThreadsOverride();
+
+	/// \brief Return a human-readable label for the source of the resolved thread count
+	/// \return Source label (e.g. "CLI", "OMP_NUM_THREADS", "input JSON")
+	std::string getNumThreadsSource();
 
 	/// \brief Return the number of phases in the simulation
 	/// \return n_phases Number of phases in the simulation
@@ -197,9 +214,14 @@ namespace Input {
 	/// \param[out] prescribed_velocity Prescribed-velocity loads.
 	void getPrescribedVelocity(vector<Body*>& bodies, vector<Loads::PrescribedVelocity>& prescribed_velocity);
 
-	/// \brief Return the seismic data
+	/// \brief Return seismic data using legacy CSV reader (auto-detects supported formats)
 	/// \return seismic_data Seismic data
-	SeismicData readSeismicData(const std::string& filename, bool hasHeader);
+	SeismicData readSeismicData(const std::string& filename, bool hasHeader = false);
+
+	/// \brief Return seismic data using full SeismicAnalysis options (CSV, commented TXT, FLAC .acc)
+	/// \param[in] info Seismic format, header, unit, direction, and scaling configuration
+	/// \return seismic_data Seismic data with acceleration converted to m/s^2
+	SeismicData readSeismicData(const SeismicAnalysis& info);
 
     /// \brief Return the seismic analysis information
 	/// \return seismic_analisys_info Seismic analysis information
@@ -221,9 +243,15 @@ namespace Input {
 
 	/// \brief Return the penalty stiffness
 	/// \return penalty_stiffness Penalty stiffness
-    double getPenaltyStiffness();	
+    double getPenaltyStiffness();
 
-	/// \brief Return the distance threshold for contact detection
+	/// \brief Return whether fixed (no-slip, no-separation) terrain contact is active
+	/// \return True if "terrain_contact.fixed" is enabled
+	bool getTerrainContactFixed();
+
+	/// \brief Return the contact detection distance threshold factor (multiplier of mean cell size).
+	///        Reads "terrain_contact.distance_threshold_factor" (preferred) or legacy
+	///        "terrain_contact.distance_threshold". Returns 0.0 when unset (solver default: 2.0).
 	double getDistanceThreshold();
 
 	/// \brief Return the friction coefficient for contact analysis

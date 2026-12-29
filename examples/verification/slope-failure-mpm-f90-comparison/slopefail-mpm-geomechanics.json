@@ -12,7 +12,7 @@
 	"results":
 	{
 		"print":50,
-		"fields":["displacement","material","active","plastic_strain"]
+		"material_point_results":["displacement","material","active","plastic_strain"]
 	},
 
 	"mesh":

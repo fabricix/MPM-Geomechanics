@@ -5,6 +5,7 @@
 #define INC_PARTICLE_PARTICLEMIXTURE_H_
 
 #include <Particle/Particle.h>
+#include <algorithm>
 
 /// \class ParticleMixture
 /// \brief A material point for calculations using the mixture theory
@@ -20,6 +21,12 @@ public:
 
     /// \brief Default virtual destructor
     virtual ~ParticleMixture();
+
+    /// \brief Keep solid grain density constant in two-phase mixture
+    ///
+    /// Skeleton volume changes are tracked through porosity evolution rather than
+    /// scaling intrinsic grain density.
+    virtual void updateDensity() override;
 
     /// \brief Update the porosity of the skeleton
     ///
@@ -92,7 +99,13 @@ public:
 
     /// \brief Returns Saturation of fluid in void in mixture
     /// \return saturation
-    virtual inline double getSaturation() const { return 1.0; }
+    virtual inline double getSaturation() const override { return this->saturation; }
+
+    /// \brief Configure saturation of fluid in void in mixture (clamped to [0, 1])
+    /// \param[in] saturation Saturation value
+    virtual inline void setSaturation(double saturation) override {
+        this->saturation = std::clamp(saturation, 0.0, 1.0);
+    }
 
     /// \brief Configure the pressure of fluid
     /// \param[in] pressure Pressure of the fluid
@@ -109,6 +122,7 @@ private:
     double pressureFluid; //!< current fluid pressure in mixture: \f$p^{f}\f$
     double porosityMixture; //!< current porosity of the mixture: \f$n\f$
     double initialPorosityMixture; //!< initial porosity of the mixture: \f$n^{0}\f$
+    double saturation; //!< degree of saturation in [0, 1] (0 = dry/unsaturated, 1 = fully saturated)
     
     Vector3d velocityFluid; //!< current fluid velocity in mixture: \f$v_i^{f}\f$
     Vector3d externalForceFluid; //!< current external force of fluid in mixture: \f$f_i^{ext,f}\f$
