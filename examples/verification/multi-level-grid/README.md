@@ -67,10 +67,10 @@ Two-phase `semi_implicit` hydromechanical consolidation (`MUSL`) with local refi
 Each script runs its `multilevel`, `uniform-coarse`, and `uniform-fine` cases with an existing solver binary, validates quantitative tolerances, and refreshes the figures in its `verification/` folder while keeping solver outputs outside the repository:
 
 ```bash
-python tests/multi-level-grid/static/verify_static.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
-python tests/multi-level-grid/dynamic/verify_wave.py --executable <path/to/MPM-Geomechanics>
-python tests/multi-level-grid/surcharge-musl/verify_surcharge.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
-python tests/multi-level-grid/sliding-crossing/verify_sliding.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
-python tests/multi-level-grid/consolidation/verify_consolidation.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
-python tests/multi-level-grid/footing-mohr-coulomb/verify_footing.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
+python examples/verification/multi-level-grid/static/verify_static.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
+python examples/verification/multi-level-grid/dynamic/verify_wave.py --executable <path/to/MPM-Geomechanics>
+python examples/verification/multi-level-grid/surcharge-musl/verify_surcharge.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
+python examples/verification/multi-level-grid/sliding-crossing/verify_sliding.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
+python examples/verification/multi-level-grid/consolidation/verify_consolidation.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
+python examples/verification/multi-level-grid/footing-mohr-coulomb/verify_footing.py --executable <path/to/MPM-Geomechanics> --output <fresh-output-dir>
 ```
