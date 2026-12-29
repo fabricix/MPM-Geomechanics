@@ -130,6 +130,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:afee2bab560c2db0190c980884d33868c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes and closes the log file if open.  <br /></td></tr>
 <tr class="memitem:ab4c4d86279176eb0ede726bc5b4d5ddb" id="r_ab4c4d86279176eb0ede726bc5b4d5ddb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4c4d86279176eb0ede726bc5b4d5ddb">info</a> (const std::string &amp;message)</td></tr>
 <tr class="memdesc:ab4c4d86279176eb0ede726bc5b4d5ddb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints an informational message.  <br /></td></tr>
+<tr class="memitem:af5bd3aa615eb67a5a49c02d8040812db" id="r_af5bd3aa615eb67a5a49c02d8040812db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5bd3aa615eb67a5a49c02d8040812db">log</a> (const std::string &amp;message)</td></tr>
+<tr class="memdesc:af5bd3aa615eb67a5a49c02d8040812db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an informational message only to the log file (if open).  <br /></td></tr>
 <tr class="memitem:a5164af2f632902fa3c477d5c0cb463f7" id="r_a5164af2f632902fa3c477d5c0cb463f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5164af2f632902fa3c477d5c0cb463f7">warning</a> (const std::string &amp;message)</td></tr>
 <tr class="memdesc:a5164af2f632902fa3c477d5c0cb463f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints a warning message to stderr and logs it cleanly without ANSI codes.  <br /></td></tr>
 <tr class="memitem:abbb7b2881e57755853055ab172b1ca39" id="r_abbb7b2881e57755853055ab172b1ca39"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbb7b2881e57755853055ab172b1ca39">error</a> (const std::string &amp;message, bool fatal=true)</td></tr>
@@ -285,6 +287,25 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Initializes optional log file and detects interactive terminal color support. </p>
+
+</div>
+</div>
+<a id="af5bd3aa615eb67a5a49c02d8040812db" name="af5bd3aa615eb67a5a49c02d8040812db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5bd3aa615eb67a5a49c02d8040812db">&#9670;&#160;</a></span>log()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Logger::log </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes an informational message only to the log file (if open). </p>
 
 </div>
 </div>

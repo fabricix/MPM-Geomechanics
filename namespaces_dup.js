@@ -123,6 +123,7 @@ var namespaces_dup =
       [ "getWarningCount", "namespaceLogger.html#a048045d4a7e781276ca804cefab6dcf3", null ],
       [ "info", "namespaceLogger.html#ab4c4d86279176eb0ede726bc5b4d5ddb", null ],
       [ "init", "namespaceLogger.html#a164bbf28ed2e640295e7ab4d912e65ed", null ],
+      [ "log", "namespaceLogger.html#af5bd3aa615eb67a5a49c02d8040812db", null ],
       [ "warning", "namespaceLogger.html#a5164af2f632902fa3c477d5c0cb463f7", null ]
     ] ],
     [ "ModelSetup", "namespaceModelSetup.html", [

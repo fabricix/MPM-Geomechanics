@@ -21,6 +21,7 @@ var searchData=
   ['local_18',['LOCAL',['../namespaceModelSetup.html#a00e7195f09f9bd709ef76fce4eb77698aaeed93c6d5825077deaf0c6cb8092092',1,'ModelSetup']]],
   ['local_20damping_19',['Local damping',['../theory.html#mpm_quasi_static',1,'']]],
   ['local_20semi_20implicit_20time_20integration_20',['Local semi-implicit time integration',['../theory.html#autotoc_md21',1,'']]],
-  ['logger_21',['Logger',['../namespaceLogger.html',1,'']]],
-  ['logger_2eh_22',['Logger.h',['../Logger_8h.html',1,'']]]
+  ['log_21',['log',['../namespaceLogger.html#af5bd3aa615eb67a5a49c02d8040812db',1,'Logger']]],
+  ['logger_22',['Logger',['../namespaceLogger.html',1,'']]],
+  ['logger_2eh_23',['Logger.h',['../Logger_8h.html',1,'']]]
 ];

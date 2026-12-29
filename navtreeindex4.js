@@ -27,7 +27,7 @@ var NAVTREEINDEX4 =
 "namespaceLogger.html":[8,0,10],
 "namespaceLogger.html#a048045d4a7e781276ca804cefab6dcf3":[8,0,10,4],
 "namespaceLogger.html#a164bbf28ed2e640295e7ab4d912e65ed":[8,0,10,6],
-"namespaceLogger.html#a5164af2f632902fa3c477d5c0cb463f7":[8,0,10,7],
+"namespaceLogger.html#a5164af2f632902fa3c477d5c0cb463f7":[8,0,10,8],
 "namespaceLogger.html#a94b2ed9c152dc51ab2b0a676fe6b5013":[8,0,10,3],
 "namespaceLogger.html#ab4c4d86279176eb0ede726bc5b4d5ddb":[8,0,10,5],
 "namespaceLogger.html#abbb7b2881e57755853055ab172b1ca39":[8,0,10,2],
@@ -35,6 +35,7 @@ var NAVTREEINDEX4 =
 "namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fa059e9861e0400dfbe05c98a841f3f96b":[8,0,10,0,1],
 "namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fa551b723eafd6a31d444fcb2f5920fbd3":[8,0,10,0,0],
 "namespaceLogger.html#ad766a24576ea8b27ad9d5649cef46d8fabb1ca97ec761fc37101737ba0aa2e7c5":[8,0,10,0,2],
+"namespaceLogger.html#af5bd3aa615eb67a5a49c02d8040812db":[8,0,10,7],
 "namespaceLogger.html#afee2bab560c2db0190c980884d33868c":[8,0,10,1],
 "namespaceMPMTest.html":[8,0,12],
 "namespaceMPMTest.html#a6a9b38c441376e9153f55084fd28b430":[8,0,12,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "namespacemembers_o.html":[8,1,0,13],
 "namespacemembers_p.html":[8,1,0,14],
 "namespacemembers_r.html":[8,1,0,15],
-"namespacemembers_s.html":[8,1,0,16],
-"namespacemembers_u.html":[8,1,0,17]
+"namespacemembers_s.html":[8,1,0,16]
 };
