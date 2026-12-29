@@ -333,16 +333,16 @@ void TerrainContact::determineContactPotentialPairs(Mesh* mesh, std::vector<Part
             const Vector3d& xp = particle->getPosition();
 
             // On a refined mesh, evaluate the threshold from the local cell size
-            // (always <= coarse d_threshold, so the outer check remains a valid filter).
+            // (and particle extent if a coarser particle enters a finer cell).
             double localThreshold = d_threshold;
             if (mesh->isRefined()) {
+                double localCellMean = mesh->getMinimumCellDimension();
                 if (const Cell* cell = mesh->getContainingCell(xp)) {
                     const auto corners = cell->getNodes();
-                    localThreshold = this->scalingFactor *
-                        (corners[7]->getCoordinates() - corners[0]->getCoordinates()).mean();
-                } else {
-                    localThreshold = this->scalingFactor * mesh->getMinimumCellDimension();
+                    localCellMean = (corners[7]->getCoordinates() - corners[0]->getCoordinates()).mean();
                 }
+                const double characteristicSize = std::max(localCellMean, 2.0 * particle->getSize().mean());
+                localThreshold = std::min(d_threshold, this->scalingFactor * characteristicSize);
                 if (std::abs(d_p) >= localThreshold) {
                     continue;
                 }

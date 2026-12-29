@@ -3,6 +3,8 @@
 
 #include "TestRunner.h"
 #include "Input.h"
+#include "Loads.h"
+#include "Update.h"
 #include "Mesh/Mesh.h"
 #include "Mesh/NodeMixture.h"
 #include "Particle/Particle.h"
@@ -391,4 +393,55 @@ TEST_CASE(MultilevelInterpolation, BoundaryRegistryAndTwoPhaseSync) {
 
     for (Cell* cell : *mesh.getCells()) delete cell;
     for (Node* node : *mesh.getNodes()) delete node;
+}
+
+/// \test Prescribed nodal velocity constrains only active axes and records reactions under -ffast-math.
+TEST_CASE(MultilevelInterpolation, PrescribedVelocityNodesWorksUnderFastMath) {
+    RefinedGrid grid(1);
+    ShapeGimpMultiLevel shape;
+    Particle particle(Vector3d(1.5, 0.75, 2.0), nullptr, Vector3d(0.25, 0.375, 0.3125));
+    particle.setShape(&shape);
+    particle.updateContributionNodes(&grid.mesh);
+    EXPECT_TRUE(!particle.getContributionNodes()->empty());
+
+    // Initialize nodal masses, momenta, and total forces on contributing nodes.
+    for (const auto& c : *particle.getContributionNodes()) {
+        Node* node = grid.mesh.getNodes()->at(c.getNodeId());
+        node->resetValues();
+        node->addMass(2.0);
+        node->setMomentum(Vector3d(10.0, 20.0, 30.0));
+        node->setTotalForce(Vector3d(5.0, -7.0, 12.0));
+    }
+
+    auto& conditions = Loads::getPrescribedVelocities();
+    conditions.clear();
+    Loads::PrescribedVelocity cond;
+    cond.particles.push_back(&particle);
+    cond.constrained[0] = false;
+    cond.constrained[1] = false;
+    cond.constrained[2] = true;
+    cond.velocity = Vector3d(0.0, 0.0, -0.5);
+    conditions.push_back(cond);
+
+    // Constrain momentum (z only) and force (z only) without triggering NaN sentinel failures.
+    Update::prescribedVelocityNodes(&grid.mesh, false);
+    Update::prescribedVelocityNodes(&grid.mesh, true);
+
+    int checked = 0;
+    for (const auto& c : *particle.getContributionNodes()) {
+        if (c.getWeight() <= 1e-12) continue;
+        ++checked;
+        Node* node = grid.mesh.getNodes()->at(c.getNodeId());
+        EXPECT_NEAR(node->getMomentum().x(), 10.0, tolerance);
+        EXPECT_NEAR(node->getMomentum().y(), 20.0, tolerance);
+        EXPECT_NEAR(node->getMomentum().z(), 2.0 * (-0.5), tolerance);
+        EXPECT_NEAR(node->getTotalForce().x(), 5.0, tolerance);
+        EXPECT_NEAR(node->getTotalForce().y(), -7.0, tolerance);
+        EXPECT_NEAR(node->getTotalForce().z(), 0.0, tolerance);
+        const auto it = conditions[0].nodalReactionForces.find(c.getNodeId());
+        EXPECT_TRUE(it != conditions[0].nodalReactionForces.end());
+        EXPECT_NEAR(it->second.z(), -12.0, tolerance);
+    }
+    EXPECT_TRUE(checked > 0);
+    conditions.clear();
 }
