@@ -37,6 +37,7 @@ namespace HydroMechanicalCoupling {
             return;
         }
 
+        const bool refinedMesh = Input::getMeshRefinement().enabled;
         const double tolerance = Input::getCellDimension().mean() * 0.5;
 
         nlohmann::json jpressure;
@@ -49,7 +50,8 @@ namespace HydroMechanicalCoupling {
             bool assigned = false;
 
             for (auto* particle : particles) {
-                if ((particle->getPosition() - pos).norm() < tolerance) {
+                const double particleTol = refinedMesh ? particle->getSize().mean() : tolerance;
+                if ((particle->getPosition() - pos).norm() < particleTol) {
                     particle->setPorePressure(pressure);
                     assigned = true;
                 }

@@ -357,7 +357,7 @@ void MPM::setupTerrainContact()
 		// mark seismic nodes for STL seismic loading
 		if (ModelSetup::getSeismicAnalysisActive() && terrainContact != nullptr)
 		{
-	    	double epsilon = 0.25 * mesh.getCellDimension().mean();
+	    	double epsilon = 0.25 * (mesh.isRefined() ? mesh.getMinimumCellDimension() : mesh.getCellDimension().mean());
     		
 			// mark seismic nodes based on distance from level set
 			// this will mark nodes that are close to the terrain contact surface

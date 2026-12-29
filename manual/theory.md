@@ -165,7 +165,7 @@ The original mesh is level \f$0\f$. Refining a cell divides each of its three di
 \f]
 where \f$L\f$ is the requested refinement level. Only the final cells, which have not been replaced by children, are used for interpolation and particle creation. A parent cell and its children do not contribute simultaneously.
 
-The refinement surface is obtained by extruding an open polyline along one Cartesian direction. The cells intersected by this surface are refined to level \f$L\f$. A surface on a cell boundary selects the cells on both sides. Additional layers can extend the region at the finest level. The algorithm then refines neighboring cells where necessary so that cells sharing a face or an edge differ by at most one level. This gives a \f$2:1\f$ transition between adjacent cell sizes. The requested surface therefore defines the initial refinement region; the final mesh also includes the cells required for the transition.
+The refinement surface is obtained by extruding an open polyline along one Cartesian direction. The level-0 cells intersected by this surface are subdivided to level \f$L\f$. A surface on a cell boundary selects the cells on both sides. Additional layers can extend the region at the finest level. The algorithm then refines neighboring cells where necessary so that cells sharing a face or an edge differ by at most one level. This gives a \f$2:1\f$ transition between adjacent cell sizes. The requested surface therefore defines the initial refinement region; the final mesh also includes the cells required for the transition.
 
 At an interface between two levels, a fine-cell corner may lie in the middle of a coarse-cell edge or face. This node is called a hanging node. The implementation treats hanging nodes as dependent nodes, whose values are interpolated from independent nodes. The figure below illustrates this distinction in a two-dimensional section of the three-dimensional mesh.
 
@@ -292,7 +292,7 @@ where \f$c_{\max}\f$ is the largest material wave speed used by the solver and \
 
 ### Input definition and mesh preview
 
-Refinement is activated by the `refinement` object inside `mesh`. The required `level` is an integer from 1 to 30, and `same_level_layers` is a nonnegative integer. Each additional layer expands the finest-level region by neighboring finest-scale positions before the transition cells are generated; it is not a distance expressed in metres.
+Refinement is activated by the `refinement` object inside `mesh`. The required `level` is an integer from 1 to 30, and `same_level_layers` is a nonnegative integer. Each additional layer expands the finest-level region by neighboring finest-scale positions before the transition cells are generated; it is not a distance expressed in metres. The optional boolean `preview_only` defaults to `false`; setting `"preview_only": true` writes the refined mesh and initial particles to a `refined-mesh-preview` folder and exits without running time integration.
 
 The surface `points` define an open polyline with at least two distinct consecutive points. All points must have the same coordinate in the extrusion direction. The `extrude_direction` is `x`, `y`, or `z`, and `extrude_displacement` is finite and nonzero.
 
@@ -327,6 +327,7 @@ The following input fragment shows only the interpolation, mesh, refinement, and
 The figure below shows the initial Eulerian mesh and particle distribution for this configuration. The physical domain contains 288 cells and 2,304 material points. The smaller cells and particles occupy the band \f$0.25\leq x\leq0.75\f$ m, since the refinement surface intersects the level-0 cells on both sides of \f$x=0.5\f$ m.
 
 @image html nonuniform-example-discretization.png "Initial discretization of the input example." width=350px
+@image latex nonuniform-example-discretization.png "Initial discretization of the input example." width=14cm
 
 Left: exterior edges of the physical Eulerian mesh; additional cells outside the physical domain are not displayed. Right: mesh section at y=0.5 m with particle centers projected onto the x-z plane. Coincident projected particle positions are drawn once. The line with triangular markers identifies the refinement surface, which selects cells for refinement.
 

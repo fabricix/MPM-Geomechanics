@@ -330,11 +330,27 @@ void TerrainContact::determineContactPotentialPairs(Mesh* mesh, std::vector<Part
         //if (d_p > 0.0 && d_p < d_threshold)
         if (std::abs(d_p) < d_threshold)
         {
+            const Vector3d& xp = particle->getPosition();
+
+            // On a refined mesh, evaluate the threshold from the local cell size
+            // (always <= coarse d_threshold, so the outer check remains a valid filter).
+            double localThreshold = d_threshold;
+            if (mesh->isRefined()) {
+                if (const Cell* cell = mesh->getContainingCell(xp)) {
+                    const auto corners = cell->getNodes();
+                    localThreshold = this->scalingFactor *
+                        (corners[7]->getCoordinates() - corners[0]->getCoordinates()).mean();
+                } else {
+                    localThreshold = this->scalingFactor * mesh->getMinimumCellDimension();
+                }
+                if (std::abs(d_p) >= localThreshold) {
+                    continue;
+                }
+            }
+
             // find the closest triangle to the particle
             double minDistance = 1e+10;
             int closestTriangleIndex = -1;
-
-            const Vector3d& xp = particle->getPosition();
 
             for (size_t j = 0; j < triangles.size(); ++j) 
             {
@@ -346,7 +362,7 @@ void TerrainContact::determineContactPotentialPairs(Mesh* mesh, std::vector<Part
                     tri.v3
                 );
 
-                if (distance > d_threshold)
+                if (distance > localThreshold)
                     continue;
 
                 if (distance < minDistance) {

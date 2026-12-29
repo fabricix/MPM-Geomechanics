@@ -2,7 +2,9 @@
 // Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "TestRunner.h"
+#include "Input.h"
 #include "Mesh/Mesh.h"
+#include "Mesh/NodeMixture.h"
 #include "Particle/Particle.h"
 #include "Shape/ShapeGimp.h"
 #include "Shape/ShapeGimpMultiLevel.h"
@@ -10,6 +12,8 @@
 #include "Shape/ShapeLinearMultiLevel.h"
 
 #include <cmath>
+#include <filesystem>
+#include <fstream>
 #include <map>
 #include <set>
 #include <vector>
@@ -291,4 +295,100 @@ TEST_CASE(MultilevelInterpolation, HangingNodeConstraints) {
                 }
             }
     }
+}
+
+/// \test mesh.refinement.preview_only defaults to false and honors explicit true.
+TEST_CASE(MultilevelInterpolation, PreviewOnlyDefaultsToFalse) {
+    const auto tempDefault = std::filesystem::temp_directory_path() / "mpm_test_refinement_default.json";
+    const auto tempTrue = std::filesystem::temp_directory_path() / "mpm_test_refinement_preview_true.json";
+    {
+        std::ofstream out(tempDefault);
+        out << R"({
+            "mesh": {
+                "refinement": {
+                    "level": 1,
+                    "same_level_layers": 0,
+                    "surface": {
+                        "points": [[0.5, 0.0, 0.0], [0.5, 0.0, 1.0]],
+                        "extrude_direction": "y",
+                        "extrude_displacement": 1.0
+                    }
+                }
+            }
+        })";
+    }
+    {
+        std::ofstream out(tempTrue);
+        out << R"({
+            "mesh": {
+                "refinement": {
+                    "level": 1,
+                    "same_level_layers": 0,
+                    "preview_only": true,
+                    "surface": {
+                        "points": [[0.5, 0.0, 0.0], [0.5, 0.0, 1.0]],
+                        "extrude_direction": "y",
+                        "extrude_displacement": 1.0
+                    }
+                }
+            }
+        })";
+    }
+
+    Input::readInputFile(tempDefault.string());
+    const Input::MeshRefinement defCfg = Input::getMeshRefinement();
+    EXPECT_TRUE(defCfg.enabled);
+    EXPECT_TRUE(!defCfg.previewOnly);
+
+    Input::readInputFile(tempTrue.string());
+    const Input::MeshRefinement trueCfg = Input::getMeshRefinement();
+    EXPECT_TRUE(trueCfg.enabled);
+    EXPECT_TRUE(trueCfg.previewOnly);
+
+    std::error_code ec;
+    std::filesystem::remove(tempDefault, ec);
+    std::filesystem::remove(tempTrue, ec);
+}
+
+/// \test refineSurface preserves two-phase node types and refreshes boundary registries.
+TEST_CASE(MultilevelInterpolation, BoundaryRegistryAndTwoPhaseSync) {
+    Mesh mesh;
+    mesh.setOrigin(Vector3d(0.0, 0.0, 0.0));
+    mesh.setCellDimension(Vector3d(0.5, 0.5, 0.5));
+    mesh.setNumCells(2, 2, 2);
+    mesh.createGrid(true);
+
+    // Configure solid and fluid boundary restrictions BEFORE refinement.
+    const std::vector<Boundary::BoundaryType> bcs = {
+        Boundary::SLIDING, Boundary::SLIDING, Boundary::FIXED,
+        Boundary::SLIDING, Boundary::SLIDING, Boundary::FREE
+    };
+    mesh.setBoundaryRestrictions(bcs);
+    mesh.setBoundaryRestrictionsFluid(bcs);
+
+    const size_t initialNodeCount = mesh.getNodes()->size();
+    const std::vector<Vector3d> surface = {
+        Vector3d(0.0, 0.0, 0.0),
+        Vector3d(1.0, 0.0, 0.0)
+    };
+    // Omit optional twoPhase argument: refineSurface must inherit two-phase mode from createGrid(true).
+    mesh.refineSurface(surface, 1, 1.0, 1, 0);
+
+    EXPECT_TRUE(mesh.getNodes()->size() > initialNodeCount);
+
+    int refinedZ0Nodes = 0;
+    for (size_t i = initialNodeCount; i < mesh.getNodes()->size(); ++i) {
+        Node* node = mesh.getNodes()->at(i);
+        auto* mixtureNode = dynamic_cast<NodeMixture*>(node);
+        EXPECT_TRUE(mixtureNode != nullptr);
+        if (node->getCoordinates().z() <= 0.0 + 1e-12) {
+            ++refinedZ0Nodes;
+            EXPECT_TRUE(node->getBoundaryType(2) == Boundary::FIXED);
+            EXPECT_TRUE(mixtureNode->getFluidBoundaryType(2) == Boundary::FIXED);
+        }
+    }
+    EXPECT_TRUE(refinedZ0Nodes > 0);
+
+    for (Cell* cell : *mesh.getCells()) delete cell;
+    for (Node* node : *mesh.getNodes()) delete node;
 }

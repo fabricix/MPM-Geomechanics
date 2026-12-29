@@ -385,6 +385,65 @@ Sample files are provided in `examples/verification/read-earthquake/` and automa
 
 ---
 
+## Non-uniform Eulerian mesh (multilevel refinement) {#sec_mesh_refinement}
+
+MPM-Geomechanics supports fixed multilevel mesh refinement with hanging-node constraints and constrained GIMP interpolation (see @ref sec-non-uniform-eulerian-mesh for the mathematical formulation).
+
+### Input configuration (`mesh.refinement`)
+
+Add a `"refinement"` object inside `"mesh"` to subdivide level-0 cells intersected by an extruded open polyline:
+
+```json
+"shape_function": "GIMP",
+"mesh": {
+    "origin": [0.0, 0.0, 0.0],
+    "cells_dimension": [0.25, 0.25, 0.25],
+    "cells_number": [4, 4, 4],
+    "refinement": {
+        "level": 1,
+        "same_level_layers": 0,
+        "preview_only": false,
+        "surface": {
+            "points": [[0.5, 0.0, 0.0], [0.5, 0.0, 1.0]],
+            "extrude_direction": "y",
+            "extrude_displacement": 1.0
+        }
+    }
+}
+```
+
+| Key | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `level` | integer (`1..30`) | required | Refinement depth \f$L\f$; finest cell dimension is \f$h^{(0)} / 2^L\f$. |
+| `same_level_layers` | integer (\f$\ge 0\f$) | required | Number of finest-scale neighbor layers added around the intersected region before 2:1 transition balancing. |
+| `preview_only` | boolean | `false` | When `true`, writes the refined grid and initial particles to `refined-mesh-preview/` and exits without running time integration. |
+| `surface.points` | array of `[x, y, z]` | required | Open polyline with at least two distinct consecutive points lying in the plane perpendicular to `extrude_direction`. |
+| `surface.extrude_direction` | `"x"`, `"y"`, or `"z"` | required | Extrusion axis of the refinement surface. |
+| `surface.extrude_displacement` | number (\f$\ne 0\f$) | required | Extrusion length along `extrude_direction`. |
+
+### Distributed surface loads on refined meshes
+
+Because particles in refined regions have smaller tributary face areas than particles in coarse regions, every `"load_distributed_box"` entry on a refined mesh must specify `"surface_normal"` (`"+x"`, `"-x"`, `"+y"`, `"-y"`, `"+z"`, or `"-z"`). The solver identifies the outer planar particle layer along that normal and distributes the total load proportionally to each particle's surface area:
+
+```json
+"load_distributed_box": [
+    {
+        "point_p1": [0.0, 0.0, 0.9],
+        "point_p2": [1.0, 1.0, 1.0],
+        "load": [0.0, 0.0, -1000.0],
+        "surface_normal": "+z"
+    }
+]
+```
+
+### Current requirements
+
+* Refined simulations require `"shape_function": "GIMP"`.
+* Supported body types are `"polygon_2d"` (without a positive `"discretization_length"`) and explicit `"particles"` bodies.
+* Automatic CFL time-step sizing uses the finest cell edge \f$h_{\min}\f$; when setting a manual `"time_step"`, size it for the finest refinement level.
+
+---
+
 ## Compiled binaries
 
 1. Go to the [Actions page](https://github.com/fabricix/MPM-Geomechanics/actions).

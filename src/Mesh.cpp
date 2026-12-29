@@ -271,6 +271,10 @@ void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displa
         gridNodes.size() != static_cast<size_t>(nRows.x()) * nRows.y() * nRows.z()) {
         Logger::warning("Invalid refinement surface or nonuniform initial grid"); throw 0;
     }
+    if (!this->isTwoPhase && twoPhase) {
+        Logger::warning("Cannot create two-phase nodes when refining a single-phase grid"); throw 0;
+    }
+    const bool createMixtureNodes = this->isTwoPhase;
     const std::int64_t scale = std::int64_t(1) << level;
     const size_t limit = 1000000;
     std::map<Key, size_t> leaves;
@@ -393,7 +397,7 @@ void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displa
                 if (gridNodes.size()+newNodes.size() >= static_cast<size_t>(std::numeric_limits<int>::max())) {
                     Logger::warning("Refinement exceeds node ID limit"); throw 0;
                 }
-                std::unique_ptr<Node> node(twoPhase ? static_cast<Node*>(new NodeMixture()) : new Node());
+                std::unique_ptr<Node> node(createMixtureNodes ? static_cast<Node*>(new NodeMixture()) : new Node());
                 node->setId(static_cast<int>(gridNodes.size()+newNodes.size())); Vector3d position;
                 for (int a=0; a<3; ++a) position[a]=minLimit[a]+(static_cast<double>(p[a])/scale-nGhosts)*cellDim[a];
                 node->setCoordinates(position); Node* pointer=node.get(); newNodes.push_back(std::move(node));
@@ -433,6 +437,10 @@ void Mesh::refineSurface(const vector<Vector3d>& points, int axis, double displa
     refined = true;
     buildHangingNodeConstraints();
     configureBoundaries();
+    updateNodeBoundaryRegistry();
+    if (this->isTwoPhase) {
+        updateNodeFluidBoundaryRegistry();
+    }
 }
 
 void Mesh::buildHangingNodeConstraints() {

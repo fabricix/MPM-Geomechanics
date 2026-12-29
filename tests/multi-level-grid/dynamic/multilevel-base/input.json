@@ -4,7 +4,6 @@
   "time": 0.018,
   "time_step": 2e-05,
   "n_threads": 2,
-  "n_phases": 1,
   "gravity": [0, 0, 0],
   "damping": {
     "type": "none"
