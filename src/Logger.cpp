@@ -83,6 +83,12 @@ namespace Logger {
         }
     }
 
+    void log(const std::string& message) {
+        if (logFile.is_open()) {
+            logFile << fileTag(Level::INFO) << " " << message << "\n";
+        }
+    }
+
     void warning(const std::string& message) {
         ++warningCount;
 
