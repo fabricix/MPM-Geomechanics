@@ -17,7 +17,11 @@
 		"material_point_results":["id","displacement","material","active","pressure","external_force","stress"]
 	},
 
-	"n_phases":2,
+	"hydro_mechanical_coupling":
+	{
+		"enabled":true,
+		"type":"full_explicit"
+	},
 
 	"mesh":
 	{	

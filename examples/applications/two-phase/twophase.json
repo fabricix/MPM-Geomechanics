@@ -11,7 +11,11 @@
 
 	"n_threads":1,
 
-	"n_phases":2,
+	"hydro_mechanical_coupling":
+	{
+		"enabled":true,
+		"type":"full_explicit"
+	},
 
 	"results":
 	{

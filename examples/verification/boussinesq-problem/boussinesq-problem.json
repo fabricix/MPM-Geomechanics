@@ -41,7 +41,7 @@
   "results":
   {
     "print":50,
-    "fields":["all"]
+    "material_point_results":["all"]
   },
   "nodal_point_load": [
     [[0.5, 0.5, 1.0], [0.0, 0.0, -1.0]]

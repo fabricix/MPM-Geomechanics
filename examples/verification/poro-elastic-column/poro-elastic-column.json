@@ -10,7 +10,11 @@
 		"print":35,
 		"material_point_results":["id","displacement","pressure","external_force"]
 	},
-	"n_phases":2,
+	"hydro_mechanical_coupling":
+	{
+		"enabled":true,
+		"type":"full_explicit"
+	},
 	"mesh":
 	{	
 		"cells_dimension":[0.25,0.25,0.25],
