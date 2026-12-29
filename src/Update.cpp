@@ -10,6 +10,9 @@
 #include <map>
 #include <set>
 #include <limits>
+#include <exception>
+#include <sstream>
+#include <stdexcept>
 #include "Mesh/NodeMixture.h"
 
 void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
@@ -18,9 +21,13 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
 
     try {
         // Contact bodies have independent fields; other nodes have one shared field.
-        std::map<std::pair<int,int>, std::array<double,3>> values;
-        std::map<std::pair<int,int>, std::array<size_t,3>> conditionOwners;
-        const double free = std::numeric_limits<double>::quiet_NaN();
+        // Use explicit active flags instead of NaN sentinels so -ffast-math builds stay valid.
+        struct NodalPrescription {
+            std::array<bool, 3> active{false, false, false};
+            std::array<double, 3> velocity{0.0, 0.0, 0.0};
+            std::array<size_t, 3> owner{0, 0, 0};
+        };
+        std::map<std::pair<int,int>, NodalPrescription> values;
         auto& contact = mesh->getContactNodes();
         auto& conditions = Loads::getPrescribedVelocities();
         for (size_t conditionIndex = 0; conditionIndex < conditions.size(); ++conditionIndex) {
@@ -35,38 +42,42 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
                     const int id = contribution.getNodeId();
                     const auto it = contact.find(id);
                     const int body = it == contact.end() ? -1 : static_cast<int>(p->getBodyId());
-                    auto inserted = values.emplace(std::make_pair(id, body), std::array<double,3>{free,free,free});
-                    auto& v = inserted.first->second;
+                    auto& entry = values[std::make_pair(id, body)];
                     for (int axis = 0; axis < 3; ++axis) {
                         if (!condition.constrained[axis]) continue;
-                        if (!std::isnan(v[axis]) && v[axis] != condition.velocity[axis]) {
+                        if (entry.active[axis] && entry.velocity[axis] != condition.velocity[axis]) {
                             Logger::warning("Conflicting prescribed velocities on a shared grid field");
                             throw(0);
                         }
                         // Attribute a shared component to the first condition, without duplicating its reaction.
-                        if (std::isnan(v[axis])) conditionOwners[inserted.first->first][axis] = conditionIndex;
-                        v[axis] = condition.velocity[axis];
+                        if (!entry.active[axis]) {
+                            entry.active[axis] = true;
+                            entry.owner[axis] = conditionIndex;
+                        }
+                        entry.velocity[axis] = condition.velocity[axis];
                     }
                 }
             }
         }
-        for (const auto& entry : values) {
-            auto* node = mesh->getNodes()->at(entry.first.first);
-            const auto it = contact.find(entry.first.first);
+        for (const auto& item : values) {
+            const auto& key = item.first;
+            const auto& prescribed = item.second;
+            auto* node = mesh->getNodes()->at(key.first);
+            const auto it = contact.find(key.first);
             if (it == contact.end()) {
                 auto value = constrainForce ? node->getTotalForce() : node->getMomentum();
                 for (int axis = 0; axis < 3; ++axis) {
-                    if (std::isnan(entry.second[axis])) continue;
+                    if (!prescribed.active[axis]) continue;
                     if (constrainForce)
-                        conditions[conditionOwners.at(entry.first)[axis]].nodalReactionForces
-                            .try_emplace(entry.first.first, Vector3d::Zero()).first->second[axis] -= value[axis];
-                    value[axis] = constrainForce ? 0 : node->getMass()*entry.second[axis];
+                        conditions[prescribed.owner[axis]].nodalReactionForces
+                            .try_emplace(key.first, Vector3d::Zero()).first->second[axis] -= value[axis];
+                    value[axis] = constrainForce ? 0 : node->getMass()*prescribed.velocity[axis];
                 }
                 if (constrainForce) node->setTotalForce(value); else node->setMomentum(value);
             } else {
                 auto& data = it->second;
-                const bool master = entry.first.second == data.bodyMasterId;
-                if (!master && entry.first.second != data.bodySlaveId) {
+                const bool master = key.second == data.bodyMasterId;
+                if (!master && key.second != data.bodySlaveId) {
                     Logger::warning("Prescribed velocity body is absent from contact field");
                     throw(0);
                 }
@@ -74,11 +85,11 @@ void Update::prescribedVelocityNodes(Mesh* mesh, bool constrainForce) {
                                                 : (master ? data.momentumMaster : data.momentumSlave);
                 const double mass = master ? data.massMaster : data.massSlave;
                 for (int axis = 0; axis < 3; ++axis) {
-                    if (std::isnan(entry.second[axis])) continue;
+                    if (!prescribed.active[axis]) continue;
                     if (constrainForce)
-                        conditions[conditionOwners.at(entry.first)[axis]].nodalReactionForces
-                            .try_emplace(entry.first.first, Vector3d::Zero()).first->second[axis] -= value[axis];
-                    value[axis] = constrainForce ? 0 : mass*entry.second[axis];
+                        conditions[prescribed.owner[axis]].nodalReactionForces
+                            .try_emplace(key.first, Vector3d::Zero()).first->second[axis] -= value[axis];
+                    value[axis] = constrainForce ? 0 : mass*prescribed.velocity[axis];
                 }
             }
         }
@@ -1100,6 +1111,37 @@ void Update::boundaryConditionsForceFluid(Mesh* mesh) {
 
 void Update::contributionNodes(Mesh* mesh, vector<Particle*>* particles) 
 {
+	if (mesh->isRefined()) {
+		std::exception_ptr failure;
+		int failedIndex = -1;
+#ifdef _OPENMP
+		#pragma omp parallel for shared(particles, mesh, failure, failedIndex)
+#endif
+		for (int i = 0; i < static_cast<int>(particles->size()); ++i) {
+			Particle* particle = particles->at(i);
+			if (!particle->getActive()) continue;
+			try {
+				particle->updateContributionNodes(mesh);
+			} catch (...) {
+#ifdef _OPENMP
+				#pragma omp critical(refined_contribution_failure)
+#endif
+				{
+					if (failedIndex < 0) { failedIndex = i; failure = std::current_exception(); }
+				}
+			}
+		}
+		if (failedIndex >= 0) {
+			std::ostringstream message;
+			message << "Refined mesh interpolation failed for particle " << particles->at(failedIndex)->getId();
+			try { std::rethrow_exception(failure); }
+			catch (const std::exception& e) { message << ": " << e.what(); }
+			catch (...) { message << ": unknown interpolation error"; }
+			throw std::runtime_error(message.str());
+		}
+		return;
+	}
+
 	// for each particle
 #ifdef _OPENMP
 	#pragma omp parallel for shared(particles, mesh)

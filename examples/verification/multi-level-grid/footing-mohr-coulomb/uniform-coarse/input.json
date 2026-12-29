@@ -1,0 +1,75 @@
+{
+  "shape_function": "GIMP",
+  "stress_scheme_update": "MUSL",
+  "time": 1.0,
+  "time_step": 0.0004,
+  "n_threads": 4,
+  "gravity": [0.0, 0.0, 0.0],
+  "damping": {
+    "type": "local",
+    "alpha": 0.15
+  },
+  "results": {
+    "print": 25,
+    "material_point_results": [
+      "id",
+      "mass",
+      "displacement",
+      "stress",
+      "plastic_strain"
+    ],
+    "grid_nodal_results": [
+      "id",
+      "prescribed_velocity_reaction"
+    ]
+  },
+  "mesh": {
+    "origin": [0.0, 0.0, 0.0],
+    "cells_dimension": [0.25, 0.25, 0.25],
+    "cells_number": [12, 1, 8],
+    "boundary_conditions": {
+      "plane_X0": "sliding",
+      "plane_Xn": "sliding",
+      "plane_Y0": "sliding",
+      "plane_Yn": "sliding",
+      "plane_Z0": "fixed",
+      "plane_Zn": "free"
+    }
+  },
+  "material": [
+    {
+      "type": "mohr-coulomb",
+      "id": 1,
+      "young": 5000000.0,
+      "density": 2000.0,
+      "poisson": 0.35,
+      "friction": 0.0,
+      "cohesion": 10000.0,
+      "dilation": 0.0,
+      "tensile": 10000.0
+    }
+  ],
+  "body": [
+    {
+      "type": "polygon_2d",
+      "id": 1,
+      "material_id": 1,
+      "extrude_direction": "y",
+      "extrude_displacement": 0.25,
+      "points": [
+        [0.0, 0.0, 0.0],
+        [3.0, 0.0, 0.0],
+        [3.0, 0.0, 2.0],
+        [0.0, 0.0, 2.0]
+      ]
+    }
+  ],
+  "prescribed_velocity": [
+    {
+      "body_id": 1,
+      "point_p1": [0.0, 0.0, 1.92],
+      "point_p2": [0.5, 0.25, 2.0],
+      "velocity": [null, null, -0.05]
+    }
+  ]
+}
