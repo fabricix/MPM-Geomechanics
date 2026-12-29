@@ -1,88 +1,66 @@
 {
-	"stressSchemeUpdate;":"USL",
-
-	"dtFraction":0.25,
-	
-	"nThreads":4,
-	
-	"damping":{
-
-		"type":"local",
-		"alpha":0.05
+	"stress_scheme_update": "USL",
+	"shape_function": "GIMP",
+	"time": 1.0,
+	"critical_time_step_multiplier": 0.25,
+	"n_threads": 4,
+	"gravity": [0.0, 0.0, -9.81],
+	"damping": {
+		"type": "local",
+		"alpha": 0.05
 	},
-
-	"results":
-	{
-		"print":10,
-		"material_point_results":["displacement","stress"]
+	"results": {
+		"print": 10,
+		"material_point_results": ["displacement", "stress"]
 	},
-
-	"mesh":{
-
-		"type":"structured",
-		
-		"cellDimension":[1,2,3],
-
-		"origin":[1,2,3],
-
-		"nCells":[10,10,10],
-
-		"boundaryConditons":
-		{
-			"paneX0":"fixed",
-			"paneY0":"fixed",
-			"paneZ0":"free",
-			"paneXn":"free",
-			"paneYn":"sliding",
-			"paneZn":"sliding"
+	"mesh": {
+		"cells_dimension": [1.0, 1.0, 1.0],
+		"origin": [0.0, 0.0, 0.0],
+		"cells_number": [10, 10, 10],
+		"boundary_conditions": {
+			"plane_X0": "fixed",
+			"plane_Y0": "fixed",
+			"plane_Z0": "fixed",
+			"plane_Xn": "free",
+			"plane_Yn": "sliding",
+			"plane_Zn": "free"
 		}
 	},
-
-	"material":
-	{
-		"elastic":
-		{
-			"type":"elastic",
-			"id":1,
-			"young":50,
-			"poisson":0.1
+	"material": {
+		"elastic": {
+			"type": "elastic",
+			"id": 1,
+			"young": 50e6,
+			"poisson": 0.2,
+			"density": 2000.0
 		},
-
-		"plastic":
-		{
-			"type":"plastic",
-			"id":2,
-			"young":50,
-			"poisson":0.1,
-			"friction":20,
-			"cohesion":2
+		"plastic": {
+			"type": "mohr-coulomb",
+			"id": 2,
+			"young": 50e6,
+			"poisson": 0.2,
+			"density": 2000.0,
+			"friction": 20.0,
+			"cohesion": 2000.0
 		}
 	},
-
-	"body":
-	{
-		"cuboid":
-		{
-			"id":[1],
-			"pointP1":[[1,2,3]],
-			"pointP2":[[2,3,4]],
-			"materialId":[1]
+	"body": {
+		"cuboid_1": {
+			"type": "cuboid",
+			"id": 1,
+			"point_p1": [1.0, 2.0, 3.0],
+			"point_p2": [2.0, 3.0, 4.0],
+			"material_id": 1
 		},
-
-		"rectangle":
-		{
-			"id":[1],
-			"pointP1":[[1,2,3]],
-			"pointP2":[[2,3,4]],
-			"materialId":[1]
+		"particle_list_1": {
+			"type": "particles",
+			"id": 2,
+			"particles": {
+				"id": [1, 2, 3, 4],
+				"position": [[3.0, 2.0, 3.0], [3.5, 2.0, 3.0], [3.0, 2.5, 3.0], [3.5, 2.5, 3.0]],
+				"volume": [0.125, 0.125, 0.125, 0.125],
+				"material_id": [2, 2, 2, 2]
+			}
 		}
-	},
-
-	"particles":
-	{
-		"id":[1,2,3,4],
-		"position":[[1,2,3],[2,2,4],[2,2,4],[2,2,4]],
-		"mass":[0.1,0.1,0.1,0.1],
-		"materialId":[1,1,1,1]
 	}
 }
