@@ -548,21 +548,7 @@ vector<Material*> Input::getMaterialList(){
 							}
 						}
 
-						// Emit derived phase/bulk densities so grain-vs-bulk input mistakes are visible immediately
 						const double rhoS = material->getDensity();
-						const double rhoDry = (1.0 - porosity) * rhoS;
-						const double rhoSat = rhoDry + porosity * density_fluid;
-						std::ostringstream oss;
-						oss << std::fixed << std::setprecision(1)
-							<< "Material id=" << material->getId()
-							<< " (two-phase): rho_s=" << rhoS
-							<< ", rho_f=" << density_fluid
-							<< std::setprecision(4) << ", n=" << porosity
-							<< std::setprecision(1)
-							<< ", rho_dry=" << rhoDry
-							<< ", rho_sat=" << rhoSat << " kg/m^3";
-						Logger::info(oss.str());
-
 						if (porosity < 0.0 || porosity >= 1.0) {
 							Logger::warning("Material id=" + std::to_string(material->getId()) +
 								" has porosity outside [0, 1); check 'porosity' input.");
@@ -574,6 +560,26 @@ vector<Material*> Input::getMaterialList(){
 					}
 
 					if (material!=NULL){
+						// Log per-material density summary to mpm.log only (keeps terminal [Model info] clean)
+						std::ostringstream oss;
+						oss << std::fixed << std::setprecision(1)
+							<< "Material id=" << material->getId();
+						if (ModelSetup::getTwoPhaseActive()) {
+							const double rhoS = material->getDensity();
+							const double rhoF = material->getDensityFluid();
+							const double n = material->getPorosity();
+							const double rhoDry = (1.0 - n) * rhoS;
+							const double rhoSat = rhoDry + n * rhoF;
+							oss << " (two-phase): rho_s=" << rhoS
+								<< ", rho_f=" << rhoF
+								<< std::setprecision(4) << ", n=" << n
+								<< std::setprecision(1)
+								<< ", rho_dry=" << rhoDry
+								<< ", rho_sat=" << rhoSat << " kg/m^3";
+						} else {
+							oss << " (single-phase): rho_bulk=" << material->getDensity() << " kg/m^3";
+						}
+						Logger::log(oss.str());
 
 						// set up the current material
 						materials.push_back(material);

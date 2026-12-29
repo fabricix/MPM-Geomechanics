@@ -26,6 +26,9 @@ namespace Logger {
     /// \brief Prints an informational message.
     void info(const std::string& message);
 
+    /// \brief Writes an informational message only to the log file (if open).
+    void log(const std::string& message);
+
     /// \brief Prints a warning message to stderr and logs it cleanly without ANSI codes.
     void warning(const std::string& message);
 

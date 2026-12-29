@@ -250,7 +250,7 @@ Optional `"fluid_density"` and `"gravity"` keys override the material and model 
 | Two-phase (`semi_implicit`, `full_explicit`) | `"solid_density"` (`"density"`) | Intrinsic **solid grain density** \f$\rho_s\f$ (e.g., `2600–3500 kg/m³`) | \f$m_s = (1 - n)\,\rho_s\,V_p\f$ | \f$m_f = n\,\rho_f\,V_p\f$ |
 | Single-phase (uncoupled) | `"bulk_density"` (`"density"`) | **Bulk density** (\f$\rho_d\f$, \f$\rho_{\text{sat}}\f$, or buoyant \f$\rho'\f$; `porosity` is ignored) | \f$m = \rho\,V_p\f$ | — |
 
-In two-phase models, dry particles above the phreatic surface (\f$S = 0\f$) automatically carry \f$(1 - n)\rho_s g\f$, while saturated particles below (\f$S = 1\f$) carry \f$(1 - n)\rho_s g + n\rho_f g\f$. On startup, the simulator logs `rho_s`, `rho_f`, `n`, `rho_dry`, and `rho_sat` for each two-phase material so grain-vs-bulk input mistakes are caught immediately.
+In two-phase models, dry particles above the phreatic surface (\f$S = 0\f$) automatically carry \f$(1 - n)\rho_s g\f$, while saturated particles below (\f$S = 1\f$) carry \f$(1 - n)\rho_s g + n\rho_f g\f$. For each material, the simulator writes its density summary (`rho_s`, `rho_f`, `n`, `rho_dry`, and `rho_sat` for two-phase; `rho_bulk` for single-phase) to `mpm.log` so grain-vs-bulk input mistakes can be verified without cluttering terminal output.
 
 > **Multi-stage pitfall:** Reusing the solid grain density \f$\rho_s\f$ inside a single-phase Stage 1 run overestimates overburden stress by \f$1/(1 - n)\f$ (e.g., ~67% too heavy for \f$n = 0.4\f$). Use bulk density (\f$\rho_d\f$ or \f$\rho_{\text{sat}}\f$) in single-phase Stage 1, or run Stage 1 directly in two-phase mode with `"solid_density"`.
 
