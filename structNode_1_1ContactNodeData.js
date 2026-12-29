@@ -5,6 +5,8 @@ var structNode_1_1ContactNodeData =
     [ "bodySlaveId", "structNode_1_1ContactNodeData.html#a9574574cf41de1dc76b3c1089c4b91e7", null ],
     [ "closestParticleDistanceMaster", "structNode_1_1ContactNodeData.html#ab49fe0da8229213d24cee9fe02ad8369", null ],
     [ "closestParticleDistanceSlave", "structNode_1_1ContactNodeData.html#a21fad201796f96fe8e44b1ea1f6a8e70", null ],
+    [ "closestParticleSizeMaster", "structNode_1_1ContactNodeData.html#a5bc58dda913c89181ca7621362c572b9", null ],
+    [ "closestParticleSizeSlave", "structNode_1_1ContactNodeData.html#a6710d391140b147522b37a495967693a", null ],
     [ "contactForce", "structNode_1_1ContactNodeData.html#a5cd770dd79cc0c1208daf606aecf37af", null ],
     [ "contactId", "structNode_1_1ContactNodeData.html#a3a99916d75c7a0ca4e50f3674767905d", null ],
     [ "dampingForceMaster", "structNode_1_1ContactNodeData.html#adea297ab35e00dacf4d4985a405eab54", null ],

@@ -254,11 +254,168 @@ MPM computational cycle</h2>
 <li>Grid-to-Particle (G2P): Interpolate nodal accelerations and velocities back to update particle velocities \(v_{ip}^{n+1}\) and positions \(x_{ip}^{n+1}\).</li>
 <li>Constitutive <a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a>: Compute strain increments \(\Delta \varepsilon_{ijp}\) at particles and update stresses \(\sigma_{ijp}^{n+1}\) and state variables via the constitutive model.</li>
 </ol>
+<h2 class="doxsection"><a class="anchor" id="sec-non-uniform-eulerian-mesh"></a>
+Non-uniform Eulerian mesh</h2>
+<p>The Eulerian mesh can be refined locally to increase the spatial resolution in a selected region without using the smallest cells throughout the computational domain. Refinement changes both the mesh resolution and the initial distribution of material points.</p>
+<p>The implemented mesh consists of axis-aligned hexahedral cells arranged in refinement levels. The refinement region is defined before the simulation and remains fixed during time integration. The particles can move between cells of different levels, while their state variables remain stored in the particles. The particle-to-mesh and mesh-to-particle transfers use the weights of the non-uniform mesh.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Refinement levels and transition cells</h3>
+<p>The original mesh is level \(0\). Refining a cell divides each of its three dimensions by two and replaces the parent cell with eight child cells. For direction \(i\), the cell dimension at level \(\ell\) is    </p><p class="formulaDsp">
+\[ h_i^{(\ell)}=\frac{h_i^{(0)}}{2^\ell},\qquad \ell=0,1,\ldots,L,
+ \label{eq:nonuniform-cell-dimension}
+\]
+</p>
+<p> where \(L\) is the requested refinement level. Only the final cells, which have not been replaced by children, are used for interpolation and particle creation. A parent cell and its children do not contribute simultaneously.</p>
+<p>The refinement surface is obtained by extruding an open polyline along one Cartesian direction. The level-0 cells intersected by this surface are subdivided to level \(L\). A surface on a cell boundary selects the cells on both sides. Additional layers can extend the region at the finest level. The algorithm then refines neighboring cells where necessary so that cells sharing a face or an edge differ by at most one level. This gives a \(2:1\) transition between adjacent cell sizes. The requested surface therefore defines the initial refinement region; the final mesh also includes the cells required for the transition.</p>
+<p>At an interface between two levels, a fine-cell corner may lie in the middle of a coarse-cell edge or face. This node is called a hanging node. The implementation treats hanging nodes as dependent nodes, whose values are interpolated from independent nodes. The figure below illustrates this distinction in a two-dimensional section of the three-dimensional mesh.</p>
+<div class="image">
+<img src="nonuniform-mesh-transition.png" alt="" width="350px"/>
+<div class="caption">
+Transition between coarse and fine cells.</div></div>
+ <p>Filled circles identify independent nodes and open circles identify dependent nodes. The illustrated particle is shown at its initial position inside a fine cell of side \(h/2\). Its square interpolation domain has side \(h/4\) and lies entirely within that cell. The edge constraint shown on the right is the two-dimensional counterpart of the edge and face constraints in the three-dimensional mesh.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+Independent and dependent nodes</h3>
+<p>Let \(H\) denote a dependent node and \(\mathcal{M}(H)\) its independent supporting nodes. A nodal vector field \(\mathbf{q}\) at \(H\) is expressed as     </p><p class="formulaDsp">
+\[ \mathbf{q}_H=\sum_{I\in\mathcal{M}(H)} C_{HI}\mathbf{q}_I,
+ \qquad \sum_{I\in\mathcal{M}(H)} C_{HI}=1,
+ \label{eq:nonuniform-dependent-node}
+\]
+</p>
+<p> where \(C_{HI}\) are the interpolation coefficients of the coarse cell evaluated at \(H\). For an edge midpoint, the two endpoint coefficients are \(1/2\). At the center of a coarse face, the four corner coefficients are \(1/4\). When a supporting node is itself dependent, its relation is expanded until only independent nodes remain.</p>
+<p>The coefficients also reproduce the node coordinates:    </p><p class="formulaDsp">
+\[ \mathbf{x}_H=\sum_{I\in\mathcal{M}(H)} C_{HI}\mathbf{x}_I.
+ \label{eq:nonuniform-coordinate-reproduction}
+\]
+</p>
+<p> Consequently, constant and linear fields can be transferred across the interface without introducing an additional independent degree of freedom at \(H\). For an independent node, its own coefficient is one. The same relations are used for the interpolation weights and their gradients.</p>
+<p>Let \(N_a^c\) denote the ordinary trilinear corner function of cell \(c\), and let \(C_{aI}\) express corner \(a\) in terms of independent node \(I\). The interpolation function associated with \(I\) within that cell is     </p><p class="formulaDsp">
+\[ \widetilde N_I^c(\mathbf{x})=
+ \sum_{a=1}^{8} C_{aI}N_a^c(\mathbf{x}).
+ \label{eq:nonuniform-effective-shape}
+\]
+</p>
+<p> The field on the fine side of a transition then conforms to the coarse-cell interpolation on the common interface. The dependent-node relations must be applied to the complete particle contribution, rather than assigning independent mass and momentum to the hanging nodes.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+GIMP interpolation across different cell sizes</h3>
+<p>The GIMP weights retain the particle-domain definition. The non-uniform implementation evaluates the integral separately in every cell intersected by the particle domain. Let \(\mathcal{C}_p\) be this set of cells. The weight and gradient for independent node \(I\) are          </p><p class="formulaDsp">
+\begin{align}\widetilde S_{Ip}&amp;=\frac{1}{V_p^\chi}
+ \sum_{c\in\mathcal{C}_p}\sum_{a=1}^{8} C_{aI}
+ \int_{\Omega_p\cap\Omega_c}N_a^c(\mathbf{x})\,dV,
+ \label{eq:nonuniform-gimp-weight}\\
+ \widetilde{\nabla S}_{Ip}&amp;=\frac{1}{V_p^\chi}
+ \sum_{c\in\mathcal{C}_p}\sum_{a=1}^{8} C_{aI}
+ \int_{\Omega_p\cap\Omega_c}\nabla N_a^c(\mathbf{x})\,dV.
+ \label{eq:nonuniform-gimp-gradient}
+\end{align}
+</p>
+<p> Here \(\Omega_c\) is the cell domain, \(\Omega_p\) is the rectangular particle domain used for interpolation, and \(V_p^\chi\) is the volume of that interpolation domain. Its dimensions remain fixed in the current implementation, while the physical particle volume \(V_p\) used in the internal force can change with density. A particle is not restricted to the cell containing its center: all cells intersected by its domain contribute, including cells of different levels.</p>
+<p>Because both domains are axis-aligned, the cell integrals can be evaluated as products of one-dimensional integrals. Consider direction \(i\), with cell limits \(x_i^-\) and \(x_i^+\), cell length \(h_i\), particle center \(x_{ip}\), and particle domain length \(s_{ip}\). The intersection limits are     </p><p class="formulaDsp">
+\[ a_i=\max\left(x_i^-,x_{ip}-\frac{s_{ip}}{2}\right),\qquad
+ b_i=\min\left(x_i^+,x_{ip}+\frac{s_{ip}}{2}\right).
+ \label{eq:nonuniform-intersection-limits}
+\]
+</p>
+<p> If \(b_i\leq a_i\) in any direction, the cell contribution is zero. Otherwise, define the midpoint coordinate within the cell as    </p><p class="formulaDsp">
+\[ \bar\xi_i=\frac{a_i+b_i-2x_i^-}{2h_i}.
+ \label{eq:nonuniform-intersection-midpoint}
+\]
+</p>
+<p> The normalized integrals of the lower and upper linear functions are       </p><p class="formulaDsp">
+\begin{align} A_i^-&amp;=\frac{b_i-a_i}{s_{ip}}(1-\bar\xi_i),&amp;
+ A_i^+&amp;=\frac{b_i-a_i}{s_{ip}}\bar\xi_i,\\
+ D_i^-&amp;=-\frac{b_i-a_i}{h_i s_{ip}},&amp;
+ D_i^+&amp;=\frac{b_i-a_i}{h_i s_{ip}}.
+ \label{eq:nonuniform-one-dimensional-integrals}
+\end{align}
+</p>
+<p> For a corner with signs \(\alpha_i\in\{-,+\}\), its cell contribution is \(A_1^{\alpha_1}A_2^{\alpha_2}A_3^{\alpha_3}\). The derivative in direction \(i\) replaces \(A_i^{\alpha_i}\) by \(D_i^{\alpha_i}\). These contributions are summed using Eqs. \(\eqref{eq:nonuniform-gimp-weight}\) and \(\eqref{eq:nonuniform-gimp-gradient}\).</p>
+<p>This procedure evaluates the same GIMP particle-domain average as the uniform Eulerian mesh formulation, while accounting for the local cell sizes and dependent-node relations. For a particle domain fully covered by the Eulerian mesh cells, the resulting weights satisfy     </p><p class="formulaDsp">
+\[ \sum_I\widetilde S_{Ip}=1,\qquad
+ \sum_I\widetilde{\nabla S}_{Ip}=\mathbf{0}.
+ \label{eq:nonuniform-partition-of-unity}
+\]
+</p>
+<p>The particle-to-mesh transfers therefore have the usual form, with the effective weights:       </p><p class="formulaDsp">
+\[ m_I=\sum_p m_p\widetilde S_{Ip},\qquad
+ p_{iI}=\sum_p m_pv_{ip}\widetilde S_{Ip},\qquad
+ f_{iI}^{int}=-\sum_p V_p\sigma_{ijp}
+ \widetilde S_{Ip,j}.
+ \label{eq:nonuniform-particle-grid-transfer}
+\]
+</p>
+<p> The same weights and gradients are used to update the particle velocity, position, and velocity gradient from the independent nodal fields. The uniform mesh continues to use its existing interpolation implementation.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+Particle discretization and cell search</h3>
+<p>For a polygonal body extruded in one Cartesian direction, the initial material points are generated from the final Eulerian mesh cells. Each cell contains up to eight particles in a \(2\times2\times2\) arrangement. Only candidate particle centers inside both the body and the physical mesh are retained. The particle domain lengths are half the local cell dimensions:     </p><p class="formulaDsp">
+\[ s_{ip}=\frac{h_i^{(\ell)}}{2},\qquad
+ V_p^0=\prod_{i=1}^{3}s_{ip}.
+ \label{eq:nonuniform-initial-particle-size}
+\]
+</p>
+<p> Thus, smaller particles are created in refined cells while larger particles are retained in coarse cells. At a body boundary this center-based selection approximates the geometry; it does not cut the particle domains to the exact boundary surface.</p>
+<p>An explicitly defined particle body can also be used. The present implementation does not split particles automatically when they enter a finer region, and does not merge them when they return to a coarser region. The initial particle distribution and the position of the refined region must therefore be selected for the expected motion of the body. The refinement region does not follow a moving load or contact surface automatically.</p>
+<p>Cells are stored by refinement level and integer mesh coordinates. The particle position is mapped to the finest index scale, and the containing cell is located by checking the possible levels. For GIMP interpolation, the search visits the cells intersecting the complete particle domain. The particle domain must remain inside the Eulerian mesh, including the additional cells outside the physical domain.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+Boundary support</h3>
+<p>Additional cells outside the physical domain provide the extra nodes required for GIMP interpolation. When refinement reaches a physical boundary, the neighboring additional cells are refined to the resolution of the physical cells. This prevents a coarse face outside the physical domain from imposing a dependent-node relation on a fine physical boundary node. The specified fixed, sliding, or free boundary conditions continue to refer to the outer planes of the physical mesh.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+Nodal loads</h3>
+<p>A nodal point load is associated with the nearest node among the corner and hanging nodes of the cell containing the requested point. The load coordinates should coincide with a mesh node when an exact nodal application point is required. A point outside the physical mesh is rejected. If the selected node is dependent, its force is transferred to the independent nodes using the transpose of Eq. \(\eqref{eq:nonuniform-dependent-node}\):     </p><p class="formulaDsp">
+\[ \mathbf{f}_I^{ext}\mathrel{+}=C_{HI}\mathbf{F}_H,
+ \qquad I\in\mathcal{M}(H).
+ \label{eq:nonuniform-dependent-point-load}
+\]
+</p>
+<p> The coefficient sum preserves the resultant force, and coordinate reproduction preserves its moment about any origin. The transfer also preserves virtual work. This distribution is required at an actual coarse-to-fine interface; it is not applied to an independent node merely because that node belongs to a refined cell.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+Time step</h3>
+<p>The explicit time step must account for the smallest cells. In the automatic time-step calculation, the characteristic mesh length is     </p><p class="formulaDsp">
+\[ h_{\min}=\min_i h_i^{(L)},\qquad
+ \Delta t=\alpha\frac{h_{\min}}{c_{\max}},
+ \label{eq:nonuniform-time-step}
+\]
+</p>
+<p> where \(c_{\max}\) is the largest material wave speed used by the solver and \(\alpha\) is <span class="tt">critical_time_step_multiplier</span>. Refinement reduces the time step as well as increasing the spatial resolution. A user-specified <span class="tt">time_step</span> must also be chosen for the finest cells.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+Input definition and mesh preview</h3>
+<p>Refinement is activated by the <span class="tt">refinement</span> object inside <span class="tt">mesh</span>. The required <span class="tt">level</span> is an integer from 1 to 30, and <span class="tt">same_level_layers</span> is a nonnegative integer. Each additional layer expands the finest-level region by neighboring finest-scale positions before the transition cells are generated; it is not a distance expressed in metres. The optional boolean <span class="tt">preview_only</span> defaults to <span class="tt">false</span>; setting <span class="tt">"preview_only": true</span> writes the refined mesh and initial particles to a <span class="tt">refined-mesh-preview</span> folder and exits without running time integration.</p>
+<p>The surface <span class="tt">points</span> define an open polyline with at least two distinct consecutive points. All points must have the same coordinate in the extrusion direction. The <span class="tt">extrude_direction</span> is <span class="tt">x</span>, <span class="tt">y</span>, or <span class="tt">z</span>, and <span class="tt">extrude_displacement</span> is finite and nonzero.</p>
+<p>The following input fragment shows only the interpolation, mesh, refinement, and body definitions relevant to this section. <a class="el" href="classMaterial.html" title="Represents a material.">Material</a> properties, time-integration settings, loads, and output options are specified elsewhere in the complete input file and are omitted here. The illustrated body is a unit cube represented by an extruded polygon. The cells intersected by the plane \(x=0.5\) m are refined from the level-0 dimensions of \(0.25\) m to the finest dimensions of \(0.125\) m.</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;shape_function&quot;: &quot;GIMP&quot;,</div>
+<div class="line">  &quot;mesh&quot;: {</div>
+<div class="line">    &quot;origin&quot;: [0, 0, 0],</div>
+<div class="line">    &quot;cells_dimension&quot;: [0.25, 0.25, 0.25],</div>
+<div class="line">    &quot;cells_number&quot;: [4, 4, 4],</div>
+<div class="line">    &quot;refinement&quot;: {</div>
+<div class="line">      &quot;level&quot;: 1,</div>
+<div class="line">      &quot;same_level_layers&quot;: 0,</div>
+<div class="line">      &quot;surface&quot;: {</div>
+<div class="line">        &quot;points&quot;: [[0.5, 0, 0], [0.5, 0, 1]],</div>
+<div class="line">        &quot;extrude_direction&quot;: &quot;y&quot;,</div>
+<div class="line">        &quot;extrude_displacement&quot;: 1</div>
+<div class="line">      }</div>
+<div class="line">    }</div>
+<div class="line">  },</div>
+<div class="line">  &quot;body&quot;: [</div>
+<div class="line">    {&quot;type&quot;: &quot;polygon_2d&quot;, &quot;id&quot;: 1, &quot;material_id&quot;: 1,</div>
+<div class="line">     &quot;extrude_direction&quot;: &quot;y&quot;, &quot;extrude_displacement&quot;: 1,</div>
+<div class="line">     &quot;points&quot;: [[0, 0, 0], [1, 0, 0],</div>
+<div class="line">                [1, 0, 1], [0, 0, 1]]}</div>
+<div class="line">  ]</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>The figure below shows the initial Eulerian mesh and particle distribution for this configuration. The physical domain contains 288 cells and 2,304 material points. The smaller cells and particles occupy the band \(0.25\leq x\leq0.75\) m, since the refinement surface intersects the level-0 cells on both sides of \(x=0.5\) m.</p>
+<div class="image">
+<img src="nonuniform-example-discretization.png" alt="" width="350px"/>
+<div class="caption">
+Initial discretization of the input example.</div></div>
+ <p>Left: exterior edges of the physical Eulerian mesh; additional cells outside the physical domain are not displayed. Right: mesh section at y=0.5 m with particle centers projected onto the x-z plane. Coincident projected particle positions are drawn once. The line with triangular markers identifies the refinement surface, which selects cells for refinement.</p>
+<p>Omitting the <span class="tt">refinement</span> object retains the uniform Eulerian mesh. Refined simulations currently require <span class="tt">GIMP</span> interpolation. Supported body definitions are <span class="tt">polygon_2d</span> and explicitly specified particles; the polygon definition must not include a positive <span class="tt">discretization_length</span>, because particle sizes are obtained from the local cells.</p>
 <hr  />
 <h2 class="doxsection"><a class="anchor" id="sec_hydro_mechanical_coupling"></a>
 Coupled hydro-mechanical formulation</h2>
 <p>To model saturated porous media under dynamic and consolidation regimes, MPM-Geomechanics implements a two-phase velocity–velocity ( \(v\text{-}w\)) formulation in which both the solid skeleton ( \(S\)) and the pore fluid ( \(F\)) are represented by a single set of mixture material points carrying separate phase velocities, masses, and stresses.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 Governing balance equations</h3>
 <p>At each mixture material point \(p\) with porosity \(n_p\), the partial mass densities of the solid and fluid phases are defined as:</p>
 <p class="formulaDsp">
@@ -275,7 +432,7 @@ Governing balance equations</h3>
 \]
 </p>
 <p>where \(p_{iI}^\alpha = m_I^\alpha v_{iI}^\alpha\) ( \(\alpha \in \{S, F\}\)) is the nodal momentum, \(f_{iI}^{\alpha,\text{int}}\) and \(f_{iI}^{\alpha,\text{ext}}\) are the internal and external nodal forces (incorporating effective stress \(\sigma&#39;_{ijp}\) and pore pressure \(p_p^F\)), and \(f_{iI}^{\text{drag}}\) is the interphase Darcy drag force.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 Interphase Darcy drag force</h3>
 <p>Assuming laminar seepage governed by Darcy's law, the viscous drag force exerted by the fluid on the solid skeleton at particle \(p\) is proportional to the relative velocity between phases:</p>
 <p class="formulaDsp">
@@ -288,7 +445,7 @@ Interphase Darcy drag force</h3>
 \]
 </p>
 <p>where \(m_p^F = \bar{\rho}_p^F V_p\) is the fluid mass associated with particle \(p\), \(g_{\text{ref}}\) is the reference gravitational acceleration, and \(k_{ip}^F\) is the hydraulic conductivity along Cartesian direction \(i \in \{x, y, z\}\).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Local semi-implicit time integration</h3>
 <p>In a fully explicit scheme (<span class="tt">full_explicit</span>), evaluating \(f_{iI}^{\text{drag}}\) at time \(t^n\) imposes a severe diffusive stability restriction on the critical time step ( \(\Delta t \propto k^F\)), making low-permeability or nearly undrained simulations computationally prohibitive.</p>
 <p>To remove this time-step bottleneck while keeping the mechanical and acoustic wave integration explicit, MPM-Geomechanics provides a local Implicit–Explicit (IMEX) operator-splitting scheme (<span class="tt">semi_implicit</span>):</p>
@@ -337,7 +494,7 @@ Local semi-implicit time integration</h3>
 </li>
 </ol>
 <p>This formulation is unconditionally stable with respect to hydraulic conductivity \(k_{ip}^F\), preserves total nodal momentum ( \(p_{iI}^{S,n+1/2} + p_{iI}^{F,n+1/2} = \hat{p}_{iI}^S + \hat{p}_{iI}^F\)), and smoothly recovers the undrained mixture limit ( \(v_{iI}^{S,n+1/2} = v_{iI}^{F,n+1/2}\)) as \(k_{ip}^F \to 0\).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Critical time-step requirement in two-phase media</h3>
 <p>When two-phase hydro-mechanical coupling is active, the critical time step \(\Delta t_{cr}\) is governed by both acoustic wave propagation in the saturated mixture and, in fully explicit integration, the viscous interphase drag stiffness:</p>
 <ol type="1">
@@ -366,7 +523,7 @@ Critical time-step requirement in two-phase media</h3>
 </p>
  When <span class="tt">"time_step": 0</span> is specified in the input file, <b>MPM-Geomechanics</b> automatically assigns \(\Delta t = \alpha_{\text{CFL}} \, \Delta t_{cr}\) using the configured critical time-step multiplier \(\alpha_{\text{CFL}}\).</li>
 </ol>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Pore-pressure projection smoothing</h3>
 <p>Equal-order low-order interpolations for solid displacement and pore-fluid pressure in weakly compressible two-phase <a class="el" href="classMPM.html" title="Components and algorithms of the MPM This class contain the basic objects of a MPM model,...">MPM</a> can exhibit sub-cell spatial pressure oscillations (<em>checkerboard</em> modes) near the undrained or incompressible limit. To suppress spurious sub-cell pressure modes without solving a global Poisson equation, <b>MPM-Geomechanics</b> provides an optional mass-weighted nodal pore-pressure projection controlled by the blending factor \(\theta \in [0, 1]\) (<span class="tt">pressure_projection_factor</span>):</p>
 <ol type="1">
@@ -420,7 +577,7 @@ Kinetic damping with dynamic relaxation</h2>
 \[ \mathbf{v}_p^{n} = \mathbf{0} \quad \forall \, p \in \Omega_{\text{act}}, \qquad E_k^n \leftarrow 0 \]
 </p>
 <p>The simulation then continues from the current deformed configuration and stress state, repeating this peak-detection and velocity-reset cycle until residual kinetic energy peaks become negligible and static equilibrium is achieved.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Numerical Implementation Algorithm</h4>
 <p>Within each time step \(t^n\), the <span class="tt"><a class="el" href="namespaceDynamicRelaxation.html#a31ed910f26a9196fdddf8379c585c324">DynamicRelaxation::setStaticSolution</a></span> routine executes the following steps:</p>
 <ol type="1">
@@ -437,7 +594,7 @@ Numerical Implementation Algorithm</h4>
 <h1 class="doxsection"><a class="anchor" id="sec_material_contact"></a>
 Material contact formulation</h1>
 <p>In the Slave-Master contact approach implemented in MPM-Geomechanics, two separate nodal velocity fields are maintained at grid node \(I\): one for the master body ( \(v_{iI}^{M}\)) and one for the slave body ( \(v_{iI}^{S}\)).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
 Contact detection and real distance correction</h2>
 <p><a class="el" href="classContact.html" title="Represents a frictional contact between bodies.">Contact</a> between two bodies occurs at grid node \(I\) when:</p><ol type="1">
 <li>Both bodies map momentum to the same grid node \(I\).</li>
@@ -447,7 +604,7 @@ Contact detection and real distance correction</h2>
 </p>
  where \(d_c\) is the grid cell size and \(\lambda = 0.5\) by default (accounting for two particles per cell direction) to prevent spurious early contact.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Contact forces</h2>
 <p>The unit normal vector is computed from the nodal mass gradient. To ensure momentum conservation ( \(n^{MS}_{iI} = -n^{SM}_{iI}\)), either an averaged collinear normal or the master body normal (when \(M\) is stiffer or flat/convex) is selected.</p>
 <p>Using a predictor–corrector scheme, each body is first integrated independently. If penetration occurs, sticking contact forces are computed and decomposed into normal ( \(f^{M,nor}_{iI}\)) and tangential components capped by Coulomb friction: </p><p class="formulaDsp">
@@ -456,7 +613,7 @@ Contact forces</h2>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="sec_prescribed_velocity_condition"></a>
 Prescribed velocity condition</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 Constant prescribed velocity</h2>
 <p>The single-phase USL and MUSL solvers support a constant velocity on selected material points. For condition \(c\), the particle set \(\mathcal{P}_c\) is selected once in the reference configuration by a body identifier, an axis-aligned box, or their intersection, including particles on the box boundaries. The selected set of material points remains unchanged throughout the simulation.</p>
 <p>Let \(\mathcal{D}_c\) denote the constrained Cartesian components and \(\bar v_{ci}\) their prescribed values. The particle constraint is</p>
@@ -474,7 +631,7 @@ Constant prescribed velocity</h2>
 \]
 </p>
 <p>Prescribed nodal momenta are imposed after the ordinary momentum boundary conditions, after material-contact correction, and after MUSL remapping. Force components are set to zero after the ordinary force boundary conditions and before nodal momentum integration. Prescribed particle velocities and positions are imposed after the dynamic velocity and position updates. The solver stops with an error if two prescribed-velocity conditions impose different values on the same particle or nodal velocity component, if a condition selects no particles, or if a selected particle moves outside the computational mesh. Time-dependent velocities and two-phase problems are not supported by this implementation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Reaction of the prescribed velocity</h2>
 <p>The exported reaction is the force applied by the velocity restriction to the body. Its opposite is the body's reaction on the external constraint. The reaction combines two discrete corrections. First, the grid contribution balances the total nodal force in each prescribed-velocity direction:</p>
 <p class="formulaDsp">

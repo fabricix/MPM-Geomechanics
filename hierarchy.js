@@ -27,6 +27,7 @@ var hierarchy =
       [ "Newtonian", "classNewtonian.html", null ]
     ] ],
     [ "Mesh", "classMesh.html", null ],
+    [ "Input::MeshRefinement", "structInput_1_1MeshRefinement.html", null ],
     [ "MPM", "classMPM.html", null ],
     [ "NodalPointLoad", "structNodalPointLoad.html", null ],
     [ "Loads::NodalPointLoadData", "structLoads_1_1NodalPointLoadData.html", null ],
@@ -50,7 +51,9 @@ var hierarchy =
     [ "SeismicData", "structSeismicData.html", null ],
     [ "Shape", "classShape.html", [
       [ "ShapeGimp", "classShapeGimp.html", null ],
-      [ "ShapeLinear", "classShapeLinear.html", null ]
+      [ "ShapeGimpMultiLevel", "classShapeGimpMultiLevel.html", null ],
+      [ "ShapeLinear", "classShapeLinear.html", null ],
+      [ "ShapeLinearMultiLevel", "classShapeLinearMultiLevel.html", null ]
     ] ],
     [ "MohrCoulomb::Softening", "classMohrCoulomb_1_1Softening.html", null ],
     [ "Solver", "classSolver.html", [

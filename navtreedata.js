@@ -40,12 +40,22 @@ var NAVTREE =
         [ "Explicit central difference method for time integracion", "theory.html#sec_central_diff_time_integration", null ],
         [ "Stability requirement and CFL condition", "theory.html#autotoc_md17", null ],
         [ "MPM computational cycle", "theory.html#mpm_explicit_algorithm", null ],
+        [ "Non-uniform Eulerian mesh", "theory.html#sec-non-uniform-eulerian-mesh", [
+          [ "Refinement levels and transition cells", "theory.html#autotoc_md18", null ],
+          [ "Independent and dependent nodes", "theory.html#autotoc_md19", null ],
+          [ "GIMP interpolation across different cell sizes", "theory.html#autotoc_md20", null ],
+          [ "Particle discretization and cell search", "theory.html#autotoc_md21", null ],
+          [ "Boundary support", "theory.html#autotoc_md22", null ],
+          [ "Nodal loads", "theory.html#autotoc_md23", null ],
+          [ "Time step", "theory.html#autotoc_md24", null ],
+          [ "Input definition and mesh preview", "theory.html#autotoc_md25", null ]
+        ] ],
         [ "Coupled hydro-mechanical formulation", "theory.html#sec_hydro_mechanical_coupling", [
-          [ "Governing balance equations", "theory.html#autotoc_md19", null ],
-          [ "Interphase Darcy drag force", "theory.html#autotoc_md20", null ],
-          [ "Local semi-implicit time integration", "theory.html#autotoc_md21", null ],
-          [ "Critical time-step requirement in two-phase media", "theory.html#autotoc_md22", null ],
-          [ "Pore-pressure projection smoothing", "theory.html#autotoc_md23", null ]
+          [ "Governing balance equations", "theory.html#autotoc_md27", null ],
+          [ "Interphase Darcy drag force", "theory.html#autotoc_md28", null ],
+          [ "Local semi-implicit time integration", "theory.html#autotoc_md29", null ],
+          [ "Critical time-step requirement in two-phase media", "theory.html#autotoc_md30", null ],
+          [ "Pore-pressure projection smoothing", "theory.html#autotoc_md31", null ]
         ] ]
       ] ],
       [ "Numerical damping", "theory.html#sec_numerical_damping", [
@@ -53,79 +63,84 @@ var NAVTREE =
         [ "Kinetic damping with dynamic relaxation", "theory.html#kinetic_damping", null ]
       ] ],
       [ "Material contact formulation", "theory.html#sec_material_contact", [
-        [ "Contact detection and real distance correction", "theory.html#autotoc_md27", null ],
-        [ "Contact forces", "theory.html#autotoc_md28", null ]
+        [ "Contact detection and real distance correction", "theory.html#autotoc_md35", null ],
+        [ "Contact forces", "theory.html#autotoc_md36", null ]
       ] ],
       [ "Prescribed velocity condition", "theory.html#sec_prescribed_velocity_condition", [
-        [ "Constant prescribed velocity", "theory.html#autotoc_md30", null ],
-        [ "Reaction of the prescribed velocity", "theory.html#autotoc_md31", null ]
+        [ "Constant prescribed velocity", "theory.html#autotoc_md38", null ],
+        [ "Reaction of the prescribed velocity", "theory.html#autotoc_md39", null ]
       ] ]
     ] ],
     [ "User guide", "user_guide.html", [
       [ "Data structure", "user_guide.html#sec_project_data_structure", null ],
       [ "Required programs", "user_guide.html#sec_required_programs", [
-        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md33", null ],
-        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md34", null ],
-        [ "Documentation Tools", "user_guide.html#autotoc_md35", null ]
+        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md41", null ],
+        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md42", null ],
+        [ "Documentation Tools", "user_guide.html#autotoc_md43", null ]
       ] ],
       [ "Documentation", "user_guide.html#sec_code_documentation", null ],
       [ "Build commands", "user_guide.html#sec_build_commands", [
         [ "CMake (Linux &amp; Windows MSYS2)", "user_guide.html#build_linux", null ],
         [ "Visual Studio (Windows)", "user_guide.html#build_visualstudio", [
-          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md38", null ],
-          [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md39", null ]
+          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md46", null ],
+          [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md47", null ]
         ] ]
       ] ],
       [ "Program execution", "user_guide.html#sec_program_execution", [
         [ "Configuring the number of threads", "user_guide.html#sec_thread_configuration", [
-          [ "Command-line override (Linux &amp; Windows)", "user_guide.html#autotoc_md40", null ],
-          [ "Environment variable (<span class=\"tt\">OMP_NUM_THREADS</span>)", "user_guide.html#autotoc_md41", null ],
-          [ "Slurm / Santos Dumont HPC example", "user_guide.html#autotoc_md42", null ],
-          [ "Legacy JSON configuration", "user_guide.html#autotoc_md43", null ]
+          [ "Command-line override (Linux &amp; Windows)", "user_guide.html#autotoc_md48", null ],
+          [ "Environment variable (<span class=\"tt\">OMP_NUM_THREADS</span>)", "user_guide.html#autotoc_md49", null ],
+          [ "Slurm / Santos Dumont HPC example", "user_guide.html#autotoc_md50", null ],
+          [ "Legacy JSON configuration", "user_guide.html#autotoc_md51", null ]
         ] ]
       ] ],
       [ "Initial pore pressure configuration", "user_guide.html#sec_initial_pore_pressure", null ],
       [ "Terrain contact fixed condition", "user_guide.html#sec_terrain_contact_fixed", [
-        [ "Detection distance factor", "user_guide.html#autotoc_md46", null ],
-        [ "Fixed condition behavior and workflow", "user_guide.html#autotoc_md47", null ]
+        [ "Detection distance factor", "user_guide.html#autotoc_md54", null ],
+        [ "Fixed condition behavior and workflow", "user_guide.html#autotoc_md55", null ]
       ] ],
       [ "Seismic input data configuration", "user_guide.html#sec_seismic_input", [
-        [ "Supported formats", "user_guide.html#autotoc_md49", null ],
-        [ "Optional JSON keys", "user_guide.html#autotoc_md50", null ],
-        [ "Examples", "user_guide.html#autotoc_md51", null ],
-        [ "Direction projection and 3D workflows", "user_guide.html#autotoc_md52", null ],
-        [ "Velocity integration (trapezoidal rule)", "user_guide.html#autotoc_md53", null ]
+        [ "Supported formats", "user_guide.html#autotoc_md57", null ],
+        [ "Optional JSON keys", "user_guide.html#autotoc_md58", null ],
+        [ "Examples", "user_guide.html#autotoc_md59", null ],
+        [ "Direction projection and 3D workflows", "user_guide.html#autotoc_md60", null ],
+        [ "Velocity integration (trapezoidal rule)", "user_guide.html#autotoc_md61", null ]
       ] ],
-      [ "Compiled binaries", "user_guide.html#autotoc_md55", null ],
+      [ "Non-uniform Eulerian mesh (multilevel refinement)", "user_guide.html#sec_mesh_refinement", [
+        [ "Input configuration (<span class=\"tt\">mesh.refinement</span>)", "user_guide.html#autotoc_md63", null ],
+        [ "Distributed surface loads on refined meshes", "user_guide.html#autotoc_md64", null ],
+        [ "Current requirements", "user_guide.html#autotoc_md65", null ]
+      ] ],
+      [ "Compiled binaries", "user_guide.html#autotoc_md67", null ],
       [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
-        [ "Writing a unit test", "user_guide.html#autotoc_md57", null ],
-        [ "Minimal example", "user_guide.html#autotoc_md58", null ],
-        [ "Building and running tests", "user_guide.html#autotoc_md59", null ],
-        [ "Running via CTest", "user_guide.html#autotoc_md60", null ]
+        [ "Writing a unit test", "user_guide.html#autotoc_md69", null ],
+        [ "Minimal example", "user_guide.html#autotoc_md70", null ],
+        [ "Building and running tests", "user_guide.html#autotoc_md71", null ],
+        [ "Running via CTest", "user_guide.html#autotoc_md72", null ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md62", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md63", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md64", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md74", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md75", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md76", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md66", null ],
-        [ "Governing Equations", "verification.html#autotoc_md67", null ]
+        [ "Problem Description", "verification.html#autotoc_md78", null ],
+        [ "Governing Equations", "verification.html#autotoc_md79", null ]
       ] ],
       [ "1D Poroelastic consolidation column", "verification.html#poroelastic_column_test", [
-        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md69", null ],
-        [ "Setup", "verification.html#autotoc_md70", null ],
-        [ "Results", "verification.html#autotoc_md71", null ]
+        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md81", null ],
+        [ "Setup", "verification.html#autotoc_md82", null ],
+        [ "Results", "verification.html#autotoc_md83", null ]
       ] ],
       [ "3D initial pore pressure from phreatic surfaces", "verification.html#initial_pore_pressure_3d_test", [
-        [ "Problem Description and Formulation", "verification.html#autotoc_md73", null ],
-        [ "Setup", "verification.html#autotoc_md74", null ],
-        [ "Running the Cases", "verification.html#autotoc_md75", null ],
-        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md76", null ],
-        [ "Results and Visualization", "verification.html#autotoc_md77", null ],
-        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md78", null ]
+        [ "Problem Description and Formulation", "verification.html#autotoc_md85", null ],
+        [ "Setup", "verification.html#autotoc_md86", null ],
+        [ "Running the Cases", "verification.html#autotoc_md87", null ],
+        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md88", null ],
+        [ "Results and Visualization", "verification.html#autotoc_md89", null ],
+        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md90", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],
@@ -146,6 +161,7 @@ var NAVTREE =
         [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", "functions_func" ],
         [ "Variables", "functions_vars.html", "functions_vars" ],
+        [ "Typedefs", "functions_type.html", null ],
         [ "Enumerations", "functions_enum.html", null ],
         [ "Enumerator", "functions_eval.html", null ]
       ] ]
@@ -165,12 +181,12 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "BodyCuboid_8h.html",
-"classContact.html#a943305c1862ca8e586556fc5c237a41c",
-"classNode.html#a53ec4cc9f72890708bb0c0f7383723a7",
-"classShapeGimp.html#a6b9bf93afe40d0b02249cfffeb35b1f2",
-"namespaceInterpolation.html#ad5acbbc41d0e8467608ac284c2bd01fd",
-"namespacemembers_u.html",
-"test__terrain__contact__fixed_8cpp.html#a951eb423f4b0c3abb5fe6f593ec0b151"
+"classCell.html#a6ed349a3aea3fe3a64d6222349dfa161a8545202b172f342117fcd6df42d5a121",
+"classMohrCoulomb_1_1Softening.html#a558bf48fc76822866cdc5586647bd90c",
+"classParticleMixture.html#aa6540c306ed13d342529782ca812801f",
+"namespaceInput.html#a0ceab6de08028e9b3d9251b73ab86f26",
+"namespaceUpdate.html",
+"structNodalPointLoad.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

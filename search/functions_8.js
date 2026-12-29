@@ -16,5 +16,6 @@ var searchData=
   ['isfixedfluid_13',['isFixedFluid',['../classNodeMixture.html#a91782940febd4b7dd6198e2687aec6aa',1,'NodeMixture']]],
   ['isgridfieldrequired_14',['isGridFieldRequired',['../namespaceOutput.html#a6d58672a69289bb29ddb62a4be2147bd',1,'Output']]],
   ['isonewayenabled_15',['isOneWayEnabled',['../namespaceHydroMechanicalCoupling.html#a0fbbb06aaab24e4a6d26d6efb7ec2c28',1,'HydroMechanicalCoupling']]],
-  ['isseismicnode_16',['isSeismicNode',['../namespaceSeismic.html#a8497529ebd0b9c8488dc8afa8574b862',1,'Seismic']]]
+  ['isrefined_16',['isRefined',['../classMesh.html#a8118627c4122f61cbdee7adbb2d3bcbc',1,'Mesh']]],
+  ['isseismicnode_17',['isSeismicNode',['../namespaceSeismic.html#a8497529ebd0b9c8488dc8afa8574b862',1,'Seismic']]]
 ];

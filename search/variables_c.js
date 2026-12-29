@@ -17,7 +17,7 @@ var searchData=
   ['plasticstrain_14',['plasticStrain',['../classParticle.html#a0501e3f8bb3cf37f332ee49d427bb220',1,'Particle']]],
   ['pointp1_15',['pointP1',['../classBodyCuboid.html#af464accfe308b43312d48826e572ee77',1,'BodyCuboid::pointP1'],['../structLoads_1_1LoadDistributedBox.html#af2bd873fd6cc0183b3d0724e9fd53a65',1,'Loads::LoadDistributedBox::pointP1'],['../structLoads_1_1PressureBox.html#aec7b220e4ca84b6cd3095b335e5f96c6',1,'Loads::PressureBox::pointP1'],['../structLoads_1_1PressureBoundaryForceBox.html#a51afd209b038225d90d2fbc9d9152bc5',1,'Loads::PressureBoundaryForceBox::pointP1']]],
   ['pointp2_16',['pointP2',['../classBodyCuboid.html#abb23b2c292262774f60c47b576eaff8e',1,'BodyCuboid::pointP2'],['../structLoads_1_1LoadDistributedBox.html#ad6e851b83ecd45a6a86c649530fa5378',1,'Loads::LoadDistributedBox::pointP2'],['../structLoads_1_1PressureBox.html#a84fe1e45c0fd5e30f82723316d18da8d',1,'Loads::PressureBox::pointP2'],['../structLoads_1_1PressureBoundaryForceBox.html#af1d35221a761797bbf9cc542e73d4cb0',1,'Loads::PressureBoundaryForceBox::pointP2']]],
-  ['points_17',['points',['../structLoads_1_1NodalPointLoadData.html#a3bcdea5f19060a2e3a9e516686f2606e',1,'Loads::NodalPointLoadData']]],
+  ['points_17',['points',['../structInput_1_1MeshRefinement.html#a343eff8c520be214c14211bbdf554d4e',1,'Input::MeshRefinement::points'],['../structLoads_1_1NodalPointLoadData.html#a3bcdea5f19060a2e3a9e516686f2606e',1,'Loads::NodalPointLoadData::points']]],
   ['poisson_18',['Poisson',['../classElastic.html#a03ee435222a72268fca4e6763ad995e3',1,'Elastic']]],
   ['polygonpoints_19',['polygonPoints',['../classBodyPolygon.html#ae545d09521335ddcca2897a7881cb4e6',1,'BodyPolygon']]],
   ['porepressure_20',['porePressure',['../classParticle.html#aa8e2abd8b2aaf30432098f648641dfe5',1,'Particle']]],
@@ -26,5 +26,6 @@ var searchData=
   ['position_23',['position',['../classParticle.html#a58bb6267f20ebb153a1f0f0770ff6919',1,'Particle']]],
   ['pressure_24',['pressure',['../structLoads_1_1PressureBox.html#aeabe07787030094c3b3b67db6c0b8b07',1,'Loads::PressureBox::pressure'],['../structLoads_1_1PressureMaterial.html#a5ef74a16e12a0605381953242c0847eb',1,'Loads::PressureMaterial::pressure'],['../structLoads_1_1PrescribedPorePressure.html#a84f1720829d891bc3f82b494b6d02961',1,'Loads::PrescribedPorePressure::pressure']]],
   ['pressurefluid_25',['pressureFluid',['../classParticleMixture.html#aab86e5a98f13579a7406f34ab690afb0',1,'ParticleMixture']]],
-  ['pressureforce_26',['pressureForce',['../structLoads_1_1PressureBoundaryForceBox.html#a39b27d9a96b7a71b2876a0d60d10b1ae',1,'Loads::PressureBoundaryForceBox']]]
+  ['pressureforce_26',['pressureForce',['../structLoads_1_1PressureBoundaryForceBox.html#a39b27d9a96b7a71b2876a0d60d10b1ae',1,'Loads::PressureBoundaryForceBox']]],
+  ['previewonly_27',['previewOnly',['../structInput_1_1MeshRefinement.html#a0539b9849e3c3eb8a825ec5944dbc3bf',1,'Input::MeshRefinement']]]
 ];

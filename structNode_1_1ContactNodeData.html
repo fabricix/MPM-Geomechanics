@@ -141,6 +141,10 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:ab49fe0da8229213d24cee9fe02ad8369"><td class="mdescLeft">&#160;</td><td class="mdescRight">closest master body particle distance to the contact node \(X_I ^ M \cdot n_I ^ M\)  <br /></td></tr>
 <tr class="memitem:a21fad201796f96fe8e44b1ea1f6a8e70" id="r_a21fad201796f96fe8e44b1ea1f6a8e70"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21fad201796f96fe8e44b1ea1f6a8e70">closestParticleDistanceSlave</a> = 999.0</td></tr>
 <tr class="memdesc:a21fad201796f96fe8e44b1ea1f6a8e70"><td class="mdescLeft">&#160;</td><td class="mdescRight">closest slave body particle distance to the contact node \(X_I ^ S \cdot n_I ^ S\)  <br /></td></tr>
+<tr class="memitem:a5bc58dda913c89181ca7621362c572b9" id="r_a5bc58dda913c89181ca7621362c572b9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bc58dda913c89181ca7621362c572b9">closestParticleSizeMaster</a> = 0.0</td></tr>
+<tr class="memdesc:a5bc58dda913c89181ca7621362c572b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size projected onto the contact normal.  <br /></td></tr>
+<tr class="memitem:a6710d391140b147522b37a495967693a" id="r_a6710d391140b147522b37a495967693a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6710d391140b147522b37a495967693a">closestParticleSizeSlave</a> = 0.0</td></tr>
+<tr class="memdesc:a6710d391140b147522b37a495967693a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size projected onto the contact normal.  <br /></td></tr>
 <tr class="memitem:acbe29e67cafde26c66e076ccd240bf7e" id="r_acbe29e67cafde26c66e076ccd240bf7e"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbe29e67cafde26c66e076ccd240bf7e">momentumMaster</a> = Vector3d::Zero()</td></tr>
 <tr class="memdesc:acbe29e67cafde26c66e076ccd240bf7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodal momentum of master body: \(p_{iI}^M\)  <br /></td></tr>
 <tr class="memitem:ad6757979d0629259228097f075f440bc" id="r_ad6757979d0629259228097f075f440bc"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6757979d0629259228097f075f440bc">momentumSlave</a> = Vector3d::Zero()</td></tr>
@@ -268,6 +272,38 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>closest slave body particle distance to the contact node \(X_I ^ S \cdot n_I ^ S\) </p>
+
+</div>
+</div>
+<a id="a5bc58dda913c89181ca7621362c572b9" name="a5bc58dda913c89181ca7621362c572b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bc58dda913c89181ca7621362c572b9">&#9670;&#160;</a></span>closestParticleSizeMaster</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Node::ContactNodeData::closestParticleSizeMaster = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Size projected onto the contact normal. </p>
+
+</div>
+</div>
+<a id="a6710d391140b147522b37a495967693a" name="a6710d391140b147522b37a495967693a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6710d391140b147522b37a495967693a">&#9670;&#160;</a></span>closestParticleSizeSlave</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Node::ContactNodeData::closestParticleSizeSlave = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Size projected onto the contact normal. </p>
 
 </div>
 </div>

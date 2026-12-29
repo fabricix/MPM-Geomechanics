@@ -8,6 +8,9 @@ var annotated_dup =
       [ "GmshMesh", "structGMSH_1_1GmshMesh.html", "structGMSH_1_1GmshMesh" ],
       [ "GmshMeshReader", "classGMSH_1_1GmshMeshReader.html", "classGMSH_1_1GmshMeshReader" ]
     ] ],
+    [ "Input", "namespaceInput.html", [
+      [ "MeshRefinement", "structInput_1_1MeshRefinement.html", "structInput_1_1MeshRefinement" ]
+    ] ],
     [ "Loads", "namespaceLoads.html", [
       [ "PrescribedVelocity", "structLoads_1_1PrescribedVelocity.html", "structLoads_1_1PrescribedVelocity" ],
       [ "LoadDistributedBox", "structLoads_1_1LoadDistributedBox.html", "structLoads_1_1LoadDistributedBox" ],
@@ -49,7 +52,9 @@ var annotated_dup =
     [ "SeismicData", "structSeismicData.html", "structSeismicData" ],
     [ "Shape", "classShape.html", "classShape" ],
     [ "ShapeGimp", "classShapeGimp.html", "classShapeGimp" ],
+    [ "ShapeGimpMultiLevel", "classShapeGimpMultiLevel.html", "classShapeGimpMultiLevel" ],
     [ "ShapeLinear", "classShapeLinear.html", "classShapeLinear" ],
+    [ "ShapeLinearMultiLevel", "classShapeLinearMultiLevel.html", "classShapeLinearMultiLevel" ],
     [ "Solver", "classSolver.html", "classSolver" ],
     [ "SolverExplicit", "classSolverExplicit.html", "classSolverExplicit" ],
     [ "SolverExplicitUSL", "classSolverExplicitUSL.html", "classSolverExplicitUSL" ],

@@ -158,8 +158,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a1889de4a1f8f86710de41e504d47b4e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes hydrostatic pore pressure (compression positive, clamped &gt;= 0 above water table).  <br /></td></tr>
 <tr class="memitem:a1a2299651bd04336c8233e10785aca1b" id="r_a1a2299651bd04336c8233e10785aca1b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a2299651bd04336c8233e10785aca1b">setGravity</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies)</td></tr>
 <tr class="memdesc:a1a2299651bd04336c8233e10785aca1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures the gravity load in particles.  <br /></td></tr>
-<tr class="memitem:a2f4cbf0274418e75675e0f07616538d4" id="r_a2f4cbf0274418e75675e0f07616538d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f4cbf0274418e75675e0f07616538d4">setLoadDistributedBox</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies, vector&lt; <a class="el" href="structLoads_1_1LoadDistributedBox.html">Loads::LoadDistributedBox</a> &gt; loads)</td></tr>
-<tr class="memdesc:a2f4cbf0274418e75675e0f07616538d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure distributed load in particles inside of a box.  <br /></td></tr>
+<tr class="memitem:ae2936afeca8e86640913061e8e7a9d56" id="r_ae2936afeca8e86640913061e8e7a9d56"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2936afeca8e86640913061e8e7a9d56">setLoadDistributedBox</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies, vector&lt; <a class="el" href="structLoads_1_1LoadDistributedBox.html">Loads::LoadDistributedBox</a> &gt; loads, bool refinedMesh)</td></tr>
+<tr class="memdesc:ae2936afeca8e86640913061e8e7a9d56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures distributed loads on particles inside specified boxes.  <br /></td></tr>
 <tr class="memitem:af688d48cc51e2b6005d0088502120c55" id="r_af688d48cc51e2b6005d0088502120c55"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af688d48cc51e2b6005d0088502120c55">setPrescribedPorePressureBox</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies, vector&lt; <a class="el" href="structLoads_1_1PressureBox.html">Loads::PressureBox</a> &gt; pressures)</td></tr>
 <tr class="memdesc:af688d48cc51e2b6005d0088502120c55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure prescribed pore pressure in particles inside of a box.  <br /></td></tr>
 <tr class="memitem:ab69a7f18bdaf04c6fd6197f465ac9446" id="r_ab69a7f18bdaf04c6fd6197f465ac9446"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab69a7f18bdaf04c6fd6197f465ac9446">setInitialPorePressureBox</a> (vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; &amp;bodies, vector&lt; <a class="el" href="structLoads_1_1PressureBox.html">Loads::PressureBox</a> &gt; pressures)</td></tr>
@@ -516,8 +516,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a2f4cbf0274418e75675e0f07616538d4" name="a2f4cbf0274418e75675e0f07616538d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2f4cbf0274418e75675e0f07616538d4">&#9670;&#160;</a></span>setLoadDistributedBox()</h2>
+<a id="ae2936afeca8e86640913061e8e7a9d56" name="ae2936afeca8e86640913061e8e7a9d56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2936afeca8e86640913061e8e7a9d56">&#9670;&#160;</a></span>setLoadDistributedBox()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -530,16 +530,22 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">vector&lt; <a class="el" href="structLoads_1_1LoadDistributedBox.html">Loads::LoadDistributedBox</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>loads</em></span>&#160;)</td>
+          <td class="paramtype">vector&lt; <a class="el" href="structLoads_1_1LoadDistributedBox.html">Loads::LoadDistributedBox</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>loads</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>refinedMesh</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Configure distributed load in particles inside of a box. </p>
+<p>Configures distributed loads on particles inside specified boxes. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">bodies</td><td>A list containing <a class="el" href="classBody.html" title="Represents a body in the space forming by a group of materials points and identified by a number.">Body</a> pointers </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">loads</td><td>A list containing loads to be applied </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bodies</td><td>Bodies whose particles are evaluated. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">loads</td><td>Distributed loads and their associated box regions. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">refinedMesh</td><td>Whether the mesh is refined. </td></tr>
   </table>
   </dd>
 </dl>

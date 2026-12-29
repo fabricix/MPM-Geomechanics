@@ -125,6 +125,10 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:ad6e851b83ecd45a6a86c649530fa5378"><td class="mdescLeft">&#160;</td><td class="mdescRight">right upper point of the box  <br /></td></tr>
 <tr class="memitem:a40c36d1273d64d21ce2a39a5044efe34" id="r_a40c36d1273d64d21ce2a39a5044efe34"><td class="memItemLeft" align="right" valign="top">Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40c36d1273d64d21ce2a39a5044efe34">load</a></td></tr>
 <tr class="memdesc:a40c36d1273d64d21ce2a39a5044efe34"><td class="mdescLeft">&#160;</td><td class="mdescRight">load to be distributed in particles inside the box  <br /></td></tr>
+<tr class="memitem:a37630cd58025d97ec1ecb6eac6ea26d9" id="r_a37630cd58025d97ec1ecb6eac6ea26d9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37630cd58025d97ec1ecb6eac6ea26d9">surfaceAxis</a> = -1</td></tr>
+<tr class="memdesc:a37630cd58025d97ec1ecb6eac6ea26d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coordinate axis of the loaded surface, or -1 for the legacy distribution.  <br /></td></tr>
+<tr class="memitem:a8890e6c6d435d4b1e9f3565bf87e3295" id="r_a8890e6c6d435d4b1e9f3565bf87e3295"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8890e6c6d435d4b1e9f3565bf87e3295">surfaceSide</a> = 0</td></tr>
+<tr class="memdesc:a8890e6c6d435d4b1e9f3565bf87e3295"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outward direction along surfaceAxis (-1 or +1).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Structure to define a distributed load in particles inside the cuboid defined by point p1 and p2. </p>
@@ -174,6 +178,38 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>right upper point of the box </p>
+
+</div>
+</div>
+<a id="a37630cd58025d97ec1ecb6eac6ea26d9" name="a37630cd58025d97ec1ecb6eac6ea26d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37630cd58025d97ec1ecb6eac6ea26d9">&#9670;&#160;</a></span>surfaceAxis</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Loads::LoadDistributedBox::surfaceAxis = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Coordinate axis of the loaded surface, or -1 for the legacy distribution. </p>
+
+</div>
+</div>
+<a id="a8890e6c6d435d4b1e9f3565bf87e3295" name="a8890e6c6d435d4b1e9f3565bf87e3295"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8890e6c6d435d4b1e9f3565bf87e3295">&#9670;&#160;</a></span>surfaceSide</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Loads::LoadDistributedBox::surfaceSide = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Outward direction along surfaceAxis (-1 or +1). </p>
 
 </div>
 </div>

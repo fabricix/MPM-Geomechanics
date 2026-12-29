@@ -114,6 +114,35 @@ $(function(){initNavTree('classCell.html','','classCell-members'); });
 
 <p><code>#include &lt;<a class="el" href="Cell_8h_source.html">Cell.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a6ed349a3aea3fe3a64d6222349dfa161" id="r_a6ed349a3aea3fe3a64d6222349dfa161"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161">HangingNodePosition</a> : std::size_t { <br />
+&#160;&#160;<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a82906f793bfbca6215b7b4948a5049f6">EdgeX_YMin_ZMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a8a3195ede50a7cf0399faed833cd6836">EdgeX_YMax_ZMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161aa6f92bcecb519c3f45c0b25d55389f7f">EdgeX_YMin_ZMax</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a1c2be6c4c726c179c1fa4f728ebd87b6">EdgeX_YMax_ZMax</a>
+, <br />
+&#160;&#160;<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a2eb8d3cc935898e9521637252663a153">EdgeY_XMin_ZMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a5110388a26159fafd75fcb6e054243ca">EdgeY_XMax_ZMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a470b34db2a6e42d7d2a4ef5d3c3bc94e">EdgeY_XMin_ZMax</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161aa7beb69cfcbf5a2576a1c40d651e5277">EdgeY_XMax_ZMax</a>
+, <br />
+&#160;&#160;<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a589999ff6dae3d540d7d09066eafce61">EdgeZ_XMin_YMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a78fdc66c1cb37a42d3db3a84dc7f7bc4">EdgeZ_XMax_YMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a85f1abd9356d9d11023efbf7c1e8fd71">EdgeZ_XMin_YMax</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a68c219ce803dfd4d0158335b9aebe65f">EdgeZ_XMax_YMax</a>
+, <br />
+&#160;&#160;<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161ac56b065936e1225d8f941b125f0ca7fa">FaceXMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a3b5143e12a873249b193f18b9eb7872f">FaceXMax</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161afbbc7d3e09ac8e68b05f36a96de625aa">FaceYMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161aecac56124b47ff04ae865e7ad5d00061">FaceYMax</a>
+, <br />
+&#160;&#160;<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a4aea77846384743ab72af1863491cac8">FaceZMin</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161a8545202b172f342117fcd6df42d5a121">FaceZMax</a>
+, <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161ae93f994f01c537c4e2f7d8528c3eb5e9">Count</a>
+<br />
+ }</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a394510643e8664cf12b5efaf5cb99f71" id="r_a394510643e8664cf12b5efaf5cb99f71"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a394510643e8664cf12b5efaf5cb99f71">Cell</a> ()</td></tr>
@@ -122,13 +151,63 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab0a565398ff7eccd35df4852d52cf516" id="r_ab0a565398ff7eccd35df4852d52cf516"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0a565398ff7eccd35df4852d52cf516">getId</a> () const</td></tr>
 <tr class="memitem:af098bc802a8d7f307d714a416a9824d2" id="r_af098bc802a8d7f307d714a416a9824d2"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classNode.html">Node</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af098bc802a8d7f307d714a416a9824d2">getNodes</a> () const</td></tr>
 <tr class="memitem:a7d6499e085f7931629f6703d8db99e15" id="r_a7d6499e085f7931629f6703d8db99e15"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d6499e085f7931629f6703d8db99e15">setNodes</a> (const std::vector&lt; <a class="el" href="classNode.html">Node</a> * &gt; &amp;<a class="el" href="#a55ec9810a54dc0d7d77610174cf32aaa">nodes</a>)</td></tr>
+<tr class="memitem:a2fb4533af90e828040445b1065984152" id="r_a2fb4533af90e828040445b1065984152"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fb4533af90e828040445b1065984152">setHangingNode</a> (<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161">HangingNodePosition</a> position, <a class="el" href="classNode.html">Node</a> *node)</td></tr>
+<tr class="memdesc:a2fb4533af90e828040445b1065984152"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a non-owning pointer to a hanging node, or nullptr if absent.  <br /></td></tr>
+<tr class="memitem:afcc120ee4173e136ffa96e7b13de5d9c" id="r_afcc120ee4173e136ffa96e7b13de5d9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNode.html">Node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcc120ee4173e136ffa96e7b13de5d9c">getHangingNode</a> (<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161">HangingNodePosition</a> position) const</td></tr>
+<tr class="memdesc:afcc120ee4173e136ffa96e7b13de5d9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the hanging node at this local position, or nullptr if absent.  <br /></td></tr>
+<tr class="memitem:a1d0869044cec143b73118b561a1f0a2e" id="r_a1d0869044cec143b73118b561a1f0a2e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::pair&lt; std::size_t, <a class="el" href="classNode.html">Node</a> * &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d0869044cec143b73118b561a1f0a2e">getContributionNodes</a> () const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a55ec9810a54dc0d7d77610174cf32aaa" id="r_a55ec9810a54dc0d7d77610174cf32aaa"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classNode.html">Node</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55ec9810a54dc0d7d77610174cf32aaa">nodes</a></td></tr>
+<tr class="memitem:ad4fc1a41c2162fd7bb15e710dca44a27" id="r_ad4fc1a41c2162fd7bb15e710dca44a27"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="classNode.html">Node</a> *, static_cast&lt; std::size_t &gt;(<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161ae93f994f01c537c4e2f7d8528c3eb5e9">HangingNodePosition::Count</a>)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4fc1a41c2162fd7bb15e710dca44a27">hangingNodes</a> {}</td></tr>
 <tr class="memitem:a426862431a79984cb040c6f396a8e1d9" id="r_a426862431a79984cb040c6f396a8e1d9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a426862431a79984cb040c6f396a8e1d9">volume</a></td></tr>
 <tr class="memitem:a25f37241a10fa27bcdea7e939eea5efc" id="r_a25f37241a10fa27bcdea7e939eea5efc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25f37241a10fa27bcdea7e939eea5efc">id</a></td></tr>
 </table>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<a id="a6ed349a3aea3fe3a64d6222349dfa161" name="a6ed349a3aea3fe3a64d6222349dfa161"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ed349a3aea3fe3a64d6222349dfa161">&#9670;&#160;</a></span>HangingNodePosition</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161">Cell::HangingNodePosition</a> : std::size_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a82906f793bfbca6215b7b4948a5049f6" name="a6ed349a3aea3fe3a64d6222349dfa161a82906f793bfbca6215b7b4948a5049f6"></a>EdgeX_YMin_ZMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a8a3195ede50a7cf0399faed833cd6836" name="a6ed349a3aea3fe3a64d6222349dfa161a8a3195ede50a7cf0399faed833cd6836"></a>EdgeX_YMax_ZMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161aa6f92bcecb519c3f45c0b25d55389f7f" name="a6ed349a3aea3fe3a64d6222349dfa161aa6f92bcecb519c3f45c0b25d55389f7f"></a>EdgeX_YMin_ZMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a1c2be6c4c726c179c1fa4f728ebd87b6" name="a6ed349a3aea3fe3a64d6222349dfa161a1c2be6c4c726c179c1fa4f728ebd87b6"></a>EdgeX_YMax_ZMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a2eb8d3cc935898e9521637252663a153" name="a6ed349a3aea3fe3a64d6222349dfa161a2eb8d3cc935898e9521637252663a153"></a>EdgeY_XMin_ZMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a5110388a26159fafd75fcb6e054243ca" name="a6ed349a3aea3fe3a64d6222349dfa161a5110388a26159fafd75fcb6e054243ca"></a>EdgeY_XMax_ZMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a470b34db2a6e42d7d2a4ef5d3c3bc94e" name="a6ed349a3aea3fe3a64d6222349dfa161a470b34db2a6e42d7d2a4ef5d3c3bc94e"></a>EdgeY_XMin_ZMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161aa7beb69cfcbf5a2576a1c40d651e5277" name="a6ed349a3aea3fe3a64d6222349dfa161aa7beb69cfcbf5a2576a1c40d651e5277"></a>EdgeY_XMax_ZMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a589999ff6dae3d540d7d09066eafce61" name="a6ed349a3aea3fe3a64d6222349dfa161a589999ff6dae3d540d7d09066eafce61"></a>EdgeZ_XMin_YMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a78fdc66c1cb37a42d3db3a84dc7f7bc4" name="a6ed349a3aea3fe3a64d6222349dfa161a78fdc66c1cb37a42d3db3a84dc7f7bc4"></a>EdgeZ_XMax_YMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a85f1abd9356d9d11023efbf7c1e8fd71" name="a6ed349a3aea3fe3a64d6222349dfa161a85f1abd9356d9d11023efbf7c1e8fd71"></a>EdgeZ_XMin_YMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a68c219ce803dfd4d0158335b9aebe65f" name="a6ed349a3aea3fe3a64d6222349dfa161a68c219ce803dfd4d0158335b9aebe65f"></a>EdgeZ_XMax_YMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161ac56b065936e1225d8f941b125f0ca7fa" name="a6ed349a3aea3fe3a64d6222349dfa161ac56b065936e1225d8f941b125f0ca7fa"></a>FaceXMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a3b5143e12a873249b193f18b9eb7872f" name="a6ed349a3aea3fe3a64d6222349dfa161a3b5143e12a873249b193f18b9eb7872f"></a>FaceXMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161afbbc7d3e09ac8e68b05f36a96de625aa" name="a6ed349a3aea3fe3a64d6222349dfa161afbbc7d3e09ac8e68b05f36a96de625aa"></a>FaceYMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161aecac56124b47ff04ae865e7ad5d00061" name="a6ed349a3aea3fe3a64d6222349dfa161aecac56124b47ff04ae865e7ad5d00061"></a>FaceYMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a4aea77846384743ab72af1863491cac8" name="a6ed349a3aea3fe3a64d6222349dfa161a4aea77846384743ab72af1863491cac8"></a>FaceZMin&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161a8545202b172f342117fcd6df42d5a121" name="a6ed349a3aea3fe3a64d6222349dfa161a8545202b172f342117fcd6df42d5a121"></a>FaceZMax&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6ed349a3aea3fe3a64d6222349dfa161ae93f994f01c537c4e2f7d8528c3eb5e9" name="a6ed349a3aea3fe3a64d6222349dfa161ae93f994f01c537c4e2f7d8528c3eb5e9"></a>Count&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a394510643e8664cf12b5efaf5cb99f71" name="a394510643e8664cf12b5efaf5cb99f71"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a394510643e8664cf12b5efaf5cb99f71">&#9670;&#160;</a></span>Cell()</h2>
@@ -178,6 +257,58 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d0869044cec143b73118b561a1f0a2e" name="a1d0869044cec143b73118b561a1f0a2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d0869044cec143b73118b561a1f0a2e">&#9670;&#160;</a></span>getContributionNodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::pair&lt; std::size_t, <a class="el" href="classNode.html">Node</a> * &gt; &gt; Cell::getContributionNodes </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afcc120ee4173e136ffa96e7b13de5d9c" name="afcc120ee4173e136ffa96e7b13de5d9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcc120ee4173e136ffa96e7b13de5d9c">&#9670;&#160;</a></span>getHangingNode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classNode.html">Node</a> * Cell::getHangingNode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161">HangingNodePosition</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the hanging node at this local position, or nullptr if absent. </p>
 
 </div>
 </div>
@@ -256,6 +387,37 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a2fb4533af90e828040445b1065984152" name="a2fb4533af90e828040445b1065984152"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fb4533af90e828040445b1065984152">&#9670;&#160;</a></span>setHangingNode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Cell::setHangingNode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161">HangingNodePosition</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classNode.html">Node</a> *</td>          <td class="paramname"><span class="paramname"><em>node</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Store a non-owning pointer to a hanging node, or nullptr if absent. </p>
+
+</div>
+</div>
 <a id="a7d6499e085f7931629f6703d8db99e15" name="a7d6499e085f7931629f6703d8db99e15"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7d6499e085f7931629f6703d8db99e15">&#9670;&#160;</a></span>setNodes()</h2>
 
@@ -282,6 +444,28 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ad4fc1a41c2162fd7bb15e710dca44a27" name="ad4fc1a41c2162fd7bb15e710dca44a27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4fc1a41c2162fd7bb15e710dca44a27">&#9670;&#160;</a></span>hangingNodes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;<a class="el" href="classNode.html">Node</a>*, static_cast&lt;std::size_t&gt;(<a class="el" href="#a6ed349a3aea3fe3a64d6222349dfa161ae93f994f01c537c4e2f7d8528c3eb5e9">HangingNodePosition::Count</a>)&gt; Cell::hangingNodes {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a25f37241a10fa27bcdea7e939eea5efc" name="a25f37241a10fa27bcdea7e939eea5efc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a25f37241a10fa27bcdea7e939eea5efc">&#9670;&#160;</a></span>id</h2>
 

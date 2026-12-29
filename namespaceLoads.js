@@ -25,7 +25,7 @@ var namespaceLoads =
     [ "setInitialPorePressureBox", "namespaceLoads.html#ab69a7f18bdaf04c6fd6197f465ac9446", null ],
     [ "setInitialPorePressureMaterial", "namespaceLoads.html#ab43ba822ff0a2657155f8819db1a36b8", null ],
     [ "setInitialVelocity", "namespaceLoads.html#a9d91d188d9343c0d4b35705604b6b3d1", null ],
-    [ "setLoadDistributedBox", "namespaceLoads.html#a2f4cbf0274418e75675e0f07616538d4", null ],
+    [ "setLoadDistributedBox", "namespaceLoads.html#ae2936afeca8e86640913061e8e7a9d56", null ],
     [ "setPrescribedPorePressureBoundaryForceBox", "namespaceLoads.html#aab3e0ec525ab42f967dc058e7d057dde", null ],
     [ "setPrescribedPorePressureBox", "namespaceLoads.html#af688d48cc51e2b6005d0088502120c55", null ],
     [ "setPrescribedVelocity", "namespaceLoads.html#a5d63fa88748746eac480418752dd7d5b", null ],

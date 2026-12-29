@@ -137,6 +137,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad6a041191ed55c693254e945ce2869ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default destructor.  <br /></td></tr>
 <tr class="memitem:ae558d3c5846c983b4e6ee82fda8da415" id="r_ae558d3c5846c983b4e6ee82fda8da415"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae558d3c5846c983b4e6ee82fda8da415">createGrid</a> (bool is_two_phase_simulation=false)</td></tr>
 <tr class="memdesc:ae558d3c5846c983b4e6ee82fda8da415"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a structured mesh grid.  <br /></td></tr>
+<tr class="memitem:a21327a6c74490e2cb6dc83a9256de068" id="r_a21327a6c74490e2cb6dc83a9256de068"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21327a6c74490e2cb6dc83a9256de068">refineSurface</a> (const vector&lt; Vector3d &gt; &amp;points, int extrudeAxis, double displacement, unsigned level, unsigned layers, bool is_two_phase_simulation=false)</td></tr>
+<tr class="memitem:a8118627c4122f61cbdee7adbb2d3bcbc" id="r_a8118627c4122f61cbdee7adbb2d3bcbc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8118627c4122f61cbdee7adbb2d3bcbc">isRefined</a> () const</td></tr>
+<tr class="memitem:a96051c9a909f69348a7f4b8e4fc88dea" id="r_a96051c9a909f69348a7f4b8e4fc88dea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCell.html">Cell</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96051c9a909f69348a7f4b8e4fc88dea">getContainingCell</a> (const Vector3d &amp;position) const</td></tr>
+<tr class="memitem:a2874ce87a60ea82d19e197d907bde262" id="r_a2874ce87a60ea82d19e197d907bde262"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="classCell.html">Cell</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2874ce87a60ea82d19e197d907bde262">getIntersectingCells</a> (const Vector3d &amp;low, const Vector3d &amp;high) const</td></tr>
+<tr class="memitem:a3b1b1d99c06d4b0cd172ebb9fe7333e7" id="r_a3b1b1d99c06d4b0cd172ebb9fe7333e7"><td class="memItemLeft" align="right" valign="top">const vector&lt; std::pair&lt; int, double &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b1b1d99c06d4b0cd172ebb9fe7333e7">getIndependentNodes</a> (int nodeId) const</td></tr>
 <tr class="memitem:a809583712e78b555574fa8fc86237751" id="r_a809583712e78b555574fa8fc86237751"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a809583712e78b555574fa8fc86237751">setCellDimension</a> (double cell_dimension_x, double cell_dimension_y, double cell_dimension_z)</td></tr>
 <tr class="memdesc:a809583712e78b555574fa8fc86237751"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set cells dimension in each direction.  <br /></td></tr>
 <tr class="memitem:a13cec8b008f267f589e9679b3bb46e69" id="r_a13cec8b008f267f589e9679b3bb46e69"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13cec8b008f267f589e9679b3bb46e69">setCellDimension</a> (const Vector3d &amp;cell_dimension)</td></tr>
@@ -164,6 +169,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aac179aeba9cc243a1ce8292d64c2bcb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return cells in mesh.  <br /></td></tr>
 <tr class="memitem:a9542e2857eb5fd06642e2b3435867be3" id="r_a9542e2857eb5fd06642e2b3435867be3"><td class="memItemLeft" align="right" valign="top">const Vector3d &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9542e2857eb5fd06642e2b3435867be3">getCellDimension</a> () const</td></tr>
 <tr class="memdesc:a9542e2857eb5fd06642e2b3435867be3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the cells dimension in each direction.  <br /></td></tr>
+<tr class="memitem:a7a3ccdf85092e23e1c5a896435d4d045" id="r_a7a3ccdf85092e23e1c5a896435d4d045"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a3ccdf85092e23e1c5a896435d4d045">getMinimumCellDimension</a> () const</td></tr>
+<tr class="memdesc:a7a3ccdf85092e23e1c5a896435d4d045"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smallest cell edge, including the finest fixed refinement level.  <br /></td></tr>
 <tr class="memitem:aa2d5bf70d1535ce5a430529265012e31" id="r_aa2d5bf70d1535ce5a430529265012e31"><td class="memItemLeft" align="right" valign="top">const Vector3i &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2d5bf70d1535ce5a430529265012e31">getNumCells</a> () const</td></tr>
 <tr class="memdesc:aa2d5bf70d1535ce5a430529265012e31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return total cells in the mesh without ghosts.  <br /></td></tr>
 <tr class="memitem:a0634ae57b73e29f2a1251db4f78a4991" id="r_a0634ae57b73e29f2a1251db4f78a4991"><td class="memItemLeft" align="right" valign="top">Vector3i&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0634ae57b73e29f2a1251db4f78a4991">getTotalCells</a> () const</td></tr>
@@ -199,8 +206,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae64e88f58905e34ae7fed9875fe5a625" id="r_ae64e88f58905e34ae7fed9875fe5a625"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae64e88f58905e34ae7fed9875fe5a625">updateNodeFluidBoundaryRegistry</a> ()</td></tr>
 <tr class="memdesc:ae64e88f58905e34ae7fed9875fe5a625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronizes fluid boundary conditions from <a class="el" href="classBoundary.html" title="Mesh boundary planes and nodal restriction definitions.">Boundary</a> planes onto <a class="el" href="classNodeMixture.html" title="Represents a mesh node for calculations using the mixture theory.">NodeMixture</a> nodes.  <br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-types" class="groupheader"><a id="pri-types" name="pri-types"></a>
+Private Types</h2></td></tr>
+<tr class="memitem:ad3e968f19b6f15457c102968ecbd89f8" id="r_ad3e968f19b6f15457c102968ecbd89f8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3e968f19b6f15457c102968ecbd89f8">RefinementCellKey</a> = std::array&lt;std::int64_t, 4&gt;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:aab680d56ac4ba61d1999d20ac96b5ecb" id="r_aab680d56ac4ba61d1999d20ac96b5ecb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab680d56ac4ba61d1999d20ac96b5ecb">buildHangingNodeConstraints</a> ()</td></tr>
 <tr class="memitem:a8842677852024a86ed7f44600c3766ab" id="r_a8842677852024a86ed7f44600c3766ab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8842677852024a86ed7f44600c3766ab">applyPlaneRestrictionToNodes</a> (const vector&lt; int &gt; &amp;nodeIds, <a class="el" href="classBoundary.html#af26eedc4e6bdfcc2b12815b0afd0ca70">Boundary::BoundaryPlane</a> plane, <a class="el" href="classBoundary.html#aba71309d646c3f90a59be7e8d8cefef5">Boundary::BoundaryType</a> restriction, bool isFluid=false)</td></tr>
 <tr class="memdesc:a8842677852024a86ed7f44600c3766ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a plane boundary condition to its affected Cartesian axes on a set of nodes.  <br /></td></tr>
 <tr class="memitem:ade4b002312c14f36c0261a7be1a4d3bc" id="r_ade4b002312c14f36c0261a7be1a4d3bc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade4b002312c14f36c0261a7be1a4d3bc">getCellIdbyPosition</a> (const Vector3d &amp;point) const</td></tr>
@@ -216,6 +228,10 @@ Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:a6f130953c7c9edc5d485d44b1ad151d7" id="r_a6f130953c7c9edc5d485d44b1ad151d7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f130953c7c9edc5d485d44b1ad151d7">refined</a> = false</td></tr>
+<tr class="memitem:a1d1f33d2d05d565a8e2363857574958b" id="r_a1d1f33d2d05d565a8e2363857574958b"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d1f33d2d05d565a8e2363857574958b">refinementLevel</a> = 0</td></tr>
+<tr class="memitem:a1b2d788b02ed3e0f2208f9e827a3e3dd" id="r_a1b2d788b02ed3e0f2208f9e827a3e3dd"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="#ad3e968f19b6f15457c102968ecbd89f8">RefinementCellKey</a>, <a class="el" href="classCell.html">Cell</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b2d788b02ed3e0f2208f9e827a3e3dd">refinedCells</a></td></tr>
+<tr class="memitem:a24dc2bdb03be48027160937a5981c146" id="r_a24dc2bdb03be48027160937a5981c146"><td class="memItemLeft" align="right" valign="top">vector&lt; vector&lt; std::pair&lt; int, double &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24dc2bdb03be48027160937a5981c146">independentNodes</a></td></tr>
 <tr class="memitem:adbcc26ba65b26ce2d1b3b8f697e94d27" id="r_adbcc26ba65b26ce2d1b3b8f697e94d27"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbcc26ba65b26ce2d1b3b8f697e94d27">nGhosts</a></td></tr>
 <tr class="memdesc:adbcc26ba65b26ce2d1b3b8f697e94d27"><td class="mdescLeft">&#160;</td><td class="mdescRight">number of ghost cells  <br /></td></tr>
 <tr class="memitem:a64370d667c6ea5953e6282ea0eff29ad" id="r_a64370d667c6ea5953e6282ea0eff29ad"><td class="memItemLeft" align="right" valign="top">Vector3i&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64370d667c6ea5953e6282ea0eff29ad">nCells</a></td></tr>
@@ -242,7 +258,30 @@ Private Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Class representing a rectangular grid mesh. </p>
 <p>A rectangular structured grid mesh is used to integrate the equation of motion. </p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="ad3e968f19b6f15457c102968ecbd89f8" name="ad3e968f19b6f15457c102968ecbd89f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3e968f19b6f15457c102968ecbd89f8">&#9670;&#160;</a></span>RefinementCellKey</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ad3e968f19b6f15457c102968ecbd89f8">Mesh::RefinementCellKey</a> = std::array&lt;std::int64_t, 4&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2af137f1571af89172b9c102302c416b" name="a2af137f1571af89172b9c102302c416b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2af137f1571af89172b9c102302c416b">&#9670;&#160;</a></span>Mesh()</h2>
 
@@ -396,6 +435,31 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Maps a plane boundary condition to its affected Cartesian axes on a set of nodes. </p>
+
+</div>
+</div>
+<a id="aab680d56ac4ba61d1999d20ac96b5ecb" name="aab680d56ac4ba61d1999d20ac96b5ecb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab680d56ac4ba61d1999d20ac96b5ecb">&#9670;&#160;</a></span>buildHangingNodeConstraints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mesh::buildHangingNodeConstraints </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -643,6 +707,23 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a96051c9a909f69348a7f4b8e4fc88dea" name="a96051c9a909f69348a7f4b8e4fc88dea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96051c9a909f69348a7f4b8e4fc88dea">&#9670;&#160;</a></span>getContainingCell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classCell.html">Cell</a> * Mesh::getContainingCell </td>
+          <td>(</td>
+          <td class="paramtype">const Vector3d &amp;</td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a771ec09022f21b47305b9acac4ae3d36" name="a771ec09022f21b47305b9acac4ae3d36"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a771ec09022f21b47305b9acac4ae3d36">&#9670;&#160;</a></span>getContributionNodes()</h2>
 
@@ -707,6 +788,44 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a3b1b1d99c06d4b0cd172ebb9fe7333e7" name="a3b1b1d99c06d4b0cd172ebb9fe7333e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b1b1d99c06d4b0cd172ebb9fe7333e7">&#9670;&#160;</a></span>getIndependentNodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const vector&lt; std::pair&lt; int, double &gt; &gt; &amp; Mesh::getIndependentNodes </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>nodeId</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2874ce87a60ea82d19e197d907bde262" name="a2874ce87a60ea82d19e197d907bde262"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2874ce87a60ea82d19e197d907bde262">&#9670;&#160;</a></span>getIntersectingCells()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vector&lt; <a class="el" href="classCell.html">Cell</a> * &gt; Mesh::getIntersectingCells </td>
+          <td>(</td>
+          <td class="paramtype">const Vector3d &amp;</td>          <td class="paramname"><span class="paramname"><em>low</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Vector3d &amp;</td>          <td class="paramname"><span class="paramname"><em>high</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a605f9e6e9198e4a5ab6a254057269309" name="a605f9e6e9198e4a5ab6a254057269309"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a605f9e6e9198e4a5ab6a254057269309">&#9670;&#160;</a></span>getIsInsideMesh()</h2>
 
@@ -758,6 +877,25 @@ Private Attributes</h2></td></tr>
 
 <p>Return higher mesh coordinates. </p>
 <dl class="section return"><dt>Returns</dt><dd>A vector containing the higher coordinates of the mesh </dd></dl>
+
+</div>
+</div>
+<a id="a7a3ccdf85092e23e1c5a896435d4d045" name="a7a3ccdf85092e23e1c5a896435d4d045"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a3ccdf85092e23e1c5a896435d4d045">&#9670;&#160;</a></span>getMinimumCellDimension()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Mesh::getMinimumCellDimension </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Smallest cell edge, including the finest fixed refinement level. </p>
 
 </div>
 </div>
@@ -1012,6 +1150,72 @@ Private Attributes</h2></td></tr>
 
 <p>Return total cells including ghosts. </p>
 <dl class="section return"><dt>Returns</dt><dd>A vector containing the number of cells in each direction </dd></dl>
+
+</div>
+</div>
+<a id="a8118627c4122f61cbdee7adbb2d3bcbc" name="a8118627c4122f61cbdee7adbb2d3bcbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8118627c4122f61cbdee7adbb2d3bcbc">&#9670;&#160;</a></span>isRefined()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Mesh::isRefined </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a21327a6c74490e2cb6dc83a9256de068" name="a21327a6c74490e2cb6dc83a9256de068"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21327a6c74490e2cb6dc83a9256de068">&#9670;&#160;</a></span>refineSurface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mesh::refineSurface </td>
+          <td>(</td>
+          <td class="paramtype">const vector&lt; Vector3d &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>points</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>extrudeAxis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>displacement</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>layers</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>is_two_phase_simulation</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1495,6 +1699,28 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a24dc2bdb03be48027160937a5981c146" name="a24dc2bdb03be48027160937a5981c146"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24dc2bdb03be48027160937a5981c146">&#9670;&#160;</a></span>independentNodes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">vector&lt;vector&lt;std::pair&lt;int, double&gt; &gt; &gt; Mesh::independentNodes</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a9a8aa02be885cb3ed929d0f0c403fe69" name="a9a8aa02be885cb3ed929d0f0c403fe69"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9a8aa02be885cb3ed929d0f0c403fe69">&#9670;&#160;</a></span>isTwoPhase</h2>
 
@@ -1636,6 +1862,72 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>number of rows in each direction </p>
+
+</div>
+</div>
+<a id="a6f130953c7c9edc5d485d44b1ad151d7" name="a6f130953c7c9edc5d485d44b1ad151d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f130953c7c9edc5d485d44b1ad151d7">&#9670;&#160;</a></span>refined</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Mesh::refined = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b2d788b02ed3e0f2208f9e827a3e3dd" name="a1b2d788b02ed3e0f2208f9e827a3e3dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b2d788b02ed3e0f2208f9e827a3e3dd">&#9670;&#160;</a></span>refinedCells</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;<a class="el" href="#ad3e968f19b6f15457c102968ecbd89f8">RefinementCellKey</a>, <a class="el" href="classCell.html">Cell</a>*&gt; Mesh::refinedCells</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d1f33d2d05d565a8e2363857574958b" name="a1d1f33d2d05d565a8e2363857574958b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d1f33d2d05d565a8e2363857574958b">&#9670;&#160;</a></span>refinementLevel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned Mesh::refinementLevel = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

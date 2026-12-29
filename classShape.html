@@ -121,11 +121,15 @@ Inheritance diagram for Shape:</div>
 <div class="dyncontent">
 <div class="center"><img src="classShape__inherit__graph.png" border="0" usemap="#aShape_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="aShape_inherit__map" id="aShape_inherit__map">
-<area shape="rect" title="Represents the shape functions used in the interpolation process." alt="" coords="84,5,146,33"/>
+<area shape="rect" title="Represents the shape functions used in the interpolation process." alt="" coords="256,5,318,33"/>
 <area shape="rect" href="classShapeGimp.html" title="Represents the GIMP shape functions used in the interpolation process." alt="" coords="5,81,102,109"/>
-<area shape="poly" title=" " alt="" coords="97,44,66,82,62,79,92,46"/>
-<area shape="rect" href="classShapeLinear.html" title="Represents the Linear shape functions used in the interpolation process." alt="" coords="126,81,227,109"/>
-<area shape="poly" title=" " alt="" coords="137,43,168,81,163,80,134,47"/>
+<area shape="poly" title=" " alt="" coords="242,37,96,83,94,78,240,32"/>
+<area shape="rect" href="classShapeGimpMultiLevel.html" title=" " alt="" coords="126,81,290,109"/>
+<area shape="poly" title=" " alt="" coords="264,43,223,83,221,78,259,45"/>
+<area shape="rect" href="classShapeLinear.html" title="Represents the Linear shape functions used in the interpolation process." alt="" coords="315,81,416,109"/>
+<area shape="poly" title=" " alt="" coords="313,41,354,81,349,80,311,46"/>
+<area shape="rect" href="classShapeLinearMultiLevel.html" title=" " alt="" coords="441,81,610,109"/>
+<area shape="poly" title=" " alt="" coords="333,32,485,80,480,81,332,37"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -137,10 +141,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a935afc9e576015f967d90de56977167d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default destructor.  <br /></td></tr>
 <tr class="memitem:ac44c4dc52e9288f5dffe0b046c581a5a" id="r_ac44c4dc52e9288f5dffe0b046c581a5a"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac44c4dc52e9288f5dffe0b046c581a5a">update</a> (const Vector3d &amp;particle_position, const Vector3d &amp;nodal_position, const Vector3d &amp;cell_dimension, const Vector3d &amp;particle_size)=0</td></tr>
 <tr class="memdesc:ac44c4dc52e9288f5dffe0b046c581a5a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceUpdate.html" title="Represents operations to update values in nodes and particles.">Update</a> the shape functions and its gradients.  <br /></td></tr>
-<tr class="memitem:a26e6bcdd3b784ea4290eb2be499f8365" id="r_a26e6bcdd3b784ea4290eb2be499f8365"><td class="memItemLeft" align="right" valign="top">const Vector3d &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26e6bcdd3b784ea4290eb2be499f8365">getShape</a> () const</td></tr>
-<tr class="memdesc:a26e6bcdd3b784ea4290eb2be499f8365"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the shape function values.  <br /></td></tr>
-<tr class="memitem:a10b65baa1ed15db3745d51e0335413e7" id="r_a10b65baa1ed15db3745d51e0335413e7"><td class="memItemLeft" align="right" valign="top">const Vector3d &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10b65baa1ed15db3745d51e0335413e7">getDerivate</a> () const</td></tr>
-<tr class="memdesc:a10b65baa1ed15db3745d51e0335413e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the derivates values.  <br /></td></tr>
+<tr class="memitem:adcd4340e944f82cb23756b3a17ccfab1" id="r_adcd4340e944f82cb23756b3a17ccfab1"><td class="memItemLeft" align="right" valign="top">virtual const Vector3d &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcd4340e944f82cb23756b3a17ccfab1">getShape</a> () const</td></tr>
+<tr class="memdesc:adcd4340e944f82cb23756b3a17ccfab1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the shape function values.  <br /></td></tr>
+<tr class="memitem:a78d552b127c2bef24fe79e2e3e369b07" id="r_a78d552b127c2bef24fe79e2e3e369b07"><td class="memItemLeft" align="right" valign="top">virtual const Vector3d &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78d552b127c2bef24fe79e2e3e369b07">getDerivate</a> () const</td></tr>
+<tr class="memdesc:a78d552b127c2bef24fe79e2e3e369b07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the derivates values.  <br /></td></tr>
+<tr class="memitem:af747a590a25d6986e7001c5b97ab00bd" id="r_af747a590a25d6986e7001c5b97ab00bd"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af747a590a25d6986e7001c5b97ab00bd">getWeight</a> () const</td></tr>
+<tr class="memitem:a20ed5b9f7279ad0c44f09bd5dfe162a2" id="r_a20ed5b9f7279ad0c44f09bd5dfe162a2"><td class="memItemLeft" align="right" valign="top">virtual Vector3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20ed5b9f7279ad0c44f09bd5dfe162a2">getGradient</a> () const</td></tr>
 <tr class="memitem:a4138141844ab195b717308dc41c0dbde" id="r_a4138141844ab195b717308dc41c0dbde"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4138141844ab195b717308dc41c0dbde">setShape</a> (double sx, double sy, double sz)</td></tr>
 <tr class="memdesc:a4138141844ab195b717308dc41c0dbde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the shape function values.  <br /></td></tr>
 <tr class="memitem:adb4b6723c26b955fc5e64b2a66b23a09" id="r_adb4b6723c26b955fc5e64b2a66b23a09"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb4b6723c26b955fc5e64b2a66b23a09">setDerivate</a> (double gx, double gy, double gz)</td></tr>
@@ -261,7 +267,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The gradient of the shape function: \(dS_{Ip}/di\) </dd></dl>
 
-<p>Implemented in <a class="el" href="classShapeGimp.html#aec66a5261e3b4dcc6895eebfa0457912">ShapeGimp</a>, and <a class="el" href="classShapeLinear.html#a5aa2c2710b253785549a49b0ab9df6fb">ShapeLinear</a>.</p>
+<p>Implemented in <a class="el" href="classShapeGimp.html#aec66a5261e3b4dcc6895eebfa0457912">ShapeGimp</a>, <a class="el" href="classShapeGimpMultiLevel.html#a14dd12ae728efd79e838a7b635bc08ff">ShapeGimpMultiLevel</a>, <a class="el" href="classShapeLinear.html#a5aa2c2710b253785549a49b0ab9df6fb">ShapeLinear</a>, and <a class="el" href="classShapeLinearMultiLevel.html#a31946c2dca3c26dcd6c0820c29073cc5">ShapeLinearMultiLevel</a>.</p>
 
 </div>
 </div>
@@ -308,12 +314,12 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The shape function value \(S_{Ip}\) </dd></dl>
 
-<p>Implemented in <a class="el" href="classShapeGimp.html#a6b9bf93afe40d0b02249cfffeb35b1f2">ShapeGimp</a>, and <a class="el" href="classShapeLinear.html#a8e6a7e7e501e2fdaab1825480cb561d2">ShapeLinear</a>.</p>
+<p>Implemented in <a class="el" href="classShapeGimp.html#a6b9bf93afe40d0b02249cfffeb35b1f2">ShapeGimp</a>, <a class="el" href="classShapeGimpMultiLevel.html#ab385f1b00b91a0ada86644ac1f984abc">ShapeGimpMultiLevel</a>, <a class="el" href="classShapeLinear.html#a8e6a7e7e501e2fdaab1825480cb561d2">ShapeLinear</a>, and <a class="el" href="classShapeLinearMultiLevel.html#a0dff047b07fdd2a05f6a791ec920dc26">ShapeLinearMultiLevel</a>.</p>
 
 </div>
 </div>
-<a id="a10b65baa1ed15db3745d51e0335413e7" name="a10b65baa1ed15db3745d51e0335413e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a10b65baa1ed15db3745d51e0335413e7">&#9670;&#160;</a></span>getDerivate()</h2>
+<a id="a78d552b127c2bef24fe79e2e3e369b07" name="a78d552b127c2bef24fe79e2e3e369b07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78d552b127c2bef24fe79e2e3e369b07">&#9670;&#160;</a></span>getDerivate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -322,7 +328,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const Vector3d &amp; Shape::getDerivate </td>
+          <td class="memname">virtual const Vector3d &amp; Shape::getDerivate </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -330,7 +336,7 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -338,10 +344,12 @@ Private Attributes</h2></td></tr>
 <p>Returns the derivates values. </p>
 <dl class="section return"><dt>Returns</dt><dd>The derivates of the nodal shape function \(dS_{Ip}/dx, dS_{Ip}/dy, dS_{Ip}/dz\) </dd></dl>
 
+<p>Reimplemented in <a class="el" href="classShapeGimpMultiLevel.html#a6371be6bcb7acf8ae2b7387ff408f51d">ShapeGimpMultiLevel</a>, and <a class="el" href="classShapeLinearMultiLevel.html#a8f670cbaec9c8ec3e128aa185f412aa3">ShapeLinearMultiLevel</a>.</p>
+
 </div>
 </div>
-<a id="a26e6bcdd3b784ea4290eb2be499f8365" name="a26e6bcdd3b784ea4290eb2be499f8365"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a26e6bcdd3b784ea4290eb2be499f8365">&#9670;&#160;</a></span>getShape()</h2>
+<a id="a20ed5b9f7279ad0c44f09bd5dfe162a2" name="a20ed5b9f7279ad0c44f09bd5dfe162a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20ed5b9f7279ad0c44f09bd5dfe162a2">&#9670;&#160;</a></span>getGradient()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -350,7 +358,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const Vector3d &amp; Shape::getShape </td>
+          <td class="memname">virtual Vector3d Shape::getGradient </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -358,13 +366,70 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reimplemented in <a class="el" href="classShapeGimpMultiLevel.html#ac2b4e3f923506f13a31d9871baa57bd3">ShapeGimpMultiLevel</a>, and <a class="el" href="classShapeLinearMultiLevel.html#aa77718cb9b3d029949b964116e82f3ac">ShapeLinearMultiLevel</a>.</p>
+
+</div>
+</div>
+<a id="adcd4340e944f82cb23756b3a17ccfab1" name="adcd4340e944f82cb23756b3a17ccfab1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcd4340e944f82cb23756b3a17ccfab1">&#9670;&#160;</a></span>getShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const Vector3d &amp; Shape::getShape </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Return the shape function values. </p>
 <dl class="section return"><dt>Returns</dt><dd>The nodal shape function value \(S_{Ipx}, S_{Ipy}, S_{Ipy}\) </dd></dl>
+
+<p>Reimplemented in <a class="el" href="classShapeGimpMultiLevel.html#a8596bec00a836e518a706ba48e0ea726">ShapeGimpMultiLevel</a>, and <a class="el" href="classShapeLinearMultiLevel.html#a56acbc4feaba85b6719ce705c624e300">ShapeLinearMultiLevel</a>.</p>
+
+</div>
+</div>
+<a id="af747a590a25d6986e7001c5b97ab00bd" name="af747a590a25d6986e7001c5b97ab00bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af747a590a25d6986e7001c5b97ab00bd">&#9670;&#160;</a></span>getWeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double Shape::getWeight </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return the complete interpolation weight and gradient for the current node. The default combines the separable components used by linear and GIMP shapes. </p>
+
+<p>Reimplemented in <a class="el" href="classShapeGimpMultiLevel.html#ab792ab7346dffb81b038d8c11525b7d8">ShapeGimpMultiLevel</a>, and <a class="el" href="classShapeLinearMultiLevel.html#ae5803e5eceb2ae9765e46b6462a3fba2">ShapeLinearMultiLevel</a>.</p>
 
 </div>
 </div>
@@ -504,7 +569,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classShapeGimp.html#ad04d2a67e6e5c04eb47595fa9f7b2cc3">ShapeGimp</a>, and <a class="el" href="classShapeLinear.html#a612ba26abe97a3c028f956c7e1c961c2">ShapeLinear</a>.</p>
+<p>Implemented in <a class="el" href="classShapeGimp.html#ad04d2a67e6e5c04eb47595fa9f7b2cc3">ShapeGimp</a>, <a class="el" href="classShapeGimpMultiLevel.html#ac9bbf0cf89b04809902deb255647025d">ShapeGimpMultiLevel</a>, <a class="el" href="classShapeLinear.html#a612ba26abe97a3c028f956c7e1c961c2">ShapeLinear</a>, and <a class="el" href="classShapeLinearMultiLevel.html#a5cceae1235fe5e952a466fe5345ea659">ShapeLinearMultiLevel</a>.</p>
 
 </div>
 </div>
