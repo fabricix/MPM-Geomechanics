@@ -120,15 +120,27 @@ def main():
     z_line = np.linspace(0, 1.0, 200)
     axes[0].axvline(Q / 1000.0, color='k', ls='--', label='Analytical (-q = 10 kPa)')
     axes[1].plot((Q / M) * z_line * 1000.0, z_line, 'k--', label='Analytical u_z(z)')
+
+    def plot_profile(p0, mass, af, mask, style, color, label):
+        p_sub, m_sub = p0[mask], mass[mask]
+        szz_sub, uz_sub = -af['Stress_ZZ'][mask] / 1000.0, -af['Displacement'][mask, 2] * 1000.0
+        levels = np.unique(np.round(p_sub[:, 2], 10))
+        szz_z = [np.average(szz_sub[np.isclose(p_sub[:, 2], z, atol=1e-8)],
+                            weights=m_sub[np.isclose(p_sub[:, 2], z, atol=1e-8)]) for z in levels]
+        uz_z = [np.average(uz_sub[np.isclose(p_sub[:, 2], z, atol=1e-8)],
+                           weights=m_sub[np.isclose(p_sub[:, 2], z, atol=1e-8)]) for z in levels]
+        axes[0].plot(szz_z, levels, style, c=color, label=label)
+        axes[1].plot(uz_z, levels, style, c=color, label=label)
+
     for label in CASES:
         p0, mass, af = plot_data[label]
-        levels = np.unique(np.round(p0[:, 2], 10))
-        szz_z = [np.average(-af['Stress_ZZ'][np.isclose(p0[:, 2], z, atol=1e-8)],
-                            weights=mass[np.isclose(p0[:, 2], z, atol=1e-8)]) / 1000.0 for z in levels]
-        uz_z = [np.average(-af['Displacement'][np.isclose(p0[:, 2], z, atol=1e-8), 2],
-                           weights=mass[np.isclose(p0[:, 2], z, atol=1e-8)]) * 1000.0 for z in levels]
-        axes[0].plot(szz_z, levels, '.-', c=COLORS[label], label=label)
-        axes[1].plot(uz_z, levels, '.-', c=COLORS[label], label=label)
+        if label == 'multilevel':
+            fine_mask = (p0[:, 0] > 0.25) & (p0[:, 0] < 0.50)
+            plot_profile(p0, mass, af, fine_mask, '.-', '#9b3d4b', 'multilevel (fine column)')
+            plot_profile(p0, mass, af, ~fine_mask, 'o--', '#d17b23', 'multilevel (coarse column)')
+        else:
+            plot_profile(p0, mass, af, np.ones(len(mass), dtype=bool), '.-', COLORS[label], label)
+
     axes[0].set(xlabel='Vertical compression -sigma_zz (kPa)', ylabel='Initial height Z (m)',
                 title='MUSL + surface_normal: vertical stress')
     axes[1].set(xlabel='Downward settlement -u_z (mm)', ylabel='Initial height Z (m)',
