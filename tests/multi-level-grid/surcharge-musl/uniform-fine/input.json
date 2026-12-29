@@ -1,0 +1,67 @@
+{
+  "shape_function": "GIMP",
+  "stress_scheme_update": "MUSL",
+  "time": 0.35,
+  "time_step": 0.0002,
+  "n_threads": 4,
+  "gravity": [0.0, 0.0, 0.0],
+  "damping": {
+    "type": "kinetic"
+  },
+  "results": {
+    "print": 35,
+    "material_point_results": [
+      "id",
+      "mass",
+      "displacement",
+      "velocity",
+      "stress",
+      "external_force"
+    ]
+  },
+  "mesh": {
+    "origin": [0.0, 0.0, 0.0],
+    "cells_dimension": [0.125, 0.125, 0.125],
+    "cells_number": [8, 2, 8],
+    "boundary_conditions": {
+      "plane_X0": "sliding",
+      "plane_Xn": "sliding",
+      "plane_Y0": "sliding",
+      "plane_Yn": "sliding",
+      "plane_Z0": "fixed",
+      "plane_Zn": "free"
+    }
+  },
+  "material": [
+    {
+      "type": "elastic",
+      "id": 1,
+      "young": 10000000.0,
+      "density": 2000.0,
+      "poisson": 0.25
+    }
+  ],
+  "body": [
+    {
+      "type": "polygon_2d",
+      "id": 1,
+      "material_id": 1,
+      "extrude_direction": "y",
+      "extrude_displacement": 0.25,
+      "points": [
+        [0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [1.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "load_distributed_box": [
+    {
+      "point_p1": [0.0, 0.0, 0.85],
+      "point_p2": [1.0, 0.25, 1.0],
+      "load": [0.0, 0.0, -2500.0],
+      "surface_normal": "+z"
+    }
+  ]
+}
