@@ -256,6 +256,8 @@ In two-phase models, dry particles above the phreatic surface (\f$S = 0\f$) auto
 
 **Multi-stage restart (`save_state` / `load_state`):** In coupled runs, `save_state` persists `stress`, `pressure`, and `saturation` in the state JSON file. When Stage 2 loads that file (`"load_state": true`), the saved pore pressure and saturation are restored automatically — you do **not** need to redefine `"initial_pressure_material"` / `"phreatic_surface"` (if left in Stage 2, a warning is logged and the saved state is preserved). Legacy state files containing only `stress` remain supported.
 
+> **Stage 1 gravity-initialization tip:** When initializing effective stresses from zero in a low-permeability (`k` small) two-phase model, turning on gravity with a stiff `"bulk_fluid"` transfers most of the buoyant weight into **excess pore pressure** instead of effective stress. Set `"bulk_fluid": 0.0` in **Stage 1 only** so pore pressure remains locked at the initial hydrostatic field while the solid skeleton reaches effective-stress equilibrium (also speeding up Stage 1); restore the physical `"bulk_fluid"` in Stages 2 and 3.
+
 **Unified VTU output:** Particle `.vtu` files now export a single `"Pressure"` array (triggered by either `"pressure"` or `"pore_pressure"` in `material_point_results`, including `"all"`). It contains fluid pore pressure (`getPressureFluid()`) for two-phase runs and `getPorePressure()` for `one_way` runs.
 
 See @ref initial_pore_pressure_3d_test and `examples/applications/initial-pore-pressure-3d/` for complete examples and verification results.
