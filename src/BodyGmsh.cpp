@@ -67,6 +67,7 @@ BodyGmsh::~BodyGmsh() { }
 
 void BodyGmsh::create(Mesh& bg_mesh, Material* material)
 {
+    (void)bg_mesh;
     if (!material) {
         Logger::warning("Null material pointer in gmesh body");
         return;
