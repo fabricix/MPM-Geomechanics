@@ -1,0 +1,12 @@
+# Digitized from Yu (1998), Fig. 14 (p. 641), remoulded Weald clay (Bishop & Henkel, 1957)
+# Drained compression, OCR = 24, nu0 = 1.617, p'0 = 34.5 kPa (p0 = 828 kPa)
+# Note: neg_eps_v_pct follows Yu's -epsilon_p convention (dilation +, compression -)
+eps_a_pct,q_kPa,neg_eps_v_pct
+0.00,0.00,0.00
+1.27,20.06,-0.28
+2.52,34.97,0.00
+5.02,48.85,0.44
+7.51,51.88,0.97
+10.00,51.43,1.31
+14.99,48.01,2.01
+20.00,43.94,2.45

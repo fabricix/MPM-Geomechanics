@@ -8,6 +8,7 @@
 #include "Materials/Newtonian.h"
 #include "Materials/CamClay.h"
 #include "Materials/OriginalCamClay.h"
+#include "Materials/CASM.h"
 #include "Body/BodyCuboid.h"
 #include "Body/BodyPolygon.h"
 #include "Body/BodyParticle.h"
@@ -611,6 +612,62 @@ vector<Material*> Input::getMaterialList(){
 						} else {
 							material = new CamClay(id, density, poisson, lambda, kappa, Mc, Me, nu0, p0);
 						}
+					}
+
+					// CASM: Clay And Sand Model (Yu, 1998)
+					else if ((*it)["type"] == "casm")
+					{
+						int id = 0; if ((*it)["id"].is_number()) { id = (*it)["id"]; }
+						double density = resolveMaterialDensity(*it, id, twoPhaseMat);
+
+						double poisson = get_number(*it, "poisson", -1.0);
+						if (poisson < 0.0) { poisson = get_number(*it, "mu", 0.3); }
+
+						double lambda = get_number(*it, "lambda", 0.0);
+						double kappa = get_number(*it, "kappa", 0.0);
+
+						double Mc = get_number(*it, "Mc", -1.0);
+						if (Mc < 0.0) { Mc = get_number(*it, "mc", -1.0); }
+						if (Mc < 0.0) { Mc = get_number(*it, "M", 0.0); }
+
+						double Me = get_number(*it, "Me", -1.0);
+						if (Me < 0.0) { Me = get_number(*it, "me", Mc); }
+
+						double nu0 = get_number(*it, "nu0", -1.0);
+						if (nu0 < 0.0) { nu0 = get_number(*it, "specific_volume", -1.0); }
+						if (nu0 < 0.0 && (*it).contains("e0") && (*it)["e0"].is_number()) {
+							nu0 = 1.0 + (*it)["e0"].get<double>();
+						}
+
+						// Spacing ratio r (or derived from reference state parameter xi_R)
+						double r = get_number(*it, "r", -1.0);
+						if (r < 0.0) { r = get_number(*it, "spacing_ratio", -1.0); }
+						if (r < 0.0) {
+							double xiR = get_number(*it, "xi_R", -1.0);
+							if (xiR < 0.0) { xiR = get_number(*it, "xiR", -1.0); }
+							if (xiR > 0.0 && lambda > kappa) {
+								r = std::exp(xiR / (lambda - kappa));
+							}
+						}
+
+						// Stress-state coefficient n
+						double nExp = get_number(*it, "n", -1.0);
+						if (nExp < 0.0) { nExp = get_number(*it, "stress_state_exponent", -1.0); }
+						if (nExp < 0.0) { nExp = get_number(*it, "stress_state_coefficient", 2.0); }
+
+						// Preconsolidation pressure p0 (or derived from xi0 and p_init via Yu Eq. 11)
+						double p0 = get_number(*it, "p0", -1.0);
+						if (p0 < 0.0) { p0 = get_number(*it, "initial_p0", -1.0); }
+						if (p0 < 0.0) { p0 = get_number(*it, "preconsolidation_pressure", -1.0); }
+						if (p0 < 0.0 && (*it).contains("xi0") && (*it)["xi0"].is_number() &&
+						    (*it).contains("p_init") && (*it)["p_init"].is_number() && r > 1.0 && lambda > kappa) {
+							p0 = CASM::preconsolidationFromStateParameter(
+								(*it)["p_init"].get<double>(),
+								(*it)["xi0"].get<double>(),
+								lambda, kappa, r);
+						}
+
+						material = new CASM(id, density, poisson, lambda, kappa, Mc, Me, nu0, p0, r, nExp);
 					}
 
 					// set up the two phases parameters

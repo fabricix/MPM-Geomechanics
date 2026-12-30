@@ -612,3 +612,45 @@ The particle correction forces are distributed to the grid nodes using the GIMP 
 \f]
 
 The reaction contributions are reset at the start of each time step. Imposing prescribed nodal momenta, including after MUSL remapping, adds no separate contribution to the reaction. Forces already canceled by other boundary conditions are excluded.
+
+---
+
+# CASM critical-state constitutive model (Yu, 1998) {#sec_casm_theory}
+
+The **Clay And Sand Model (CASM)** proposed by H. S. Yu (*Int. J. Numer. Anal. Meth. Geomech.*, 22, 621–653, 1998) is a unified critical-state elastoplastic model formulated around the Been–Jefferies state parameter \f$\xi\f$. Internally, compression-positive geomechanics invariants are used: \f$p' = \sigma'_{kk}/3\f$, \f$q = \sqrt{3 J_2}\f$, and stress ratio \f$\eta = q / p'\f$.
+
+### State parameter and yield surface
+
+Measuring the vertical distance between the current state \f$(p', \nu)\f$ and the Critical State Line \f$\nu_{\text{cs}} = \Gamma - \lambda \ln p'\f$ defines the state parameter:
+\f[
+\xi = \nu + \lambda \ln p' - \Gamma
+\f]
+Introducing the spacing ratio \f$r > 1\f$ and reference state parameter \f$\xi_R = (\lambda - \kappa)\ln r\f$, along any elastic wall (\f$\nu = \nu_0 - \kappa\ln(p'/p'_0)\f$) the normalized state parameter satisfies \f$\xi/\xi_R = 1 + \ln(p'/p'_0)/\ln r\f$. Substituting into the general stress–state relation \f$(\eta/M)^n = 1 - \xi/\xi_R\f$ yields the CASM yield function:
+\f[
+f(p', q, p'_0) = \left(\frac{q}{M(\alpha)\,p'}\right)^n + \frac{\ln(p'/p'_0)}{\ln r} = 0
+\f]
+where \f$M(\alpha)\f$ is interpolated between triaxial compression (\f$M_c\f$) and extension (\f$M_e\f$) via the Lode angle \f$\alpha\f$. Special cases:
+* **Critical state:** \f$q = M p'\f$ occurs at \f$p'_{\text{cs}} = p'_0 / r\f$ (\f$\xi = 0\f$).
+* **Original Cam-Clay:** Setting \f$n = 1\f$ and \f$r = e \approx 2.7183\f$ recovers the exact Original Cam-Clay yield surface.
+
+### Nonlinear hypoelasticity
+
+\f[
+K = \frac{\nu_0}{\kappa}\,p', \qquad G = \frac{3(1 - 2\nu)}{2(1 + \nu)}\,K
+\f]
+where \f$\nu\f$ is a constant Poisson's ratio.
+
+### Non-associated flow rule (Rowe stress–dilatancy)
+
+CASM adopts a non-associated plastic potential derived by integrating Rowe's stress–dilatancy relation:
+\f[
+d = \frac{\dot{\varepsilon}_p^p}{\dot{\varepsilon}_q^p} = \frac{9(M - \eta)}{9 + 3M - 2M\eta}
+\f]
+Because \f$d = 0\f$ at \f$\eta = M\f$, plastic dilation vanishes at the critical state, while allowing realistic peak undrained strength and static liquefaction on the wet side (non-associated softening) as well as peak strength and dilation on the dry side.
+
+### Isotropic volumetric hardening
+
+\f[
+\dot{p}'_0 = \frac{\nu_0}{\lambda - \kappa}\,p'_0\,\dot{\varepsilon}_p^p
+\f]
+The isotropic preconsolidation pressure \f$p'_0\f$ is the sole internal hardening variable and is integrated via exact closed-form isotropic loading for \f$q = 0\f$, a dimensionless \f$3 \times 3\f$ Newton–Raphson return mapping for \f$M_c = M_e\f$ (or \f$8 \times 8\f$ for \f$M_c \ne M_e\f$), and recursive strain-increment bisection when required.

@@ -430,6 +430,62 @@ Accepted aliases: `"Mc"`/`"mc"`/`"M"`, `"Me"`/`"me"` (defaults to `Mc`), `"nu0"`
 
 > **Important:** Because elastic stiffness scales linearly with mean effective stress \f$p\f$, particles must start under a strictly compressive effective stress state (\f$p > 0\f$ in geomechanics convention, i.e., negative trace in MPM-Geomechanics) inside or on the initial yield surface.
 
+### CASM (Clay And Sand Model, Yu 1998) {#sec_casm}
+
+CASM (`"type": "casm"`) is a unified critical-state, state-parameter model for both clay and sand (H. S. Yu, *Int. J. Numer. Anal. Meth. Geomech.*, 22, 621–653, 1998; see @ref sec_casm_theory for governing equations). Compared with Cam-Clay, it adds only two shape constants — the spacing ratio \f$r\f$ and the stress–state coefficient \f$n\f$ — and uses a non-associated Rowe stress–dilatancy flow rule.
+
+| Parameter | Aliases | Type / Units | Valid Range | Typical Values (Yu, 1998) | Description |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| `"id"` | — | int | `>= 0` | — | Material identifier |
+| `"density"` | `"solid_density"`, `"bulk_density"` | float (`kg/m³`) | `> 0` | `2600–2750` (grains) | Solid grain density (two-phase) or bulk density (single-phase) |
+| `"poisson"` | `"mu"` | float (–) | `[0, 0.5)` | `0.15–0.35` | Constant Poisson's ratio |
+| `"lambda"` | — | float (–) | `> kappa` | Clay: `0.1–0.2`; Sand: `0.01–0.05` | Slope of NCL/CSL in \f$\nu\text{--}\ln p'\f$ space |
+| `"kappa"` | — | float (–) | `> 0` | Clay: `0.01–0.06`; Sand: `0.005` | Slope of elastic swelling line (URL) in \f$\nu\text{--}\ln p'\f$ space |
+| `"Mc"` | `"mc"`, `"M"` | float (–) | `> 0` | Clay: `0.8–1.0`; Sand: `1.1–1.4` | Critical-state stress ratio \f$q/p'\f$ in triaxial compression |
+| `"Me"` | `"me"` | float (–) | `> 0` | Defaults to `Mc` | Critical-state stress ratio in triaxial extension (Lode-angle interpolation) |
+| `"nu0"` | `"specific_volume"`, `"e0"` | float (–) | `> 1` (`e0 > 0`) | `1.5–2.5` | Initial specific volume \f$\nu_0 = 1 + e_0\f$ |
+| `"r"` | `"spacing_ratio"`, `"xi_R"`, `"xiR"` | float (–) | `r > 1` (`xi_R > 0`) | Clay: `1.5–3.0`; Sand: `> 10` | Spacing ratio controlling \f$\xi_R = (\lambda - \kappa)\ln r\f$ (`r = e` & `n = 1` recovers OCC) |
+| `"n"` | `"stress_state_exponent"`, `"stress_state_coefficient"` | float (–) | `> 0` | `1.0–5.0` | Stress–state exponent shaping the yield locus |
+| `"p0"` | `"initial_p0"`, `"preconsolidation_pressure"` | float (`Pa`) | `> 0` | — | Initial isotropic preconsolidation pressure (or derived from `"xi0"` + `"p_init"`) |
+
+If `"p0"` is omitted, CASM computes it from the initial state parameter via \f$p_0 = p_{\text{init}}\exp\!\big((1 - \xi_0 / \xi_R)\ln r\big)\f$ using `"xi0"` and `"p_init"`. Note that the state parameter itself is defined as \f$\xi_0 = \nu_0 + \lambda\ln(p' / p_{\text{ref}}) - \Gamma\f$ with \f$p_{\text{ref}} = 1\,\text{kPa}\f$ (as in Yu, 1998 Fig. 1). Similarly, if `"r"` is omitted, it is computed from `"xi_R"` via \f$r = \exp\!\big(\xi_R / (\lambda - \kappa)\big)\f$.
+
+#### Example JSON definitions (clay and sand)
+
+```json
+"material": {
+  "london_clay": {
+    "type": "casm",
+    "id": 1,
+    "density": 2650.0,
+    "poisson": 0.30,
+    "lambda": 0.161,
+    "kappa": 0.062,
+    "M": 0.888,
+    "nu0": 2.00,
+    "p0": 100000.0,
+    "r": 3.0,
+    "n": 2.0
+  },
+  "ottawa_sand_loose": {
+    "type": "casm",
+    "id": 2,
+    "density": 2650.0,
+    "mu": 0.30,
+    "lambda": 0.0168,
+    "kappa": 0.005,
+    "M": 1.19,
+    "nu0": 1.793,
+    "xi_R": 0.0325,
+    "n": 3.0,
+    "xi0": 0.0325,
+    "p_init": 475000.0
+  }
+}
+```
+
+Preconsolidation pressure \f$p_0\f$ is stored as a particle internal variable and persisted automatically in `save_state` / `load_state` JSON files (`"internal_variables"`).
+
 ---
 
 ## Non-uniform Eulerian mesh (multilevel refinement) {#sec_mesh_refinement}
