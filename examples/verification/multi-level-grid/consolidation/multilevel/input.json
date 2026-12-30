@@ -1,0 +1,109 @@
+{
+  "shape_function": "GIMP",
+  "stress_scheme_update": "MUSL",
+  "time": 0.08,
+  "time_step": 4e-05,
+  "n_threads": 4,
+  "gravity": [0.0, 0.0, 0.0],
+  "damping": {
+    "type": "none"
+  },
+  "hydro_mechanical_coupling": {
+    "enabled": true,
+    "type": "semi_implicit"
+  },
+  "results": {
+    "print": 20,
+    "material_point_results": [
+      "id",
+      "mass",
+      "displacement",
+      "pressure",
+      "stress"
+    ]
+  },
+  "mesh": {
+    "origin": [0.0, 0.0, 0.0],
+    "cells_dimension": [0.25, 0.25, 0.25],
+    "cells_number": [1, 1, 8],
+    "boundary_conditions": {
+      "plane_X0": "sliding",
+      "plane_Xn": "sliding",
+      "plane_Y0": "sliding",
+      "plane_Yn": "sliding",
+      "plane_Z0": "sliding",
+      "plane_Zn": "free"
+    },
+    "boundary_conditions_fluid": {
+      "plane_X0": "sliding",
+      "plane_Xn": "sliding",
+      "plane_Y0": "sliding",
+      "plane_Yn": "sliding",
+      "plane_Z0": "sliding",
+      "plane_Zn": "free"
+    },
+    "refinement": {
+      "level": 1,
+      "same_level_layers": 0,
+      "surface": {
+        "points": [
+          [0.0, 0.0, 1.625],
+          [0.25, 0.0, 1.625],
+          [0.25, 0.0, 1.875]
+        ],
+        "extrude_direction": "y",
+        "extrude_displacement": 0.25
+      }
+    }
+  },
+  "material": [
+    {
+      "type": "elastic",
+      "id": 1,
+      "young": 10000000.0,
+      "density": 2600.0,
+      "poisson": 0.0,
+      "density_fluid": 1000.0,
+      "porosity": 0.3,
+      "bulk_fluid": 500000000.0,
+      "hydraulic_conductivity": [0.02, 0.02, 0.02]
+    }
+  ],
+  "body": [
+    {
+      "type": "polygon_2d",
+      "id": 1,
+      "material_id": 1,
+      "extrude_direction": "y",
+      "extrude_displacement": 0.25,
+      "points": [
+        [0.0, 0.0, 0.0],
+        [0.25, 0.0, 0.0],
+        [0.25, 0.0, 2.0],
+        [0.0, 0.0, 2.0]
+      ]
+    }
+  ],
+  "initial_pressure_box": [
+    {
+      "point_p1": [0.0, 0.0, 0.0],
+      "point_p2": [0.25, 0.25, 2.0],
+      "pressure": 10000.0
+    }
+  ],
+  "prescribed_pressure_box": [
+    {
+      "point_p1": [0.0, 0.0, 1.92],
+      "point_p2": [0.25, 0.25, 2.0],
+      "pressure": 0.0
+    }
+  ],
+  "load_distributed_box": [
+    {
+      "point_p1": [0.0, 0.0, 1.85],
+      "point_p2": [0.25, 0.25, 2.0],
+      "load": [0.0, 0.0, -625.0],
+      "surface_normal": "+z"
+    }
+  ]
+}
