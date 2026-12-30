@@ -145,6 +145,7 @@
     <ClCompile Include="..\..\src\BodyPolygon.cpp" />
     <ClCompile Include="..\..\src\BodySphere.cpp" />
     <ClCompile Include="..\..\src\CamClay.cpp" />
+    <ClCompile Include="..\..\src\CASM.cpp" />
     <ClCompile Include="..\..\src\Contact.cpp" />
     <ClCompile Include="..\..\src\ContactManager.cpp" />
     <ClCompile Include="..\..\src\DynamicRelaxation.cpp" />
@@ -208,6 +209,7 @@
     <ClInclude Include="..\..\inc\Interpolation.h" />
     <ClInclude Include="..\..\inc\Loads.h" />
     <ClInclude Include="..\..\inc\Materials\CamClay.h" />
+    <ClInclude Include="..\..\inc\Materials\CASM.h" />
     <ClInclude Include="..\..\inc\Materials\Elastic.h" />
     <ClInclude Include="..\..\inc\Materials\ElasticJaumann.h" />
     <ClInclude Include="..\..\inc\Materials\Material.h" />

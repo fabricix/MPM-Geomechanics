@@ -1,0 +1,13 @@
+# Digitized from Yu (1998), Fig. 20 (p. 647), measured Ottawa sand data (Sasitharan et al., 1994)
+# Initial state: nu0 = 1.793, p'0 = 475 kPa
+eps_a_pct,q_kPa
+0.000,0.00
+0.048,89.50
+0.201,189.95
+0.307,209.79
+0.507,204.69
+1.008,179.79
+2.005,135.85
+3.005,114.55
+4.003,99.44
+5.000,85.56

@@ -1,0 +1,10 @@
+# Digitized from Yu (1998), Fig. 16 (p. 643), remoulded Weald clay (Bishop & Henkel, 1957)
+# Undrained compression, OCR = 24, nu0 = 1.617, p'0 = 34.5 kPa (p0 = 828 kPa)
+eps_a_pct,q_kPa,du_kPa
+0.00,0.00,0.00
+1.26,17.88,5.35
+2.52,35.11,4.68
+5.04,54.98,-5.04
+10.03,80.10,-21.16
+15.02,90.13,-33.23
+20.00,94.12,-37.15
