@@ -63,6 +63,15 @@ void States::saveParticleStress(const std::string& filename, const std::vector<P
             particleData["pressure"] = particle->getPorePressure();
         }
 
+        const std::size_t nIntVars = particle->getNumberOfInternalVariables();
+        if (nIntVars > 0) {
+            json intVars = json::array();
+            for (std::size_t k = 0; k < nIntVars; ++k) {
+                intVars.push_back(particle->getInternalVariable(k));
+            }
+            particleData["internal_variables"] = intVars;
+        }
+
         // append filled data in to the exportable json structure
         jsonData.push_back(particleData);
     }
@@ -136,6 +145,16 @@ void States::loadParticleStress(const std::string& filename, std::vector<Particl
         if (isTwoPhase && particleData.contains("saturation") && particleData["saturation"].is_number()) {
             particle->setSaturation(particleData["saturation"].get<double>());
             restoredSaturation = true;
+        }
+
+        if (particleData.contains("internal_variables") && particleData["internal_variables"].is_array()) {
+            const auto& vars = particleData["internal_variables"];
+            particle->initializeInternalVariables(vars.size());
+            for (std::size_t k = 0; k < vars.size(); ++k) {
+                if (vars[k].is_number()) {
+                    particle->setInternalVariable(k, vars[k].get<double>());
+                }
+            }
         }
     }
 

@@ -385,6 +385,53 @@ Sample files are provided in `examples/verification/read-earthquake/` and automa
 
 ---
 
+## Critical-state constitutive models: Cam-Clay {#sec_cam_clay}
+
+Two critical-state soil models are available in MPM-Geomechanics:
+
+| `"type"` (aliases) | Class | Yield surface (compression-positive \f$p = \sigma_{kk}/3\f$, \f$q = \sqrt{3 J_2}\f$) | Critical state ratio |
+| :--- | :--- | :--- | :--- |
+| `"cam-clay"` (`"modified-cam-clay"`, `"mcc"`) | `CamClay` | \f$q^2 / M(\alpha)^2 + p(p - p_0) = 0\f$ | \f$p_{\text{cs}} = p_0 / 2\f$ |
+| `"original-cam-clay"` (`"occ"`) | `OriginalCamClay` | \f$q / M(\alpha) + p \ln(p / p_0) = 0\f$ | \f$p_{\text{cs}} = p_0 / e\f$ |
+
+Both models use nonlinear hypoelasticity (\f$K = \frac{\nu_0}{\kappa} p\f$, constant Poisson's ratio \f$\nu\f$), associated flow, isotropic hardening \f$\dot{p}_0 = \frac{\nu_0}{\lambda - \kappa} p_0 \dot{\varepsilon}_v^p\f$, exact closed-form isotropic plastic loading, recursive strain-increment bisection, and optional Lode-angle interpolation between \f$M_c\f$ (triaxial compression) and \f$M_e\f$ (triaxial extension). Preconsolidation pressure \f$p_0\f$ is stored as a particle internal variable and persisted automatically in `save_state` / `load_state` JSON files (`"internal_variables"`).
+
+### Example JSON definition
+
+```json
+"material": {
+  "clay_mcc": {
+    "type": "cam-clay",
+    "id": 1,
+    "density": 2650.0,
+    "poisson": 0.30,
+    "lambda": 0.15,
+    "kappa": 0.03,
+    "Mc": 1.20,
+    "Me": 0.90,
+    "nu0": 2.00,
+    "p0": 150000.0
+  },
+  "clay_occ": {
+    "type": "original-cam-clay",
+    "id": 2,
+    "density": 2650.0,
+    "poisson": 0.30,
+    "lambda": 0.15,
+    "kappa": 0.03,
+    "M": 1.20,
+    "e0": 1.00,
+    "preconsolidation_pressure": 150000.0
+  }
+}
+```
+
+Accepted aliases: `"Mc"`/`"mc"`/`"M"`, `"Me"`/`"me"` (defaults to `Mc`), `"nu0"`/`"specific_volume"` (or `"e0"`, converted as \f$\nu_0 = 1 + e_0\f$), `"p0"`/`"initial_p0"`/`"preconsolidation_pressure"`, and `"solid_density"`/`"bulk_density"`/`"density"`.
+
+> **Important:** Because elastic stiffness scales linearly with mean effective stress \f$p\f$, particles must start under a strictly compressive effective stress state (\f$p > 0\f$ in geomechanics convention, i.e., negative trace in MPM-Geomechanics) inside or on the initial yield surface.
+
+---
+
 ## Compiled binaries
 
 1. Go to the [Actions page](https://github.com/fabricix/MPM-Geomechanics/actions).

@@ -6,6 +6,8 @@
 #include "Materials/Elastic.h"
 #include "Materials/MohrCoulomb.h"
 #include "Materials/Newtonian.h"
+#include "Materials/CamClay.h"
+#include "Materials/OriginalCamClay.h"
 #include "Body/BodyCuboid.h"
 #include "Body/BodyPolygon.h"
 #include "Body/BodyParticle.h"
@@ -516,6 +518,41 @@ vector<Material*> Input::getMaterialList(){
 						// create a new material
 						material = new MohrCoulomb(id, density, young, poisson, friction, cohesion, dilation, tensile, softening);
 						static_cast<MohrCoulomb*>(material)->setSuVerticalStressFactor(su_factor);
+					}
+
+					// Modified Cam-Clay or Original Cam-Clay critical-state material
+					else if ((*it)["type"] == "cam-clay" || (*it)["type"] == "modified-cam-clay" || (*it)["type"] == "mcc" ||
+					         (*it)["type"] == "original-cam-clay" || (*it)["type"] == "occ")
+					{
+						const std::string matType = (*it)["type"].get<std::string>();
+						int id = 0; if ((*it)["id"].is_number()) { id = (*it)["id"]; }
+						double density = resolveMaterialDensity(*it, id, twoPhaseMat);
+						double poisson = get_number(*it, "poisson", 0.3);
+						double lambda = get_number(*it, "lambda", 0.0);
+						double kappa = get_number(*it, "kappa", 0.0);
+
+						double Mc = get_number(*it, "Mc", -1.0);
+						if (Mc < 0.0) { Mc = get_number(*it, "mc", -1.0); }
+						if (Mc < 0.0) { Mc = get_number(*it, "M", 0.0); }
+
+						double Me = get_number(*it, "Me", -1.0);
+						if (Me < 0.0) { Me = get_number(*it, "me", Mc); }
+
+						double nu0 = get_number(*it, "nu0", -1.0);
+						if (nu0 < 0.0) { nu0 = get_number(*it, "specific_volume", -1.0); }
+						if (nu0 < 0.0 && (*it).contains("e0") && (*it)["e0"].is_number()) {
+							nu0 = 1.0 + (*it)["e0"].get<double>();
+						}
+
+						double p0 = get_number(*it, "p0", -1.0);
+						if (p0 < 0.0) { p0 = get_number(*it, "initial_p0", -1.0); }
+						if (p0 < 0.0) { p0 = get_number(*it, "preconsolidation_pressure", 0.0); }
+
+						if (matType == "original-cam-clay" || matType == "occ") {
+							material = new OriginalCamClay(id, density, poisson, lambda, kappa, Mc, Me, nu0, p0);
+						} else {
+							material = new CamClay(id, density, poisson, lambda, kappa, Mc, Me, nu0, p0);
+						}
 					}
 
 					// set up the two phases parameters

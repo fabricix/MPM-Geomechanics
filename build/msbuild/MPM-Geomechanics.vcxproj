@@ -144,6 +144,7 @@
     <ClCompile Include="..\..\src\BodyParticle.cpp" />
     <ClCompile Include="..\..\src\BodyPolygon.cpp" />
     <ClCompile Include="..\..\src\BodySphere.cpp" />
+    <ClCompile Include="..\..\src\CamClay.cpp" />
     <ClCompile Include="..\..\src\Contact.cpp" />
     <ClCompile Include="..\..\src\ContactManager.cpp" />
     <ClCompile Include="..\..\src\DynamicRelaxation.cpp" />
@@ -169,6 +170,7 @@
     <ClCompile Include="..\..\src\Newtonian.cpp" />
     <ClCompile Include="..\..\src\Node.cpp" />
     <ClCompile Include="..\..\src\NodeMixture.cpp" />
+    <ClCompile Include="..\..\src\OriginalCamClay.cpp" />
     <ClCompile Include="..\..\src\Output.cpp" />
     <ClCompile Include="..\..\src\Particle.cpp" />
     <ClCompile Include="..\..\src\ParticleMixture.cpp" />
@@ -203,11 +205,13 @@
     <ClInclude Include="..\..\inc\Integration.h" />
     <ClInclude Include="..\..\inc\Interpolation.h" />
     <ClInclude Include="..\..\inc\Loads.h" />
+    <ClInclude Include="..\..\inc\Materials\CamClay.h" />
     <ClInclude Include="..\..\inc\Materials\Elastic.h" />
     <ClInclude Include="..\..\inc\Materials\ElasticJaumann.h" />
     <ClInclude Include="..\..\inc\Materials\Material.h" />
     <ClInclude Include="..\..\inc\Materials\MohrCoulomb.h" />
     <ClInclude Include="..\..\inc\Materials\Newtonian.h" />
+    <ClInclude Include="..\..\inc\Materials\OriginalCamClay.h" />
     <ClInclude Include="..\..\inc\Mesh\Cell.h" />
     <ClInclude Include="..\..\inc\Mesh\Mesh.h" />
     <ClInclude Include="..\..\inc\Mesh\Node.h" />

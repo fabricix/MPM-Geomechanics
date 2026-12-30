@@ -315,6 +315,23 @@ public:
 	/// \brief Returns the contact tangential force
 	inline const Vector3d& getContactTangentialForce() const { return this->contactTangentialForce; }
 
+	/// \brief Initializes constitutive internal variables
+	/// \param[in] numberOfVariables Number of internal variables
+	inline void initializeInternalVariables(std::size_t numberOfVariables) { this->internalVariables.assign(numberOfVariables, 0.0); }
+
+	/// \brief Returns one constitutive internal variable
+	/// \return Internal variable value
+	inline double getInternalVariable(std::size_t index) const { return this->internalVariables.at(index); }
+
+	/// \brief Configures one constitutive internal variable
+	/// \param[in] index Internal variable index
+	/// \param[in] value Internal variable value
+	inline void setInternalVariable(std::size_t index, double value) { this->internalVariables.at(index) = value; }
+
+	/// \brief Returns the number of constitutive internal variables
+	/// \return Number of internal variables
+	inline std::size_t getNumberOfInternalVariables() const { return this->internalVariables.size(); }
+
 	/// \brief Returns whether the particle is in contact with STL terrain
 	inline bool getIfSTLContact() const { return this->stl_contact; }
 
@@ -351,6 +368,8 @@ public:
 	Matrix3d strainIncrement; //!< current particle strain increment: \f$\Delta \epsilon_{ijp}\f$
 	Matrix3d vorticityIncrement; //!< particle vorticity increment: \f$\Delta \Omega _{ijp}\f$
 	Matrix3d deformationGradient; //!< particle deformation gradient: \f$ F_{ijp}=\partial x_i / \partial X_j \f$
+
+	std::vector<double> internalVariables; //!< constitutive internal variables (e.g., Cam-Clay p0)
 
 	vector<Contribution> contributionNodes; //!< id of nodes that the particle contributes
 	Shape* shape; //!< shape functions values (see class Shape)
