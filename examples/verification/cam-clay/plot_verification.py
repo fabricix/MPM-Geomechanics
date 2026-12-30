@@ -253,14 +253,13 @@ def plot_undrained() -> None:
     ax.set_ylabel(r"Deviatoric stress $q$ [kPa]")
     ax.set_title(r"(a) Undrained ESP ($p'$–$q$)")
     ax.grid(True, ls=":", lw=0.5, alpha=0.6)
-    ax.legend(loc="lower left", fontsize=7.0)
 
     # (b) q vs axial strain
     ax = axes[1]
-    ax.plot(mcc_nc["eps_a"] * 100.0, mcc_nc["q_kPa"], "-", color=C_MCC_NC, lw=1.9, label="MCC NC")
-    ax.plot(mcc_oc["eps_a"] * 100.0, mcc_oc["q_kPa"], "--", color=C_MCC_OC, lw=1.9, label="MCC OC")
-    ax.plot(occ_nc["eps_a"] * 100.0, occ_nc["q_kPa"], "-", color=C_OCC_NC, lw=1.7, label="OCC NC")
-    ax.plot(occ_oc["eps_a"] * 100.0, occ_oc["q_kPa"], "--", color=C_OCC_OC, lw=1.7, label="OCC OC")
+    ax.plot(mcc_nc["eps_a"] * 100.0, mcc_nc["q_kPa"], "-", color=C_MCC_NC, lw=1.9)
+    ax.plot(mcc_oc["eps_a"] * 100.0, mcc_oc["q_kPa"], "--", color=C_MCC_OC, lw=1.9)
+    ax.plot(occ_nc["eps_a"] * 100.0, occ_nc["q_kPa"], "-", color=C_OCC_NC, lw=1.7)
+    ax.plot(occ_oc["eps_a"] * 100.0, occ_oc["q_kPa"], "--", color=C_OCC_OC, lw=1.7)
     ax.axhline(M * p_cs_mcc, color=C_MCC_NC, ls=":", lw=1.0, alpha=0.8)
     ax.axhline(M * p_cs_occ, color=C_OCC_NC, ls=":", lw=1.0, alpha=0.8)
 
@@ -268,23 +267,33 @@ def plot_undrained() -> None:
     ax.set_ylabel(r"Deviatoric stress $q$ [kPa]")
     ax.set_title(r"(b) Undrained shear response")
     ax.grid(True, ls=":", lw=0.5, alpha=0.6)
-    ax.legend(loc="lower right")
 
     # (c) excess pore pressure vs axial strain
     ax = axes[2]
     ax.axhline(0.0, color="#666666", lw=0.8, ls=":")
-    ax.plot(mcc_nc["eps_a"] * 100.0, mcc_nc["du_kPa"], "-", color=C_MCC_NC, lw=1.9, label="MCC NC")
-    ax.plot(mcc_oc["eps_a"] * 100.0, mcc_oc["du_kPa"], "--", color=C_MCC_OC, lw=1.9, label="MCC OC")
-    ax.plot(occ_nc["eps_a"] * 100.0, occ_nc["du_kPa"], "-", color=C_OCC_NC, lw=1.7, label="OCC NC")
-    ax.plot(occ_oc["eps_a"] * 100.0, occ_oc["du_kPa"], "--", color=C_OCC_OC, lw=1.7, label="OCC OC")
+    ax.plot(mcc_nc["eps_a"] * 100.0, mcc_nc["du_kPa"], "-", color=C_MCC_NC, lw=1.9)
+    ax.plot(mcc_oc["eps_a"] * 100.0, mcc_oc["du_kPa"], "--", color=C_MCC_OC, lw=1.9)
+    ax.plot(occ_nc["eps_a"] * 100.0, occ_nc["du_kPa"], "-", color=C_OCC_NC, lw=1.7)
+    ax.plot(occ_oc["eps_a"] * 100.0, occ_oc["du_kPa"], "--", color=C_OCC_OC, lw=1.7)
 
     ax.set_xlabel(rf"Axial strain $\varepsilon_a$ [{PCT}]")
     ax.set_ylabel(r"Excess pore pressure $\Delta u$ [kPa]")
     ax.set_title(r"(c) Excess pore-pressure evolution")
     ax.grid(True, ls=":", lw=0.5, alpha=0.6)
-    ax.legend(loc="best")
 
-    fig.tight_layout()
+    # Shared legend below the three panels so no curves are obscured
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="lower center",
+        bbox_to_anchor=(0.5, -0.02),
+        ncol=4,
+        fontsize=8.5,
+        columnspacing=1.4,
+        handlelength=2.2,
+    )
+    fig.tight_layout(rect=(0.0, 0.11, 1.0, 1.0))
     save_fig(fig, "fig3_undrained_triaxial")
 
 
