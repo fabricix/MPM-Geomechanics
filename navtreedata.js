@@ -106,41 +106,44 @@ var NAVTREE =
         [ "Direction projection and 3D workflows", "user_guide.html#autotoc_md60", null ],
         [ "Velocity integration (trapezoidal rule)", "user_guide.html#autotoc_md61", null ]
       ] ],
-      [ "Non-uniform Eulerian mesh (multilevel refinement)", "user_guide.html#sec_mesh_refinement", [
-        [ "Input configuration (<span class=\"tt\">mesh.refinement</span>)", "user_guide.html#autotoc_md63", null ],
-        [ "Distributed surface loads on refined meshes", "user_guide.html#autotoc_md64", null ],
-        [ "Current requirements", "user_guide.html#autotoc_md65", null ]
+      [ "Critical-state constitutive models: Cam-Clay", "user_guide.html#sec_cam_clay", [
+        [ "Example JSON definition", "user_guide.html#autotoc_md63", null ]
       ] ],
-      [ "Compiled binaries", "user_guide.html#autotoc_md67", null ],
+      [ "Non-uniform Eulerian mesh (multilevel refinement)", "user_guide.html#sec_mesh_refinement", [
+        [ "Input configuration (<span class=\"tt\">mesh.refinement</span>)", "user_guide.html#autotoc_md65", null ],
+        [ "Distributed surface loads on refined meshes", "user_guide.html#autotoc_md66", null ],
+        [ "Current requirements", "user_guide.html#autotoc_md67", null ]
+      ] ],
+      [ "Compiled binaries", "user_guide.html#autotoc_md69", null ],
       [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
-        [ "Writing a unit test", "user_guide.html#autotoc_md69", null ],
-        [ "Minimal example", "user_guide.html#autotoc_md70", null ],
-        [ "Building and running tests", "user_guide.html#autotoc_md71", null ],
-        [ "Running via CTest", "user_guide.html#autotoc_md72", null ]
+        [ "Writing a unit test", "user_guide.html#autotoc_md71", null ],
+        [ "Minimal example", "user_guide.html#autotoc_md72", null ],
+        [ "Building and running tests", "user_guide.html#autotoc_md73", null ],
+        [ "Running via CTest", "user_guide.html#autotoc_md74", null ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md74", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md75", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md76", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md76", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md77", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md78", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md78", null ],
-        [ "Governing Equations", "verification.html#autotoc_md79", null ]
+        [ "Problem Description", "verification.html#autotoc_md80", null ],
+        [ "Governing Equations", "verification.html#autotoc_md81", null ]
       ] ],
       [ "1D Poroelastic consolidation column", "verification.html#poroelastic_column_test", [
-        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md81", null ],
-        [ "Setup", "verification.html#autotoc_md82", null ],
-        [ "Results", "verification.html#autotoc_md83", null ]
+        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md83", null ],
+        [ "Setup", "verification.html#autotoc_md84", null ],
+        [ "Results", "verification.html#autotoc_md85", null ]
       ] ],
       [ "3D initial pore pressure from phreatic surfaces", "verification.html#initial_pore_pressure_3d_test", [
-        [ "Problem Description and Formulation", "verification.html#autotoc_md85", null ],
-        [ "Setup", "verification.html#autotoc_md86", null ],
-        [ "Running the Cases", "verification.html#autotoc_md87", null ],
-        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md88", null ],
-        [ "Results and Visualization", "verification.html#autotoc_md89", null ],
-        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md90", null ]
+        [ "Problem Description and Formulation", "verification.html#autotoc_md87", null ],
+        [ "Setup", "verification.html#autotoc_md88", null ],
+        [ "Running the Cases", "verification.html#autotoc_md89", null ],
+        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md90", null ],
+        [ "Results and Visualization", "verification.html#autotoc_md91", null ],
+        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md92", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],
@@ -181,12 +184,13 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "BodyCuboid_8h.html",
-"classCell.html#a6ed349a3aea3fe3a64d6222349dfa161a8545202b172f342117fcd6df42d5a121",
-"classMohrCoulomb_1_1Softening.html#a558bf48fc76822866cdc5586647bd90c",
-"classParticleMixture.html#aa6540c306ed13d342529782ca812801f",
-"namespaceInput.html#a0ceab6de08028e9b3d9251b73ab86f26",
-"namespaceUpdate.html",
-"structNodalPointLoad.html"
+"classCamClay.html#a48cc0c31bc3c5ff54e2008a7110ff018",
+"classMesh.html#a39fb26948af4a7ffdebb62e80b419052",
+"classOriginalCamClay.html#af959d16d73392885669e0d73bea15fd8",
+"classes.html",
+"namespaceModelSetup.html#a00e7195f09f9bd709ef76fce4eb77698a36b31c36195ef200c90074b1f1788dd5",
+"structCamClay_1_1StressState.html#acf3cc4c54c40678ba18fa0108d5d256a",
+"test__cam__clay_8cpp.html#ac37afb58febb008890ed66ac7e16227f"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

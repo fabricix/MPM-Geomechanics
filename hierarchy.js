@@ -13,18 +13,24 @@ var hierarchy =
     [ "ContactManager", "classContactManager.html", null ],
     [ "Node::ContactNodeData", "structNode_1_1ContactNodeData.html", null ],
     [ "Contribution", "classContribution.html", null ],
+    [ "CamClay::CPPMCoefficients", "structCamClay_1_1CPPMCoefficients.html", null ],
+    [ "CamClay::CPPMResult", "structCamClay_1_1CPPMResult.html", null ],
+    [ "CamClay::ElasticUpdate", "structCamClay_1_1ElasticUpdate.html", null ],
     [ "GMSH::Element", "structGMSH_1_1Element.html", null ],
     [ "GMSH::Entity", "structGMSH_1_1Entity.html", null ],
     [ "GMSH::GmshMesh", "structGMSH_1_1GmshMesh.html", null ],
     [ "GMSH::GmshMeshReader", "classGMSH_1_1GmshMeshReader.html", null ],
+    [ "OriginalCamClay::IntegrationResult", "structOriginalCamClay_1_1IntegrationResult.html", null ],
     [ "Loads::LoadDistributedBox", "structLoads_1_1LoadDistributedBox.html", null ],
     [ "Material", "classMaterial.html", [
+      [ "CamClay", "classCamClay.html", null ],
       [ "Elastic", "classElastic.html", [
         [ "ElasticJaumann", "classElasticJaumann.html", [
           [ "MohrCoulomb", "classMohrCoulomb.html", null ]
         ] ]
       ] ],
-      [ "Newtonian", "classNewtonian.html", null ]
+      [ "Newtonian", "classNewtonian.html", null ],
+      [ "OriginalCamClay", "classOriginalCamClay.html", null ]
     ] ],
     [ "Mesh", "classMesh.html", null ],
     [ "Input::MeshRefinement", "structInput_1_1MeshRefinement.html", null ],
@@ -61,6 +67,8 @@ var hierarchy =
       [ "SolverExplicitUSL", "classSolverExplicitUSL.html", null ]
     ] ],
     [ "STLReader", "classSTLReader.html", null ],
+    [ "CamClay::StressState", "structCamClay_1_1StressState.html", null ],
+    [ "OriginalCamClay::StressState", "structOriginalCamClay_1_1StressState.html", null ],
     [ "TerrainContact", "classTerrainContact.html", null ],
     [ "MPMTest::TestCase", "structMPMTest_1_1TestCase.html", null ],
     [ "Triangle", "structTriangle.html", null ]

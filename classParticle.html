@@ -276,6 +276,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:acf46a922330b50281db6d01c2d2e4f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures the contact tangential force.  <br /></td></tr>
 <tr class="memitem:ac0a0a8b5f8d50309306b5b5f4b8a28ec" id="r_ac0a0a8b5f8d50309306b5b5f4b8a28ec"><td class="memItemLeft" align="right" valign="top">const Vector3d &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0a0a8b5f8d50309306b5b5f4b8a28ec">getContactTangentialForce</a> () const</td></tr>
 <tr class="memdesc:ac0a0a8b5f8d50309306b5b5f4b8a28ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the contact tangential force.  <br /></td></tr>
+<tr class="memitem:abbb0845b78534b86f5bdf76fe5575bd4" id="r_abbb0845b78534b86f5bdf76fe5575bd4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbb0845b78534b86f5bdf76fe5575bd4">initializeInternalVariables</a> (std::size_t numberOfVariables)</td></tr>
+<tr class="memdesc:abbb0845b78534b86f5bdf76fe5575bd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes constitutive internal variables.  <br /></td></tr>
+<tr class="memitem:a8a6f465c3074b012f55ddd15ed2754b1" id="r_a8a6f465c3074b012f55ddd15ed2754b1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a6f465c3074b012f55ddd15ed2754b1">getInternalVariable</a> (std::size_t index) const</td></tr>
+<tr class="memdesc:a8a6f465c3074b012f55ddd15ed2754b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns one constitutive internal variable.  <br /></td></tr>
+<tr class="memitem:a06e5502547c6ab5f745671b0d4fa4c77" id="r_a06e5502547c6ab5f745671b0d4fa4c77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06e5502547c6ab5f745671b0d4fa4c77">setInternalVariable</a> (std::size_t index, double value)</td></tr>
+<tr class="memdesc:a06e5502547c6ab5f745671b0d4fa4c77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures one constitutive internal variable.  <br /></td></tr>
+<tr class="memitem:a1e8fbbf0397a89b7c39de94dd83dc3b3" id="r_a1e8fbbf0397a89b7c39de94dd83dc3b3"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e8fbbf0397a89b7c39de94dd83dc3b3">getNumberOfInternalVariables</a> () const</td></tr>
+<tr class="memdesc:a1e8fbbf0397a89b7c39de94dd83dc3b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of constitutive internal variables.  <br /></td></tr>
 <tr class="memitem:a51f8b4fbc524a4ce9a086fa077632923" id="r_a51f8b4fbc524a4ce9a086fa077632923"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51f8b4fbc524a4ce9a086fa077632923">getIfSTLContact</a> () const</td></tr>
 <tr class="memdesc:a51f8b4fbc524a4ce9a086fa077632923"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the particle is in contact with STL terrain.  <br /></td></tr>
 <tr class="memitem:a61665de742ead0b049f0409c2aac2e48" id="r_a61665de742ead0b049f0409c2aac2e48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61665de742ead0b049f0409c2aac2e48">setInSTLContact</a> (bool in_contact)</td></tr>
@@ -330,6 +338,8 @@ Protected Attributes</h2></td></tr>
 <tr class="memdesc:a6766a701558c1679342e20e97f7f9f9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">particle vorticity increment: \(\Delta \Omega _{ijp}\)  <br /></td></tr>
 <tr class="memitem:a14502eb877466209c0f515d7c1d463e4" id="r_a14502eb877466209c0f515d7c1d463e4"><td class="memItemLeft" align="right" valign="top">Matrix3d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14502eb877466209c0f515d7c1d463e4">deformationGradient</a></td></tr>
 <tr class="memdesc:a14502eb877466209c0f515d7c1d463e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">particle deformation gradient: \( F_{ijp}=\partial x_i / \partial X_j \)  <br /></td></tr>
+<tr class="memitem:ac4ee8776d22f1ec67585eba45e57cacb" id="r_ac4ee8776d22f1ec67585eba45e57cacb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4ee8776d22f1ec67585eba45e57cacb">internalVariables</a></td></tr>
+<tr class="memdesc:ac4ee8776d22f1ec67585eba45e57cacb"><td class="mdescLeft">&#160;</td><td class="mdescRight">constitutive internal variables (e.g., Cam-Clay p0)  <br /></td></tr>
 <tr class="memitem:ab31cc3425ed0782e5962a8f75f7b0264" id="r_ab31cc3425ed0782e5962a8f75f7b0264"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="classContribution.html">Contribution</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab31cc3425ed0782e5962a8f75f7b0264">contributionNodes</a></td></tr>
 <tr class="memdesc:ab31cc3425ed0782e5962a8f75f7b0264"><td class="mdescLeft">&#160;</td><td class="mdescRight">id of nodes that the particle contributes  <br /></td></tr>
 <tr class="memitem:a96f2113c3c415106dac25a83a8d77d2f" id="r_a96f2113c3c415106dac25a83a8d77d2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classShape.html">Shape</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96f2113c3c415106dac25a83a8d77d2f">shape</a></td></tr>
@@ -990,6 +1000,34 @@ Static Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a8a6f465c3074b012f55ddd15ed2754b1" name="a8a6f465c3074b012f55ddd15ed2754b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a6f465c3074b012f55ddd15ed2754b1">&#9670;&#160;</a></span>getInternalVariable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Particle::getInternalVariable </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns one constitutive internal variable. </p>
+<dl class="section return"><dt>Returns</dt><dd>Internal variable value </dd></dl>
+
+</div>
+</div>
 <a id="ad08e7b1d0cc7cb17bd0602caa4a22bc6" name="ad08e7b1d0cc7cb17bd0602caa4a22bc6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad08e7b1d0cc7cb17bd0602caa4a22bc6">&#9670;&#160;</a></span>getMass()</h2>
 
@@ -1126,6 +1164,34 @@ Static Protected Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1e8fbbf0397a89b7c39de94dd83dc3b3" name="a1e8fbbf0397a89b7c39de94dd83dc3b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e8fbbf0397a89b7c39de94dd83dc3b3">&#9670;&#160;</a></span>getNumberOfInternalVariables()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t Particle::getNumberOfInternalVariables </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the number of constitutive internal variables. </p>
+<dl class="section return"><dt>Returns</dt><dd>Number of internal variables </dd></dl>
 
 </div>
 </div>
@@ -1558,6 +1624,39 @@ Static Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="abbb0845b78534b86f5bdf76fe5575bd4" name="abbb0845b78534b86f5bdf76fe5575bd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbb0845b78534b86f5bdf76fe5575bd4">&#9670;&#160;</a></span>initializeInternalVariables()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Particle::initializeInternalVariables </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>numberOfVariables</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Initializes constitutive internal variables. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">numberOfVariables</td><td>Number of internal variables </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a1d1a0586e297c08bc3ca323684457e93" name="a1d1a0586e297c08bc3ca323684457e93"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1d1a0586e297c08bc3ca323684457e93">&#9670;&#160;</a></span>setActive()</h2>
 
@@ -1861,6 +1960,44 @@ Static Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Configures whether the particle is in contact with STL terrain. </p>
+
+</div>
+</div>
+<a id="a06e5502547c6ab5f745671b0d4fa4c77" name="a06e5502547c6ab5f745671b0d4fa4c77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06e5502547c6ab5f745671b0d4fa4c77">&#9670;&#160;</a></span>setInternalVariable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Particle::setInternalVariable </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Configures one constitutive internal variable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Internal variable index </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Internal variable value </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -2737,6 +2874,30 @@ Static Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>particle initial position: \(x_{ip}^{0}\) </p>
+
+</div>
+</div>
+<a id="ac4ee8776d22f1ec67585eba45e57cacb" name="ac4ee8776d22f1ec67585eba45e57cacb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4ee8776d22f1ec67585eba45e57cacb">&#9670;&#160;</a></span>internalVariables</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;double&gt; Particle::internalVariables</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>constitutive internal variables (e.g., Cam-Clay p0) </p>
 
 </div>
 </div>

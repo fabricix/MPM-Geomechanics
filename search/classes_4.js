@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['loaddistributedbox_0',['LoadDistributedBox',['../structLoads_1_1LoadDistributedBox.html',1,'Loads']]]
+  ['integrationresult_0',['IntegrationResult',['../structOriginalCamClay_1_1IntegrationResult.html',1,'OriginalCamClay']]]
 ];

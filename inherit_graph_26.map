@@ -1,3 +1,15 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structMPMTest_1_1Register.html" title="Helper struct that registers a test case automatically before main()." alt="" coords="5,5,147,33"/>
+<area shape="rect" id="Node000000" href="$classMaterial.html" title="Represents a material." alt="" coords="5,84,81,112"/>
+<area shape="rect" id="Node000001" href="$classCamClay.html" title="Represents an elasto&#45;plastic material using the CamClay failure criteria." alt="" coords="154,5,234,33"/>
+<area shape="poly" id="edge6_Node000000_Node000001" title=" " alt="" coords="77,73,127,43,158,32,153,35,130,48,80,77"/>
+<area shape="rect" id="Node000002" href="$classElastic.html" title="Represents an elastic material." alt="" coords="162,57,226,85"/>
+<area shape="poly" id="edge7_Node000000_Node000002" title=" " alt="" coords="95,86,164,75,160,79,97,91"/>
+<area shape="rect" id="Node000005" href="$classNewtonian.html" title="Represents a Newtonian fluid." alt="" coords="149,109,240,137"/>
+<area shape="poly" id="edge10_Node000000_Node000005" title=" " alt="" coords="96,104,151,114,146,117,96,109"/>
+<area shape="rect" id="Node000006" href="$classOriginalCamClay.html" title="Represents an elasto&#45;plastic critical&#45;state soil using the Original Cam&#45;Clay model (Roscoe &amp; Schofiel..." alt="" coords="129,161,260,189"/>
+<area shape="poly" id="edge11_Node000000_Node000006" title=" " alt="" coords="80,118,130,146,158,161,153,161,127,151,79,123"/>
+<area shape="rect" id="Node000003" href="$classElasticJaumann.html" title="Represents an elastic material with the Jaumann rate correction." alt="" coords="308,57,429,85"/>
+<area shape="poly" id="edge8_Node000002_Node000003" title=" " alt="" coords="242,69,310,70,305,72,243,74"/>
+<area shape="rect" id="Node000004" href="$classMohrCoulomb.html" title="Represents an elasto&#45;plastic material using the Mohr&#45;Coulomb failure criteria." alt="" coords="477,57,590,85"/>
+<area shape="poly" id="edge9_Node000003_Node000004" title=" " alt="" coords="445,69,479,71,474,72,445,74"/>
 </map>

@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['json_0',['json',['../Input_8h.html#ab701e3ac61a85b337ec5c1abaad6742d',1,'Input.h']]],
-  ['json_20configuration_1',['Legacy JSON configuration',['../user_guide.html#autotoc_md51',1,'']]],
-  ['json_20keys_2',['Optional JSON keys',['../user_guide.html#autotoc_md58',1,'']]]
+  ['j_0',['J',['../structCamClay_1_1StressState.html#ad49d893cac0ff94492edaa2a64997de8',1,'CamClay::StressState::J'],['../structOriginalCamClay_1_1StressState.html#a5b5ef4efaf503fe81c24e81a27bf9c4e',1,'OriginalCamClay::StressState::J']]],
+  ['json_1',['json',['../Input_8h.html#ab701e3ac61a85b337ec5c1abaad6742d',1,'Input.h']]],
+  ['json_20configuration_2',['Legacy JSON configuration',['../user_guide.html#autotoc_md51',1,'']]],
+  ['json_20definition_3',['Example JSON definition',['../user_guide.html#autotoc_md63',1,'']]],
+  ['json_20keys_4',['Optional JSON keys',['../user_guide.html#autotoc_md58',1,'']]]
 ];

@@ -426,10 +426,54 @@ Velocity integration (trapezoidal rule)</h2>
 <p>reducing numerical drift over long earthquake records compared to forward Euler integration.</p>
 <p>Sample files are provided in <span class="tt">examples/verification/read-earthquake/</span> and automated unit tests are located in <span class="tt"><a class="el" href="test__seismic__reader_8cpp.html">qa/test_seismic_reader.cpp</a></span>.</p>
 <hr  />
+<h1 class="doxsection"><a class="anchor" id="sec_cam_clay"></a>
+Critical-state constitutive models: Cam-Clay</h1>
+<p>Two critical-state soil models are available in MPM-Geomechanics:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft"><span class="tt">"type"</span> (aliases)  </th><th class="markdownTableHeadLeft">Class  </th><th class="markdownTableHeadLeft">Yield surface (compression-positive \(p = \sigma_{kk}/3\), \(q = \sqrt{3 J_2}\))  </th><th class="markdownTableHeadLeft">Critical state ratio  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">"cam-clay"</span> (<span class="tt">"modified-cam-clay"</span>, <span class="tt">"mcc"</span>)  </td><td class="markdownTableBodyLeft"><span class="tt"><a class="el" href="classCamClay.html" title="Represents an elasto-plastic material using the CamClay failure criteria.">CamClay</a></span>  </td><td class="markdownTableBodyLeft">\(q^2 / M(\alpha)^2 + p(p - p_0) = 0\)  </td><td class="markdownTableBodyLeft">\(p_{\text{cs}} = p_0 / 2\)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">"original-cam-clay"</span> (<span class="tt">"occ"</span>)  </td><td class="markdownTableBodyLeft"><span class="tt"><a class="el" href="classOriginalCamClay.html" title="Represents an elasto-plastic critical-state soil using the Original Cam-Clay model (Roscoe &amp; Schofiel...">OriginalCamClay</a></span>  </td><td class="markdownTableBodyLeft">\(q / M(\alpha) + p \ln(p / p_0) = 0\)  </td><td class="markdownTableBodyLeft">\(p_{\text{cs}} = p_0 / e\)  </td></tr>
+</table>
+<p>Both models use nonlinear hypoelasticity ( \(K = \frac{\nu_0}{\kappa} p\), constant Poisson's ratio \(\nu\)), associated flow, isotropic hardening \(\dot{p}_0 = \frac{\nu_0}{\lambda - \kappa} p_0 \dot{\varepsilon}_v^p\), exact closed-form isotropic plastic loading, recursive strain-increment bisection, and optional Lode-angle interpolation between \(M_c\) (triaxial compression) and \(M_e\) (triaxial extension). Preconsolidation pressure \(p_0\) is stored as a particle internal variable and persisted automatically in <span class="tt">save_state</span> / <span class="tt">load_state</span> JSON files (<span class="tt">"internal_variables"</span>).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+Example JSON definition</h2>
+<div class="fragment"><div class="line">&quot;material&quot;: {</div>
+<div class="line">  &quot;clay_mcc&quot;: {</div>
+<div class="line">    &quot;type&quot;: &quot;cam-clay&quot;,</div>
+<div class="line">    &quot;id&quot;: 1,</div>
+<div class="line">    &quot;density&quot;: 2650.0,</div>
+<div class="line">    &quot;poisson&quot;: 0.30,</div>
+<div class="line">    &quot;lambda&quot;: 0.15,</div>
+<div class="line">    &quot;kappa&quot;: 0.03,</div>
+<div class="line">    &quot;Mc&quot;: 1.20,</div>
+<div class="line">    &quot;Me&quot;: 0.90,</div>
+<div class="line">    &quot;nu0&quot;: 2.00,</div>
+<div class="line">    &quot;p0&quot;: 150000.0</div>
+<div class="line">  },</div>
+<div class="line">  &quot;clay_occ&quot;: {</div>
+<div class="line">    &quot;type&quot;: &quot;original-cam-clay&quot;,</div>
+<div class="line">    &quot;id&quot;: 2,</div>
+<div class="line">    &quot;density&quot;: 2650.0,</div>
+<div class="line">    &quot;poisson&quot;: 0.30,</div>
+<div class="line">    &quot;lambda&quot;: 0.15,</div>
+<div class="line">    &quot;kappa&quot;: 0.03,</div>
+<div class="line">    &quot;M&quot;: 1.20,</div>
+<div class="line">    &quot;e0&quot;: 1.00,</div>
+<div class="line">    &quot;preconsolidation_pressure&quot;: 150000.0</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Accepted aliases: <span class="tt">"Mc"</span>/<span class="tt">"mc"</span>/<span class="tt">"M"</span>, <span class="tt">"Me"</span>/<span class="tt">"me"</span> (defaults to <span class="tt">Mc</span>), <span class="tt">"nu0"</span>/<span class="tt">"specific_volume"</span> (or <span class="tt">"e0"</span>, converted as \(\nu_0 = 1 + e_0\)), <span class="tt">"p0"</span>/<span class="tt">"initial_p0"</span>/<span class="tt">"preconsolidation_pressure"</span>, and <span class="tt">"solid_density"</span>/<span class="tt">"bulk_density"</span>/<span class="tt">"density"</span>.</p>
+<blockquote class="doxtable">
+<p><b>Important:</b> Because elastic stiffness scales linearly with mean effective stress \(p\), particles must start under a strictly compressive effective stress state ( \(p &gt; 0\) in geomechanics convention, i.e., negative trace in MPM-Geomechanics) inside or on the initial yield surface. </p>
+</blockquote>
+<hr  />
 <h1 class="doxsection"><a class="anchor" id="sec_mesh_refinement"></a>
 Non-uniform Eulerian mesh (multilevel refinement)</h1>
 <p>MPM-Geomechanics supports fixed multilevel mesh refinement with hanging-node constraints and constrained GIMP interpolation (see <a class="el" href="theory.html#sec-non-uniform-eulerian-mesh">Non-uniform Eulerian mesh</a> for the mathematical formulation).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
 Input configuration (<span class="tt">mesh.refinement</span>)</h2>
 <p>Add a <span class="tt">"refinement"</span> object inside <span class="tt">"mesh"</span> to subdivide level-0 cells intersected by an extruded open polyline:</p>
 <div class="fragment"><div class="line">&quot;shape_function&quot;: &quot;GIMP&quot;,</div>
@@ -464,7 +508,7 @@ Input configuration (<span class="tt">mesh.refinement</span>)</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft"><span class="tt">surface.extrude_displacement</span>  </td><td class="markdownTableBodyLeft">number ( \(\ne 0\))  </td><td class="markdownTableBodyLeft">required  </td><td class="markdownTableBodyLeft">Extrusion length along <span class="tt">extrude_direction</span>.  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
 Distributed surface loads on refined meshes</h2>
 <p>Because particles in refined regions have smaller tributary face areas than particles in coarse regions, every <span class="tt">"load_distributed_box"</span> entry on a refined mesh must specify <span class="tt">"surface_normal"</span> (<span class="tt">"+x"</span>, <span class="tt">"-x"</span>, <span class="tt">"+y"</span>, <span class="tt">"-y"</span>, <span class="tt">"+z"</span>, or <span class="tt">"-z"</span>). The solver identifies the outer planar particle layer along that normal and distributes the total load proportionally to each particle's surface area:</p>
 <div class="fragment"><div class="line">&quot;load_distributed_box&quot;: [</div>
@@ -475,7 +519,7 @@ Distributed surface loads on refined meshes</h2>
 <div class="line">        &quot;surface_normal&quot;: &quot;+z&quot;</div>
 <div class="line">    }</div>
 <div class="line">]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
 Current requirements</h2>
 <ul>
 <li>Refined simulations require <span class="tt">"shape_function": "GIMP"</span>.</li>
@@ -483,7 +527,7 @@ Current requirements</h2>
 <li>Automatic CFL time-step sizing uses the finest cell edge \(h_{\min}\); when setting a manual <span class="tt">"time_step"</span>, size it for the finest refinement level.</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
 Compiled binaries</h1>
 <ol type="1">
 <li>Go to the <a href="https://github.com/fabricix/MPM-Geomechanics/actions">Actions page</a>.</li>
@@ -495,7 +539,7 @@ Compiled binaries</h1>
  <h1 class="doxsection"><a class="anchor" id="sec_unit_testing"></a>
 Unit testing framework</h1>
 <p>MPM-Geomechanics includes a lightweight C++17 unit testing framework located in <span class="tt">qa/TestRunner.h</span>. It is designed to validate mathematical operators, shape functions, and interpolation routines without external library dependencies.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 Writing a unit test</h2>
 <ol type="1">
 <li>Create a <span class="tt">.cpp</span> file inside the <span class="tt">qa/</span> directory.</li>
@@ -507,7 +551,7 @@ Writing a unit test</h2>
 </ul>
 </li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Minimal example</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="TestRunner_8h.html">TestRunner.h</a>&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="Interpolation_8h.html">Interpolation.h</a>&quot;</span></div>
@@ -529,13 +573,13 @@ Minimal example</h2>
 <div class="ttc" id="aTestRunner_8h_html_a3dc5cee0e6414eaf17d3727017f3886d"><div class="ttname"><a href="TestRunner_8h.html#a3dc5cee0e6414eaf17d3727017f3886d">TEST_CASE</a></div><div class="ttdeci">#define TEST_CASE(suite, name)</div><div class="ttdoc">Defines and auto-registers a unit test function.</div><div class="ttdef"><b>Definition</b> TestRunner.h:122</div></div>
 <div class="ttc" id="aTestRunner_8h_html_ae05d699b903119494ccbda586a28648a"><div class="ttname"><a href="TestRunner_8h.html#ae05d699b903119494ccbda586a28648a">EXPECT_NEAR</a></div><div class="ttdeci">#define EXPECT_NEAR(actual, expected, tol)</div><div class="ttdoc">Asserts floating-point proximity .</div><div class="ttdef"><b>Definition</b> TestRunner.h:139</div></div>
 <div class="ttc" id="anamespaceInterpolation_html_acf4f657fde41c48336f1d5030cd63958"><div class="ttname"><a href="namespaceInterpolation.html#acf4f657fde41c48336f1d5030cd63958">Interpolation::interpolateVector</a></div><div class="ttdeci">Eigen::Vector3d interpolateVector(const std::vector&lt; double &gt; &amp;times, const std::vector&lt; Eigen::Vector3d &gt; &amp;values, double itime)</div><div class="ttdoc">Interpolate a vector3d in time using linear interpolation.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 Building and running tests</h2>
 <p>From the <span class="tt">build/CMake/</span> directory, compile the test binary (MPM-Geomechanics-Tests) and execute it directly or via ctest:</p>
 <div class="fragment"><div class="line">./cmake_build.bash</div>
 <div class="line">./MPM-Geomechanics-Tests</div>
 </div><!-- fragment --><p>If all assertions succeed, MPM-Geomechanics-Tests exits with status 0; if any test fails, it prints the file, line number, and numerical discrepancy and exits with status 1.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Running via CTest</h2>
 <p>Because <span class="tt">enable_testing()</span> is configured in <span class="tt">build/CMake/CMakeLists.txt</span>, you can also execute the test suite through CMake's built-in CTest runner from the internal <span class="tt">build/CMake/build/</span> directory:</p>
 <div class="fragment"><div class="line">cd build</div>
