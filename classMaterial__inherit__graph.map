@@ -1,15 +1,17 @@
 <map id="Material" name="Material">
-<area shape="rect" id="Node000001" title="Represents a material." alt="" coords="154,5,230,33"/>
-<area shape="rect" id="Node000002" href="$classCamClay.html" title="Represents an elasto&#45;plastic material using the CamClay failure criteria." alt="" coords="5,81,86,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,43,73,83,70,78,154,38"/>
-<area shape="rect" id="Node000003" href="$classElastic.html" title="Represents an elastic material." alt="" coords="109,81,174,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,44,153,82,148,79,173,48"/>
-<area shape="rect" id="Node000006" href="$classNewtonian.html" title="Represents a Newtonian fluid." alt="" coords="197,81,288,109"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="211,44,237,81,231,81,209,49"/>
-<area shape="rect" id="Node000007" href="$classOriginalCamClay.html" title="Represents an elasto&#45;plastic critical&#45;state soil using the Original Cam&#45;Clay model (Roscoe &amp; Schofiel..." alt="" coords="313,81,444,109"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="240,36,348,80,343,82,239,42"/>
-<area shape="rect" id="Node000004" href="$classElasticJaumann.html" title="Represents an elastic material with the Jaumann rate correction." alt="" coords="81,157,202,184"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="143,122,144,157,139,155,140,127"/>
-<area shape="rect" id="Node000005" href="$classMohrCoulomb.html" title="Represents an elasto&#45;plastic material using the Mohr&#45;Coulomb failure criteria." alt="" coords="85,232,198,260"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="143,198,144,233,139,231,140,202"/>
+<area shape="rect" id="Node000001" title="Represents a material." alt="" coords="187,5,262,33"/>
+<area shape="rect" id="Node000002" href="$classCASM.html" title="Clay And Sand Model (CASM) — unified state&#45;parameter critical&#45;state model (Yu, 1998)." alt="" coords="5,81,65,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,41,66,84,63,80,177,37"/>
+<area shape="rect" id="Node000003" href="$classCamClay.html" title="Represents an elasto&#45;plastic material using the CamClay failure criteria." alt="" coords="88,81,168,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="193,45,147,83,144,79,197,41"/>
+<area shape="rect" id="Node000004" href="$classElastic.html" title="Represents an elastic material." alt="" coords="192,81,256,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="226,46,227,82,222,80,223,51"/>
+<area shape="rect" id="Node000007" href="$classNewtonian.html" title="Represents a Newtonian fluid." alt="" coords="280,81,371,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="255,40,310,80,305,81,254,45"/>
+<area shape="rect" id="Node000008" href="$classOriginalCamClay.html" title="Represents an elasto&#45;plastic critical&#45;state soil using the Original Cam&#45;Clay model (Roscoe &amp; Schofiel..." alt="" coords="396,81,527,109"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="277,34,422,79,417,82,277,39"/>
+<area shape="rect" id="Node000005" href="$classElasticJaumann.html" title="Represents an elastic material with the Jaumann rate correction." alt="" coords="164,157,285,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="226,122,227,157,222,155,223,127"/>
+<area shape="rect" id="Node000006" href="$classMohrCoulomb.html" title="Represents an elasto&#45;plastic material using the Mohr&#45;Coulomb failure criteria." alt="" coords="168,232,280,260"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="226,198,227,233,222,230,222,202"/>
 </map>

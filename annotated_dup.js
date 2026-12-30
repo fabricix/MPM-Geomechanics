@@ -33,6 +33,7 @@ var annotated_dup =
     [ "BodySphere", "classBodySphere.html", "classBodySphere" ],
     [ "Boundary", "classBoundary.html", "classBoundary" ],
     [ "CamClay", "classCamClay.html", "classCamClay" ],
+    [ "CASM", "classCASM.html", "classCASM" ],
     [ "Cell", "classCell.html", "classCell" ],
     [ "Contact", "classContact.html", "classContact" ],
     [ "ContactManager", "classContactManager.html", "classContactManager" ],

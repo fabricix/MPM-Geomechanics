@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['m_0',['M',['../structOriginalCamClay_1_1StressState.html#aff4f3fb628c9f0ef94a9026adb206a38',1,'OriginalCamClay::StressState']]],
+  ['m_0',['M',['../structCASM_1_1StressState.html#a38587a684b8f89baae33f8ab111bad11',1,'CASM::StressState::M'],['../structOriginalCamClay_1_1StressState.html#aff4f3fb628c9f0ef94a9026adb206a38',1,'OriginalCamClay::StressState::M']]],
   ['mass_1',['mass',['../classNode.html#a63e510fc9158eb15e751861bc14eae38',1,'Node::mass'],['../classParticle.html#ae6d46dc24a6666d526f211151fecca5f',1,'Particle::mass']]],
   ['massfluid_2',['massFluid',['../classNodeMixture.html#abc6558b0f778ec0c697cf950dd87aef7',1,'NodeMixture::massFluid'],['../classParticleMixture.html#a74ccc525e1b7d70492fe754902b5830b',1,'ParticleMixture::massFluid']]],
   ['massmaster_3',['massMaster',['../structNode_1_1ContactNodeData.html#a13034c617bc5cc323f3fdd9a7676fab7',1,'Node::ContactNodeData']]],
@@ -10,10 +10,10 @@ var searchData=
   ['materialid_7',['materialId',['../classBodyCuboid.html#a9dc27d5823f6ee0fbce296e057c1e524',1,'BodyCuboid::materialId'],['../classBodyGmsh.html#a73322702a328f7edd9645b0f2ff32d8e',1,'BodyGmsh::materialId'],['../classBodyParticle.html#af968de001b6f0d7a44cae68ec02da0d8',1,'BodyParticle::materialId'],['../classBodyPolygon.html#a970abd4a7b3c3bb4978e35f418911ad2',1,'BodyPolygon::materialId'],['../classBodySphere.html#a5d15944a986226c6d8d804f66bb51d4e',1,'BodySphere::materialId'],['../structLoads_1_1PressureMaterial.html#a049b4bc25fe21610649f3ffb6f447692',1,'Loads::PressureMaterial::materialId']]],
   ['materials_8',['materials',['../classMPM.html#a85be5f9823bccdb2b9a3616ce46b57cf',1,'MPM']]],
   ['maxlimit_9',['maxLimit',['../classMesh.html#a372edf56232cae8e5800a3d6bee6c71d',1,'Mesh']]],
-  ['maxnewtoniter_10',['maxNewtonIter',['../classOriginalCamClay.html#aa737028654560ea09064d872291e8823',1,'OriginalCamClay']]],
-  ['maxsubsteplevel_11',['maxSubStepLevel',['../classCamClay.html#a92a30105386c6b148e2d4e9abc58b527',1,'CamClay::maxSubStepLevel'],['../classOriginalCamClay.html#a197ad2afc44c0b4112ca1ed050e14408',1,'OriginalCamClay::maxSubStepLevel']]],
-  ['mc_12',['Mc',['../classCamClay.html#aa04badc25b4a7982d60974dda8eb154c',1,'CamClay::Mc'],['../classOriginalCamClay.html#a6b1575920c8cf8fc8a9ad69a4b582ccf',1,'OriginalCamClay::Mc']]],
-  ['me_13',['Me',['../classCamClay.html#a2752c82901db27b5ac13d5dc26b417c2',1,'CamClay::Me'],['../classOriginalCamClay.html#adacfc1887fe9f79c8683c7aece3c365a',1,'OriginalCamClay::Me']]],
+  ['maxnewtoniter_10',['maxNewtonIter',['../classCASM.html#ad1d339517a9b70ce70cbb4c67bf1854b',1,'CASM::maxNewtonIter'],['../classOriginalCamClay.html#aa737028654560ea09064d872291e8823',1,'OriginalCamClay::maxNewtonIter']]],
+  ['maxsubsteplevel_11',['maxSubStepLevel',['../classCamClay.html#a92a30105386c6b148e2d4e9abc58b527',1,'CamClay::maxSubStepLevel'],['../classCASM.html#a5c17d5174d491d521d4bca778b5b8a1b',1,'CASM::maxSubStepLevel'],['../classOriginalCamClay.html#a197ad2afc44c0b4112ca1ed050e14408',1,'OriginalCamClay::maxSubStepLevel']]],
+  ['mc_12',['Mc',['../classCamClay.html#aa04badc25b4a7982d60974dda8eb154c',1,'CamClay::Mc'],['../classCASM.html#a38262e3322708079ae3d04ababeb02d2',1,'CASM::Mc'],['../classOriginalCamClay.html#a6b1575920c8cf8fc8a9ad69a4b582ccf',1,'OriginalCamClay::Mc']]],
+  ['me_13',['Me',['../classCamClay.html#a2752c82901db27b5ac13d5dc26b417c2',1,'CamClay::Me'],['../classCASM.html#ad3e3bdfd55c4b7fd6ebba54367df2384',1,'CASM::Me'],['../classOriginalCamClay.html#adacfc1887fe9f79c8683c7aece3c365a',1,'OriginalCamClay::Me']]],
   ['mesh_14',['mesh',['../classMPM.html#a3eccc5a6205228f1487de39592553fb3',1,'MPM::mesh'],['../classSolver.html#a9b516765134fb4193329639761924cf7',1,'Solver::mesh']]],
   ['meshfile_15',['meshFile',['../classBodyGmsh.html#ab6ebbdde5d0e618aea375d1ae94ce73f',1,'BodyGmsh']]],
   ['minlimit_16',['minLimit',['../classMesh.html#a39fb26948af4a7ffdebb62e80b419052',1,'Mesh']]],

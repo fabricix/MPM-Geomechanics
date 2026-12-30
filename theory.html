@@ -657,7 +657,46 @@ Reaction of the prescribed velocity</h2>
  R_{ic}^{k}=\sum_I r_{iI,c}^{k}.
 \]
 </p>
-<p>The reaction contributions are reset at the start of each time step. Imposing prescribed nodal momenta, including after MUSL remapping, adds no separate contribution to the reaction. Forces already canceled by other boundary conditions are excluded. </p>
+<p>The reaction contributions are reset at the start of each time step. Imposing prescribed nodal momenta, including after MUSL remapping, adds no separate contribution to the reaction. Forces already canceled by other boundary conditions are excluded.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="sec_casm_theory"></a>
+CASM critical-state constitutive model (Yu, 1998)</h1>
+<p>The <b>Clay And Sand Model (<a class="el" href="classCASM.html" title="Clay And Sand Model (CASM) — unified state-parameter critical-state model (Yu, 1998).">CASM</a>)</b> proposed by H. S. Yu (<em>Int. J. Numer. Anal. Meth. Geomech.</em>, 22, 621–653, 1998) is a unified critical-state elastoplastic model formulated around the Been–Jefferies state parameter \(\xi\). Internally, compression-positive geomechanics invariants are used: \(p&#39; = \sigma&#39;_{kk}/3\), \(q = \sqrt{3 J_2}\), and stress ratio \(\eta = q / p&#39;\).</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+State parameter and yield surface</h3>
+<p>Measuring the vertical distance between the current state \((p&#39;, \nu)\) and the Critical State Line \(\nu_{\text{cs}} = \Gamma - \lambda \ln p&#39;\) defines the state parameter:   </p><p class="formulaDsp">
+\[\xi = \nu + \lambda \ln p&#39; - \Gamma
+\]
+</p>
+<p> Introducing the spacing ratio \(r &gt; 1\) and reference state parameter \(\xi_R = (\lambda - \kappa)\ln r\), along any elastic wall ( \(\nu = \nu_0 - \kappa\ln(p&#39;/p&#39;_0)\)) the normalized state parameter satisfies \(\xi/\xi_R = 1 + \ln(p&#39;/p&#39;_0)/\ln r\). Substituting into the general stress–state relation \((\eta/M)^n = 1 - \xi/\xi_R\) yields the <a class="el" href="classCASM.html" title="Clay And Sand Model (CASM) — unified state-parameter critical-state model (Yu, 1998).">CASM</a> yield function:   </p><p class="formulaDsp">
+\[f(p&#39;, q, p&#39;_0) = \left(\frac{q}{M(\alpha)\,p&#39;}\right)^n + \frac{\ln(p&#39;/p&#39;_0)}{\ln r} = 0
+\]
+</p>
+<p> where \(M(\alpha)\) is interpolated between triaxial compression ( \(M_c\)) and extension ( \(M_e\)) via the Lode angle \(\alpha\). Special cases:</p><ul>
+<li><b>Critical state:</b> \(q = M p&#39;\) occurs at \(p&#39;_{\text{cs}} = p&#39;_0 / r\) ( \(\xi = 0\)).</li>
+<li><b>Original Cam-Clay:</b> Setting \(n = 1\) and \(r = e \approx 2.7183\) recovers the exact Original Cam-Clay yield surface.</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+Nonlinear hypoelasticity</h3>
+<p class="formulaDsp">
+\[K = \frac{\nu_0}{\kappa}\,p&#39;, \qquad G = \frac{3(1 - 2\nu)}{2(1 + \nu)}\,K
+\]
+</p>
+<p> where \(\nu\) is a constant Poisson's ratio.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+Non-associated flow rule (Rowe stress–dilatancy)</h3>
+<p><a class="el" href="classCASM.html" title="Clay And Sand Model (CASM) — unified state-parameter critical-state model (Yu, 1998).">CASM</a> adopts a non-associated plastic potential derived by integrating Rowe's stress–dilatancy relation:   </p><p class="formulaDsp">
+\[d = \frac{\dot{\varepsilon}_p^p}{\dot{\varepsilon}_q^p} = \frac{9(M - \eta)}{9 + 3M - 2M\eta}
+\]
+</p>
+<p> Because \(d = 0\) at \(\eta = M\), plastic dilation vanishes at the critical state, while allowing realistic peak undrained strength and static liquefaction on the wet side (non-associated softening) as well as peak strength and dilation on the dry side.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+Isotropic volumetric hardening</h3>
+<p class="formulaDsp">
+\[\dot{p}&#39;_0 = \frac{\nu_0}{\lambda - \kappa}\,p&#39;_0\,\dot{\varepsilon}_p^p
+\]
+</p>
+<p> The isotropic preconsolidation pressure \(p&#39;_0\) is the sole internal hardening variable and is integrated via exact closed-form isotropic loading for \(q = 0\), a dimensionless \(3 \times 3\) Newton–Raphson return mapping for \(M_c = M_e\) (or \(8 \times 8\) for \(M_c \ne M_e\)), and recursive strain-increment bisection when required. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

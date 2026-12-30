@@ -20,9 +20,11 @@ var hierarchy =
     [ "GMSH::Entity", "structGMSH_1_1Entity.html", null ],
     [ "GMSH::GmshMesh", "structGMSH_1_1GmshMesh.html", null ],
     [ "GMSH::GmshMeshReader", "classGMSH_1_1GmshMeshReader.html", null ],
+    [ "CASM::IntegrationResult", "structCASM_1_1IntegrationResult.html", null ],
     [ "OriginalCamClay::IntegrationResult", "structOriginalCamClay_1_1IntegrationResult.html", null ],
     [ "Loads::LoadDistributedBox", "structLoads_1_1LoadDistributedBox.html", null ],
     [ "Material", "classMaterial.html", [
+      [ "CASM", "classCASM.html", null ],
       [ "CamClay", "classCamClay.html", null ],
       [ "Elastic", "classElastic.html", [
         [ "ElasticJaumann", "classElasticJaumann.html", [
@@ -68,6 +70,7 @@ var hierarchy =
     ] ],
     [ "STLReader", "classSTLReader.html", null ],
     [ "CamClay::StressState", "structCamClay_1_1StressState.html", null ],
+    [ "CASM::StressState", "structCASM_1_1StressState.html", null ],
     [ "OriginalCamClay::StressState", "structOriginalCamClay_1_1StressState.html", null ],
     [ "TerrainContact", "classTerrainContact.html", null ],
     [ "MPMTest::TestCase", "structMPMTest_1_1TestCase.html", null ],

@@ -1,3 +1,11 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classSTLReader.html" title="Class to read STL files." alt="" coords="5,5,96,33"/>
+<area shape="rect" id="Node000000" href="$classShape.html" title="Represents the shape functions used in the interpolation process." alt="" coords="5,84,67,112"/>
+<area shape="rect" id="Node000001" href="$classShapeGimp.html" title="Represents the GIMP shape functions used in the interpolation process." alt="" coords="151,5,248,33"/>
+<area shape="poly" id="edge15_Node000000_Node000001" title=" " alt="" coords="66,72,113,43,153,30,149,33,116,48,69,77"/>
+<area shape="rect" id="Node000002" href="$classShapeGimpMultiLevel.html" title=" " alt="" coords="117,57,282,85"/>
+<area shape="poly" id="edge16_Node000000_Node000002" title=" " alt="" coords="81,88,119,83,115,86,83,93"/>
+<area shape="rect" id="Node000003" href="$classShapeLinear.html" title="Represents the Linear shape functions used in the interpolation process." alt="" coords="149,109,250,137"/>
+<area shape="poly" id="edge17_Node000000_Node000003" title=" " alt="" coords="82,102,150,114,146,117,82,108"/>
+<area shape="rect" id="Node000004" href="$classShapeLinearMultiLevel.html" title=" " alt="" coords="115,161,284,189"/>
+<area shape="poly" id="edge18_Node000000_Node000004" title=" " alt="" coords="69,118,116,146,148,161,143,161,113,151,68,123"/>
 </map>

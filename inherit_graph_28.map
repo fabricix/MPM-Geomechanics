@@ -1,3 +1,17 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classMohrCoulomb_1_1Softening.html" title=" " alt="" coords="5,5,187,33"/>
+<area shape="rect" id="Node000000" href="$classMaterial.html" title="Represents a material." alt="" coords="5,109,81,137"/>
+<area shape="rect" id="Node000001" href="$classCASM.html" title="Clay And Sand Model (CASM) — unified state&#45;parameter critical&#45;state model (Yu, 1998)." alt="" coords="165,5,224,33"/>
+<area shape="poly" id="edge6_Node000000_Node000001" title=" " alt="" coords="65,96,94,69,127,44,166,27,163,30,130,48,97,73,69,100"/>
+<area shape="rect" id="Node000002" href="$classCamClay.html" title="Represents an elasto&#45;plastic material using the CamClay failure criteria." alt="" coords="154,57,234,85"/>
+<area shape="poly" id="edge7_Node000000_Node000002" title=" " alt="" coords="94,103,155,83,152,87,96,108"/>
+<area shape="rect" id="Node000003" href="$classElastic.html" title="Represents an elastic material." alt="" coords="162,109,226,137"/>
+<area shape="poly" id="edge8_Node000000_Node000003" title=" " alt="" coords="96,121,164,121,160,125,97,126"/>
+<area shape="rect" id="Node000006" href="$classNewtonian.html" title="Represents a Newtonian fluid." alt="" coords="149,161,240,189"/>
+<area shape="poly" id="edge11_Node000000_Node000006" title=" " alt="" coords="95,138,154,160,150,162,95,144"/>
+<area shape="rect" id="Node000007" href="$classOriginalCamClay.html" title="Represents an elasto&#45;plastic critical&#45;state soil using the Original Cam&#45;Clay model (Roscoe &amp; Schofiel..." alt="" coords="129,213,260,241"/>
+<area shape="poly" id="edge12_Node000000_Node000007" title=" " alt="" coords="68,146,97,173,130,198,155,213,149,213,127,203,94,177,67,151"/>
+<area shape="rect" id="Node000004" href="$classElasticJaumann.html" title="Represents an elastic material with the Jaumann rate correction." alt="" coords="308,109,429,137"/>
+<area shape="poly" id="edge9_Node000003_Node000004" title=" " alt="" coords="242,121,310,122,305,124,243,126"/>
+<area shape="rect" id="Node000005" href="$classMohrCoulomb.html" title="Represents an elasto&#45;plastic material using the Mohr&#45;Coulomb failure criteria." alt="" coords="477,109,590,137"/>
+<area shape="poly" id="edge10_Node000004_Node000005" title=" " alt="" coords="445,121,479,123,474,124,445,126"/>
 </map>

@@ -121,19 +121,21 @@ Inheritance diagram for Material:</div>
 <div class="dyncontent">
 <div class="center"><img src="classMaterial__inherit__graph.png" border="0" usemap="#aMaterial_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="aMaterial_inherit__map" id="aMaterial_inherit__map">
-<area shape="rect" title="Represents a material." alt="" coords="154,5,230,33"/>
-<area shape="rect" href="classCamClay.html" title="Represents an elasto&#45;plastic material using the CamClay failure criteria." alt="" coords="5,81,86,109"/>
-<area shape="poly" title=" " alt="" coords="151,43,73,83,70,78,154,38"/>
-<area shape="rect" href="classElastic.html" title="Represents an elastic material." alt="" coords="109,81,174,109"/>
-<area shape="poly" title=" " alt="" coords="176,44,153,82,148,79,173,48"/>
-<area shape="rect" href="classNewtonian.html" title="Represents a Newtonian fluid." alt="" coords="197,81,288,109"/>
-<area shape="poly" title=" " alt="" coords="211,44,237,81,231,81,209,49"/>
-<area shape="rect" href="classOriginalCamClay.html" title="Represents an elasto&#45;plastic critical&#45;state soil using the Original Cam&#45;Clay model (Roscoe &amp; Schofiel..." alt="" coords="313,81,444,109"/>
-<area shape="poly" title=" " alt="" coords="240,36,348,80,343,82,239,42"/>
-<area shape="rect" href="classElasticJaumann.html" title="Represents an elastic material with the Jaumann rate correction." alt="" coords="81,157,202,184"/>
-<area shape="poly" title=" " alt="" coords="143,122,144,157,139,155,140,127"/>
-<area shape="rect" href="classMohrCoulomb.html" title="Represents an elasto&#45;plastic material using the Mohr&#45;Coulomb failure criteria." alt="" coords="85,232,198,260"/>
-<area shape="poly" title=" " alt="" coords="143,198,144,233,139,231,140,202"/>
+<area shape="rect" title="Represents a material." alt="" coords="187,5,262,33"/>
+<area shape="rect" href="classCASM.html" title="Clay And Sand Model (CASM) — unified state&#45;parameter critical&#45;state model (Yu, 1998)." alt="" coords="5,81,65,109"/>
+<area shape="poly" title=" " alt="" coords="175,41,66,84,63,80,177,37"/>
+<area shape="rect" href="classCamClay.html" title="Represents an elasto&#45;plastic material using the CamClay failure criteria." alt="" coords="88,81,168,109"/>
+<area shape="poly" title=" " alt="" coords="193,45,147,83,144,79,197,41"/>
+<area shape="rect" href="classElastic.html" title="Represents an elastic material." alt="" coords="192,81,256,109"/>
+<area shape="poly" title=" " alt="" coords="226,46,227,82,222,80,223,51"/>
+<area shape="rect" href="classNewtonian.html" title="Represents a Newtonian fluid." alt="" coords="280,81,371,109"/>
+<area shape="poly" title=" " alt="" coords="255,40,310,80,305,81,254,45"/>
+<area shape="rect" href="classOriginalCamClay.html" title="Represents an elasto&#45;plastic critical&#45;state soil using the Original Cam&#45;Clay model (Roscoe &amp; Schofiel..." alt="" coords="396,81,527,109"/>
+<area shape="poly" title=" " alt="" coords="277,34,422,79,417,82,277,39"/>
+<area shape="rect" href="classElasticJaumann.html" title="Represents an elastic material with the Jaumann rate correction." alt="" coords="164,157,285,184"/>
+<area shape="poly" title=" " alt="" coords="226,122,227,157,222,155,223,127"/>
+<area shape="rect" href="classMohrCoulomb.html" title="Represents an elasto&#45;plastic material using the Mohr&#45;Coulomb failure criteria." alt="" coords="168,232,280,260"/>
+<area shape="poly" title=" " alt="" coords="226,198,227,233,222,230,222,202"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -148,6 +150,7 @@ Public Types</h2></td></tr>
 &#160;&#160;<a class="el" href="#aaaec00187d5d2d1827eb7b7a684cf439a4afc7413b07eb3ec68898418b424c749">NEWTONIAN</a>
 , <a class="el" href="#aaaec00187d5d2d1827eb7b7a684cf439a83fe777269deda1cbd0ff5a54b75060e">CAMCLAY</a>
 , <a class="el" href="#aaaec00187d5d2d1827eb7b7a684cf439ae61eea1cda3c2e1751ab94c103f3e5a3">ORIGINALCAMCLAY</a>
+, <a class="el" href="#aaaec00187d5d2d1827eb7b7a684cf439a26b1c3f8662088216b9114a4f14866c9">CASM</a>
 <br />
  }</td></tr>
 </table><table class="memberdecls">
@@ -242,6 +245,7 @@ Protected Attributes</h2></td></tr>
 <tr><td class="fieldname"><a id="aaaec00187d5d2d1827eb7b7a684cf439a4afc7413b07eb3ec68898418b424c749" name="aaaec00187d5d2d1827eb7b7a684cf439a4afc7413b07eb3ec68898418b424c749"></a>NEWTONIAN&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aaaec00187d5d2d1827eb7b7a684cf439a83fe777269deda1cbd0ff5a54b75060e" name="aaaec00187d5d2d1827eb7b7a684cf439a83fe777269deda1cbd0ff5a54b75060e"></a>CAMCLAY&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aaaec00187d5d2d1827eb7b7a684cf439ae61eea1cda3c2e1751ab94c103f3e5a3" name="aaaec00187d5d2d1827eb7b7a684cf439ae61eea1cda3c2e1751ab94c103f3e5a3"></a>ORIGINALCAMCLAY&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaaec00187d5d2d1827eb7b7a684cf439a26b1c3f8662088216b9114a4f14866c9" name="aaaec00187d5d2d1827eb7b7a684cf439a26b1c3f8662088216b9114a4f14866c9"></a>CASM&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -566,7 +570,7 @@ Protected Attributes</h2></td></tr>
 <p>Get sound speed. </p>
 <dl class="section return"><dt>Returns</dt><dd>sound_speed Sound speed </dd></dl>
 
-<p>Implemented in <a class="el" href="classCamClay.html#a397bd3e964d1de150e774d3ed596fbd6">CamClay</a>, <a class="el" href="classElastic.html#a65dd0fef9eb6fbe6c73cb49515aa92d4">Elastic</a>, <a class="el" href="classNewtonian.html#a668df8a657e86b75e57832e3c331ef6c">Newtonian</a>, and <a class="el" href="classOriginalCamClay.html#adbfd0e6f30ff08b9e8b70b48a4368c93">OriginalCamClay</a>.</p>
+<p>Implemented in <a class="el" href="classCamClay.html#a397bd3e964d1de150e774d3ed596fbd6">CamClay</a>, <a class="el" href="classCASM.html#a1af477382cb85b58e12410bde9071161">CASM</a>, <a class="el" href="classElastic.html#a65dd0fef9eb6fbe6c73cb49515aa92d4">Elastic</a>, <a class="el" href="classNewtonian.html#a668df8a657e86b75e57832e3c331ef6c">Newtonian</a>, and <a class="el" href="classOriginalCamClay.html#adbfd0e6f30ff08b9e8b70b48a4368c93">OriginalCamClay</a>.</p>
 
 </div>
 </div>
@@ -928,7 +932,7 @@ Protected Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classCamClay.html#ac6e35eba3662b85b60be05786c436843">CamClay</a>, <a class="el" href="classElastic.html#a70e104591aa936a1593b56bf9c743400">Elastic</a>, <a class="el" href="classElasticJaumann.html#acfad190dd0fcf34258f0258e06d9c954">ElasticJaumann</a>, <a class="el" href="classMohrCoulomb.html#a80720b3595d8ddc144ee58cf78e7ff83">MohrCoulomb</a>, <a class="el" href="classNewtonian.html#a78cf814b178af8f0dbdafa5445cadb25">Newtonian</a>, and <a class="el" href="classOriginalCamClay.html#ae9fbb1a4f637efc9bf1fa832e0101f74">OriginalCamClay</a>.</p>
+<p>Implemented in <a class="el" href="classCamClay.html#ac6e35eba3662b85b60be05786c436843">CamClay</a>, <a class="el" href="classCASM.html#a64eb4948686f5e08e314c4ad367a9d3a">CASM</a>, <a class="el" href="classElastic.html#a70e104591aa936a1593b56bf9c743400">Elastic</a>, <a class="el" href="classElasticJaumann.html#acfad190dd0fcf34258f0258e06d9c954">ElasticJaumann</a>, <a class="el" href="classMohrCoulomb.html#a80720b3595d8ddc144ee58cf78e7ff83">MohrCoulomb</a>, <a class="el" href="classNewtonian.html#a78cf814b178af8f0dbdafa5445cadb25">Newtonian</a>, and <a class="el" href="classOriginalCamClay.html#ae9fbb1a4f637efc9bf1fa832e0101f74">OriginalCamClay</a>.</p>
 
 </div>
 </div>

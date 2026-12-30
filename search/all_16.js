@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['ubuntu_20via_20apt_0',['Linux (Debian/Ubuntu via &lt;span class=&quot;tt&quot;&gt;apt&lt;/span&gt;)',['../user_guide.html#autotoc_md42',1,'']]],
+  ['ubuntu_20via_20apt_0',['Linux (Debian/Ubuntu via &lt;span class=&quot;tt&quot;&gt;apt&lt;/span&gt;)',['../user_guide.html#autotoc_md47',1,'']]],
   ['undamped_1',['UNDAMPED',['../namespaceModelSetup.html#a00e7195f09f9bd709ef76fce4eb77698a26d01b79aba72ed5718e0346f5a2dfb8',1,'ModelSetup']]],
   ['uniform_20eulerian_20mesh_2',['Non-uniform Eulerian mesh',['../theory.html#sec-non-uniform-eulerian-mesh',1,'']]],
   ['uniform_20eulerian_20mesh_20multilevel_20refinement_3',['Non-uniform Eulerian mesh (multilevel refinement)',['../user_guide.html#sec_mesh_refinement',1,'']]],
-  ['unit_20test_4',['Writing a unit test',['../user_guide.html#autotoc_md71',1,'']]],
+  ['unit_20test_4',['Writing a unit test',['../user_guide.html#autotoc_md77',1,'']]],
   ['unit_20testing_20framework_5',['Unit testing framework',['../user_guide.html#sec_unit_testing',1,'']]],
   ['units_6',['units',['../structSeismicAnalysis.html#acd9e959b0ee5b717781f1e082b0c3441',1,'SeismicAnalysis']]],
   ['unitstressdirection_7',['unitStressDirection',['../classCamClay.html#afc52c8f5510b576ae59458472623e69f',1,'CamClay']]],
@@ -20,7 +20,7 @@ var searchData=
   ['updateprescribedporepressure_17',['updatePrescribedPorePressure',['../namespaceLoads.html#a6f957fba555640cd03240c65124a35c2',1,'Loads']]],
   ['updatepressure_18',['updatePressure',['../classParticle.html#abbe1236f82de2d4bf0a2f566fb844303',1,'Particle::updatePressure()'],['../classParticleMixture.html#ad17fbdee80bd68ba0e40be84cc7e16c6',1,'ParticleMixture::updatePressure()']]],
   ['updateseismicvectors_19',['updateSeismicVectors',['../namespaceSeismic.html#ab8278518f75e24ff576ece1a27978b92',1,'Seismic']]],
-  ['updatestress_20',['updateStress',['../classCamClay.html#ac6e35eba3662b85b60be05786c436843',1,'CamClay::updateStress()'],['../classElastic.html#a70e104591aa936a1593b56bf9c743400',1,'Elastic::updateStress()'],['../classElasticJaumann.html#acfad190dd0fcf34258f0258e06d9c954',1,'ElasticJaumann::updateStress()'],['../classMaterial.html#ad19adc91e258ec9d09a71c7e1b24b93c',1,'Material::updateStress()'],['../classMohrCoulomb.html#a80720b3595d8ddc144ee58cf78e7ff83',1,'MohrCoulomb::updateStress()'],['../classNewtonian.html#a78cf814b178af8f0dbdafa5445cadb25',1,'Newtonian::updateStress()'],['../classOriginalCamClay.html#ae9fbb1a4f637efc9bf1fa832e0101f74',1,'OriginalCamClay::updateStress()'],['../classParticle.html#a01012a506a0bdaed27556853867f3b21',1,'Particle::updateStress()']]],
+  ['updatestress_20',['updateStress',['../classCamClay.html#ac6e35eba3662b85b60be05786c436843',1,'CamClay::updateStress()'],['../classCASM.html#a64eb4948686f5e08e314c4ad367a9d3a',1,'CASM::updateStress()'],['../classElastic.html#a70e104591aa936a1593b56bf9c743400',1,'Elastic::updateStress()'],['../classElasticJaumann.html#acfad190dd0fcf34258f0258e06d9c954',1,'ElasticJaumann::updateStress()'],['../classMaterial.html#ad19adc91e258ec9d09a71c7e1b24b93c',1,'Material::updateStress()'],['../classMohrCoulomb.html#a80720b3595d8ddc144ee58cf78e7ff83',1,'MohrCoulomb::updateStress()'],['../classNewtonian.html#a78cf814b178af8f0dbdafa5445cadb25',1,'Newtonian::updateStress()'],['../classOriginalCamClay.html#ae9fbb1a4f637efc9bf1fa832e0101f74',1,'OriginalCamClay::updateStress()'],['../classParticle.html#a01012a506a0bdaed27556853867f3b21',1,'Particle::updateStress()']]],
   ['updatetotalforce_21',['updateTotalForce',['../classNode.html#a302b87a90c5372faaabc07077bb2ab74',1,'Node::updateTotalForce()'],['../classNodeMixture.html#aad23b55c873ceefba5e3496f5ff6c8e2',1,'NodeMixture::updateTotalForce()']]],
   ['updatevelocity_22',['updateVelocity',['../classNode.html#a20ce1b5cef17308b44772fb06b01d52c',1,'Node::updateVelocity()'],['../classNodeMixture.html#a7f38849d30151ac6d8c1792dafeba000',1,'NodeMixture::updateVelocity()']]],
   ['usefixedcontact_23',['useFixedContact',['../classTerrainContact.html#a9abe7fa2f5274bf5b865b03465863dfd',1,'TerrainContact']]],
@@ -29,7 +29,7 @@ var searchData=
   ['user_20guide_26',['User guide',['../user_guide.html',1,'index']]],
   ['userguide_2emd_27',['userguide.md',['../userguide_8md.html',1,'']]],
   ['usf_28',['USF',['../namespaceModelSetup.html#a95c5a2eb8b98cbf15989237803593b6cafeb425bfed125fa9b2091b3ebf83f598',1,'ModelSetup']]],
-  ['using_20the_20developer_20command_20prompt_20sec_5fbuild_5fmsbuild_29',['Using the Developer Command Prompt {sec_build_MSBuild}',['../user_guide.html#autotoc_md47',1,'']]],
-  ['using_20the_20visual_20studio_20ide_30',['Using the Visual Studio IDE',['../user_guide.html#autotoc_md46',1,'']]],
+  ['using_20the_20developer_20command_20prompt_20sec_5fbuild_5fmsbuild_29',['Using the Developer Command Prompt {sec_build_MSBuild}',['../user_guide.html#autotoc_md52',1,'']]],
+  ['using_20the_20visual_20studio_20ide_30',['Using the Visual Studio IDE',['../user_guide.html#autotoc_md51',1,'']]],
   ['usl_31',['USL',['../namespaceModelSetup.html#a95c5a2eb8b98cbf15989237803593b6ca795ce8efa267e7ebc51a283bcb5d54a5',1,'ModelSetup']]]
 ];

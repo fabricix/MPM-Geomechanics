@@ -69,81 +69,85 @@ var NAVTREE =
       [ "Prescribed velocity condition", "theory.html#sec_prescribed_velocity_condition", [
         [ "Constant prescribed velocity", "theory.html#autotoc_md38", null ],
         [ "Reaction of the prescribed velocity", "theory.html#autotoc_md39", null ]
-      ] ]
+      ] ],
+      [ "CASM critical-state constitutive model (Yu, 1998)", "theory.html#sec_casm_theory", null ]
     ] ],
     [ "User guide", "user_guide.html", [
       [ "Data structure", "user_guide.html#sec_project_data_structure", null ],
       [ "Required programs", "user_guide.html#sec_required_programs", [
-        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md41", null ],
-        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md42", null ],
-        [ "Documentation Tools", "user_guide.html#autotoc_md43", null ]
+        [ "Windows (via Winget &amp; MSYS2)", "user_guide.html#autotoc_md46", null ],
+        [ "Linux (Debian/Ubuntu via <span class=\"tt\">apt</span>)", "user_guide.html#autotoc_md47", null ],
+        [ "Documentation Tools", "user_guide.html#autotoc_md48", null ]
       ] ],
       [ "Documentation", "user_guide.html#sec_code_documentation", null ],
       [ "Build commands", "user_guide.html#sec_build_commands", [
         [ "CMake (Linux &amp; Windows MSYS2)", "user_guide.html#build_linux", null ],
         [ "Visual Studio (Windows)", "user_guide.html#build_visualstudio", [
-          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md46", null ],
-          [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md47", null ]
+          [ "Using the Visual Studio IDE", "user_guide.html#autotoc_md51", null ],
+          [ "Using the Developer Command Prompt {sec_build_MSBuild}", "user_guide.html#autotoc_md52", null ]
         ] ]
       ] ],
       [ "Program execution", "user_guide.html#sec_program_execution", [
         [ "Configuring the number of threads", "user_guide.html#sec_thread_configuration", [
-          [ "Command-line override (Linux &amp; Windows)", "user_guide.html#autotoc_md48", null ],
-          [ "Environment variable (<span class=\"tt\">OMP_NUM_THREADS</span>)", "user_guide.html#autotoc_md49", null ],
-          [ "Slurm / Santos Dumont HPC example", "user_guide.html#autotoc_md50", null ],
-          [ "Legacy JSON configuration", "user_guide.html#autotoc_md51", null ]
+          [ "Command-line override (Linux &amp; Windows)", "user_guide.html#autotoc_md53", null ],
+          [ "Environment variable (<span class=\"tt\">OMP_NUM_THREADS</span>)", "user_guide.html#autotoc_md54", null ],
+          [ "Slurm / Santos Dumont HPC example", "user_guide.html#autotoc_md55", null ],
+          [ "Legacy JSON configuration", "user_guide.html#autotoc_md56", null ]
         ] ]
       ] ],
       [ "Initial pore pressure configuration", "user_guide.html#sec_initial_pore_pressure", null ],
       [ "Terrain contact fixed condition", "user_guide.html#sec_terrain_contact_fixed", [
-        [ "Detection distance factor", "user_guide.html#autotoc_md54", null ],
-        [ "Fixed condition behavior and workflow", "user_guide.html#autotoc_md55", null ]
+        [ "Detection distance factor", "user_guide.html#autotoc_md59", null ],
+        [ "Fixed condition behavior and workflow", "user_guide.html#autotoc_md60", null ]
       ] ],
       [ "Seismic input data configuration", "user_guide.html#sec_seismic_input", [
-        [ "Supported formats", "user_guide.html#autotoc_md57", null ],
-        [ "Optional JSON keys", "user_guide.html#autotoc_md58", null ],
-        [ "Examples", "user_guide.html#autotoc_md59", null ],
-        [ "Direction projection and 3D workflows", "user_guide.html#autotoc_md60", null ],
-        [ "Velocity integration (trapezoidal rule)", "user_guide.html#autotoc_md61", null ]
+        [ "Supported formats", "user_guide.html#autotoc_md62", null ],
+        [ "Optional JSON keys", "user_guide.html#autotoc_md63", null ],
+        [ "Examples", "user_guide.html#autotoc_md64", null ],
+        [ "Direction projection and 3D workflows", "user_guide.html#autotoc_md65", null ],
+        [ "Velocity integration (trapezoidal rule)", "user_guide.html#autotoc_md66", null ]
       ] ],
       [ "Critical-state constitutive models: Cam-Clay", "user_guide.html#sec_cam_clay", [
-        [ "Example JSON definition", "user_guide.html#autotoc_md63", null ]
+        [ "Example JSON definition", "user_guide.html#autotoc_md68", null ],
+        [ "CASM (Clay And Sand Model, Yu 1998)", "user_guide.html#sec_casm", [
+          [ "Example JSON definitions (clay and sand)", "user_guide.html#autotoc_md69", null ]
+        ] ]
       ] ],
       [ "Non-uniform Eulerian mesh (multilevel refinement)", "user_guide.html#sec_mesh_refinement", [
-        [ "Input configuration (<span class=\"tt\">mesh.refinement</span>)", "user_guide.html#autotoc_md65", null ],
-        [ "Distributed surface loads on refined meshes", "user_guide.html#autotoc_md66", null ],
-        [ "Current requirements", "user_guide.html#autotoc_md67", null ]
+        [ "Input configuration (<span class=\"tt\">mesh.refinement</span>)", "user_guide.html#autotoc_md71", null ],
+        [ "Distributed surface loads on refined meshes", "user_guide.html#autotoc_md72", null ],
+        [ "Current requirements", "user_guide.html#autotoc_md73", null ]
       ] ],
-      [ "Compiled binaries", "user_guide.html#autotoc_md69", null ],
+      [ "Compiled binaries", "user_guide.html#autotoc_md75", null ],
       [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
-        [ "Writing a unit test", "user_guide.html#autotoc_md71", null ],
-        [ "Minimal example", "user_guide.html#autotoc_md72", null ],
-        [ "Building and running tests", "user_guide.html#autotoc_md73", null ],
-        [ "Running via CTest", "user_guide.html#autotoc_md74", null ]
+        [ "Writing a unit test", "user_guide.html#autotoc_md77", null ],
+        [ "Minimal example", "user_guide.html#autotoc_md78", null ],
+        [ "Building and running tests", "user_guide.html#autotoc_md79", null ],
+        [ "Running via CTest", "user_guide.html#autotoc_md80", null ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md76", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md77", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md78", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md82", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md83", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md84", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md80", null ],
-        [ "Governing Equations", "verification.html#autotoc_md81", null ]
+        [ "Problem Description", "verification.html#autotoc_md86", null ],
+        [ "Governing Equations", "verification.html#autotoc_md87", null ]
       ] ],
       [ "1D Poroelastic consolidation column", "verification.html#poroelastic_column_test", [
-        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md83", null ],
-        [ "Setup", "verification.html#autotoc_md84", null ],
-        [ "Results", "verification.html#autotoc_md85", null ]
+        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md89", null ],
+        [ "Setup", "verification.html#autotoc_md90", null ],
+        [ "Results", "verification.html#autotoc_md91", null ]
       ] ],
       [ "3D initial pore pressure from phreatic surfaces", "verification.html#initial_pore_pressure_3d_test", [
-        [ "Problem Description and Formulation", "verification.html#autotoc_md87", null ],
-        [ "Setup", "verification.html#autotoc_md88", null ],
-        [ "Running the Cases", "verification.html#autotoc_md89", null ],
-        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md90", null ],
-        [ "Results and Visualization", "verification.html#autotoc_md91", null ],
-        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md92", null ]
+        [ "Problem Description and Formulation", "verification.html#autotoc_md93", null ],
+        [ "Setup", "verification.html#autotoc_md94", null ],
+        [ "Running the Cases", "verification.html#autotoc_md95", null ],
+        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md96", null ],
+        [ "Results and Visualization", "verification.html#autotoc_md97", null ],
+        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md98", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],
@@ -184,13 +188,13 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "BodyCuboid_8h.html",
-"classCamClay.html#a48cc0c31bc3c5ff54e2008a7110ff018",
-"classMesh.html#a39fb26948af4a7ffdebb62e80b419052",
-"classOriginalCamClay.html#af959d16d73392885669e0d73bea15fd8",
-"classes.html",
-"namespaceModelSetup.html#a00e7195f09f9bd709ef76fce4eb77698a36b31c36195ef200c90074b1f1788dd5",
-"structCamClay_1_1StressState.html#acf3cc4c54c40678ba18fa0108d5d256a",
-"test__cam__clay_8cpp.html#ac37afb58febb008890ed66ac7e16227f"
+"classCASM.html#a32188869e9279c68b8bec06e04003d01",
+"classMPM.html#ae95e181ff212a5f2c27e66dfa951009d",
+"classNodeMixture.html#a9f0d1364735e8a4302a2173e4399362d",
+"classShapeLinear.html#a8e6a7e7e501e2fdaab1825480cb561d2",
+"namespaceInterpolation.html",
+"namespacemembers_func_r.html",
+"structNode_1_1ContactNodeData.html#a17ea662a5c12d35bf99b8d3351f4dcb7"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

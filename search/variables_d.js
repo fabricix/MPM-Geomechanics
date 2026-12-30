@@ -17,5 +17,5 @@ var searchData=
   ['normalslave_14',['normalSlave',['../structNode_1_1ContactNodeData.html#a7d97a6d001a81f266f512874c72fa970',1,'Node::ContactNodeData']]],
   ['normaltype_15',['normalType',['../classContact.html#a16b6a4a9def811980e18fadc1f6f8907',1,'Contact']]],
   ['nrows_16',['nRows',['../classMesh.html#a92cada479e59250c2411dc220c72822d',1,'Mesh']]],
-  ['nu0_17',['nu0',['../classCamClay.html#ad5811f39e87e551d619ff13f6fbf53fb',1,'CamClay::nu0'],['../classOriginalCamClay.html#aca710a01377515d27e2a1d129e0bbd3a',1,'OriginalCamClay::nu0']]]
+  ['nu0_17',['nu0',['../classCamClay.html#ad5811f39e87e551d619ff13f6fbf53fb',1,'CamClay::nu0'],['../classCASM.html#a28eb7a45dce182ba4c7fdf5b78064ac4',1,'CASM::nu0'],['../classOriginalCamClay.html#aca710a01377515d27e2a1d129e0bbd3a',1,'OriginalCamClay::nu0']]]
 ];
