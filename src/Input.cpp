@@ -2467,6 +2467,28 @@ double Input::RealDistanceCorrectionCoefficient() {
 	}
 }
 
+double Input::getMinContactWeight() {
+	try
+	{
+		if (inputFile.contains("material_contact") && inputFile["material_contact"].contains("min_contact_weight")) {
+			const auto& v = inputFile["material_contact"]["min_contact_weight"];
+			if (v.is_number()) {
+				const double w = v.get<double>();
+				if (w >= 0.0) {
+					return w;
+				}
+			}
+			throw(0);
+		}
+		return 0.0;
+	}
+	catch (...)
+	{
+		Logger::error("Bad 'material_contact.min_contact_weight' definition (expected number >= 0).", false);
+		return 0.0;
+	}
+}
+
 bool Input::getTerrainContactActive()
 {
 	try

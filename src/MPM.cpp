@@ -310,12 +310,15 @@ void MPM::setupContac()
 	double real_dist_coeff = Input::RealDistanceCorrectionCoefficient();
 	ModelSetup::setRealDistanceActive(real_dist_coeff != -1 ? true : false);
 
+	double min_contact_weight = Input::getMinContactWeight();
+	ModelSetup::setMinContactWeight(min_contact_weight);
+
 	if (!contactActive) { return; }
 	else {	
 
 		vector<Contact*> contactList = Input::getContactList();
 		// set contact manager
-		contactManager = new ContactManager(contactList,real_dist_coeff);
+		contactManager = new ContactManager(contactList, real_dist_coeff, min_contact_weight);
 	}
 }
 

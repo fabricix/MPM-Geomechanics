@@ -261,6 +261,9 @@ namespace Input {
 	/// \brief Return the distance threshold for contact detection
 	double RealDistanceCorrectionCoefficient();
 
+	/// \brief Return optional minimum shape weight to flag split contact nodes (default 0.0 = legacy)
+	double getMinContactWeight();
+
 	/// \brief Return the hydro-mechanical coupling enabled
 	/// \return hydro_mech_coupling_enabled Hydro-mechanical coupling enabled
 	bool getHydroMechCouplingEnabled();

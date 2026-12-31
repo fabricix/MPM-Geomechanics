@@ -1,0 +1,96 @@
+{
+  "time": 0.02,
+  "critical_time_step_multiplier": 0.5,
+  "stress_scheme_update": "USL",
+  "shape_function": "GIMP",
+  "n_threads": 8,
+  "n_phases": 1,
+  "gravity": [0, 0, 0],
+  "damping": {
+    "type": "kinetic"
+  },
+  "results": {
+    "print": 40,
+    "material_point_results": ["id", "body", "material", "active", "mass", "displacement", "velocity", "stress", "plastic_strain"],
+    "grid_nodal_results": ["id"]
+  },
+  "mesh": {
+    "origin": [0, 0, 0],
+    "cells_dimension": [0.002, 0.002, 0.002],
+    "cells_number": [64, 2, 10],
+    "boundary_conditions": {
+      "plane_X0": "free",
+      "plane_Xn": "free",
+      "plane_Y0": "sliding",
+      "plane_Yn": "sliding",
+      "plane_Z0": "fixed",
+      "plane_Zn": "free"
+    }
+  },
+  "material": [
+    {
+      "type": "mohr-coulomb",
+      "id": 1,
+      "young": 20000000.0,
+      "density": 2600,
+      "poisson": 0.25,
+      "cohesion": 150000.0,
+      "friction": 25.0,
+      "dilation": 0.0,
+      "tensile": 30000.0
+    },
+    {
+      "type": "mohr-coulomb",
+      "id": 2,
+      "young": 20000000.0,
+      "density": 2600,
+      "poisson": 0.25,
+      "cohesion": 3000000,
+      "friction": 25.0,
+      "dilation": 0.0,
+      "tensile": 600000
+    }
+  ],
+  "body": [
+    {
+      "type": "cuboid",
+      "material_id": 1,
+      "point_p1": [0.012, 0, 0],
+      "point_p2": [0.112, 0.004, 0.008]
+    },
+    {
+      "type": "cuboid",
+      "material_id": 2,
+      "point_p1": [0.012, 0, 0.008],
+      "point_p2": [0.112, 0.004, 0.016]
+    }
+  ],
+  "material_contact": {
+    "active": true,
+    "pairs": [
+      {
+        "id": 1,
+        "master_body_id": 1,
+        "slave_body_id": 2,
+        "friction": 0.3,
+        "normal_type": "collinear"
+      }
+    ]
+  },
+  "load_distributed_box": [
+    {
+      "point_p1": [0.012, 0, 0.0155],
+      "point_p2": [0.112, 0.004, 0.016],
+      "load": [0, 0, -80],
+      "surface_normal": "+z"
+    }
+  ],
+  "prescribed_velocity": [
+    {
+      "body_id": 2,
+      "point_p1": [0.012, 0, 0.0155],
+      "point_p2": [0.112, 0.004, 0.016],
+      "velocity": [0, null, null]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ This section provides practical instructions for setting up, building, and testi
 * @ref sec_thread_configuration
 * @ref sec_initial_pore_pressure
 * @ref sec_terrain_contact_fixed
+* @ref sec_material_contact_min_weight
 * @ref sec_seismic_input
 * @ref sec_unit_testing
 
@@ -301,6 +302,38 @@ During initial stress (gravity settlement / dynamic relaxation) stages on an STL
   2. Run the failure / dam-break stage loading the saved state with `"fixed": false` (or omitting `"fixed"`) so normal frictional sliding governs runout.
 
 Automated unit tests for this option are located in `qa/test_terrain_contact_fixed.cpp`.
+
+---
+
+## Material contact tail-weight filter {#sec_material_contact_min_weight}
+
+In multi-body GIMP simulations, a particle's shape support extends to `L + l_p`, slightly beyond one background cell. When two stacked bodies compress, a particle layer adjacent to the interface can lightly overlap an interior node plane inside the opposite body with a very small weight (`S ∝ ε²`, `∇S ∝ ε`). Splitting that interior node into separate master/slave fields creates a near-zero nodal mass whose acceleration `F / m ∝ 1 / ε` diverges and drives spurious `0 / −2p` stress oscillations adjacent to the interface.
+
+Use the optional `"min_contact_weight"` keyword inside `"material_contact"` to filter out tiny tail contributions when flagging split contact nodes:
+
+```json
+"material_contact": {
+  "active": true,
+  "min_contact_weight": 0.005,
+  "pairs": [
+    {
+      "id": 1,
+      "master_body_id": 1,
+      "slave_body_id": 2,
+      "friction": 0.3,
+      "normal_type": "collinear"
+    }
+  ]
+}
+```
+
+* **Default (`0.0` or omitted):** Legacy behavior (`weight > 0.0`), preserving full backward compatibility with existing models.
+* **Recommended starting value for GIMP contact:** `0.005`–`0.01` (suppresses interior GIMP tail nodes where `S ≪ 1` while preserving true interface nodes).
+* **Validation:** Must be a number `>= 0`. Negative or non-numeric values log an error and fall back to `0.0`.
+
+> **Note:** `"real_distance_lambda"` only disables contact *impulse* computation (`hasContact = false`) after a node has already been split into master/slave fields; it does not prevent the `F / m` tail singularity on interior GIMP planes. Use `"min_contact_weight"` to avoid creating those split tail nodes in the first place.
+
+Automated unit tests for this option are located in `qa/test_contact_min_weight.cpp`.
 
 ---
 

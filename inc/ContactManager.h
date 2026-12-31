@@ -23,7 +23,10 @@ public:
     /// @brief  Constructor
     /// @param contact_list list
     /// @param real_distance_correction_coefficient Real distance correction coefficient (0 to disable)
-    ContactManager(vector<Contact*> contact_list, double real_distance_correction_coefficient);
+    /// @param min_contact_weight Minimum shape weight to flag a split contact node (0 to keep legacy weight > 0)
+    ContactManager(vector<Contact*> contact_list,
+                   double real_distance_correction_coefficient,
+                   double min_contact_weight = 0.0);
 
     /// \brief Compute nodal contact for sticking and for non sticking contact.
 	/// \param [in] mesh Comtational mesh
@@ -75,6 +78,7 @@ public:
     vector<Contact*> contactList; 
     double realDistanceCorrectionCoefficient = 0.0; //!< Real distance correction coefficient \f$\lambda\f$
     bool realDistanceCorrectionActive = false; //!< Real distance correction active
+    double minContactWeight = 0.0; //!< Minimum shape weight to flag a split contact node (0 = legacy)
 };
 
 #endif /* CONTACT_MANAGER_H_ */
