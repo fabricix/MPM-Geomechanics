@@ -9,6 +9,7 @@
 #include "Body/BodyGmsh.h"
 #include "Body/BodyParticle.h"
 #include "Body/BodyPolygon.h"
+#include "Body/BodySphere.h"
 #include "Shape/ShapeGimp.h"
 #include "Shape/ShapeGimpMultiLevel.h"
 #include "Shape/ShapeLinear.h"
@@ -603,7 +604,8 @@ void MPM::createModel() {
 			setupMaterialList();
 			setupBodyList();
 			for (Body* body : bodies) {
-				if (!dynamic_cast<BodyPolygon*>(body) && !dynamic_cast<BodyParticle*>(body)) {
+				if (!dynamic_cast<BodyPolygon*>(body) && !dynamic_cast<BodyCuboid*>(body) &&
+					!dynamic_cast<BodySphere*>(body) && !dynamic_cast<BodyParticle*>(body)) {
 					Logger::warning("Body type is not yet supported for particle creation on a refined mesh");
 					throw 0;
 				}
@@ -654,7 +656,8 @@ void MPM::createModel() {
 		setupBodyList();
 		if (mesh.isRefined()) {
 			for (Body* body : bodies) {
-				if (!dynamic_cast<BodyPolygon*>(body) && !dynamic_cast<BodyParticle*>(body)) {
+				if (!dynamic_cast<BodyPolygon*>(body) && !dynamic_cast<BodyCuboid*>(body) &&
+					!dynamic_cast<BodySphere*>(body) && !dynamic_cast<BodyParticle*>(body)) {
 					Logger::warning("Body type is not yet supported for particle creation on a refined mesh");
 					throw 0;
 				}

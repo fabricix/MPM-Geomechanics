@@ -107,85 +107,39 @@ void BodyPolygon::create(Mesh& mesh, Material* material) {
 	// verify if is two phase calculations
 	bool is_two_phase = ModelSetup::getTwoPhaseActive();
 
-	// reference point
+	// reference point and extrusion bounds along extrudeDirection
 	Vector3d p1 = minPoint;
+	const int extAxis = extrudeDirection == "x" ? 0 : (extrudeDirection == "y" ? 1 : (extrudeDirection == "z" ? 2 : -1));
+	if (extAxis < 0 || this->extrudeDisplacement <= 0.0) {
+		polygonPoints.clear();
+		return;
+	}
+	const double extStart = p1[extAxis];
+	const double extEnd = extStart + this->extrudeDisplacement;
+	const double eps = 1e-12;
 
-	// create the body inside the polygon
+	// create the body inside the polygon and strictly within [extStart, extEnd]
 	for (int i = 0; i < ncellx; ++i)
 	{    
 		for (int j = 0; j < ncelly; ++j)
 		{
 			for (int k = 0; k < ncellz; ++k)
 			{ 
-				// 3D reference cell
-				//    7----8
-				//   /|   /|
-				//  5----6 |
-				//  | 3--|-4
-				//  |/   |/
-				//  1----2
-				// 
-				Vector3d pt1 = p1  + Vector3d(dx*i,dy*j,dz*k);
-				Vector3d pt2 = pt1 + Vector3d(dx,0.0,0.0);
-				Vector3d pt3 = pt1 + Vector3d(0.0,dy,0.0);
-				Vector3d pt4 = pt2 + Vector3d(0.0,dy,0.0);
-				
-				Vector3d pt5 = pt1 + Vector3d(0.0,0.0,dz);
-				Vector3d pt6 = pt2 + Vector3d(0.0,0.0,dz);
-				Vector3d pt7 = pt3 + Vector3d(0.0,0.0,dz);
-				Vector3d pt8 = pt4 + Vector3d(0.0,0.0,dz);
-
-				// modify the points to positioning particles inside the reference cell
-
-				// particle 1
-				pt1.x() += (dx*0.25);
-				pt1.y() += (dy*0.25);
-				pt1.z() += (dz*0.25);
-
-				// particle 2
-				pt2.x() -= (dx*0.25);
-				pt2.y() += (dy*0.25);
-				pt2.z() += (dz*0.25);
-
-				// particle 3
-				pt3.x() += (dx*0.25);
-				pt3.y() -= (dy*0.25);
-				pt3.z() += (dz*0.25);
-
-				// particle 4
-				pt4.x() -= (dx*0.25);
-				pt4.y() -= (dy*0.25);
-				pt4.z() += (dz*0.25);
-
-				// particle 5
-				pt5.x() += (dx*0.25);
-				pt5.y() += (dy*0.25);
-				pt5.z() -= (dz*0.25);
-
-				// particle 6
-				pt6.x() -= (dx*0.25);
-				pt6.y() += (dy*0.25);
-				pt6.z() -= (dz*0.25);
-
-				// particle 7
-				pt7.x() += (dx*0.25);
-				pt7.y() -= (dy*0.25);
-				pt7.z() -= (dz*0.25);
-
-				// particle 8
-				pt8.x() -= (dx*0.25);
-				pt8.y() -= (dy*0.25);
-				pt8.z() -= (dz*0.25);
-				
-				// check if the points are inside the polygon
-				if(Geometry::getInsidePolygon(this->polygonPoints,pt1,this->extrudeDirection)) Body::particles.push_back(is_two_phase ? new ParticleMixture(pt1,material,particleSize) : new Particle(pt1,material,particleSize));
-				if(Geometry::getInsidePolygon(this->polygonPoints,pt2,this->extrudeDirection)) Body::particles.push_back(is_two_phase ? new ParticleMixture(pt2,material,particleSize) : new Particle(pt2,material,particleSize));
-				if(Geometry::getInsidePolygon(this->polygonPoints,pt3,this->extrudeDirection)) Body::particles.push_back(is_two_phase ? new ParticleMixture(pt3,material,particleSize) : new Particle(pt3,material,particleSize));
-				if(Geometry::getInsidePolygon(this->polygonPoints,pt4,this->extrudeDirection)) Body::particles.push_back(is_two_phase ? new ParticleMixture(pt4,material,particleSize) : new Particle(pt4,material,particleSize));
-				if(Geometry::getInsidePolygon(this->polygonPoints,pt5,this->extrudeDirection)) Body::particles.push_back(is_two_phase ? new ParticleMixture(pt5,material,particleSize) : new Particle(pt5,material,particleSize));
-				if(Geometry::getInsidePolygon(this->polygonPoints,pt6,this->extrudeDirection)) Body::particles.push_back(is_two_phase ? new ParticleMixture(pt6,material,particleSize) : new Particle(pt6,material,particleSize));
-				if(Geometry::getInsidePolygon(this->polygonPoints,pt7,this->extrudeDirection)) Body::particles.push_back(is_two_phase ? new ParticleMixture(pt7,material,particleSize) : new Particle(pt7,material,particleSize));
-				if(Geometry::getInsidePolygon(this->polygonPoints,pt8,this->extrudeDirection)) Body::particles.push_back(is_two_phase ? new ParticleMixture(pt8,material,particleSize) : new Particle(pt8,material,particleSize));
+				const Vector3d cellBase = p1 + Vector3d(dx * i, dy * j, dz * k);
+				for (int m = 0; m < 8; ++m) {
+					const Vector3d pt = cellBase + Vector3d(
+						((m & 1) ? 0.75 : 0.25) * dx,
+						((m & 2) ? 0.75 : 0.25) * dy,
+						((m & 4) ? 0.75 : 0.25) * dz);
+					if (pt[extAxis] < extStart - eps || pt[extAxis] > extEnd + eps) {
+						continue;
+					}
+					if (Geometry::getInsidePolygon(this->polygonPoints, pt, this->extrudeDirection)) {
+						Body::particles.push_back(is_two_phase
+							? new ParticleMixture(pt, material, particleSize)
+							: new Particle(pt, material, particleSize));
+					}
+				}
 			}
 		}
 	}
