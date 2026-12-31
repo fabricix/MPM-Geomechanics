@@ -331,7 +331,7 @@ The figure below shows the initial Eulerian mesh and particle distribution for t
 
 Left: exterior edges of the physical Eulerian mesh; additional cells outside the physical domain are not displayed. Right: mesh section at y=0.5 m with particle centers projected onto the x-z plane. Coincident projected particle positions are drawn once. The line with triangular markers identifies the refinement surface, which selects cells for refinement.
 
-Omitting the `refinement` object retains the uniform Eulerian mesh. Refined simulations currently require `GIMP` interpolation. Supported body definitions are `polygon_2d` and explicitly specified particles; the polygon definition must not include a positive `discretization_length`, because particle sizes are obtained from the local cells.
+Omitting the `refinement` object retains the uniform Eulerian mesh. Refined simulations currently require `GIMP` interpolation. Supported body definitions are `polygon_2d` (without a positive `discretization_length`), `cuboid`, `sphere`, and explicitly specified particles, because particle sizes are obtained from the local cells.
 
 ---
 
