@@ -1,6 +1,7 @@
 var dir_62ba24d7ce8eecc59962fe5b590c1065 =
 [
     [ "main_tests.cpp", "main__tests_8cpp.html", "main__tests_8cpp" ],
+    [ "test_body_discretization.cpp", "test__body__discretization_8cpp.html", "test__body__discretization_8cpp" ],
     [ "test_cam_clay.cpp", "test__cam__clay_8cpp.html", "test__cam__clay_8cpp" ],
     [ "test_casm.cpp", "test__casm_8cpp.html", "test__casm_8cpp" ],
     [ "test_contact_min_weight.cpp", "test__contact__min__weight_8cpp.html", "test__contact__min__weight_8cpp" ],

@@ -613,7 +613,7 @@ Distributed surface loads on refined meshes</h2>
 Current requirements</h2>
 <ul>
 <li>Refined simulations require <span class="tt">"shape_function": "GIMP"</span>.</li>
-<li>Supported body types are <span class="tt">"polygon_2d"</span> (without a positive <span class="tt">"discretization_length"</span>) and explicit <span class="tt">"particles"</span> bodies.</li>
+<li>Supported body types are <span class="tt">"polygon_2d"</span> (without a positive <span class="tt">"discretization_length"</span>), <span class="tt">"cuboid"</span>, <span class="tt">"sphere"</span> (note: refined multi-body real-distance contact assumes 2 particles per cell direction), and explicit <span class="tt">"particles"</span> bodies.</li>
 <li>Automatic CFL time-step sizing uses the finest cell edge \(h_{\min}\); when setting a manual <span class="tt">"time_step"</span>, size it for the finest refinement level.</li>
 </ul>
 <hr  />

@@ -410,7 +410,7 @@ Input definition and mesh preview</h3>
 <div class="caption">
 Initial discretization of the input example.</div></div>
  <p>Left: exterior edges of the physical Eulerian mesh; additional cells outside the physical domain are not displayed. Right: mesh section at y=0.5 m with particle centers projected onto the x-z plane. Coincident projected particle positions are drawn once. The line with triangular markers identifies the refinement surface, which selects cells for refinement.</p>
-<p>Omitting the <span class="tt">refinement</span> object retains the uniform Eulerian mesh. Refined simulations currently require <span class="tt">GIMP</span> interpolation. Supported body definitions are <span class="tt">polygon_2d</span> and explicitly specified particles; the polygon definition must not include a positive <span class="tt">discretization_length</span>, because particle sizes are obtained from the local cells.</p>
+<p>Omitting the <span class="tt">refinement</span> object retains the uniform Eulerian mesh. Refined simulations currently require <span class="tt">GIMP</span> interpolation. Supported body definitions are <span class="tt">polygon_2d</span> (without a positive <span class="tt">discretization_length</span>), <span class="tt">cuboid</span>, <span class="tt">sphere</span>, and explicitly specified particles, because particle sizes are obtained from the local cells.</p>
 <hr  />
 <h2 class="doxsection"><a class="anchor" id="sec_hydro_mechanical_coupling"></a>
 Coupled hydro-mechanical formulation</h2>
