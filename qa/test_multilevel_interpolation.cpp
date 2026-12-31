@@ -415,13 +415,13 @@ TEST_CASE(MultilevelInterpolation, PrescribedVelocityNodesWorksUnderFastMath) {
 
     auto& conditions = Loads::getPrescribedVelocities();
     conditions.clear();
-    Loads::PrescribedVelocity cond;
+    conditions.emplace_back();
+    Loads::PrescribedVelocity& cond = conditions.back();
     cond.particles.push_back(&particle);
     cond.constrained[0] = false;
     cond.constrained[1] = false;
     cond.constrained[2] = true;
     cond.velocity = Vector3d(0.0, 0.0, -0.5);
-    conditions.push_back(cond);
 
     // Constrain momentum (z only) and force (z only) without triggering NaN sentinel failures.
     Update::prescribedVelocityNodes(&grid.mesh, false);
