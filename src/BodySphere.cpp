@@ -2,11 +2,28 @@
 // Copyright (c) 2021-2026 MPM-Geomechanics Development Team
 
 #include "Body/BodySphere.h"
+#include "Logger.h"
 #include "Particle/ParticleMixture.h"
 #include "Model.h"
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+inline bool isFiniteDouble(double v) {
+    std::uint64_t bits = 0;
+    std::memcpy(&bits, &v, sizeof(bits));
+    return (bits & 0x7ff0000000000000ULL) != 0x7ff0000000000000ULL;
+}
+
+inline bool isFiniteVec3(const Vector3d& v) {
+    return isFiniteDouble(v.x()) && isFiniteDouble(v.y()) && isFiniteDouble(v.z());
+}
+
+} // namespace
 
 BodySphere::BodySphere(): center(0,0,0), particlesPerDirection(2,2,2), diameter(1.0), materialId(-1) { }
 
@@ -14,11 +31,18 @@ BodySphere::~BodySphere() { }
 
 void BodySphere::create(Mesh& mesh, Material* material) {
 
-    // radius of the sphere
-    const double radius = diameter / 2.0;
-    if (radius <= 0.0) {
+    if (!isFiniteVec3(center) || !isFiniteDouble(diameter) || diameter <= 0.0) {
+        Logger::warning("Sphere body requires a finite center and positive diameter");
         return;
     }
+
+    if (!isFiniteVec3(this->particlesPerDirection)) {
+        Logger::warning("Sphere body particles_per_direction must be finite");
+        return;
+    }
+
+    // radius of the sphere
+    const double radius = diameter / 2.0;
 
     // particles in each direction (clamped >= 1)
     const int px = std::max(1, static_cast<int>(this->particlesPerDirection.x()));
@@ -27,8 +51,11 @@ void BodySphere::create(Mesh& mesh, Material* material) {
 
     // verify if it's two phase calculations
     const bool is_two_phase = ModelSetup::getTwoPhaseActive();
+    const size_t initialCount = Body::particles.size();
     const double r2 = radius * radius;
-    const double tol = 1e-12 * std::max(1.0, r2);
+    const double coordScale = std::max({1.0, center.cwiseAbs().maxCoeff(), radius});
+    const double coordTol = 1e-12 * coordScale;
+    const double tol = 1e-12 * std::max({1.0, r2, radius * coordScale});
 
     // multilevel refined mesh: seed px x py x pz particles per leaf cell inside sphere
     if (mesh.isRefined()) {
@@ -36,9 +63,9 @@ void BodySphere::create(Mesh& mesh, Material* material) {
             const std::vector<Node*> nodes = cell->getNodes();
             const Vector3d minimum = nodes.at(0)->getCoordinates();
             const Vector3d maximum = nodes.at(7)->getCoordinates();
-            if (maximum.x() < center.x() - radius || minimum.x() > center.x() + radius ||
-                maximum.y() < center.y() - radius || minimum.y() > center.y() + radius ||
-                maximum.z() < center.z() - radius || minimum.z() > center.z() + radius) {
+            if (maximum.x() < center.x() - radius - coordTol || minimum.x() > center.x() + radius + coordTol ||
+                maximum.y() < center.y() - radius - coordTol || minimum.y() > center.y() + radius + coordTol ||
+                maximum.z() < center.z() - radius - coordTol || minimum.z() > center.z() + radius + coordTol) {
                 continue;
             }
             const Vector3d cellDim = maximum - minimum;
@@ -60,12 +87,17 @@ void BodySphere::create(Mesh& mesh, Material* material) {
                 }
             }
         }
+        if (Body::particles.size() == initialCount) {
+            Logger::warning("Sphere body produced no particles; verify center, diameter, and mesh limits");
+        }
         return;
     }
 
     // uniform mesh cell dimension
     const Vector3d cellDimension = mesh.getCellDimension();
-    if (cellDimension.x() <= 0.0 || cellDimension.y() <= 0.0 || cellDimension.z() <= 0.0) {
+    if (!isFiniteVec3(cellDimension) ||
+        cellDimension.x() <= 0.0 || cellDimension.y() <= 0.0 || cellDimension.z() <= 0.0) {
+        Logger::warning("Mesh cell dimensions must be finite and positive for sphere creation");
         return;
     }
 
@@ -111,5 +143,9 @@ void BodySphere::create(Mesh& mesh, Material* material) {
                 }
             }
         }
+    }
+
+    if (Body::particles.size() == initialCount) {
+        Logger::warning("Sphere body produced no particles; verify center, diameter, and cell dimensions");
     }
 }

@@ -575,7 +575,7 @@ Because particles in refined regions have smaller tributary face areas than part
 ### Current requirements
 
 * Refined simulations require `"shape_function": "GIMP"`.
-* Supported body types are `"polygon_2d"` (without a positive `"discretization_length"`) and explicit `"particles"` bodies.
+* Supported body types are `"polygon_2d"` (without a positive `"discretization_length"`), `"cuboid"`, `"sphere"` (note: refined multi-body real-distance contact assumes 2 particles per cell direction), and explicit `"particles"` bodies.
 * Automatic CFL time-step sizing uses the finest cell edge \f$h_{\min}\f$; when setting a manual `"time_step"`, size it for the finest refinement level.
 
 ---
