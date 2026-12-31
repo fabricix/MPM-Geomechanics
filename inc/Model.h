@@ -123,6 +123,12 @@ namespace ModelSetup {
 	/// \param[in] is_contact_activated Contact active
 	void setContactActive(bool is_contact_activated);
 
+	/// \brief Return minimum nodal weight required to flag a split contact node (0.0 = legacy weight > 0)
+	double getMinContactWeight();
+
+	/// \brief Configure minimum nodal weight required to flag a split contact node
+	void setMinContactWeight(double min_weight);
+
 	/// \brief Return if contact method is activated
 	/// \return True if contact method is activated
 	bool getSecondContactActive();

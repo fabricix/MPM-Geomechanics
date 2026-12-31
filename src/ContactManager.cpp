@@ -5,9 +5,12 @@
 #include <numeric>
 #include "Update.h"
 
-ContactManager::ContactManager(vector<Contact*> contact_List, double real_distance_correction_coefficient):
+ContactManager::ContactManager(vector<Contact*> contact_List,
+                               double real_distance_correction_coefficient,
+                               double min_contact_weight):
 	contactList(std::move(contact_List)),
-	realDistanceCorrectionCoefficient(real_distance_correction_coefficient > 0 ? real_distance_correction_coefficient : 0.0)
+	realDistanceCorrectionCoefficient(real_distance_correction_coefficient > 0 ? real_distance_correction_coefficient : 0.0),
+	minContactWeight(min_contact_weight > 0.0 ? min_contact_weight : 0.0)
 	{
 		// verify if real distance correction is active
 		realDistanceCorrectionActive = real_distance_correction_coefficient > 0 ? true : false;
@@ -49,8 +52,8 @@ void ContactManager::contactNodalDetection(Mesh* mesh, vector<Body*>* bodies) {
 
 				int nodeId = contributions->at(j).getNodeId();
 
-				// check any weight for node
-				if (contributions->at(j).getWeight() > 0.0 && contributionMatrix[nodeId][ibody] == 0) {
+				// check any weight for node (opt-in minContactWeight filters tiny GIMP tail contributions)
+				if (contributions->at(j).getWeight() > minContactWeight && contributionMatrix[nodeId][ibody] == 0) {
 					contributionMatrix[nodeId][ibody] = 1;
 				}
 			}

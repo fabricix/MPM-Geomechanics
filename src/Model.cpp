@@ -38,6 +38,10 @@ namespace ModelSetup {
 	bool contactActive = false; //!< is contact active
 	bool getContactActive() { return contactActive; }
 	void setContactActive(bool d) { contactActive = d; }
+
+	double minContactWeight = 0.0; //!< minimum shape weight to flag a split contact node (0 = legacy)
+	double getMinContactWeight() { return minContactWeight; }
+	void setMinContactWeight(double w) { minContactWeight = (w > 0.0) ? w : 0.0; }
 	
 	int contactNormalType = 0;
 	bool getContactNormal() { return contactNormalType; }
