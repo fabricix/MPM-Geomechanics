@@ -10,7 +10,7 @@ var searchData=
   ['linux_20windows_20msys2_7',['CMake (Linux &amp;amp; Windows MSYS2)',['../user_guide.html#build_linux',1,'']]],
   ['list_8',['Test List',['../test.html',1,'']]],
   ['loads_9',['Nodal loads',['../theory.html#autotoc_md23',1,'']]],
-  ['loads_20on_20refined_20meshes_10',['Distributed surface loads on refined meshes',['../user_guide.html#autotoc_md72',1,'']]],
+  ['loads_20on_20refined_20meshes_10',['Distributed surface loads on refined meshes',['../user_guide.html#autotoc_md73',1,'']]],
   ['local_20damping_11',['Local damping',['../theory.html#mpm_quasi_static',1,'']]],
   ['local_20semi_20implicit_20time_20integration_12',['Local semi-implicit time integration',['../theory.html#autotoc_md29',1,'']]]
 ];

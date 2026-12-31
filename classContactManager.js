@@ -1,6 +1,6 @@
 var classContactManager =
 [
-    [ "ContactManager", "classContactManager.html#af9470052cd57c424f2b41188baa1d365", null ],
+    [ "ContactManager", "classContactManager.html#af5622ce40dd45fb81970ec307ecbc445", null ],
     [ "applyVelocityContactCorrection", "classContactManager.html#a5275ee89623c1b260cf57551d862d6aa", null ],
     [ "checkContactApproach", "classContactManager.html#ad65e543311c89d0de1545dbd6e487b00", null ],
     [ "computeContactForces", "classContactManager.html#a3652704124da7e15f7f0bc945f346d67", null ],
@@ -12,6 +12,7 @@ var classContactManager =
     [ "realDistanceCorrection", "classContactManager.html#aad108a71b3d4ab1cc9690b125679b117", null ],
     [ "contactDetection", "classContactManager.html#a3d2cb962a9a6dcab1cc8dbba70236421", null ],
     [ "contactList", "classContactManager.html#a99f491d85ac6bcd5b3192fdab575384e", null ],
+    [ "minContactWeight", "classContactManager.html#a7b8ef1b527c5e1947bc8e84a8c7188bb", null ],
     [ "realDistanceCorrectionActive", "classContactManager.html#ad45d871299bce7c42255c511e1a10be6", null ],
     [ "realDistanceCorrectionCoefficient", "classContactManager.html#a33336170eac8189e7f2e7d95aa9f3e1c", null ]
 ];

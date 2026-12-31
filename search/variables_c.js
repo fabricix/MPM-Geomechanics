@@ -16,10 +16,11 @@ var searchData=
   ['me_13',['Me',['../classCamClay.html#a2752c82901db27b5ac13d5dc26b417c2',1,'CamClay::Me'],['../classCASM.html#ad3e3bdfd55c4b7fd6ebba54367df2384',1,'CASM::Me'],['../classOriginalCamClay.html#adacfc1887fe9f79c8683c7aece3c365a',1,'OriginalCamClay::Me']]],
   ['mesh_14',['mesh',['../classMPM.html#a3eccc5a6205228f1487de39592553fb3',1,'MPM::mesh'],['../classSolver.html#a9b516765134fb4193329639761924cf7',1,'Solver::mesh']]],
   ['meshfile_15',['meshFile',['../classBodyGmsh.html#ab6ebbdde5d0e618aea375d1ae94ce73f',1,'BodyGmsh']]],
-  ['minlimit_16',['minLimit',['../classMesh.html#a39fb26948af4a7ffdebb62e80b419052',1,'Mesh']]],
-  ['momentum_17',['momentum',['../classNode.html#a1b1d61e14d6c1a21f1b1f1bca435a861',1,'Node']]],
-  ['momentumfluid_18',['momentumFluid',['../classNodeMixture.html#a5da23c1a3c0b73ce305c9d4e046776fb',1,'NodeMixture']]],
-  ['momentummaster_19',['momentumMaster',['../structNode_1_1ContactNodeData.html#acbe29e67cafde26c66e076ccd240bf7e',1,'Node::ContactNodeData']]],
-  ['momentumslave_20',['momentumSlave',['../structNode_1_1ContactNodeData.html#ad6757979d0629259228097f075f440bc',1,'Node::ContactNodeData']]],
-  ['mu_21',['mu',['../classMaterial.html#a3c4d46bfeb461f0faebff61ca74029ee',1,'Material']]]
+  ['mincontactweight_16',['minContactWeight',['../classContactManager.html#a7b8ef1b527c5e1947bc8e84a8c7188bb',1,'ContactManager']]],
+  ['minlimit_17',['minLimit',['../classMesh.html#a39fb26948af4a7ffdebb62e80b419052',1,'Mesh']]],
+  ['momentum_18',['momentum',['../classNode.html#a1b1d61e14d6c1a21f1b1f1bca435a861',1,'Node']]],
+  ['momentumfluid_19',['momentumFluid',['../classNodeMixture.html#a5da23c1a3c0b73ce305c9d4e046776fb',1,'NodeMixture']]],
+  ['momentummaster_20',['momentumMaster',['../structNode_1_1ContactNodeData.html#acbe29e67cafde26c66e076ccd240bf7e',1,'Node::ContactNodeData']]],
+  ['momentumslave_21',['momentumSlave',['../structNode_1_1ContactNodeData.html#ad6757979d0629259228097f075f440bc',1,'Node::ContactNodeData']]],
+  ['mu_22',['mu',['../classMaterial.html#a3c4d46bfeb461f0faebff61ca74029ee',1,'Material']]]
 ];

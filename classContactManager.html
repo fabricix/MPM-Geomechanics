@@ -119,8 +119,8 @@ $(function(){initNavTree('classContactManager.html','','classContactManager-memb
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:af9470052cd57c424f2b41188baa1d365" id="r_af9470052cd57c424f2b41188baa1d365"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9470052cd57c424f2b41188baa1d365">ContactManager</a> (vector&lt; <a class="el" href="classContact.html">Contact</a> * &gt; contact_list, double real_distance_correction_coefficient)</td></tr>
-<tr class="memdesc:af9470052cd57c424f2b41188baa1d365"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor.  <br /></td></tr>
+<tr class="memitem:af5622ce40dd45fb81970ec307ecbc445" id="r_af5622ce40dd45fb81970ec307ecbc445"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5622ce40dd45fb81970ec307ecbc445">ContactManager</a> (vector&lt; <a class="el" href="classContact.html">Contact</a> * &gt; contact_list, double real_distance_correction_coefficient, double min_contact_weight=0.0)</td></tr>
+<tr class="memdesc:af5622ce40dd45fb81970ec307ecbc445"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor.  <br /></td></tr>
 <tr class="memitem:a3652704124da7e15f7f0bc945f346d67" id="r_a3652704124da7e15f7f0bc945f346d67"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3652704124da7e15f7f0bc945f346d67">computeContactForces</a> (<a class="el" href="classMesh.html">Mesh</a> *mesh, double time_step)</td></tr>
 <tr class="memdesc:a3652704124da7e15f7f0bc945f346d67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute nodal contact for sticking and for non sticking contact.  <br /></td></tr>
 <tr class="memitem:a0b61ac54c0f67a1f4d6a80005e38d7b1" id="r_a0b61ac54c0f67a1f4d6a80005e38d7b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b61ac54c0f67a1f4d6a80005e38d7b1">nodalUnitNormal</a> (<a class="el" href="classMesh.html">Mesh</a> *mesh, vector&lt; <a class="el" href="classBody.html">Body</a> * &gt; *bodies)</td></tr>
@@ -149,12 +149,14 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a33336170eac8189e7f2e7d95aa9f3e1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real distance correction coefficient \(\lambda\).  <br /></td></tr>
 <tr class="memitem:ad45d871299bce7c42255c511e1a10be6" id="r_ad45d871299bce7c42255c511e1a10be6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad45d871299bce7c42255c511e1a10be6">realDistanceCorrectionActive</a> = false</td></tr>
 <tr class="memdesc:ad45d871299bce7c42255c511e1a10be6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real distance correction active.  <br /></td></tr>
+<tr class="memitem:a7b8ef1b527c5e1947bc8e84a8c7188bb" id="r_a7b8ef1b527c5e1947bc8e84a8c7188bb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b8ef1b527c5e1947bc8e84a8c7188bb">minContactWeight</a> = 0.0</td></tr>
+<tr class="memdesc:a7b8ef1b527c5e1947bc8e84a8c7188bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum shape weight to flag a split contact node (0 = legacy).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Manages Slave-Master contact method data and operations using two velocity fields. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="af9470052cd57c424f2b41188baa1d365" name="af9470052cd57c424f2b41188baa1d365"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9470052cd57c424f2b41188baa1d365">&#9670;&#160;</a></span>ContactManager()</h2>
+<a id="af5622ce40dd45fb81970ec307ecbc445" name="af5622ce40dd45fb81970ec307ecbc445"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5622ce40dd45fb81970ec307ecbc445">&#9670;&#160;</a></span>ContactManager()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -167,7 +169,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>real_distance_correction_coefficient</em></span>&#160;)</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>real_distance_correction_coefficient</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>min_contact_weight</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -177,6 +184,7 @@ Private Attributes</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">contact_list</td><td>list </td></tr>
     <tr><td class="paramname">real_distance_correction_coefficient</td><td>Real distance correction coefficient (0 to disable) </td></tr>
+    <tr><td class="paramname">min_contact_weight</td><td>Minimum shape weight to flag a split contact node (0 to keep legacy weight &gt; 0) </td></tr>
   </table>
   </dd>
 </dl>
@@ -495,6 +503,30 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7b8ef1b527c5e1947bc8e84a8c7188bb" name="a7b8ef1b527c5e1947bc8e84a8c7188bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b8ef1b527c5e1947bc8e84a8c7188bb">&#9670;&#160;</a></span>minContactWeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ContactManager::minContactWeight = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Minimum shape weight to flag a split contact node (0 = legacy). </p>
 
 </div>
 </div>

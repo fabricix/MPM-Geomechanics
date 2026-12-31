@@ -31,6 +31,7 @@ var Input_8h =
     [ "Input::getMeshBoundaryConditions", "namespaceInput.html#a4eeba9dd74dc17cee6267ba774ca8a78", null ],
     [ "Input::getMeshBoundaryConditionsFluid", "namespaceInput.html#a2dc625a2ff564000e4e61b47263ae01f", null ],
     [ "Input::getMeshRefinement", "namespaceInput.html#a3691cb3c74851034726c4342d7cb866d", null ],
+    [ "Input::getMinContactWeight", "namespaceInput.html#a98fbd84b28a3286b3f27b7d8fd51ad9f", null ],
     [ "Input::getNumberPhases", "namespaceInput.html#a07964090a615a8b6ded303e5142dcad0", null ],
     [ "Input::getNumThreads", "namespaceInput.html#a68ff2de4fd7b8ed532c8e6c2d95c29d9", null ],
     [ "Input::getNumThreadsOverride", "namespaceInput.html#a0cb7d46913fea51ab5c96391ca18b476", null ],

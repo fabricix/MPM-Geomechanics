@@ -100,54 +100,55 @@ var NAVTREE =
         [ "Detection distance factor", "user_guide.html#autotoc_md59", null ],
         [ "Fixed condition behavior and workflow", "user_guide.html#autotoc_md60", null ]
       ] ],
+      [ "Material contact tail-weight filter", "user_guide.html#sec_material_contact_min_weight", null ],
       [ "Seismic input data configuration", "user_guide.html#sec_seismic_input", [
-        [ "Supported formats", "user_guide.html#autotoc_md62", null ],
-        [ "Optional JSON keys", "user_guide.html#autotoc_md63", null ],
-        [ "Examples", "user_guide.html#autotoc_md64", null ],
-        [ "Direction projection and 3D workflows", "user_guide.html#autotoc_md65", null ],
-        [ "Velocity integration (trapezoidal rule)", "user_guide.html#autotoc_md66", null ]
+        [ "Supported formats", "user_guide.html#autotoc_md63", null ],
+        [ "Optional JSON keys", "user_guide.html#autotoc_md64", null ],
+        [ "Examples", "user_guide.html#autotoc_md65", null ],
+        [ "Direction projection and 3D workflows", "user_guide.html#autotoc_md66", null ],
+        [ "Velocity integration (trapezoidal rule)", "user_guide.html#autotoc_md67", null ]
       ] ],
       [ "Critical-state constitutive models: Cam-Clay", "user_guide.html#sec_cam_clay", [
-        [ "Example JSON definition", "user_guide.html#autotoc_md68", null ],
+        [ "Example JSON definition", "user_guide.html#autotoc_md69", null ],
         [ "CASM (Clay And Sand Model, Yu 1998)", "user_guide.html#sec_casm", [
-          [ "Example JSON definitions (clay and sand)", "user_guide.html#autotoc_md69", null ]
+          [ "Example JSON definitions (clay and sand)", "user_guide.html#autotoc_md70", null ]
         ] ]
       ] ],
       [ "Non-uniform Eulerian mesh (multilevel refinement)", "user_guide.html#sec_mesh_refinement", [
-        [ "Input configuration (<span class=\"tt\">mesh.refinement</span>)", "user_guide.html#autotoc_md71", null ],
-        [ "Distributed surface loads on refined meshes", "user_guide.html#autotoc_md72", null ],
-        [ "Current requirements", "user_guide.html#autotoc_md73", null ]
+        [ "Input configuration (<span class=\"tt\">mesh.refinement</span>)", "user_guide.html#autotoc_md72", null ],
+        [ "Distributed surface loads on refined meshes", "user_guide.html#autotoc_md73", null ],
+        [ "Current requirements", "user_guide.html#autotoc_md74", null ]
       ] ],
-      [ "Compiled binaries", "user_guide.html#autotoc_md75", null ],
+      [ "Compiled binaries", "user_guide.html#autotoc_md76", null ],
       [ "Unit testing framework", "user_guide.html#sec_unit_testing", [
-        [ "Writing a unit test", "user_guide.html#autotoc_md77", null ],
-        [ "Minimal example", "user_guide.html#autotoc_md78", null ],
-        [ "Building and running tests", "user_guide.html#autotoc_md79", null ],
-        [ "Running via CTest", "user_guide.html#autotoc_md80", null ]
+        [ "Writing a unit test", "user_guide.html#autotoc_md78", null ],
+        [ "Minimal example", "user_guide.html#autotoc_md79", null ],
+        [ "Building and running tests", "user_guide.html#autotoc_md80", null ],
+        [ "Running via CTest", "user_guide.html#autotoc_md81", null ]
       ] ]
     ] ],
     [ "Verification problems", "verification.html", [
       [ "Material contact", "verification.html#material_contact_test", [
-        [ "Block sliding on an inclined plane", "verification.html#autotoc_md82", null ],
-        [ "Multi block sliding", "verification.html#autotoc_md83", null ],
-        [ "Contact detection and distance correction", "verification.html#autotoc_md84", null ]
+        [ "Block sliding on an inclined plane", "verification.html#autotoc_md83", null ],
+        [ "Multi block sliding", "verification.html#autotoc_md84", null ],
+        [ "Contact detection and distance correction", "verification.html#autotoc_md85", null ]
       ] ],
       [ "Base acceleration verification", "verification.html#base_acceleration_test", [
-        [ "Problem Description", "verification.html#autotoc_md86", null ],
-        [ "Governing Equations", "verification.html#autotoc_md87", null ]
+        [ "Problem Description", "verification.html#autotoc_md87", null ],
+        [ "Governing Equations", "verification.html#autotoc_md88", null ]
       ] ],
       [ "1D Poroelastic consolidation column", "verification.html#poroelastic_column_test", [
-        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md89", null ],
-        [ "Setup", "verification.html#autotoc_md90", null ],
-        [ "Results", "verification.html#autotoc_md91", null ]
+        [ "Problem Description and Analytical Solution", "verification.html#autotoc_md90", null ],
+        [ "Setup", "verification.html#autotoc_md91", null ],
+        [ "Results", "verification.html#autotoc_md92", null ]
       ] ],
       [ "3D initial pore pressure from phreatic surfaces", "verification.html#initial_pore_pressure_3d_test", [
-        [ "Problem Description and Formulation", "verification.html#autotoc_md93", null ],
-        [ "Setup", "verification.html#autotoc_md94", null ],
-        [ "Running the Cases", "verification.html#autotoc_md95", null ],
-        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md96", null ],
-        [ "Results and Visualization", "verification.html#autotoc_md97", null ],
-        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md98", null ]
+        [ "Problem Description and Formulation", "verification.html#autotoc_md94", null ],
+        [ "Setup", "verification.html#autotoc_md95", null ],
+        [ "Running the Cases", "verification.html#autotoc_md96", null ],
+        [ "Alternative <span class=\"tt\">phreatic_surface</span> Definitions", "verification.html#autotoc_md97", null ],
+        [ "Results and Visualization", "verification.html#autotoc_md98", null ],
+        [ "Extending to a 3D Dam Break Simulation", "verification.html#autotoc_md99", null ]
       ] ]
     ] ],
     [ "Test List", "test.html", null ],
@@ -189,12 +190,12 @@ var NAVTREEINDEX =
 [
 "BodyCuboid_8h.html",
 "classCASM.html#a32188869e9279c68b8bec06e04003d01",
-"classMPM.html#ae95e181ff212a5f2c27e66dfa951009d",
-"classNodeMixture.html#a9f0d1364735e8a4302a2173e4399362d",
-"classShapeLinear.html#a8e6a7e7e501e2fdaab1825480cb561d2",
-"namespaceInterpolation.html",
-"namespacemembers_func_r.html",
-"structNode_1_1ContactNodeData.html#a17ea662a5c12d35bf99b8d3351f4dcb7"
+"classMPM.html#ae36354157b494af7f14274f8d9bd053c",
+"classNodeMixture.html#a9f03d78b443a26e66940622961c14ce8",
+"classShapeLinear.html#a612ba26abe97a3c028f956c7e1c961c2",
+"namespaceIntegration.html",
+"namespacemembers_func_l.html",
+"structNodalPointLoad.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

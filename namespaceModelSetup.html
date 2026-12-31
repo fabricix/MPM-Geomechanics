@@ -184,6 +184,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a698c80c59e39c7e34d39d9b387871351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return if contact method is activated.  <br /></td></tr>
 <tr class="memitem:ac5c5ee6ccb1be50c435490f30928fe57" id="r_ac5c5ee6ccb1be50c435490f30928fe57"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5c5ee6ccb1be50c435490f30928fe57">setContactActive</a> (bool is_contact_activated)</td></tr>
 <tr class="memdesc:ac5c5ee6ccb1be50c435490f30928fe57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure if contact method is activated.  <br /></td></tr>
+<tr class="memitem:a64e8a337bf642ee725597878a6e728be" id="r_a64e8a337bf642ee725597878a6e728be"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64e8a337bf642ee725597878a6e728be">getMinContactWeight</a> ()</td></tr>
+<tr class="memdesc:a64e8a337bf642ee725597878a6e728be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return minimum nodal weight required to flag a split contact node (0.0 = legacy weight &gt; 0).  <br /></td></tr>
+<tr class="memitem:a1584191ccd8333bcaea2f425520a69d3" id="r_a1584191ccd8333bcaea2f425520a69d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1584191ccd8333bcaea2f425520a69d3">setMinContactWeight</a> (double min_weight)</td></tr>
+<tr class="memdesc:a1584191ccd8333bcaea2f425520a69d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure minimum nodal weight required to flag a split contact node.  <br /></td></tr>
 <tr class="memitem:a12972d3e5ce598147e74d19731d41974" id="r_a12972d3e5ce598147e74d19731d41974"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12972d3e5ce598147e74d19731d41974">getSecondContactActive</a> ()</td></tr>
 <tr class="memdesc:a12972d3e5ce598147e74d19731d41974"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return if contact method is activated.  <br /></td></tr>
 <tr class="memitem:ad3038aba1ce6ebb1de02b9aff8cc2226" id="r_ad3038aba1ce6ebb1de02b9aff8cc2226"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3038aba1ce6ebb1de02b9aff8cc2226">setSecondContactActive</a> (bool is_contact_activated)</td></tr>
@@ -890,6 +894,25 @@ Functions</h2></td></tr>
 
 <p>Get the current loop counter. </p>
 <dl class="section return"><dt>Returns</dt><dd>loopCounter </dd></dl>
+
+</div>
+</div>
+<a id="a64e8a337bf642ee725597878a6e728be" name="a64e8a337bf642ee725597878a6e728be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64e8a337bf642ee725597878a6e728be">&#9670;&#160;</a></span>getMinContactWeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ModelSetup::getMinContactWeight </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return minimum nodal weight required to flag a split contact node (0.0 = legacy weight &gt; 0). </p>
 
 </div>
 </div>
@@ -1722,6 +1745,25 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a1584191ccd8333bcaea2f425520a69d3" name="a1584191ccd8333bcaea2f425520a69d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1584191ccd8333bcaea2f425520a69d3">&#9670;&#160;</a></span>setMinContactWeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ModelSetup::setMinContactWeight </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>min_weight</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configure minimum nodal weight required to flag a split contact node. </p>
 
 </div>
 </div>
